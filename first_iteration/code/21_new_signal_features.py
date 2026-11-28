@@ -30,9 +30,10 @@ C_  COCIR equipment age (step 19), country level, imaging rows only (CPV group 3
     Linacs (radiotherapy edition, Sept 2025) are left out: no training cutoff could see them.
 
 R_  RRF health funding (step 18), country level.
-      R_health_projects, R_health_eur_m   health projects on the Commission's showcase and their EU
-                                          contribution (EUR m), while the RRF runs (Jul 2021 to Aug 2026);
-                                          0 before and after
+      R_care_projects        health care projects on the Commission's showcase (step 18's care flag)
+      R_equipment_projects   those about equipment, imaging, surgery or hospitals
+                             both while the RRF runs (Jul 2021 to Aug 2026), 0 before and after. EU amounts
+                             are not used: most pages show the whole measure's budget, not the project's.
     The showcase lists examples, not every funded project, so this measures visibility of health
     spending, not its total (guess: proportional enough to rank countries).
 
@@ -163,19 +164,27 @@ def cocir(p):
     return q.drop(columns=["country", "cpv4"])
 
 
+EQUIP = r"(?i)equip|device|imaging|diagnos|tomograph|\bmri\b|mammogra|radiother|linac|surg|robot|scanner|hospital"
+
+
 def rrf(p):
+    """Health care projects on the RRF showcase per country, while the RRF runs. Counts only: the EU
+    contribution on most pages is the whole measure's budget (EUR 7.9 bn on one Italian training course),
+    so amounts are not used. The showcase is a selection of projects, not the full list."""
     f = ROOT / "data" / "rrf_health_projects.parquet"
     if not f.exists():
         print("RRF projects not pulled yet (step 18): R_ columns left out")
         return None
     r = pd.read_parquet(f)
+    r = r[r.care]
+    r["equipment"] = r.title.str.cat(r.summary, sep=" ").str.contains(EQUIP)
     r["cc"] = r.country.map(lambda s: [COUNTRY_NAMES[x.strip()] for x in str(s).split(",") if x.strip() in COUNTRY_NAMES])
     r = r.explode("cc").dropna(subset=["cc"])
-    by = r.groupby("cc").agg(R_health_projects=("url", "size"), R_health_eur_m=("eu_contribution_eur", lambda s: s.sum() / 1e6))
-    print(by.sort_values("R_health_eur_m", ascending=False).head(10).round(1).to_string())
+    by = r.groupby("cc").agg(R_care_projects=("url", "size"), R_equipment_projects=("equipment", "sum"))
+    print(by.sort_values("R_care_projects", ascending=False).head(10).to_string())
     q = p[["pair", "cutoff", "country"]].join(by, on="country")
     active = q.cutoff.between(RRF_START, RRF_END)
-    for k in ("R_health_projects", "R_health_eur_m"):
+    for k in by.columns:
         q[k] = np.where(active, q[k].fillna(0), 0.0)
     return q.drop(columns="country")
 

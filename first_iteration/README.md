@@ -26,7 +26,7 @@ The first version below counted calls per NUTS2 region and year. The whiteboard 
 - **eForms contract end dates help (+0.002 average precision)**, but they only exist on notices since about Nov 2023, and for 28–38% of pairs.
 - **The strongest single feature is the buyer's total medtech calls in the last 12 months.** Activity anywhere at the buyer predicts activity in each group.
 - **Coverage is the main limit.** Only 67% of the calls in a 12-month window come from a buyer × CPV pair the panel already knew. The other third are buyers or categories with no TED history in 6 years. A pair-level model can't see those; they need text or plan signals (whiteboard step 2, A4).
-- **Incumbents (whiteboard step 3, OECD OPSI approach):**
+- **Incumbents (whiteboard step 3, OECD OPSI approach; step 23 now builds the whole step, see below):**
   - The pair's main earlier supplier wins the next award only 26% of the time.
   - A buyer-supplier network model predicts when it does with AUC 0.77, against 0.69 for the supplier's past share alone.
   - In the feed, 381 of 6,250 probable calls are labelled "incumbent renewal".
@@ -46,9 +46,66 @@ More regional B data won't move the result.
 
 **Follow-up: quiet pairs and institution data.** Steps 10–13 study the quiet pairs, who they are, where the model misses them, and whether data about the institutions helps. See [QUIET_PAIRS.md](QUIET_PAIRS.md).
 
+## Whiteboard step 3 in full: filter, match, label incumbents (step 23)
+
+Step 9 built only part of the board's step 3: the 0.5 probability cut, and a TED-only check on whether the pair's main earlier supplier wins again. Step 23 adds the rest: the board's other three filters, and the OECD OPSI-style buyer-supplier model that ranks which suppliers each buyer is likely to buy from. Its stages replace step 9's in `results/step3/`.
+
+### The short answer
+
+- **Only the probability cut drops anything.** The board's other three filters were tested on the 2025 test quarters (step 11's out-of-sample scores) before being allowed to drop pairs, and none of them earned it:
+
+  | Filter on the board | Built in, or tested | Probable pairs flagged (2025) | Call rate, flagged / rest |
+  |---|---|---|---|
+  | Probability below 0.5 | Drops the pair, as in step 9 | | |
+  | Direct awards (subtype 25) | Built into the target: a VEAT is never counted as a call. Pairs whose last route was a VEAT with no call since are flagged | 298 | 0.72 / 0.75 |
+  | Calls already published | Built into the target: only calls after the cutoff count. A national-portal call in the challenge data in the last 3 months is flagged | not testable | |
+  | Category under a central framework | A central purchasing body (148 found by name) called or awarded in the group, in the buyer's country or region, in 48 months. Flagged with its name | 2,325 | 0.75 / 0.75 |
+
+  Flagged pairs still publish calls about as often as the rest, so dropping them would lose real calls. The step-3 model already sees the buyer's own behaviour, so these rules add nothing. The flags stay as context: a central-framework flag says the call may come from the central body (CONSIP, Adda, Sansia, RESAH, …) instead of the hospital.
+- **The supplier graph now reaches back to 2017.** TED has winner names only from Nov 2023. Adding OpenTender's supplier names (2017–24, national portals and TED) gives 1.2 million wins: 13,863 buyers and 56,710 suppliers.
+- **The link model ranks the real winner well, but mostly through the pair's own history.** For each award it ranks about 90 candidate suppliers: the pair's earlier winners, the buyer's top 25, and the top 25 in the group and country.
+
+  | Test | Winner among candidates | Top 1 | Top 5 | Top 5, history baseline | Top 5, market-share baseline |
+  |---|---|---|---|---|---|
+  | TED awards Sep 2025 – Nov 2026 (42,027) | 77% | 31% | **59.5%** | 57% | 47% |
+  | Awards 2023–24, trained before 2023 (29,091) | 72% | 26% | **55%** | 51% | 42% |
+
+  Top 1 and top 5 count awards whose winner was among the candidates. The history baseline ranks by wins in the pair, then wins at the buyer. Row-level AUC is 0.88 against 0.78 for it. The pair's share of past wins is by far the strongest feature. Network features (Adamic-Adar, preferential attachment) add a little. About a quarter of winners are suppliers with no link to the buyer or the local market, and no candidate list can hold them.
+- **The board's diamond, "current supplier likely to win again?"** The main earlier supplier wins again in 25% of test awards. The model's AUC is 0.76, against 0.68 for its past share alone (early test: 0.73 against 0.67). Step 9's TED-only model reached 0.77 on a narrower test set: only pairs whose earlier awards are on eForms.
+- **2027 feed** (cutoff 2026-12-01, every pair step 9 scored with p12 ≥ 0.3):
+  - 9,976 pairs: 5,833 **outstanding** (to step 4), 417 **incumbent renewal**, 3,726 below threshold but kept for the early-warning list (1,956 early warnings).
+  - 95% of the 6,250 probable pairs have an incumbent.
+  - The longer history moves 328 pairs between stages compared with step 9: 182 outstanding → incumbent renewal, and 146 the other way.
+  - Of the probable pairs, 792 carry a central-framework flag, 129 a direct-award flag and 250 a recent national-portal call.
+  - In the median probable pair, the top candidate's chance to win is only 0.19 (`p_new_supplier_wins` = 1 − that chance). Many medtech pairs spread their awards over many suppliers, so the ranked list is a shortlist, not a forecast of the winner.
+
+### How it works
+
+| Step | Script | What it does |
+|---|---|---|
+| 23 | `code/23_filter_match_incumbents.py` | <ul><li>**Filters:** flags each pair at the cutoff and backtests the flags on the 2025 probable pairs.</li><li>**Graph:** joins TED eForms winners (from Nov 2023) with OpenTender's suppliers (TED rows before Nov 2023, national rows all years). OpenTender buyers are linked to TED buyers with step 21's matcher; suppliers are normalised as in step 9.</li><li>**Link model:** one row per award × candidate supplier, with features from awards before the award's quarter: pair wins, share, recency and rank; buyer wins and groups won; buyer and supplier degree and their product (preferential attachment); 5-year market share and rank in country × group; supplier activity; Adamic-Adar on the country graph (all groups, and the group alone). XGBoost, as on the board (leaf-wise trees with 31 leaves, 300 rounds, row and column subsampling 0.8), seeds 0–2. sklearn's HistGradientBoosting with the same setup gave the same test scores to within 0.008. Training uses 90,000 sampled awards from 2019 to Aug 2025.</li><li>**Labels:** p12 < 0.5 → below threshold; main earlier supplier's p(win) ≥ 0.5 → incumbent renewal; else outstanding, with the top 10 likely suppliers.</li></ul> About 10 minutes; `python 23_filter_match_incumbents.py 3000 1500` runs a quick trial on fewer awards. |
+| 24 | `code/24_build_step3_page.py` | Builds [`step3_2027.html`](step3_2027.html), one self-contained page (works offline, same look as the feed page): the step drawn with its 2027 counts, the filter backtest, the top-5 test against the baselines, and a filterable table of every probable call and early warning. Click a row for its top 5 likely suppliers and the reasons behind them. Rerun after step 23; a few seconds. |
+
+Reads steps 6, 7, 9, 11, 16 and 21 and the challenge notices. Needs `rapidfuzz` (step 21) and `xgboost` (`.venv/bin/pip install xgboost`; on macOS also `brew install libomp`).
+
+### Results files (`results/step3/`)
+
+- `step3_tenders_2027.csv`: one row per pair with p12 ≥ 0.3, sorted by opportunity score. Step 9's columns, plus `stage`, `early_warning`, `incumbent_step3`, `incumbent_pair_wins`, `incumbent_months_since_win`, `p_incumbent_keeps_step3`, `likely_suppliers_top5` (name and p(win)), `n_candidate_suppliers`, `p_new_supplier_wins`, `flag_central_framework`, `flag_direct_award_route` and `flag_national_call_last_3m`.
+- `step3_outstanding_to_step4.csv`: the outstanding rows, the hand-off to step 4.
+- `step3_likely_suppliers_2027.csv`: the top 10 candidates per pair, with p(win), wins in the pair, wins at the buyer, market share and Adamic-Adar.
+- `step3_summary.json`: the filter backtest, graph size, both splits with baselines and the incumbent check, and the feed counts. `link_model_feature_importance.csv`: permutation importance on the main test.
+
+### Caveats
+
+- **The probabilities are per supplier and do not add up to 1.** An award can have several winners (lots, multi-supplier frameworks), so the model scores each candidate on its own.
+- **Supplier names are still only lightly normalised.** One company under two spellings, or a local subsidiary next to its parent, splits its history. This lowers both the incumbent's share and the top-k hit rates.
+- **OpenTender's licence (CC BY-NC-SA) now reaches the step-3 output** through the supplier history. It is fine for the hackathon, not for a commercial product without a licence.
+- **The central purchasing bodies are a hand-made list of name patterns** (28 patterns, 148 buyer spellings). Bodies with other names are missed, and the flag only says a central framework exists, not that this buyer uses it.
+- **The 0.5 incumbent threshold is still the board's guess.** With a 25% keep rate it labels only 7% of probable pairs as renewals. A cost-based threshold (open question 1 in the spec) would change that number.
+
 ## National-only tenders and the missing whiteboard sources (steps 16–20)
 
-The iteration-1 caveat on the whiteboard said the counts are "TED notices, not national-only tenders" and that "RRF, OpenTender, COCIR and EUDAMED are not pulled yet". Steps 16–20 pull all four and build a table of the medtech tenders that never reach TED. Nothing here feeds the model yet; that is the next step.
+The iteration-1 caveat on the whiteboard said the counts are "TED notices, not national-only tenders" and that "RRF, OpenTender, COCIR and EUDAMED are not pulled yet". Steps 16–20 pull all four and build a table of the medtech tenders that never reach TED. Steps 21–22 test them as model features.
 
 ### The short answer
 
@@ -88,7 +145,11 @@ The iteration-1 caveat on the whiteboard said the counts are "TED notices, not n
 - **EUDAMED: actors yes, certificates no.**
   - The official Public EUDAMED API (DG SANTE data platform, no key) has 51,813 actors: 33,261 manufacturers, plus authorised representatives, importers and notified bodies, each with its SRN, status and country. These can be joined to TED award winners.
   - The certificate data (issued, suspended, withdrawn) is not in the official API. The public search site has it, but it answered our script with 429 and asked automated clients to use the official API. So certificates are not pulled. They would need a manual export.
-- **RRF:** the crawl of the Commission's project pages (step 18) is still running. Its results and the RRF model test follow in the next commit.
+- **RRF: 372 health care projects, but no usable amounts.**
+  - The Commission's showcase lists 4,960 RRF and TSI projects. 461 mention health, and 372 are about health care itself (hospitals, primary care centres, equipment, digital health) in 26 countries. 196 of those concern equipment, imaging, surgery or hospitals.
+  - Most are in Italy (55), Portugal (53), Croatia and Slovakia (35 each).
+  - The EU contribution on a page is often the whole measure's budget, not the project's: €8.9 bn on every Polish B3.4.1 project, €7.9 bn on one Italian training course. 60% of pages show no amount. So amounts are kept but not used.
+  - The showcase is a selection of projects, not the full list. It shows where health money went, not how much.
 
 ### How it works
 
@@ -96,10 +157,10 @@ The iteration-1 caveat on the whiteboard said the counts are "TED notices, not n
 |---|---|---|
 | 16 | `code/16_pull_opentender.py` | Downloads OpenTender's yearly OCDS files per country from the OCP Data Registry (30 countries, 2016–2025; UK, EU institutions and OpenTender's TED copy left out). Keeps only medtech records, labels each by source (TED link or id / national portal link / none), and drops all contact points. About 10 minutes, 83 MB kept. |
 | 17 | `code/17_pull_eudamed_actors.py` | Pages through the official Public EUDAMED API's actors (1,000 per page). Keeps SRN, name, type, status, VAT number, country and town. Drops e-mails, phones, street addresses and the named regulatory-compliance person. |
-| 18 | `code/18_pull_rrf_projects.py` | Walks the Commission's RRF project pages (reforms-investments.ec.europa.eu, about 5,000 projects). Keeps those about health care and opens each one for its measure, country, EU contribution and description. Slow on purpose (5 s per request); about 1 hour. |
+| 18 | `code/18_pull_rrf_projects.py` | Walks the Commission's RRF project pages (reforms-investments.ec.europa.eu, about 5,000 projects). Keeps those that mention health and opens each one for its measure, country, EU contribution and description. Marks the ones about health care itself and whether the amount is the project's or the measure's. Slow on purpose (5 s per request); about 3 hours, because the site rate-limits. |
 | 19 | `code/19_extract_cocir_age_profile.py` | Reads the COCIR imaging PDFs (2021, 2023, 2026) and the radiotherapy PDF (2025) into country × modality × year age shares and units per million. The 2021 and 2023 values come from the PDF text (4 rows that don't add up to about 100% are dropped). The 2026 and radiotherapy PDFs draw the country names as graphics, so their values were read from the rendered charts into two CSVs in `data_raw/cocir/`. The script stops unless every one of those values matches the PDF's own text layer and each row adds up to 98–102%. |
 | 20 | `code/20_build_national_tenders.py` | Normalises OpenTender buyers and CPV groups the same way as step 7, matches them to TED buyers (exact or token-set similarity ≥ 90 within the country), flags TED matches, EU threshold and procedure class, and writes the national-only table and summaries. |
-| 21 | `code/21_new_signal_features.py` | Builds the N_ (national history, 24-month gap), NF_ (12-month gap, sensitivity only), C_ (COCIR) and, once step 18 is done, R_ (RRF) features for each panel row. About 1 minute. |
+| 21 | `code/21_new_signal_features.py` | Builds the N_ (national history, 24-month gap), NF_ (12-month gap, sensitivity only), C_ (COCIR) and R_ (RRF) features for each panel row. About 1 minute. |
 | 22 | `code/22_test_new_signals.py` | Adds each family to the full model and compares it with the two placebos, on both test years and five segments. About 10 minutes. |
 
 Extra packages: `.venv/bin/pip install pypdf rapidfuzz pillow`.
@@ -118,7 +179,6 @@ Extra packages: `.venv/bin/pip install pypdf rapidfuzz pillow`.
   - In the 2026 edition Belgium includes Luxembourg (`BE+LU`) and Italy includes Malta (`IT+MT`).
 - **Not done yet:**
   - national-only calls as part of the target, so the model also predicts national calls (coverage would rise above 67%);
-  - the RRF model test (waiting for step 18);
   - EUDAMED actors joined to incumbents in the feed.
 
 ### Do the new sources help the model? (steps 21–22)
@@ -129,6 +189,7 @@ Step 21 turns the new data into features for every panel row. Step 22 adds each 
   - It uses a **24-month gap**: only records from before cutoff − 24 months count. That is how old OpenTender's data (ending Dec 2024) will be at the 2027 feed's cutoff.
   - Each OpenTender buyer is linked to its single closest TED buyer: 3,253 panel buyers, 191,951 records, 13 countries.
 - **COCIR age (C_)**: the country's share of CT, MRI and PET units over 10 years old and aged 6–10, and its change. Imaging rows only, each value from its publication date.
+- **RRF health (R_)**: the country's health care projects on the showcase, and those about equipment or hospitals, while the RRF runs (Jul 2021 to Aug 2026), 0 outside.
 
 Results on silent buyers (no medtech call in any group for 12 months) in countries with national data, where national history should matter most:
 
@@ -137,6 +198,7 @@ Results on silent buyers (no medtech call in any group for 12 months) in countri
 | National history, 24-month gap | **+0.005** | **+0.012** | not measurable | not measurable |
 | National history, 12-month gap (sensitivity) | +0.002 | +0.006 | **+0.010** | **+0.020** |
 | COCIR age | +0.002 | −0.002 | −0.001 | 0.000 |
+| RRF health projects | 0.000 | −0.002 | not measurable | not measurable |
 | Placebo, per buyer | −0.007 | −0.008 | −0.002 | +0.002 |
 | Placebo, per country and year | +0.002 | −0.002 | −0.002 | −0.005 |
 
@@ -145,6 +207,7 @@ Results on silent buyers (no medtech call in any group for 12 months) in countri
 - **The 2022 test cannot measure the 24-month version.** Its training cutoffs (2019–21) would need national data from before 2017, so the family is empty there.
 - **Fresher data looks more valuable.** In the 2022 test the 12-month version gives the largest gain of any family so far, even though it only entered training at the last cutoff. In 2025 it came out smaller than the 24-month version, so the evidence is suggestive, not settled. It is the case for a live national feed for Italy, Portugal, Spain and Poland.
 - **COCIR adds nothing.** The model already knows the country, and COCIR changes slowly within a country. It is better shown as context in the feed for imaging pairs.
+- **RRF adds nothing either.** Per country it is one number switched on for 2021–26, which the model's country and time features already cover. The 2022 test can't measure it: its training cutoffs end before the RRF started. The RRF's real test is the gap after Aug 2026, which no test year covers yet. It is better used as a list of funded hospitals to match to buyers.
 - Full table (all segments: all pairs, quiet, silent buyers, national data, imaging): `results/new_signals/new_signal_test.csv`.
 
 ### How it works
@@ -154,7 +217,7 @@ Results on silent buyers (no medtech call in any group for 12 months) in countri
 | 6 | `code/06_pull_ted_buyer_history.py` | Pulls TED medtech notices with buyer name and id, CPV, place, procedure, and eForms lot fields: contract start and end, duration, renewals, framework, winners, bid counts, value, EU funds. No contact details. About 1 hour, because TED rate-limits (3 threads). |
 | 7 | `code/07_build_buyer_panel.py` | Builds the panel. Each quarterly cutoff uses only notices published before it. The features: <ul><li>**A:** the clock: calls, interval, how overdue, anniversaries, contract ends, imaging 7–10 years ago, buyer size, country, CPV.</li><li>**Bd:** B from the data itself: PINs, modifications, direct awards, single bids, EU funds, framework.</li><li>**Br:** iteration 1's regional B, the three families that held up, as of t−2.</li></ul> |
 | 8 | `code/08_buyer_model.py` | Gradient boosting, comparing A, A + placebo, A + Bd, A + Br and A + Bd + Br. It adds family ablation and permutation importance. Splits: main (train 2019–2024, test 2025) and early (train 2019–2021, test 2022). Every training window closes before the test starts. |
-| 9 | `code/09_incumbents_and_feed.py` | The incumbent model, the challenge check, and the 2027 feed (cutoff 2026-12-01). The feed's stages follow the whiteboard's standing guesses: <ul><li>p12 < 0.5 → dropped</li><li>p(incumbent keeps) ≥ 0.5 → "incumbent renewal", only reported</li><li>the rest → "outstanding", for supplier matching</li></ul> |
+| 9 | `code/09_incumbents_and_feed.py` | The incumbent model, the challenge check, and the 2027 feed (cutoff 2026-12-01). The feed's stages follow the whiteboard's standing guesses: <ul><li>p12 < 0.5 → dropped</li><li>p(incumbent keeps) ≥ 0.5 → "incumbent renewal", only reported</li><li>the rest → "outstanding", for supplier matching</li></ul> Step 23 replaces these stages with the full step 3. |
 
 To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-learn scipy matplotlib requests pandas`, then run steps 6–9 from `code/`. Step 7 takes about 4 minutes, step 8 about 30 and step 9 about 10.
 

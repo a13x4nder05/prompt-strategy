@@ -8,13 +8,15 @@ the hospital or region, so funded buyers that have not tendered yet can be flagg
 
 Source: the Commission's project showcase, https://reforms-investments.ec.europa.eu/projects_en (about
 5,000 RRF and TSI projects, 10 per list page). There is no bulk download (the RRF scoreboard is a Qlik app),
-so the script walks the list pages, keeps projects whose title or summary is about health care, then opens
-each kept page. It waits 5 s between requests; the site answers 429 to header-less clients and after about 100 quick
-requests (it then sends Retry-After: 0.000, so the script backs off a minute or more). About 1 hour.
+so the script walks the list pages, keeps projects whose title or summary mentions health, then opens
+each kept page. The output marks the ones about health care itself (care) and whether the amount shown is
+the project's or the whole measure's (amount_level). It waits 5 s between requests; the site answers 429
+to header-less clients and after about 100 quick requests (it then sends Retry-After: 0.000, so the script
+backs off a minute or more). About 3 hours.
 Output: data_raw/rrf/project_list.jsonl, data_raw/rrf/health_projects.jsonl, data/rrf_health_projects.parquet
 Usage: python 18_pull_rrf_projects.py"""
 import html, json, pathlib, re, time, requests
-import pandas as pd
+import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data_raw" / "rrf"
@@ -27,6 +29,14 @@ HEALTH = re.compile(r"hospital|health|medic|clinic|diagnos|imaging|radiolog|radi
                     r"nursing|care home|long-term care|telemedic|ambulan|emergency (?:care|department|service)|"
                     r"mammogra|tomograph|\bmri\b|linac|\bm6c|ospedal|sanit|szpital|zdrow|bolnic|nemocnic|krankenh|"
                     r"hôpital|hopital|santé|sairaal|sjukhus|sygehus|kórház|spital|hospitais|saúde", re.I)
+# HEALTH is wide on purpose (it picks which pages to open). CARE then keeps projects about health care itself:
+# "health" alone also matches "the health of their inhabitants" (trams, sewers) and "harmful to health" (roofs).
+CARE = re.compile(r"hospital|health ?care|health (?:cent|unit|facilit|service|system|personnel|worker|professional|"
+                  r"insurance|infrastructure|extension)|primary care|mental health|ministry of health|patient|clinic|"
+                  r"diagnos|cancer|oncolog|radiolog|radiother|imaging|mammogra|tomograph|\bmri\b|surg|nursing|"
+                  r"long-term care|telemedic|tele-?consult|ambulan|emergency (?:medical|physician|care|department)|"
+                  r"medical (?:equipment|device|centre|center|care)|house of the community|community (?:health )?houses?|"
+                  r"dental|\bm6c|ospedal|szpital|krankenh|nemocnic|bolnic|kórház|hospitais|saúde|\bsns\b", re.I)
 S = requests.Session()
 S.headers.update(HDR)
 
@@ -137,9 +147,16 @@ def main():
                      "website": f.get("Project website"), "summary": r["summary"],
                      "description": r["description"]})
     df = pd.DataFrame(rows)
+    df["care"] = [bool(CARE.search(t + " " + s)) for t, s in zip(df.title, df.summary)]
+    # Many pages show the whole measure's budget (e.g. EUR 8.9 bn on every Polish B3.4.1 project), not the
+    # project's. An amount shared by two or more projects in the same country is taken as a measure total.
+    shared = df.groupby(["country", "eu_contribution_eur"]).url.transform("size") > 1
+    df["amount_level"] = np.where(df.eu_contribution_eur.isna(), None, np.where(shared, "measure", "project"))
     df.to_parquet(ROOT / "data" / "rrf_health_projects.parquet", index=False)
     print(df.country.value_counts().head(20).to_string())
-    print("EU contribution, EUR bn:", round(df.eu_contribution_eur.sum() / 1e9, 2))
+    c = df[df.care]
+    print(f"{len(c)} of {len(df)} about health care; EU contribution at project level, EUR bn:",
+          round(c.loc[c.amount_level.eq("project"), "eu_contribution_eur"].sum() / 1e9, 2))
 
 
 if __name__ == "__main__":
