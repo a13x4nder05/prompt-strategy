@@ -1,0 +1,21 @@
+{
+  "n_buyers_total": 336,
+  "n_observed_events": 18,
+  "n_censored": 318,
+  "n_features": 37,
+  "n_structural_features": 17,
+  "train_rows": 30,
+  "test_rows": 306,
+  "top10_features": [
+    "B_units_rad_per_100k",
+    "B_cohesion_planned_health_2127_eur_per_cap",
+    "B_wb_health_exp_per_cap_usd",
+    "B_health_exp_tot_hf_eur_hab",
+    "B_gdp_pps_per_hab",
+    "A_mdr",
+    "B_beds_per_100k",
+    "n_prior_comps",
+    "B_units_ct_scan_per_100k",
+    "B_inflation_hicp"
+  ]
+}
