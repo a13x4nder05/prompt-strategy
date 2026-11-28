@@ -1,0 +1,139 @@
+{
+  "filter_backtest_2025": {
+    "probable_rows": 19978,
+    "call_rate_probable": 0.7528781659825808,
+    "f_direct": {
+      "flagged_rows": 298,
+      "call_rate_flagged": 0.7181208053691275,
+      "call_rate_rest": 0.7534044715447155
+    },
+    "f_cpb": {
+      "flagged_rows": 2325,
+      "call_rate_flagged": 0.7496774193548387,
+      "call_rate_rest": 0.753299722426783
+    }
+  },
+  "graph": {
+    "wins": 1212027,
+    "buyers": 13863,
+    "suppliers": 56710,
+    "wins_by_source": {
+      "ted": 915487,
+      "national": 296540
+    }
+  },
+  "link_model_main_split": {
+    "train_rows": 7289192,
+    "train_awards": 89993,
+    "test_rows": 3760850,
+    "model": {
+      "awards": 42027,
+      "awards_with_winner_in_candidates": 32323,
+      "candidate_recall": 0.769100816142004,
+      "hit1_in_candidates": 0.31166661510379606,
+      "hit5_in_candidates": 0.5951799028555518,
+      "mrr_in_candidates": 0.44638970807400563,
+      "hit1_all": 0.23970304804054537,
+      "hit5_all": 0.4577533490375235,
+      "auc_rows": 0.875003104806225,
+      "avg_precision_rows": 0.3877480605739441
+    },
+    "incumbent": {
+      "awards_with_incumbent": 37146,
+      "incumbent_keeps_rate": 0.2508210843697841,
+      "auc_link_model": 0.7604619196615952,
+      "avg_precision_link_model": 0.5622166581416703,
+      "auc_pair_share_baseline": 0.6746661067477779
+    },
+    "baseline_history": {
+      "awards": 42027,
+      "awards_with_winner_in_candidates": 32323,
+      "candidate_recall": 0.769100816142004,
+      "hit1_in_candidates": 0.3065309531912261,
+      "hit5_in_candidates": 0.5708628530767564,
+      "mrr_in_candidates": 0.432779818922743,
+      "hit1_all": 0.23575320627215837,
+      "hit5_all": 0.4390510862064863,
+      "auc_rows": 0.7827754769568559,
+      "avg_precision_rows": 0.2608331417956803
+    },
+    "baseline_market_share": {
+      "awards": 42027,
+      "awards_with_winner_in_candidates": 32323,
+      "candidate_recall": 0.769100816142004,
+      "hit1_in_candidates": 0.22281347647186214,
+      "hit5_in_candidates": 0.4743680970206973,
+      "mrr_in_candidates": 0.34681877105580056,
+      "hit1_all": 0.17136602660194636,
+      "hit5_all": 0.3648368905703476,
+      "auc_rows": 0.6803485656849537,
+      "avg_precision_rows": 0.08452962642756792
+    }
+  },
+  "link_model_early_split": {
+    "train_rows": 4072205,
+    "train_awards": 52574,
+    "test_rows": 2511773,
+    "model": {
+      "awards": 29091,
+      "awards_with_winner_in_candidates": 20998,
+      "candidate_recall": 0.7218039943625176,
+      "hit1_in_candidates": 0.254643299361844,
+      "hit5_in_candidates": 0.5461948757024478,
+      "mrr_in_candidates": 0.39283622659476436,
+      "hit1_all": 0.18380255061702933,
+      "hit5_all": 0.3942456429823657,
+      "auc_rows": 0.8546374025297531,
+      "avg_precision_rows": 0.23302114799850016
+    },
+    "incumbent": {
+      "awards_with_incumbent": 25635,
+      "incumbent_keeps_rate": 0.18400624146674469,
+      "auc_link_model": 0.7301215221948558,
+      "avg_precision_link_model": 0.3874874722135697,
+      "auc_pair_share_baseline": 0.6743209545949465
+    },
+    "baseline_history": {
+      "awards": 29091,
+      "awards_with_winner_in_candidates": 20998,
+      "candidate_recall": 0.7218039943625176,
+      "hit1_in_candidates": 0.2457853128869416,
+      "hit5_in_candidates": 0.5084769978093152,
+      "mrr_in_candidates": 0.3733320187899544,
+      "hit1_all": 0.17740882059743562,
+      "hit5_all": 0.3670207280602248,
+      "auc_rows": 0.7025612047804985,
+      "avg_precision_rows": 0.07858274522530939
+    },
+    "baseline_market_share": {
+      "awards": 29091,
+      "awards_with_winner_in_candidates": 20998,
+      "candidate_recall": 0.7218039943625176,
+      "hit1_in_candidates": 0.17673111724926183,
+      "hit5_in_candidates": 0.41823030764834745,
+      "mrr_in_candidates": 0.29556990028759483,
+      "hit1_all": 0.12756522635866763,
+      "hit5_all": 0.3018803066240418,
+      "auc_rows": 0.6882854861858174,
+      "avg_precision_rows": 0.06261773048001079
+    }
+  },
+  "feed_2027": {
+    "pairs_p12_ge_0_3": 9976,
+    "stages": {
+      "outstanding": 5833,
+      "below threshold": 3726,
+      "incumbent renewal": 417
+    },
+    "early_warnings": 1956,
+    "probable_with_incumbent": 5917,
+    "probable_flag_central_framework": 792,
+    "probable_flag_direct_award_route": 129,
+    "probable_flag_national_call_last_3m": 250
+  },
+  "thresholds": {
+    "call": 0.5,
+    "incumbent_keeps": 0.5,
+    "early_warning": 0.3
+  }
+}
