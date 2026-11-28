@@ -264,6 +264,8 @@ if __name__ == "__main__":
             "renewals", "framework", "eu_funds", "winners", "winner_ids", "single_bid", "n_bids", "value"]
     d2 = d[keep].copy()
     d2["ends"] = d.ends.apply(lambda l: [str(x.date()) for x in l])
+    d2["winner_ids"] = d2["winner_ids"].apply(lambda l: [str(x) for x in l] if isinstance(l, list) else [])
+    d2["winners"] = d2["winners"].apply(lambda l: [str(x) for x in l] if isinstance(l, list) else [])
     d2.to_parquet(DATA / "ted_buyer_notices.parquet")
     p = add_regional_B(build(d))
     p.to_parquet(DATA / "panel_buyer_cpv_quarter.parquet")
