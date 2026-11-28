@@ -1,1 +1,2 @@
 data/win-before-the-tender-drops/data/*.parquet filter=lfs diff=lfs merge=lfs -text
+first_iteration/data_raw/national/*.jsonl filter=lfs diff=lfs merge=lfs -text

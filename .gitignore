@@ -13,6 +13,5 @@ __pycache__/
 # pull bookkeeping: resume markers and logs
 first_iteration/data_raw/**/*.done
 first_iteration/data_raw/**/*.log
-# national portal pulls: ~850 MB, one file over GitHub's 100 MB limit; re-pull with steps 15-22
-first_iteration/data_raw/national/
+# national portal pulls (data_raw/national/*.jsonl, ~850 MB) are stored in Git LFS: see .gitattributes
 
