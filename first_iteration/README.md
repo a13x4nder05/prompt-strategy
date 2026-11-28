@@ -44,6 +44,8 @@ The first version below counted calls per NUTS2 region and year. The whiteboard 
 
 More regional B data won't move the result.
 
+**Follow-up: quiet pairs and institution data.** Steps 10–13 study the quiet pairs, who they are, where the model misses them, and whether data about the institutions helps. See [QUIET_PAIRS.md](QUIET_PAIRS.md).
+
 ### How it works
 
 | Step | Script | What it does |
