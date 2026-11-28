@@ -1,0 +1,311 @@
+<title>August Tender Predictions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; summary → global drivers → every tender at once → one tender in depth */
+:root{
+  --bg:#f7f8fa; --panel:#ffffff; --fg:#14171c; --fg2:#4d5563; --fg3:#7d8594; --rule:#e2e5ea; --grid:#eceef2;
+  --up:#2a78d6; --down:#e34948; --mid:#eeeff1; --miss:#eb6834; --hit:#14171c; --focus:#2a78d6;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15171b; --panel:#1c1f24; --fg:#eef0f3; --fg2:#b9bfc9; --fg3:#858c98; --rule:#2d3139; --grid:#262a31;
+  --up:#3987e5; --down:#e66767; --mid:#2c2f35; --miss:#d95926; --hit:#eef0f3; --focus:#3987e5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15171b; --panel:#1c1f24; --fg:#eef0f3; --fg2:#b9bfc9; --fg3:#858c98; --rule:#2d3139; --grid:#262a31;
+  --up:#3987e5; --down:#e66767; --mid:#2c2f35; --miss:#d95926; --hit:#eef0f3; --focus:#3987e5; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.1}
+h2{font-size:22px}
+p{margin:0;max-width:68ch;color:var(--fg2)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.kpi{background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-family:var(--display);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--fg2)}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px;min-width:0}
+.scroll{overflow-x:auto}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.how div{display:flex;flex-direction:column;gap:4px}
+.how b{font-family:var(--display);font-weight:600}
+.how p{font-size:14px}
+@media (max-width:720px){.how{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--fg2);align-items:center}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0;margin-right:6px}
+svg text{font-family:var(--body);fill:var(--fg2);font-size:12px}
+svg .lbl{fill:var(--fg)}
+svg .mono{font-family:var(--mono);font-size:11px}
+svg .axis{stroke:var(--rule)}
+svg .gridl{stroke:var(--grid)}
+.hm-row{cursor:pointer}
+.hm-row:hover rect.bgrow,.hm-row.sel rect.bgrow{fill:var(--grid)}
+.hm-row:focus{outline:none}
+.hm-row:focus-visible rect.bgrow{stroke:var(--focus);stroke-width:2}
+#tip{position:fixed;pointer-events:none;background:var(--panel);color:var(--fg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 18px rgba(0,0,0,.12);max-width:300px;z-index:20}
+#tip .k{color:var(--fg3)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);max-width:100%}
+select:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.tcard{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px;color:var(--fg2)}
+.tcard b{color:var(--fg);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid var(--rule)}
+.pill.hit::before,.pill.miss::before{content:"";width:8px;height:8px;border-radius:50%}
+.pill.hit::before{background:var(--hit)} .pill.miss::before{background:var(--miss)}
+.story{font-size:14.5px;color:var(--fg);max-width:72ch}
+table{border-collapse:collapse;font-size:13px;width:100%;min-width:560px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--fg3);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.notes{margin:0;padding-left:18px;color:var(--fg2);max-width:72ch;display:flex;flex-direction:column;gap:6px}
+code{font-family:var(--mono);font-size:.9em}
+@media (prefers-reduced-motion:no-preference){.wf rect{transition:width .25s ease,x .25s ease}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:12px">
+  <div class="eyebrow">Predikt · XGBoost tender model · test set, August 2026</div>
+  <h1>Why the model called each August tender the way it did</h1>
+  <p>These are the 26 buyer × CPV pairs the model scored on evaluation dates between 1 and 27 August 2026, the last month in the held-out test set. Each one asks the same question: will this buyer publish a competition notice in this MedTech category within 90 days? Below, every prediction is broken into the features that pushed it up or down.</p>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <div class="eyebrow">How to read a prediction</div>
+  <div class="how">
+    <div><b>1 · A starting score</b><p>Every tender starts at the same baseline, <span id="baseTxt"></span>. It is that high because 94% of the training rows were real tenders, so the model's default guess is "yes".</p></div>
+    <div><b>2 · Features push it</b><p>Each of the 36 features adds or subtracts from the score (SHAP values, in log-odds). <span style="color:var(--up);font-weight:600">Blue raises</span> the chance of a tender, <span style="color:var(--down);font-weight:600">red lowers</span> it.</p></div>
+    <div><b>3 · Sum → probability</b><p>Baseline plus all pushes gives the final score, converted to a probability and a 1–5★ rating (5★ ≥ 85%). The pushes add up exactly to what the model output.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Which features mattered most in August</h2>
+  <p>Average size of each feature's push across the 26 tenders, whichever direction it went. Supplier concentration (<code>B_hhi</code>) dominates: it moved predictions more than the next three features combined.</p>
+  <div class="panel scroll"><svg id="imp" role="img" aria-label="Bar chart of mean absolute feature contribution"></svg></div>
+</section>
+
+<section>
+  <h2>Direction of each push, tender by tender</h2>
+  <p>One dot per tender for the ten most influential features. Dots right of the line raised the prediction, dots left lowered it. Orange rings are tenders where no competition notice followed.</p>
+  <div class="legend"><span><i class="dot" style="background:var(--hit)"></i>Tender appeared (21)</span><span><i class="dot" style="border:2px solid var(--miss);width:8px;height:8px"></i>No tender (5)</span></div>
+  <div class="panel scroll"><svg id="strip" role="img" aria-label="Dot strip chart of feature contributions per tender"></svg></div>
+</section>
+
+<section>
+  <h2>All 26 predictions on one grid</h2>
+  <p>Rows are tenders, highest predicted probability first. Each cell is one feature's push. Select a row to open its full breakdown below.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--down)"></i>Lowers chance</span>
+    <span><i class="sw" style="background:var(--mid);border:1px solid var(--rule)"></i>No effect</span>
+    <span><i class="sw" style="background:var(--up)"></i>Raises chance</span>
+    <span>Colour saturates at ±1.5 log-odds</span>
+  </div>
+  <div class="panel scroll"><svg id="heat" role="img" aria-label="Heatmap of feature contributions for every tender"></svg></div>
+</section>
+
+<section id="detail">
+  <h2>One tender, step by step</h2>
+  <div class="pick"><label for="sel" class="eyebrow">Tender</label><select id="sel"></select></div>
+  <div class="tcard" id="tcard"></div>
+  <p class="story" id="story"></p>
+  <div class="panel scroll"><svg id="wf" class="wf" role="img" aria-label="Waterfall of feature contributions for the selected tender"></svg></div>
+  <div class="panel scroll"><table id="ftab"></table></div>
+</section>
+
+<section>
+  <h2>What the five non-tenders had in common</h2>
+  <p>Average push per feature for the 5 tenders that never came versus the 21 that did. The gaps show which signals the model leaned on to separate them, and where it still fell short.</p>
+  <div class="panel scroll"><svg id="cmp" role="img" aria-label="Comparison of average contributions between tenders that appeared and those that did not"></svg></div>
+  <div class="legend"><span><i class="sw" style="background:var(--hit)"></i>Tender appeared</span><span><i class="sw" style="background:var(--miss)"></i>No tender</span></div>
+</section>
+
+<section>
+  <h2>Notes on the method</h2>
+  <ul class="notes">
+    <li>Contributions are exact TreeSHAP values from the saved model (<code>training-data/output/model.json</code>, XGBoost <code>pred_contribs</code>). Recomputed probabilities match <code>test_predictions.csv</code> to within 0.0000002.</li>
+    <li>PC1–PC12 are principal components of the 24 raw signals. Their names here come from the largest loadings, recomputed on the same data (the refit reproduces the saved components exactly). They overlap with the raw features, so a raw signal can act twice: directly and through a component.</li>
+    <li>Six features never pushed any August prediction: <code>A_pin</code>, <code>A_equip_age</code>, <code>B_maintenance</code>, both contract-end flags, and the MDR deadline flags. The model gave them zero weight in training.</li>
+    <li>26 tenders is a small sample. Patterns here describe August's predictions, not the model's behaviour in general.</li>
+    <li>Data: <code>august_predictions_explained.csv</code> (one row per tender, values + contributions) and <code>august_feature_contributions_long.csv</code> (one row per tender × feature), both next to this page's source in <code>training-data/output/august_explain/</code>.</li>
+  </ul>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = {"features": ["A_pin", "A_expiry", "A_cycle", "A_mdr", "A_equip_age", "A_contract_end_365", "A_contract_end_180", "B_single_bid", "B_rrf_pressure", "B_health_growth", "B_fiscal_spike", "B_maintenance", "B_election_freeze", "B_recent_award", "B_hhi", "B_mod_count_12m", "B_region_cascade_90", "B_region_cascade_180", "B_region_cascade_365", "eval_month", "mdr_deadline_within_365d", "mdr_past_deadline", "rrf_days_to_deadline", "amp_q_pressure", "PC1", "PC2", "PC3", "PC4", "PC5", "PC6", "PC7", "PC8", "PC9", "PC10", "PC11", "PC12"], "family": ["A-signal (trigger)", "A-signal (trigger)", "A-signal (trigger)", "A-signal (trigger)", "A-signal (trigger)", "A-signal (trigger)", "A-signal (trigger)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "B-signal (amplifier/dampener)", "Temporal", "Temporal", "Temporal", "Temporal", "Temporal", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component", "PCA component"], "rows": [{"buyer": "Cliniques Universitaires Saint-Luc", "key": "5166", "country": "BE", "cpv": "33141", "date": "2026-08-04", "h": 90, "label": 1, "tdate": "2026-11-02", "prob": 0.9999536275863647, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0294, -0.0, -0.3287, 0.0, 0.0, 0.0, -0.0137, 0.0555, 0.0554, 0.022, 0.0, -0.1925, 0.0129, 1.6729, 0.0009, -0.0468, 0.0067, 0.3275, 0.0024, 0.0, 0.0, -0.0128, -0.0034, 0.43, 0.4435, 0.2318, 0.2475, -0.0239, -0.0992, 0.3597, 0.1707, 0.2562, -0.0017, 0.0782, 0.5461], "v": [0.0, 0.0, 0.0, 0.2959, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0794, 2.0794, 2.0794, 8.0, 0.0, 0.0, null, 0.0, 3.6775, -0.6512, 2.2537, 1.0052, -1.0749, -0.6102, 0.166, 0.3182, 0.5752, 0.1659, -0.7743, -0.084]}, {"buyer": "Universitätsklinikum Halle (Saale) AöR", "key": "USt-ID.DE811574983", "country": "DE", "cpv": "33100", "date": "2026-08-01", "h": 90, "label": 1, "tdate": "2026-10-30", "prob": 0.9999526739120483, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0294, -0.0, -0.3287, 0.0, 0.0, 0.0, -0.0137, 0.0554, 0.0554, 0.022, 0.0, -0.1925, 0.0129, 1.6728, 0.0009, -0.0468, 0.0067, 0.3275, 0.0024, 0.0, 0.0, -0.0128, -0.0034, 0.43, 0.4435, 0.2318, 0.2475, -0.031, -0.1121, 0.3589, 0.1707, 0.2562, -0.0017, 0.0782, 0.5461], "v": [0.0, 0.0, 0.0, 0.2918, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0794, 2.0794, 2.0794, 8.0, 0.0, 0.0, null, 0.0, 3.6697, -0.6489, 2.2327, 1.0053, -1.088, -0.6181, 0.1637, 0.3169, 0.5749, 0.1654, -0.7741, -0.083]}, {"buyer": "Heidekreis-Klinikum gGmbH", "key": "Berichtseinheit-ID 00013864", "country": "DE", "cpv": "33100", "date": "2026-08-19", "h": 90, "label": 1, "tdate": "2026-11-17", "prob": 0.9999507665634155, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0294, -0.0, -0.3244, 0.0, 0.0, 0.0, -0.0193, 0.0504, 0.0513, 0.0216, 0.0, -0.189, 0.0129, 1.6222, 0.0009, -0.0468, 0.0067, 0.3253, 0.0024, 0.0, 0.0, -0.0151, -0.0034, 0.4373, 0.4654, 0.2315, 0.2487, -0.0293, -0.126, 0.34, 0.1669, 0.3626, -0.0188, 0.0068, 0.5567], "v": [0.0, 0.0, 0.0, 0.3164, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.3026, 2.3026, 2.3026, 8.0, 0.0, 0.0, null, 0.0, 4.1684, -0.6549, 2.4343, 1.1231, -1.2076, -0.556, 0.194, 0.3196, 0.6041, 0.1858, -0.8102, -0.0958]}, {"buyer": "Unidade Local de Saúde de Santo António, EPE", "key": "517392259", "country": "PT", "cpv": "33140", "date": "2026-08-05", "h": 90, "label": 1, "tdate": "2026-11-03", "prob": 0.9999439716339111, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0277, -0.0, -0.3472, 0.0, 0.0, 0.0, -0.0091, -0.0776, 0.0311, 0.0221, 0.0, -0.1783, 0.0131, 1.6317, 0.0009, -0.0382, 0.0067, 0.309, -0.0029, 0.0, 0.0, -0.0233, -0.0034, 0.4127, 0.3718, 0.2761, 0.2887, 0.2123, 0.0555, 0.3461, 0.1293, 0.2266, -0.0017, 0.1026, 0.2546], "v": [0.0, 0.0, 0.0, 0.2973, 0.0, 0.0, 0.0, 0.0, 0.06, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.3863, 1.3863, 1.6094, 8.0, 0.0, 0.0, 148.0, 0.0, 2.3196, -0.5134, 1.8884, 1.0114, -0.5183, -0.2241, 0.063, 0.5739, 0.4446, 0.2279, -0.7624, -0.5579]}, {"buyer": "Οργανισμός Κρατικών Υπηρεσιών Υγείας", "key": "Οργανισμός Κρατικών Υπηρεσιών Υγείας", "country": "CY", "cpv": "33100", "date": "2026-08-04", "h": 90, "label": 1, "tdate": "2026-11-02", "prob": 0.9998481273651123, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0241, -0.0, -0.3964, 0.0, 0.0, 0.0, -0.0104, 0.0222, 0.0164, 0.0211, 0.0, -0.1952, 0.0122, 1.8079, 0.0009, -0.0554, -0.0006, 0.0311, 0.004, 0.0, 0.0, -0.0232, -0.0034, 0.2096, 0.1309, 0.292, 0.2661, -0.2072, -0.1161, 0.369, 0.1434, 0.2048, 0.1293, 0.1099, 0.2535], "v": [0.0, 0.0, 0.0, 0.2959, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6931, 0.6931, 0.6931, 8.0, 0.0, 0.0, null, 0.0, 0.9199, -0.7504, 1.7056, 0.111, 0.1671, -0.653, 0.1375, 0.4828, 0.3381, 0.0966, -0.6003, -0.3075]}, {"buyer": "Universitair Medisch Centrum Groningen (UMCG)", "key": "551914741", "country": "NL", "cpv": "33110", "date": "2026-08-05", "h": 90, "label": 1, "tdate": "2026-11-03", "prob": 0.9998170733451843, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.017, -0.0, -0.3763, 0.0, 0.0, 0.0, -0.0109, 0.0027, 0.0269, 0.0211, 0.0, 0.2098, 0.0131, 1.4951, 0.0009, 0.0015, -0.0004, -0.0352, -0.0008, 0.0, 0.0, -0.0217, -0.0034, 0.1425, -0.0027, 0.3218, 0.1089, -0.3472, 0.0278, 0.2225, 0.2249, 0.0158, 0.1149, 0.0636, 0.6219], "v": [0.0, 0.0, 0.0, 0.2973, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.3333, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, null, 0.0, -0.4002, -0.7534, 1.3448, -0.5087, 0.8031, -0.3829, -0.0528, 0.405, 0.2573, 0.0322, -0.4117, -0.1566]}, {"buyer": "MUNICIPIUL PASCANI", "key": "4541360", "country": "RO", "cpv": "33100", "date": "2026-08-05", "h": 90, "label": 1, "tdate": "2026-11-03", "prob": 0.9996480941772461, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0218, -0.0, -0.3082, 0.0, 0.0, 0.0, -0.0198, -0.3185, 0.0785, 0.0189, 0.0, -0.1898, 0.0115, 1.4353, 0.0009, -0.0428, 0.0067, 0.3333, -0.0017, 0.0, 0.0, -0.0155, -0.0042, 0.4865, -0.1339, 0.2319, -0.4558, -0.0713, 0.0983, 0.2791, 0.0127, 0.3876, -0.0466, -0.0015, 0.4067], "v": [0.0, 0.0, 0.0, 0.2973, 0.0, 0.0, 0.0, 0.0, 0.155, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.3979, 2.5649, 2.5649, 8.0, 0.0, 0.0, 148.0, 0.0, 4.2252, -0.1932, 2.444, 2.3272, -1.4946, -0.0183, -0.1242, 0.2457, 0.7496, 0.2546, -0.8202, -0.026]}, {"buyer": "DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE", "key": "1308", "country": "HR", "cpv": "33111", "date": "2026-08-06", "h": 90, "label": 1, "tdate": "2026-11-04", "prob": 0.9995574355125427, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0204, -0.0, -0.2895, 0.0, 0.0, 0.0, -0.0155, -0.0219, 0.3909, -0.0601, 0.0, -0.1803, 0.012, 1.1256, 0.0008, -0.0622, 0.0067, 0.125, -0.0137, 0.0, 0.0, -0.0389, -0.0043, 0.3524, -0.1557, 0.2416, -0.266, 0.2432, 0.0345, -0.1143, 0.0428, 0.3968, 0.3208, -0.101, -0.0194], "v": [0.0, 0.0, 0.0, 0.2986, 0.0, 0.0, 0.0, 0.0, 0.04, 0.65, 0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 1.3863, 1.3863, 1.3863, 8.0, 0.0, 0.0, 147.0, 0.0, 1.5354, -0.2602, 3.057, 2.1969, -0.8432, 0.7606, -2.7575, -1.5327, 1.1776, -0.4762, 0.5696, 3.5033]}, {"buyer": "Unidade Local de Saúde do Algarve, EPE", "key": "510745997", "country": "PT", "cpv": "33140", "date": "2026-08-05", "h": 90, "label": 1, "tdate": "2026-11-03", "prob": 0.9995394945144653, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0158, 0.0, -0.4676, 0.0, 0.0, 0.0, -0.0099, -0.0186, 0.0522, 0.024, 0.0, -0.1897, 0.0122, 1.8722, 0.0008, -0.06, 0.011, 0.3008, 0.0061, 0.0, 0.0, -0.0291, -0.0035, 0.5851, -0.212, 0.0446, -0.1097, -0.2434, -0.1774, -0.0732, -0.0175, 0.0126, 0.066, 0.0328, 0.5064], "v": [0.0, 0.0, 0.8481, 0.2973, 0.0, 0.0, 0.0, 0.0, 0.06, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.3863, 1.3863, 1.6094, 8.0, 0.0, 0.0, 148.0, 0.0, 3.8309, -0.108, -0.1072, 1.8333, 2.3943, -1.7266, -1.8562, 1.3251, -0.149, -0.0161, -0.5337, -0.4581]}, {"buyer": "Kreisklinikum Siegen GmbH", "key": "-", "country": "DE", "cpv": "33160", "date": "2026-08-14", "h": 90, "label": 1, "tdate": "2026-11-12", "prob": 0.9995092153549194, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0243, -0.0, -0.1998, 0.0, 0.0, 0.0, -0.0132, 0.0144, 0.0276, 0.0211, 0.0, -0.2106, 0.0112, 1.702, 0.0009, 0.002, -0.0004, -0.0328, -0.0042, 0.0, 0.0, -0.0242, -0.0048, -0.0621, 0.5318, 0.2567, -0.0325, -0.2496, -0.0985, 0.3158, 0.1364, -0.1225, 0.0752, 0.0514, -0.2485], "v": [0.0, 0.0, 0.0, 0.1082, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, null, 0.0, -0.8897, -0.6195, 0.5903, -0.0937, 0.1743, -1.1083, -0.0926, 0.3058, 0.3062, -0.019, -0.4398, 0.0249]}, {"buyer": "Kreisklinikum Siegen GmbH", "key": "ORG-0001", "country": "DE", "cpv": "33160", "date": "2026-08-13", "h": 90, "label": 1, "tdate": "2026-11-11", "prob": 0.9995092153549194, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0243, -0.0, -0.1998, 0.0, 0.0, 0.0, -0.0132, 0.0144, 0.0279, 0.0211, 0.0, -0.2106, 0.0112, 1.702, 0.0009, 0.002, -0.0004, -0.0328, -0.0042, 0.0, 0.0, -0.0242, -0.0048, -0.0621, 0.5359, 0.2567, -0.0325, -0.2588, -0.0985, 0.3243, 0.1361, -0.1256, 0.0743, 0.0521, -0.2485], "v": [0.0, 0.0, 0.0, 0.1068, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 8.0, 0.0, 0.0, null, 0.0, -0.8923, -0.6187, 0.5834, -0.0937, 0.1699, -1.111, -0.0934, 0.3054, 0.3061, -0.0192, -0.4398, 0.0252]}, {"buyer": "DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE", "key": "1308", "country": "HR", "cpv": "33111", "date": "2026-08-13", "h": 90, "label": 1, "tdate": "2026-11-11", "prob": 0.9994807839393616, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0204, -0.0, -0.2895, 0.0, 0.0, 0.0, -0.0155, -0.023, 0.3909, -0.0601, 0.0, -0.1803, 0.012, 1.0892, 0.0008, -0.0622, 0.0067, 0.125, -0.0143, 0.0, 0.0, -0.0389, -0.0043, 0.3524, -0.1557, 0.2442, -0.2562, 0.2667, -0.0687, -0.1201, 0.0228, 0.407, 0.3208, -0.1253, -0.034], "v": [0.0, 0.0, 0.0, 0.3082, 0.0, 0.0, 0.0, 0.0, 0.04, 0.65, 0.36, 0.0, 0.0, 0.0, 0.0, 0.0, 1.3863, 1.3863, 1.3863, 8.0, 0.0, 0.0, 140.0, 0.0, 1.5584, -0.2715, 3.108, 2.1815, -0.812, 0.7694, -2.7472, -1.532, 1.1772, -0.4766, 0.5702, 3.5048]}, {"buyer": "Cliniques universitaires Saint Luc", "key": "BE0416.885.016", "country": "BE", "cpv": "33100", "date": "2026-08-04", "h": 90, "label": 1, "tdate": "2026-11-02", "prob": 0.9985988736152649, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0155, 0.0, -0.4114, 0.0, 0.0, 0.0, -0.0099, -0.0057, 0.0674, 0.0214, 0.0, -0.209, 0.0116, 1.7576, 0.0008, -0.0369, 0.0067, 0.3443, 0.0058, 0.0, 0.0, -0.0181, -0.0042, 0.6336, -0.2176, 0.1425, -0.3869, -0.2353, -0.2094, -0.1023, 0.0202, -0.0073, -0.1573, 0.0663, -0.2651], "v": [0.0, 0.0, 0.9907, 0.2959, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.9957, 2.9957, 2.9957, 8.0, 0.0, 0.0, null, 0.0, 7.298, -0.145, 0.2335, 2.4527, 1.5131, -2.3041, -2.008, 1.1764, -0.006, -0.0487, -0.6502, 0.006]}, {"buyer": "sihtasutus Tartu Ülikooli Kliinikum", "key": "90001478", "country": "EE", "cpv": "33141", "date": "2026-08-26", "h": 90, "label": 1, "tdate": "2026-11-24", "prob": 0.9984055161476135, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0206, -0.0, -0.5284, 0.0, 0.0, 0.0, 0.0111, -0.1381, 0.0159, 0.0188, 0.0, 0.131, -0.4557, -0.6898, 0.0009, -0.0844, 0.0067, 0.4278, -0.0069, 0.0, 0.0, -0.0147, -0.0032, 0.4457, -0.0493, 0.2207, 0.4411, -0.4241, 0.1704, 0.2045, 0.1286, 0.2338, 0.0355, 0.0167, 0.5525], "v": [0.0, 0.0, 0.0, 0.326, 0.0, 0.0, 0.0, 1.0, 0.005, 0.05, 0.0, 0.0, 0.6667, 0.7123, 0.1635, 0.0, 1.9459, 1.9459, 1.9459, 8.0, 0.0, 0.0, null, 0.0, 5.0878, 0.2893, -0.015, 0.5327, 1.2101, 0.2108, 0.7531, 0.2996, 0.3644, 0.1636, -0.3323, -0.1291]}, {"buyer": "sihtasutus Tartu Ülikooli Kliinikum", "key": "90001478", "country": "EE", "cpv": "33141", "date": "2026-08-27", "h": 90, "label": 1, "tdate": "2026-11-25", "prob": 0.9983708262443542, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0206, -0.0, -0.5114, 0.0, 0.0, 0.0, 0.0111, -0.1376, 0.0136, 0.0188, 0.0, 0.131, -0.4557, -0.6891, 0.0009, -0.0844, 0.0067, 0.4187, -0.0069, 0.0, 0.0, -0.0148, -0.0032, 0.4389, -0.051, 0.2425, 0.4304, -0.422, 0.1704, 0.2027, 0.1307, 0.2338, 0.0023, 0.0167, 0.5525], "v": [0.0, 0.0, 0.0, 0.3274, 0.0, 0.0, 0.0, 1.0, 0.005, 0.05, 0.0, 0.0, 0.6667, 0.7096, 0.1635, 0.0, 2.0794, 2.0794, 2.0794, 8.0, 0.0, 0.0, null, 0.0, 5.3565, 0.292, 0.0413, 0.6026, 1.0897, 0.2241, 0.7652, 0.2976, 0.3806, 0.1743, -0.3545, -0.1329]}, {"buyer": "Karlovarská krajská nemocnice a.s.", "key": "Karlovarská krajská nemocnice a.s.", "country": "CZ", "cpv": "33111", "date": "2026-08-06", "h": 90, "label": 1, "tdate": "2026-11-04", "prob": 0.9981783628463745, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0243, -0.0, -0.2191, 0.0, 0.0, 0.0, -0.0066, -0.0375, 0.0386, -0.3647, 0.0, -0.1656, 0.012, 1.3545, 0.0006, -0.0536, -0.0006, 0.0365, -0.0195, 0.0, 0.0, -0.0563, -0.0039, 0.1505, 0.0221, 0.3476, 0.1429, -0.3251, 0.0415, -0.2682, 0.1685, -0.0227, -0.1451, 0.1044, -0.2012], "v": [0.0, 0.0, 0.0, 0.2986, 0.0, 0.0, 0.0, 0.0, 0.03, 0.1, 0.42, 0.0, 0.0, 0.0, 0.0, 0.0, 0.6931, 0.6931, 0.6931, 8.0, 0.0, 0.0, null, 0.0, 0.7679, -1.0217, 2.0555, -0.3392, -0.1481, 1.3064, -2.2076, -0.1589, 0.3161, -0.2005, 0.3734, 0.8717]}, {"buyer": "SYKEHUSINNKJØP HF", "key": "916879067", "country": "NO", "cpv": "33190", "date": "2026-08-13", "h": 90, "label": 1, "tdate": "2026-11-11", "prob": 0.9973146319389343, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0471, -0.0, -0.3889, 0.0, 0.0, 0.0, -0.0115, 0.0842, 0.1307, 0.0108, 0.0, -0.422, 0.0134, -0.7627, 0.0003, -0.0801, 0.0066, 0.4047, -0.0076, 0.0, 0.0, -0.0047, -0.0043, 0.3669, -0.0952, 0.1065, 0.4522, 0.2025, 0.0821, -0.1344, 0.107, 0.04, 0.0941, 0.0253, -0.0978], "v": [0.0, 0.0, 0.0, 0.1068, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.3863, 1.3863, 1.7918, 8.0, 0.0, 0.0, null, 0.0, 2.167, -0.1893, 0.5848, 0.5308, -1.3135, -0.143, 1.5288, 0.2925, 0.0771, -0.0859, -0.3399, 1.0326]}, {"buyer": "SYKEHUSINNKJØP HF", "key": "916879067", "country": "NO", "cpv": "33100", "date": "2026-08-07", "h": 90, "label": 1, "tdate": "2026-11-05", "prob": 0.9973090887069702, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.048, -0.0, -0.4039, 0.0, 0.0, 0.0, -0.0099, 0.069, 0.1297, 0.0162, 0.0, -0.4289, 0.0134, -0.7937, 0.0003, -0.0801, 0.0066, 0.3961, -0.0128, 0.0, 0.0, -0.0061, -0.0043, 0.3539, -0.155, 0.2341, 0.2819, 0.1736, 0.1712, -0.1276, 0.1114, 0.0994, 0.11, 0.0303, -0.0593], "v": [0.0, 0.0, 0.0, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.3026, 2.9957, 3.2189, 8.0, 0.0, 0.0, null, 0.0, 5.1739, -0.2545, 1.9884, 1.2096, -1.8492, 0.2956, 1.7406, 0.3409, 0.2632, 0.0405, -0.5705, 0.9513]}, {"buyer": "Многопрофилна болница за активно лечение \"Национална кардиологична болница\" ЕАД", "key": "121663601", "country": "BG", "cpv": "33141", "date": "2026-08-07", "h": 90, "label": 1, "tdate": "2026-11-05", "prob": 0.9952049255371094, "stars": 5, "base": 5.751880168914795, "c": [0.0, -0.0926, -0.0, -0.3756, 0.0, 0.0, 0.0, 0.0238, -0.1509, -0.3176, 0.0176, 0.0, 0.4817, -0.3851, -0.3107, 0.0008, -0.0505, -0.0005, 0.0165, -0.0248, 0.0, 0.0, -0.0303, -0.0024, 0.3688, -0.1165, 0.1372, -0.2136, -0.1691, -0.3051, 0.1758, -0.1022, 0.4526, 0.1712, 0.0377, 0.3472], "v": [0.0, 0.6877, 0.0, 0.3, 0.0, 1.0, 0.0, 1.0, 0.025, 0.0, 0.0, 0.0, 0.3333, 0.9123, 0.0526, 0.0, 0.6931, 0.6931, 0.6931, 8.0, 0.0, 0.0, null, 0.0, 2.7481, 8.7562, 1.1766, -2.8446, 2.1747, -1.4844, -0.6096, 0.9126, 0.6344, 0.1496, -0.587, -0.5162]}, {"buyer": "Многопрофилна болница за активно лечение \"Национална кардиологична болница\" ЕАД", "key": "121663601", "country": "BG", "cpv": "33141", "date": "2026-08-06", "h": 90, "label": 1, "tdate": "2026-11-04", "prob": 0.9952049255371094, "stars": 5, "base": 5.751880168914795, "c": [0.0, -0.0926, -0.0, -0.3756, 0.0, 0.0, 0.0, 0.0238, -0.1509, -0.3176, 0.0176, 0.0, 0.4817, -0.3851, -0.3107, 0.0008, -0.0505, -0.0005, 0.0165, -0.0248, 0.0, 0.0, -0.0303, -0.0024, 0.3688, -0.1165, 0.1372, -0.2136, -0.1691, -0.3051, 0.1758, -0.1022, 0.4526, 0.1712, 0.0377, 0.3472], "v": [0.0, 0.6863, 0.0, 0.2986, 0.0, 1.0, 0.0, 1.0, 0.025, 0.0, 0.0, 0.0, 0.3333, 0.9151, 0.0526, 0.0, 0.6931, 0.6931, 0.6931, 8.0, 0.0, 0.0, null, 0.0, 2.7497, 8.7502, 1.164, -2.8406, 2.1769, -1.4879, -0.6112, 0.9115, 0.6343, 0.1491, -0.5853, -0.5163]}, {"buyer": "Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency", "key": "HADEA", "country": "BE", "cpv": "33141", "date": "2026-08-07", "h": 90, "label": 0, "tdate": null, "prob": 0.9931996464729309, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0457, -0.0, -0.4386, 0.0, 0.0, 0.0, 0.0046, 0.0615, 0.1317, 0.0131, 0.0, -0.3093, 0.0127, -0.8624, 0.0003, -0.0801, 0.0066, 0.3851, -0.0212, 0.0, 0.0, -0.0028, -0.0036, 0.3425, -0.0565, 0.218, 0.4473, 0.2168, 0.1522, -0.988, -0.1351, 0.0792, 0.0398, -0.0035, -0.0236], "v": [0.0, 0.0, 0.0, 0.3, 0.0, 0.0, 0.0, 1.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0794, 2.0794, 2.0794, 8.0, 0.0, 0.0, null, 0.0, 3.9099, 0.3858, 1.0348, 1.1221, -0.7645, 0.5546, 2.4583, 0.1845, 0.1507, -0.0209, -0.4202, 1.3979]}, {"buyer": "Heidekreis-Klinikum gGmbH", "key": "ORG-0001", "country": "DE", "cpv": "33100", "date": "2026-08-15", "h": 90, "label": 1, "tdate": "2026-11-13", "prob": 0.9461463093757629, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0163, 0.0, -0.4761, 0.0, 0.0, 0.0, -0.0105, -0.0051, 0.1164, 0.0139, 0.0, -0.331, 0.0138, -1.0144, 0.0008, -0.0839, 0.0066, 0.3721, -0.0104, 0.0, 0.0, -0.005, -0.0044, 0.4376, -0.197, 0.1223, -0.2889, -0.7009, -0.3477, -0.1011, -0.0172, -0.0172, -0.3386, -0.0102, -0.0261], "v": [0.0, 0.0, 0.9796, 0.311, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.3333, 0.0, 2.3026, 2.3026, 2.3026, 8.0, 0.0, 0.0, null, 0.0, 5.9031, -0.0582, -0.0608, 2.0147, 2.0886, -2.0091, -1.5231, 1.1915, -0.2223, -0.1581, -0.4308, 0.3708]}, {"buyer": "SYKEHUSINNKJØP HF", "key": "916879067", "country": "NO", "cpv": "33141", "date": "2026-08-13", "h": 90, "label": 0, "tdate": null, "prob": 0.9349239468574524, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0187, -0.0, -0.3783, 0.0, 0.0, 0.0, -0.0189, -0.0684, 0.0393, 0.0184, 0.0, -0.7352, -0.4257, -2.7465, 0.0009, 0.0019, 0.0067, 0.1915, -0.0093, 0.0, 0.0, -0.0242, -0.0034, 0.4439, 0.0149, 0.2288, 0.31, -0.194, -0.2993, 0.1833, 0.1733, 0.1339, 0.0574, 0.0594, -0.066], "v": [0.0, 0.0, 0.0, 0.3082, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.137, 0.12, 0.0, 0.0, 1.3863, 1.3863, 8.0, 0.0, 0.0, null, 0.0, 1.4976, -0.5971, 1.5811, 0.3865, 0.3338, -0.6925, 0.208, 0.3657, 0.4233, 0.045, -0.5275, 0.0672]}, {"buyer": "Hospital Universitario 12 de Octubre", "key": "A13013773", "country": "ES", "cpv": "33100", "date": "2026-08-06", "h": 90, "label": 0, "tdate": null, "prob": 0.9130135774612427, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.0272, -0.0, -0.424, 0.0, 0.0, 0.0, -0.0384, -1.1538, -0.7031, -0.0603, 0.0, -0.4393, 0.015, -1.5081, 0.0004, 0.0002, 0.0002, 0.0101, -0.0213, 0.0, 0.0, -0.1419, -0.0023, 0.1396, -0.5365, 0.3142, 0.2252, 0.5201, -0.4789, 0.2483, -0.0741, -0.0989, 0.064, 0.0582, 0.6575], "v": [0.0, 0.0, 0.0, 0.2986, 0.0, 0.0, 0.0, 0.0, 0.345, -0.05, 0.25, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.6931, 8.0, 0.0, 0.0, 147.0, 0.0, -0.3593, -0.0957, 0.8484, 0.3001, 0.2552, 2.6527, 0.1561, 0.8598, -0.3798, 0.0327, 0.1761, -0.098]}, {"buyer": "ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.", "key": "095029193", "country": "EL", "cpv": "33111", "date": "2026-08-19", "h": 90, "label": 0, "tdate": null, "prob": 0.8923926949501038, "stars": 5, "base": 5.751880168914795, "c": [0.0, 0.035, -0.0, -0.532, 0.0, 0.0, 0.0, 0.0081, -0.0077, -0.9663, 0.0097, 0.0, -0.891, 0.0141, -1.0792, 0.0003, 0.0066, 0.0066, 0.3674, -0.0234, 0.0, 0.0, -0.0504, -0.0029, 0.4172, -0.03, 0.0099, 0.382, 0.0335, 0.1469, -1.0302, 0.0674, -0.0698, -0.199, -0.0927, -0.1665], "v": [0.0, 0.0, 0.0, 0.3164, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.3863, 1.6094, 8.0, 0.0, 0.0, null, 0.0, 1.7657, 0.2311, 0.4967, 0.1878, 0.3354, 0.558, 2.5508, 0.5219, -0.0867, -0.0283, -0.3779, 0.9137]}, {"buyer": "Servicio Andaluz de Salud. Servicios Centrales", "key": "SSCC", "country": "ES", "cpv": "33141", "date": "2026-08-06", "h": 90, "label": 0, "tdate": null, "prob": 0.1045248880982399, "stars": 1, "base": 5.751880168914795, "c": [0.0, 0.022, -0.0, -0.4008, 0.0, 0.0, 0.0, -0.0573, -1.4502, -0.8405, -0.1041, 0.0, -0.7779, 0.0127, -3.2932, 0.0004, -0.0116, 0.0062, 0.1579, -0.0075, 0.0, 0.0, -0.1427, -0.0027, 0.4497, -0.8172, 0.2479, 0.1771, -0.2677, 0.0127, -0.4545, 0.0471, -0.0199, -0.1413, -0.0019, -0.2425], "v": [0.0, 0.0, 0.0, 0.2986, 0.0, 0.0, 0.0, 0.0, 0.345, -0.05, 0.25, 0.0, 0.0, 0.0, 0.0909, 0.0, 1.3863, 1.3863, 1.3863, 8.0, 0.0, 0.0, 147.0, 0.0, 2.0148, -0.3948, 1.7319, 1.0919, -0.6679, 1.9521, -1.1319, 0.8173, 0.1338, 0.2885, -0.3042, -1.0886]}], "pca": {"PC1": {"var": 0.1499, "top": [["B_region_cascade_365", 0.5], ["B_region_cascade_180", 0.5], ["B_region_cascade_90", 0.49]]}, "PC2": {"var": 0.1141, "top": [["A_expiry", 0.55], ["A_contract_end_365", 0.53], ["A_contract_end_180", 0.45]]}, "PC3": {"var": 0.0765, "top": [["A_mdr", 0.52], ["mdr_deadline_within_365d", 0.38], ["B_single_bid", -0.32]]}, "PC4": {"var": 0.0759, "top": [["rrf_days_to_deadline", 0.49], ["B_election_freeze", -0.44], ["B_rrf_pressure", 0.42]]}, "PC5": {"var": 0.0597, "top": [["mdr_deadline_within_365d", 0.52], ["B_recent_award", 0.39], ["A_cycle", 0.37]]}, "PC6": {"var": 0.0576, "top": [["B_fiscal_spike", 0.45], ["B_rrf_pressure", 0.42], ["B_election_freeze", 0.39]]}, "PC7": {"var": 0.0505, "top": [["B_hhi", 0.55], ["B_fiscal_spike", -0.53], ["B_single_bid", 0.34]]}, "PC8": {"var": 0.0449, "top": [["B_maintenance", 0.55], ["eval_month", 0.52], ["B_mod_count_12m", -0.45]]}, "PC9": {"var": 0.0438, "top": [["A_pin", 0.74], ["B_maintenance", -0.4], ["eval_month", 0.4]]}, "PC10": {"var": 0.0434, "top": [["mdr_past_deadline", 0.96], ["B_maintenance", -0.16], ["eval_month", 0.09]]}, "PC11": {"var": 0.043, "top": [["A_pin", 0.62], ["eval_month", -0.51], ["B_maintenance", 0.36]]}, "PC12": {"var": 0.0408, "top": [["B_health_growth", 0.6], ["B_hhi", 0.38], ["B_rrf_pressure", -0.34]]}}};
+const F = D.features, R = D.rows, PCA = D.pca;
+const DESC = {
+ A_pin:"Prior information notice in last 180 days", A_expiry:"How close the current contract is to expiring", A_cycle:"Buyer's usual re-tender cycle is due",
+ A_mdr:"Closeness of EU MDR regulatory deadline", A_equip_age:"Share of imaging fleet over 10 years old", A_contract_end_365:"Contract ends within 365 days",
+ A_contract_end_180:"Contract ends within 180 days", B_single_bid:"Past single-bid award in this category", B_rrf_pressure:"EU Recovery Fund health money to spend",
+ B_health_growth:"Country health spend growth (YoY)", B_fiscal_spike:"Fiscal-quarter spending spike", B_maintenance:"Maintenance contract in last 12 months",
+ B_election_freeze:"Post-election procurement freeze risk", B_recent_award:"Contract awarded in the last few days", B_hhi:"Supplier concentration (1 = one supplier)",
+ B_mod_count_12m:"Contract modifications in last 12 months", B_region_cascade_90:"Same-category tenders in region, last 90 days",
+ B_region_cascade_180:"Same-category tenders in region, last 180 days", B_region_cascade_365:"Same-category tenders in region, last 365 days",
+ eval_month:"Month of the year", mdr_deadline_within_365d:"MDR deadline within a year", mdr_past_deadline:"MDR deadline already passed",
+ rrf_days_to_deadline:"Days left to spend Recovery Fund money", amp_q_pressure:"Year-end budget pressure quarter",
+ PC1:"Component: regional tender activity", PC2:"Component: contract expiry", PC3:"Component: MDR deadline pressure",
+ PC4:"Component: Recovery Fund deadline vs election freeze", PC5:"Component: MDR within a year + recent award + cycle",
+ PC6:"Component: fiscal, Recovery Fund & election pressure", PC7:"Component: supplier lock-in vs fiscal spike",
+ PC8:"Component: maintenance & season", PC9:"Component: prior information notice", PC10:"Component: MDR deadline passed",
+ PC11:"Component: prior notice early in year", PC12:"Component: health spend growth"
+};
+const FAM = i => D.family[i].split(" ")[0];
+const sig = x => 1/(1+Math.exp(-x));
+const pct = p => p>=0.9995 ? ">99.9%" : (p*100).toFixed(p>0.99?1:0)+"%";
+const short = s => { s = s.replace(/^(Многопрофилна болница за активно лечение )/,"").replace(/\s*,\s*HADEA.*$/,""); return s.length>38 ? s.slice(0,36)+"…" : s; };
+const fmt = v => v===null||v===undefined ? "—" : (Math.abs(v)>=100 ? v.toFixed(0) : (+v.toFixed(3)).toString());
+const sgn = v => (v>=0?"+":"−")+Math.abs(v).toFixed(2);
+const NS="http://www.w3.org/2000/svg";
+function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, attrs={}){ const t=el("text",{x,y,...attrs},parent); t.textContent=s; return t; }
+const tip=document.getElementById("tip");
+function showTip(ev, html){ tip.innerHTML=html; tip.hidden=false; const w=tip.offsetWidth, h=tip.offsetHeight;
+  let x=ev.clientX+14, y=ev.clientY+14; if(x+w>innerWidth-8) x=ev.clientX-w-14; if(y+h>innerHeight-8) y=ev.clientY-h-14; tip.style.left=x+"px"; tip.style.top=y+"px"; }
+function hideTip(){ tip.hidden=true; }
+function cellColor(c){ const t=Math.min(1,Math.abs(c)/1.5); if(t<0.03) return "var(--mid)"; return `color-mix(in oklab, ${c>0?"var(--up)":"var(--down)"} ${Math.round(18+t*82)}%, var(--mid))`; }
+
+const n=R.length, hits=R.filter(r=>r.label).length, five=R.filter(r=>r.stars===5).length, fa=R.filter(r=>r.stars===5&&!r.label).length;
+const base=R[0].base;
+document.getElementById("baseTxt").textContent = `${base.toFixed(2)} log-odds, or ${pct(sig(base))}`;
+document.getElementById("kpis").innerHTML = [
+  [n,"tenders scored, 1–27 Aug"],[hits,`competitions actually published (${Math.round(hits/n*100)}%)`],
+  [five,"rated 5★ by the model"],[fa,"5★ calls with no tender after"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+
+const meanAbs = F.map((f,i)=>({f,i,v:R.reduce((a,r)=>a+Math.abs(r.c[i]),0)/n})).sort((a,b)=>b.v-a.v);
+const TOP = meanAbs.slice(0,12).map(d=>d.i);
+
+/* ── 1. importance bars ── */
+(function(){
+  const rows=meanAbs.filter(d=>d.v>0.0005).slice(0,16), svg=document.getElementById("imp");
+  const W=900, L=380, Rm=50, rh=24, top=8, H=top+rows.length*rh+44; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.minWidth="620px";
+  const max=Math.ceil(rows[0].v*2)/2, x=v=>L+(W-L-Rm)*v/max;
+  for(let t=0;t<=max+1e-9;t+=0.25){ el("line",{x1:x(t),x2:x(t),y1:top,y2:H-40,class:"gridl"},svg); if(Math.abs(t*2-Math.round(t*2))<1e-9) txt(svg,x(t),H-24,t.toFixed(1),{"text-anchor":"middle",class:"mono"}); }
+  rows.forEach((d,k)=>{ const y=top+k*rh;
+    const g=el("g",{},svg);
+    txt(g,L-12,y+16,d.f,{"text-anchor":"end",class:"lbl mono"});
+    txt(g,8,y+16,DESC[d.f].length>33?DESC[d.f].slice(0,32)+"…":DESC[d.f],{});
+    el("rect",{x:L,y:y+5,width:Math.max(2,x(d.v)-L),height:rh-10,rx:4,fill:"var(--fg3)"},g);
+    txt(g,x(d.v)+6,y+16,d.v.toFixed(2),{class:"mono"});
+    g.addEventListener("mousemove",e=>showTip(e,`<b>${d.f}</b><br>${DESC[d.f]}<br><span class="k">${D.family[d.i]}</span><br>Average push: ${d.v.toFixed(2)} log-odds`)); g.addEventListener("mouseleave",hideTip);
+  });
+  txt(svg,W-Rm,H-4,"average push size (log-odds, either direction)",{"text-anchor":"end"});
+})();
+
+/* ── 2. dot strip ── */
+(function(){
+  const feats=TOP.slice(0,10), svg=document.getElementById("strip");
+  const W=900, L=200, Rm=24, rh=40, top=10, H=top+feats.length*rh+30; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.minWidth="620px";
+  let lo=0,hi=0; R.forEach(r=>feats.forEach(i=>{lo=Math.min(lo,r.c[i]);hi=Math.max(hi,r.c[i]);}));
+  lo=Math.floor(lo); hi=Math.ceil(hi); const x=v=>L+(W-L-Rm)*(v-lo)/(hi-lo);
+  for(let t=lo;t<=hi;t++){ el("line",{x1:x(t),x2:x(t),y1:top,y2:H-24,class:t===0?"axis":"gridl","stroke-width":t===0?1.5:1},svg); txt(svg,x(t),H-8,t>0?"+"+t:t,{"text-anchor":"middle",class:"mono"}); }
+  txt(svg,x(lo),H-8+0,"",{});
+  feats.forEach((i,k)=>{ const y=top+k*rh+rh/2;
+    txt(svg,L-14,y+4,F[i],{"text-anchor":"end",class:"lbl mono"});
+    const pts=R.map((r,j)=>({r,j,c:r.c[i]})).sort((a,b)=>a.c-b.c);
+    const placed=[]; pts.forEach(p=>{ const px=x(p.c); let dy=0, s=1, step=0; while(placed.some(q=>Math.abs(q.x-px)<9&&Math.abs(q.dy-dy)<9)){ step++; dy=Math.ceil(step/2)*7*(step%2?-1:1); if(step>8)break; } placed.push({x:px,dy});
+      const c=el("circle",{cx:px,cy:y+dy,r:4.5,fill:p.r.label?"var(--hit)":"var(--panel)",stroke:p.r.label?"var(--panel)":"var(--miss)","stroke-width":p.r.label?1.5:2},svg);
+      const hit=el("circle",{cx:px,cy:y+dy,r:9,fill:"transparent"},svg);
+      hit.addEventListener("mousemove",e=>showTip(e,`<b>${p.r.buyer}</b><br>${p.r.country} · CPV ${p.r.cpv} · ${p.r.date}<br><span class="k">${F[i]} = ${fmt(p.r.v[i])}</span><br>Push: ${sgn(p.c)} · final ${pct(p.r.prob)} · ${p.r.label?"tender appeared":"no tender"}`));
+      hit.addEventListener("mouseleave",hideTip); hit.style.cursor="pointer"; hit.addEventListener("click",()=>select(p.j,true));
+    });
+  });
+  txt(svg,x(lo),H-8,"",{}); txt(svg,W-Rm,top-0+0,"",{});
+  txt(svg,L,H-8,"",{});
+})();
+
+/* ── 3. heatmap ── */
+let heatRows=[];
+(function(){
+  const svg=document.getElementById("heat"), cw=46, L=330, top=118, rh=24, W=L+TOP.length*cw+90, H=top+R.length*rh+8;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.minWidth=W*0.78+"px";
+  TOP.forEach((i,k)=>{ const cx=L+k*cw+cw/2; const t=txt(svg,0,0,F[i],{class:"mono",transform:`translate(${cx+4},${top-8}) rotate(-55)`}); });
+  txt(svg,L+TOP.length*cw+12,top-8,"prob",{class:"mono"});
+  R.forEach((r,j)=>{ const y=top+j*rh; const g=el("g",{class:"hm-row",tabindex:0,role:"button","aria-label":`${r.buyer}, ${pct(r.prob)}`},svg); heatRows.push(g);
+    el("rect",{class:"bgrow",x:0,y,width:W,height:rh,fill:"transparent",rx:4},g);
+    el("circle",{cx:10,cy:y+rh/2,r:4.5,fill:r.label?"var(--hit)":"var(--panel)",stroke:r.label?"none":"var(--miss)","stroke-width":2},g);
+    txt(g,22,y+16,short(r.buyer),{class:"lbl"});
+    txt(g,L-10,y+16,`${r.country} ${r.cpv}`,{"text-anchor":"end",class:"mono"});
+    TOP.forEach((i,k)=>{ const c=r.c[i]; const rc=el("rect",{x:L+k*cw+1,y:y+1,width:cw-2,height:rh-2,rx:3,fill:cellColor(c)},g);
+      rc.addEventListener("mousemove",e=>showTip(e,`<b>${short(r.buyer)}</b><br>${F[i]} — ${DESC[F[i]]}<br><span class="k">value ${fmt(r.v[i])}</span><br>Push: ${sgn(c)} log-odds`)); rc.addEventListener("mouseleave",hideTip); });
+    txt(g,L+TOP.length*cw+12,y+16,pct(r.prob),{class:"mono lbl"});
+    g.addEventListener("click",()=>select(j,true)); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(j,true);}});
+  });
+})();
+
+/* ── 4. waterfall ── */
+const selEl=document.getElementById("sel");
+R.forEach((r,j)=>{ const o=document.createElement("option"); o.value=j; o.textContent=`${short(r.buyer)} · ${r.country} ${r.cpv} · ${r.date} · ${pct(r.prob)}${r.label?"":" · no tender"}`; selEl.appendChild(o); });
+selEl.addEventListener("change",()=>select(+selEl.value,false));
+function select(j, scroll){
+  selEl.value=j; heatRows.forEach((g,k)=>g.classList.toggle("sel",k===j)); drawWF(R[j]); if(scroll) document.getElementById("detail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function drawWF(r){
+  const order=F.map((f,i)=>i).sort((a,b)=>Math.abs(r.c[b])-Math.abs(r.c[a])), K=9, shown=order.slice(0,K), rest=order.slice(K);
+  const restSum=rest.reduce((a,i)=>a+r.c[i],0), final=r.base+r.c.reduce((a,b)=>a+b,0);
+  document.getElementById("tcard").innerHTML = `<span><b>${r.buyer}</b></span><span>${r.country} · CPV ${r.cpv} · evaluated ${r.date} · ${r.h}-day window</span>
+    <span>Model: <b>${pct(r.prob)}</b> · ${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span>
+    <span class="pill ${r.label?"hit":"miss"}">${r.label?"Tender appeared"+(r.tdate?" "+r.tdate:""):"No tender followed"}</span>`;
+  const ups=order.filter(i=>r.c[i]>0.05).slice(0,2), downs=order.filter(i=>r.c[i]<-0.05).slice(0,2);
+  const name=i=>`${DESC[F[i]].replace(/^Component: /,"the component for ").replace(/^./,c=>c.toLowerCase())} (${F[i]} = ${fmt(r.v[i])}, ${sgn(r.c[i])})`;
+  const verdict = r.stars===5 ? (r.label?"The call was right.":"The model was confident but no tender followed, a false alarm.") : (r.label?"The model doubted it, but a tender came.":"The model correctly expected no tender.");
+  document.getElementById("story").textContent = `Starting from ${pct(sig(r.base))}, the biggest drag was ${downs.length?downs.map(name).join(" and "):"nothing large"}. `+
+    `The strongest support came from ${ups.length?ups.map(name).join(" and "):"no single feature"}. Net, the features moved the score ${sgn(final-r.base)} log-odds to ${pct(r.prob)}. ${verdict}`;
+  const svg=document.getElementById("wf"); svg.innerHTML="";
+  const steps=[{lab:"Baseline",sub:"every tender starts here",v:r.base,kind:"base"}].concat(shown.map(i=>({lab:F[i],sub:DESC[F[i]],v:r.c[i],i,kind:"f"}))).concat([{lab:`${rest.length} other features`,sub:"combined",v:restSum,kind:"rest"},{lab:"Final score",sub:pct(r.prob)+" chance of a tender",v:final,kind:"final"}]);
+  let cum=0; const segs=steps.map(s=>{ if(s.kind==="base"){cum=s.v;return {...s,a:0,b:s.v};} if(s.kind==="final") return {...s,a:0,b:s.v}; const a=cum; cum+=s.v; return {...s,a,b:cum}; });
+  let lo=Math.min(0,...segs.map(s=>Math.min(s.a,s.b))), hi=Math.max(...segs.map(s=>Math.max(s.a,s.b))); lo=Math.floor(lo); hi=Math.ceil(hi+0.3);
+  const W=900, L=300, Rm=70, rh=30, top=8, H=top+segs.length*rh+34; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.minWidth="620px";
+  const x=v=>L+(W-L-Rm)*(v-lo)/(hi-lo), stepT=(hi-lo)>12?2:1;
+  for(let t=Math.ceil(lo/stepT)*stepT;t<=hi;t+=stepT){ el("line",{x1:x(t),x2:x(t),y1:top,y2:H-28,class:t===0?"axis":"gridl","stroke-width":t===0?1.5:1},svg); txt(svg,x(t),H-12,t,{"text-anchor":"middle",class:"mono"}); }
+  txt(svg,W-Rm,H-12+0,"",{}); txt(svg,L,H-12,"",{});
+  [[0,"50%"],[Math.log(0.85/0.15),"85% = 5★"]].forEach(([v,l])=>{ if(v>lo&&v<hi){ el("line",{x1:x(v),x2:x(v),y1:top,y2:H-28,stroke:"var(--fg3)","stroke-dasharray":"3 4"},svg); txt(svg,x(v)+4,H-28+0,"",{}); } });
+  txt(svg,W-4,H-12,"score (log-odds)",{"text-anchor":"end"});
+  segs.forEach((s,k)=>{ const y=top+k*rh, g=el("g",{},svg);
+    txt(g,L-12,y+14,s.lab,{"text-anchor":"end",class:"lbl "+(s.kind==="f"?"mono":"")});
+    const sub=s.sub.length>40?s.sub.slice(0,39)+"…":s.sub; txt(g,L-12,y+26,sub,{"text-anchor":"end",style:"font-size:10.5px;fill:var(--fg3)"});
+    const x0=x(Math.min(s.a,s.b)), x1=x(Math.max(s.a,s.b));
+    const fill = s.kind==="base"||s.kind==="final" ? "var(--fg3)" : (s.v>=0?"var(--up)":"var(--down)");
+    el("rect",{x:x0,y:y+6,width:Math.max(2,x1-x0),height:rh-12,rx:4,fill},g);
+    if(k<segs.length-1 && s.kind!=="final"){ const nx=x(s.b); el("line",{x1:nx,x2:nx,y1:y+rh-6,y2:y+rh+6,stroke:"var(--fg3)","stroke-width":1},g); }
+    const lab = s.kind==="base"||s.kind==="final" ? `${s.v.toFixed(2)} · ${pct(sig(s.v))}` : sgn(s.v);
+    const lx = s.kind==="f"||s.kind==="rest" ? (s.v>=0? x1+6 : x0-6) : x1+6;
+    txt(g,lx,y+19,lab,{"text-anchor":(s.kind!=="base"&&s.kind!=="final"&&s.v<0)?"end":"start",class:"mono lbl"});
+    if(s.kind==="f"){ g.addEventListener("mousemove",e=>showTip(e,`<b>${s.lab}</b><br>${s.sub}<br><span class="k">value ${fmt(r.v[s.i])}</span><br>Push ${sgn(s.v)} · running score ${s.b.toFixed(2)} (${pct(sig(s.b))})`)); g.addEventListener("mouseleave",hideTip); }
+  });
+  /* table */
+  const rowsT=order.filter(i=>Math.abs(r.c[i])>0.0005);
+  document.getElementById("ftab").innerHTML = `<thead><tr><th>Feature</th><th>Meaning</th><th>Group</th><th>Value</th><th>Push</th></tr></thead><tbody>`+
+    rowsT.map(i=>`<tr><td class="n">${F[i]}</td><td>${DESC[F[i]]}</td><td>${FAM(i)}</td><td class="n">${fmt(r.v[i])}</td><td class="n" style="color:${r.c[i]>=0?"var(--up)":"var(--down)"}">${sgn(r.c[i])}</td></tr>`).join("")+
+    `<tr><td colspan="5" style="color:var(--fg3)">${F.length-rowsT.length} features had no effect on this tender.</td></tr></tbody>`;
+}
+
+/* ── 5. hits vs misses ── */
+(function(){
+  const svg=document.getElementById("cmp"), H1=R.filter(r=>r.label), M=R.filter(r=>!r.label);
+  const avg=(set,i)=>set.reduce((a,r)=>a+r.c[i],0)/set.length;
+  const feats=F.map((f,i)=>({i,h:avg(H1,i),m:avg(M,i)})).sort((a,b)=>Math.abs(b.h-b.m)-Math.abs(a.h-a.m)).slice(0,8);
+  const W=900, L=230, Rm=40, rh=40, top=6, H=top+feats.length*rh+28; svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.minWidth="620px";
+  let lo=Math.floor(Math.min(0,...feats.flatMap(d=>[d.h,d.m]))), hi=Math.ceil(Math.max(0,...feats.flatMap(d=>[d.h,d.m])));
+  const x=v=>L+(W-L-Rm)*(v-lo)/(hi-lo);
+  for(let t=lo;t<=hi;t+=0.5){ el("line",{x1:x(t),x2:x(t),y1:top,y2:H-24,class:Math.abs(t)<1e-9?"axis":"gridl","stroke-width":Math.abs(t)<1e-9?1.5:1},svg); if(Number.isInteger(t)) txt(svg,x(t),H-8,t>0?"+"+t:t,{"text-anchor":"middle",class:"mono"}); }
+  feats.forEach((d,k)=>{ const y=top+k*rh;
+    txt(svg,L-12,y+18,F[d.i],{"text-anchor":"end",class:"lbl mono"}); txt(svg,L-12,y+31,DESC[F[d.i]].length>30?DESC[F[d.i]].slice(0,29)+"…":DESC[F[d.i]],{"text-anchor":"end",style:"font-size:10.5px;fill:var(--fg3)"});
+    [["h",d.h,"var(--hit)",y+6],["m",d.m,"var(--miss)",y+21]].forEach(([key,v,col,yy])=>{
+      const x0=x(Math.min(0,v)), x1=x(Math.max(0,v)); const b=el("rect",{x:x0,y:yy,width:Math.max(2,x1-x0),height:12,rx:3,fill:col},svg);
+      txt(svg,v>=0?x1+5:x0-5,yy+10,sgn(v),{"text-anchor":v>=0?"start":"end",class:"mono"});
+      b.addEventListener("mousemove",e=>showTip(e,`<b>${F[d.i]}</b><br>${key==="h"?"21 tenders that appeared":"5 with no tender"}: average push ${sgn(v)}`)); b.addEventListener("mouseleave",hideTip);
+    });
+  });
+})();
+
+select(R.findIndex(r=>!r.label && r.stars===5) >= 0 ? R.length-1 : 0, false);
+</script>

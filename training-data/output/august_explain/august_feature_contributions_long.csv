@@ -1,0 +1,937 @@
+row,buyer_name,country,cpv_prefix,eval_date,horizon_days,feature,family,value,contribution_logodds
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_pin,A-signal (trigger),0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_expiry,A-signal (trigger),0.0,0.016958296298980713
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_mdr,A-signal (trigger),0.2972602739726027,-0.3763289153575897
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_equip_age,A-signal (trigger),0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.01092854980379343
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.0026895569171756506
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.026928827166557312
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.02114255726337433
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_election_freeze,B-signal (amplifier/dampener),0.3333333333333333,0.20979031920433044
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.013075965456664562
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_hhi,B-signal (amplifier/dampener),0.0,1.4951059818267822
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_region_cascade_90,B-signal (amplifier/dampener),0.0,0.0014504289720207453
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_region_cascade_180,B-signal (amplifier/dampener),0.0,-0.00044237764086574316
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,B_region_cascade_365,B-signal (amplifier/dampener),0.0,-0.03523343428969383
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,eval_month,Temporal,8.0,-0.0007910635322332382
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,mdr_past_deadline,Temporal,0.0,0.0
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,rrf_days_to_deadline,Temporal,,-0.021728437393903732
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,amp_q_pressure,Temporal,0.0,-0.003427643794566393
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC1,PCA component,-0.4001897757838453,0.14253826439380646
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC2,PCA component,-0.7534240366587698,-0.002661018166691065
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC3,PCA component,1.3447773271528174,0.32184672355651855
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC4,PCA component,-0.5087092200124651,0.10894821584224701
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC5,PCA component,0.8030943199081637,-0.3471996486186981
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC6,PCA component,-0.3829237925669588,0.02781073749065399
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC7,PCA component,-0.052788145815129923,0.22254963219165802
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC8,PCA component,0.40499664341299324,0.22491459548473358
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC9,PCA component,0.25729038378673486,0.015782106667757034
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC10,PCA component,0.03215342214336774,0.11490147560834885
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC11,PCA component,-0.4117460488021308,0.06360360234975815
+0,Universitair Medisch Centrum Groningen (UMCG),NL,33110,2026-08-05,90,PC12,PCA component,-0.15656091974059444,0.6218705177307129
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_pin,A-signal (trigger),0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_expiry,A-signal (trigger),0.0,0.015525526367127895
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_cycle,A-signal (trigger),0.9907407407407407,1.5253612218657508e-05
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_mdr,A-signal (trigger),0.2958904109589041,-0.4114152491092682
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_equip_age,A-signal (trigger),0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.009924679063260555
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,-0.005654491484165192
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.06738420575857162
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.02137727662920952
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.20900759100914001
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.011552287265658379
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_hhi,B-signal (amplifier/dampener),0.0,1.7576489448547363
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_region_cascade_90,B-signal (amplifier/dampener),2.995732273553991,-0.0368698351085186
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_region_cascade_180,B-signal (amplifier/dampener),2.995732273553991,0.006712632719427347
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,B_region_cascade_365,B-signal (amplifier/dampener),2.995732273553991,0.34425801038742065
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,eval_month,Temporal,8.0,0.005765748675912619
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,mdr_past_deadline,Temporal,0.0,0.0
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,rrf_days_to_deadline,Temporal,,-0.018149081617593765
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,amp_q_pressure,Temporal,0.0,-0.004221163224428892
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC1,PCA component,7.297995275109123,0.6336318850517273
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC2,PCA component,-0.14495036888753873,-0.21756184101104736
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC3,PCA component,0.2335254055681637,0.14247047901153564
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC4,PCA component,2.4527199525856633,-0.3869377076625824
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC5,PCA component,1.5131402636354898,-0.2353084683418274
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC6,PCA component,-2.304085350008733,-0.20941230654716492
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC7,PCA component,-2.0080091117691796,-0.10234859585762024
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC8,PCA component,1.1764369114304944,0.020209483802318573
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC9,PCA component,-0.0060387566119300415,-0.007310546934604645
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC10,PCA component,-0.04865548943984237,-0.1572631150484085
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC11,PCA component,-0.6502104612228562,0.06634681671857834
+1,Cliniques universitaires Saint Luc,BE,33100,2026-08-04,90,PC12,PCA component,0.005991083876389256,-0.2650715112686157
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_pin,A-signal (trigger),0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_expiry,A-signal (trigger),0.0,0.029427064582705498
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_mdr,A-signal (trigger),0.2958904109589041,-0.32870566844940186
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_equip_age,A-signal (trigger),0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.013714064843952656
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.05554625391960144
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.055381905287504196
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.022046877071261406
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.19253595173358917
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012894976884126663
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_hhi,B-signal (amplifier/dampener),0.0,1.6728694438934326
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_region_cascade_90,B-signal (amplifier/dampener),2.0794415416798357,-0.046815916895866394
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_region_cascade_180,B-signal (amplifier/dampener),2.0794415416798357,0.006712632719427347
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,B_region_cascade_365,B-signal (amplifier/dampener),2.0794415416798357,0.32751426100730896
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,eval_month,Temporal,8.0,0.0023899427615106106
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,mdr_past_deadline,Temporal,0.0,0.0
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,rrf_days_to_deadline,Temporal,,-0.012833895161747932
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,amp_q_pressure,Temporal,0.0,-0.003370023798197508
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC1,PCA component,3.677485058561061,0.43003976345062256
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC2,PCA component,-0.6512458670983999,0.4434781074523926
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC3,PCA component,2.253672942959039,0.23176687955856323
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC4,PCA component,1.005177467094776,0.247489333152771
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC5,PCA component,-1.074863851565997,-0.023852108046412468
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC6,PCA component,-0.6102013296240565,-0.09918416291475296
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC7,PCA component,0.16603566711714393,0.3596920371055603
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC8,PCA component,0.31816318112270714,0.17074060440063477
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC9,PCA component,0.5751971567172104,0.2561766803264618
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC10,PCA component,0.1659234305734046,-0.0016602636314928532
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC11,PCA component,-0.7743148644157575,0.07822796702384949
+2,Cliniques Universitaires Saint-Luc,BE,33141,2026-08-04,90,PC12,PCA component,-0.08401911842144846,0.5460795164108276
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_pin,A-signal (trigger),0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_expiry,A-signal (trigger),0.0,0.02179727703332901
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_mdr,A-signal (trigger),0.2972602739726027,-0.3082328736782074
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_equip_age,A-signal (trigger),0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.01979033462703228
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_rrf_pressure,B-signal (amplifier/dampener),0.155,-0.3184914290904999
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_health_growth,B-signal (amplifier/dampener),0.2,0.07846413552761078
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.018867257982492447
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.18978382647037506
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.011468395590782166
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_hhi,B-signal (amplifier/dampener),0.0,1.4353421926498413
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_region_cascade_90,B-signal (amplifier/dampener),2.3978952727983707,-0.042822424322366714
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_region_cascade_180,B-signal (amplifier/dampener),2.5649493574615367,0.006712632719427347
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,B_region_cascade_365,B-signal (amplifier/dampener),2.5649493574615367,0.3332597017288208
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,eval_month,Temporal,8.0,-0.0017133711371570826
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,mdr_past_deadline,Temporal,0.0,0.0
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,rrf_days_to_deadline,Temporal,148.0,-0.015528838150203228
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,amp_q_pressure,Temporal,0.0,-0.004221163224428892
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC1,PCA component,4.225185372268731,0.48645493388175964
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC2,PCA component,-0.19316684157795078,-0.13385705649852753
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC3,PCA component,2.4439742702940697,0.23194564878940582
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC4,PCA component,2.3272209573710922,-0.4557504653930664
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC5,PCA component,-1.4946168044116408,-0.0713079422712326
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC6,PCA component,-0.018266417400063222,0.09826447069644928
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC7,PCA component,-0.12424695347344798,0.2791001498699188
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC8,PCA component,0.24569854183214385,0.012737930752336979
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC9,PCA component,0.7496028594212175,0.38757288455963135
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC10,PCA component,0.2546262889055427,-0.04658309742808342
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC11,PCA component,-0.8202277785946913,-0.0015275579644367099
+3,MUNICIPIUL PASCANI,RO,33100,2026-08-05,90,PC12,PCA component,-0.0259516956093914,0.40674397349357605
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_pin,A-signal (trigger),0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_expiry,A-signal (trigger),0.0,0.029427064582705498
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_mdr,A-signal (trigger),0.2917808219178082,-0.32870566844940186
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_equip_age,A-signal (trigger),0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.013714064843952656
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.05544794350862503
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.055381905287504196
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.022046877071261406
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.19253595173358917
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012894976884126663
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_hhi,B-signal (amplifier/dampener),0.0,1.6727710962295532
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_region_cascade_90,B-signal (amplifier/dampener),2.0794415416798357,-0.046815916895866394
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_region_cascade_180,B-signal (amplifier/dampener),2.0794415416798357,0.006712632719427347
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,B_region_cascade_365,B-signal (amplifier/dampener),2.0794415416798357,0.32751426100730896
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,eval_month,Temporal,8.0,0.0023899427615106106
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,mdr_past_deadline,Temporal,0.0,0.0
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,rrf_days_to_deadline,Temporal,,-0.012833895161747932
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,amp_q_pressure,Temporal,0.0,-0.003370023798197508
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC1,PCA component,3.669666565398836,0.43003976345062256
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC2,PCA component,-0.6489245761082308,0.4434781074523926
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC3,PCA component,2.232706196322736,0.23176687955856323
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC4,PCA component,1.005340411651492,0.247489333152771
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC5,PCA component,-1.0879748966898524,-0.03102879785001278
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC6,PCA component,-0.6180652401359095,-0.11213177442550659
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC7,PCA component,0.16374277626988007,0.35886117815971375
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC8,PCA component,0.31693757220976587,0.17072950303554535
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC9,PCA component,0.5748758131252617,0.2561766803264618
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC10,PCA component,0.16537563827633045,-0.0016602636314928532
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC11,PCA component,-0.7740939339730009,0.07822796702384949
+4,Universitätsklinikum Halle (Saale) AöR,DE,33100,2026-08-01,90,PC12,PCA component,-0.08295342678466328,0.5460795164108276
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_pin,A-signal (trigger),0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_expiry,A-signal (trigger),0.0,0.01634475588798523
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_cycle,A-signal (trigger),0.9796296296296296,1.5253612218657508e-05
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_mdr,A-signal (trigger),0.31095890410958904,-0.4760664701461792
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_equip_age,A-signal (trigger),0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.010470451787114143
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,-0.005120974034070969
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.11644122004508972
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.013922268524765968
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.3309551179409027
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.013755498453974724
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_hhi,B-signal (amplifier/dampener),0.3333333333333333,-1.0144238471984863
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_region_cascade_90,B-signal (amplifier/dampener),2.302585092994046,-0.08390873670578003
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_region_cascade_180,B-signal (amplifier/dampener),2.302585092994046,0.006598873995244503
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,B_region_cascade_365,B-signal (amplifier/dampener),2.302585092994046,0.37207138538360596
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,eval_month,Temporal,8.0,-0.010363161563873291
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,mdr_past_deadline,Temporal,0.0,0.0
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,rrf_days_to_deadline,Temporal,,-0.0050058490596711636
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,amp_q_pressure,Temporal,0.0,-0.004375464282929897
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC1,PCA component,5.903099681305625,0.4376468360424042
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC2,PCA component,-0.05818623466383369,-0.19700883328914642
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC3,PCA component,-0.06078573395659878,0.12228021025657654
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC4,PCA component,2.014652462245067,-0.28889158368110657
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC5,PCA component,2.0885832388606613,-0.700904905796051
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC6,PCA component,-2.0091447865536702,-0.34770667552948
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC7,PCA component,-1.5231066535414883,-0.10105262696743011
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC8,PCA component,1.1915046322921214,-0.017172662541270256
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC9,PCA component,-0.22228959577075744,-0.017227372154593468
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC10,PCA component,-0.1580510460821106,-0.3385767638683319
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC11,PCA component,-0.43081545401455507,-0.010241454467177391
+5,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-15,90,PC12,PCA component,0.3708052040706973,-0.026119211688637733
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_pin,A-signal (trigger),0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_expiry,A-signal (trigger),0.0,0.029427064582705498
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_mdr,A-signal (trigger),0.31643835616438354,-0.32440751791000366
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_equip_age,A-signal (trigger),0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.019272638484835625
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.05035489425063133
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.051337581127882004
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.021564850583672523
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.1889878660440445
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012894976884126663
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_hhi,B-signal (amplifier/dampener),0.0,1.6222296953201294
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_region_cascade_90,B-signal (amplifier/dampener),2.302585092994046,-0.046815916895866394
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_region_cascade_180,B-signal (amplifier/dampener),2.302585092994046,0.006712632719427347
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,B_region_cascade_365,B-signal (amplifier/dampener),2.302585092994046,0.32525989413261414
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,eval_month,Temporal,8.0,0.0023899427615106106
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,mdr_past_deadline,Temporal,0.0,0.0
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,rrf_days_to_deadline,Temporal,,-0.015056309290230274
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,amp_q_pressure,Temporal,0.0,-0.003370023798197508
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC1,PCA component,4.168362135990074,0.4373243749141693
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC2,PCA component,-0.6548827003406298,0.4654187560081482
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC3,PCA component,2.434250166083317,0.23152881860733032
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC4,PCA component,1.123083736692514,0.24871501326560974
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC5,PCA component,-1.2076054032005248,-0.02927129715681076
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC6,PCA component,-0.5559631711760571,-0.12602293491363525
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC7,PCA component,0.19401806966567708,0.33999738097190857
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC8,PCA component,0.3196156837419208,0.16685928404331207
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC9,PCA component,0.604096315491182,0.36259475350379944
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC10,PCA component,0.18581927740778115,-0.018778741359710693
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC11,PCA component,-0.8102293920545325,0.006764040794223547
+6,Heidekreis-Klinikum gGmbH,DE,33100,2026-08-19,90,PC12,PCA component,-0.09580834259673987,0.5567302703857422
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_pin,A-signal (trigger),0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_expiry,A-signal (trigger),0.0,0.02427367866039276
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_mdr,A-signal (trigger),0.10684931506849316,-0.19976983964443207
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_equip_age,A-signal (trigger),0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.013168388977646828
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.01437496580183506
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.027854183688759804
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.021053824573755264
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.21055154502391815
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.011240187101066113
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_hhi,B-signal (amplifier/dampener),0.0,1.7020010948181152
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_region_cascade_90,B-signal (amplifier/dampener),0.0,0.0020065358839929104
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_region_cascade_180,B-signal (amplifier/dampener),0.0,-0.00044237764086574316
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,B_region_cascade_365,B-signal (amplifier/dampener),0.0,-0.0328005775809288
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,eval_month,Temporal,8.0,-0.004187076352536678
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,mdr_past_deadline,Temporal,0.0,0.0
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,rrf_days_to_deadline,Temporal,,-0.02424478717148304
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,amp_q_pressure,Temporal,0.0,-0.004806105978786945
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC1,PCA component,-0.892279178276426,-0.062083736062049866
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC2,PCA component,-0.6187342000428901,0.5358538627624512
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC3,PCA component,0.5833602886859276,0.2567233741283417
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC4,PCA component,-0.09367034068912308,-0.03253365680575371
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC5,PCA component,0.16992622517829306,-0.258766233921051
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC6,PCA component,-1.1109654809389733,-0.09845032542943954
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC7,PCA component,-0.09336561362257793,0.3243044912815094
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC8,PCA component,0.30535585060285464,0.13607482612133026
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC9,PCA component,0.30608115778716616,-0.12563137710094452
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC10,PCA component,-0.019157476003117197,0.07427816838026047
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC11,PCA component,-0.4397640161169643,0.05206255242228508
+7,Kreisklinikum Siegen GmbH,DE,33160,2026-08-13,90,PC12,PCA component,0.025209613514207804,-0.24849042296409607
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_pin,A-signal (trigger),0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_expiry,A-signal (trigger),0.0,0.02427367866039276
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_mdr,A-signal (trigger),0.10821917808219184,-0.19976983964443207
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_equip_age,A-signal (trigger),0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.013168388977646828
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.01437496580183506
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.027586588636040688
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.021053824573755264
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.21055154502391815
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.011240187101066113
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_hhi,B-signal (amplifier/dampener),0.0,1.7020010948181152
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_region_cascade_90,B-signal (amplifier/dampener),0.0,0.0020065358839929104
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_region_cascade_180,B-signal (amplifier/dampener),0.0,-0.00044237764086574316
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,B_region_cascade_365,B-signal (amplifier/dampener),0.0,-0.0328005775809288
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,eval_month,Temporal,8.0,-0.004187076352536678
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,mdr_past_deadline,Temporal,0.0,0.0
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,rrf_days_to_deadline,Temporal,,-0.02424478717148304
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,amp_q_pressure,Temporal,0.0,-0.004806105978786945
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC1,PCA component,-0.8896730138890176,-0.062083736062049866
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC2,PCA component,-0.6195079637062799,0.531766951084137
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC3,PCA component,0.5903492042313623,0.2567233741283417
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC4,PCA component,-0.09372465554136175,-0.03253365680575371
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC5,PCA component,0.17429657355291162,-0.2495606690645218
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC6,PCA component,-1.1083441774350222,-0.09845032542943954
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC7,PCA component,-0.09260131667348996,0.3157634735107422
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC8,PCA component,0.30576438690716845,0.13639019429683685
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC9,PCA component,0.3061882723178157,-0.12247463315725327
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC10,PCA component,-0.01897487857075914,0.0751640722155571
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC11,PCA component,-0.4398376595978832,0.051431797444820404
+8,Kreisklinikum Siegen GmbH,DE,33160,2026-08-14,90,PC12,PCA component,0.024854382968612723,-0.24852779507637024
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_pin,A-signal (trigger),0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_expiry,A-signal (trigger),0.0,0.02409825101494789
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_mdr,A-signal (trigger),0.2958904109589041,-0.39640742540359497
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_equip_age,A-signal (trigger),0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.01037358958274126
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.022234031930565834
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_health_growth,B-signal (amplifier/dampener),0.05,0.016386235132813454
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.021104387938976288
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.1951678842306137
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012196631170809269
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_hhi,B-signal (amplifier/dampener),0.0,1.807873249053955
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_region_cascade_90,B-signal (amplifier/dampener),0.6931471805599453,-0.05540977418422699
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_region_cascade_180,B-signal (amplifier/dampener),0.6931471805599453,-0.0005812886520288885
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,B_region_cascade_365,B-signal (amplifier/dampener),0.6931471805599453,0.031067602336406708
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,eval_month,Temporal,8.0,0.003954350482672453
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,mdr_past_deadline,Temporal,0.0,0.0
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,rrf_days_to_deadline,Temporal,,-0.023236816748976707
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,amp_q_pressure,Temporal,0.0,-0.003370023798197508
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC1,PCA component,0.9198975991848692,0.20962141454219818
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC2,PCA component,-0.7503781593420363,0.13093656301498413
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC3,PCA component,1.7055672693552362,0.29201623797416687
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC4,PCA component,0.11102409137926562,0.266134113073349
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC5,PCA component,0.1670941066002894,-0.20721779763698578
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC6,PCA component,-0.6529638901183916,-0.11606092751026154
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC7,PCA component,0.13747167832006446,0.36896228790283203
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC8,PCA component,0.48275436726586024,0.14337141811847687
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC9,PCA component,0.33811074276584085,0.20479647815227509
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC10,PCA component,0.096611089141784,0.1293260157108307
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC11,PCA component,-0.6003189048117443,0.10989954322576523
+9,Οργανισμός Κρατικών Υπηρεσιών Υγείας,CY,33100,2026-08-04,90,PC12,PCA component,-0.3075353901303002,0.25352224707603455
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_pin,A-signal (trigger),0.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_expiry,A-signal (trigger),0.6863013698630137,-0.09257122874259949
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_mdr,A-signal (trigger),0.29863013698630136,-0.37557974457740784
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_equip_age,A-signal (trigger),0.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_contract_end_365,A-signal (trigger),1.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_single_bid,B-signal (amplifier/dampener),1.0,0.023818060755729675
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_rrf_pressure,B-signal (amplifier/dampener),0.025,-0.15094928443431854
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_health_growth,B-signal (amplifier/dampener),0.0,-0.31758007407188416
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.017649779096245766
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_election_freeze,B-signal (amplifier/dampener),0.3333333333333333,0.48169657588005066
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_recent_award,B-signal (amplifier/dampener),0.915068493150685,-0.3850582540035248
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_hhi,B-signal (amplifier/dampener),0.05263157894736841,-0.3107401728630066
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_region_cascade_90,B-signal (amplifier/dampener),0.6931471805599453,-0.05045749247074127
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_region_cascade_180,B-signal (amplifier/dampener),0.6931471805599453,-0.00045746442629024386
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,B_region_cascade_365,B-signal (amplifier/dampener),0.6931471805599453,0.016502568498253822
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,eval_month,Temporal,8.0,-0.024830393493175507
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,mdr_past_deadline,Temporal,0.0,0.0
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,rrf_days_to_deadline,Temporal,,-0.03027951344847679
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,amp_q_pressure,Temporal,0.0,-0.002416025847196579
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC1,PCA component,2.749741497026378,0.3688408136367798
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC2,PCA component,8.7502258508216,-0.1165272444486618
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC3,PCA component,1.164042719451159,0.13719412684440613
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC4,PCA component,-2.8406296544122807,-0.21359243988990784
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC5,PCA component,2.1768744378132365,-0.1690942347049713
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC6,PCA component,-1.4878896000601365,-0.30506840348243713
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC7,PCA component,-0.611243568848809,0.17583191394805908
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC8,PCA component,0.9115084738792102,-0.10221557319164276
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC9,PCA component,0.6342569320911701,0.4525684416294098
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC10,PCA component,0.14911447515890272,0.17120365798473358
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC11,PCA component,-0.5853264945052262,0.037660229951143265
+10,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-06,90,PC12,PCA component,-0.5162944952726963,0.3471948802471161
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_pin,A-signal (trigger),0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_expiry,A-signal (trigger),0.0,0.02042047306895256
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_mdr,A-signal (trigger),0.29863013698630136,-0.28952932357788086
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_equip_age,A-signal (trigger),0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.015451951883733273
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_rrf_pressure,B-signal (amplifier/dampener),0.04,-0.021925581619143486
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_health_growth,B-signal (amplifier/dampener),0.65,0.39089733362197876
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_fiscal_spike,B-signal (amplifier/dampener),0.3600000000000001,-0.060107044875621796
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.18034499883651733
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.01203327625989914
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_hhi,B-signal (amplifier/dampener),0.0,1.1255645751953125
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_region_cascade_90,B-signal (amplifier/dampener),1.3862943611198906,-0.0621659979224205
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006712632719427347
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,B_region_cascade_365,B-signal (amplifier/dampener),1.3862943611198906,0.12496395409107208
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,eval_month,Temporal,8.0,-0.013715432025492191
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,mdr_past_deadline,Temporal,0.0,0.0
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,rrf_days_to_deadline,Temporal,147.0,-0.0389099046587944
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,amp_q_pressure,Temporal,0.0,-0.004342770669609308
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC1,PCA component,1.5354133596808306,0.35240039229393005
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC2,PCA component,-0.26016330526436987,-0.1556963324546814
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC3,PCA component,3.056993871416791,0.2415577918291092
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC4,PCA component,2.1968819025414037,-0.26595330238342285
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC5,PCA component,-0.8432071793724938,0.24315498769283295
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC6,PCA component,0.7605661226946252,0.03451291844248772
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC7,PCA component,-2.757541000376312,-0.11432958394289017
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC8,PCA component,-1.5327315405915016,0.04283812269568443
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC9,PCA component,1.1776397249629136,0.39676138758659363
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC10,PCA component,-0.4762164411481259,0.3208024501800537
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC11,PCA component,0.5695880030016283,-0.10095186531543732
+11,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-06,90,PC12,PCA component,3.5033244443054343,-0.019410137087106705
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_pin,A-signal (trigger),0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_expiry,A-signal (trigger),0.0,0.027743399143218994
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_mdr,A-signal (trigger),0.2972602739726027,-0.34720656275749207
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_equip_age,A-signal (trigger),0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.009106578305363655
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_rrf_pressure,B-signal (amplifier/dampener),0.06,-0.0775526911020279
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_health_growth,B-signal (amplifier/dampener),0.05,0.03107353113591671
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.022075394168496132
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.1783393770456314
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.01308031752705574
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_hhi,B-signal (amplifier/dampener),0.0,1.6317168474197388
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_region_cascade_90,B-signal (amplifier/dampener),1.3862943611198906,-0.03824365884065628
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006712632719427347
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,B_region_cascade_365,B-signal (amplifier/dampener),1.6094379124341003,0.3090466558933258
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,eval_month,Temporal,8.0,-0.002886254573240876
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,mdr_past_deadline,Temporal,0.0,0.0
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,rrf_days_to_deadline,Temporal,148.0,-0.02330046147108078
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,amp_q_pressure,Temporal,0.0,-0.003370023798197508
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC1,PCA component,2.319589896703121,0.41268476843833923
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC2,PCA component,-0.5134000374121314,0.371774822473526
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC3,PCA component,1.8884145495618574,0.2760808765888214
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC4,PCA component,1.0114086843406762,0.2886579632759094
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC5,PCA component,-0.5183113161201683,0.21230536699295044
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC6,PCA component,-0.22405985033458864,0.05545751750469208
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC7,PCA component,0.06298167306164996,0.34608063101768494
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC8,PCA component,0.5738677892645437,0.12933649122714996
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC9,PCA component,0.4445503301504889,0.22661855816841125
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC10,PCA component,0.22794382582342496,-0.00165225425735116
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC11,PCA component,-0.7623540838359695,0.10263407230377197
+12,"Unidade Local de Saúde de Santo António, EPE",PT,33140,2026-08-05,90,PC12,PCA component,-0.5578696458833751,0.25456660985946655
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_pin,A-signal (trigger),0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_expiry,A-signal (trigger),0.0,0.015839677304029465
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_cycle,A-signal (trigger),0.8481481481481481,1.5253612218657508e-05
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_mdr,A-signal (trigger),0.2972602739726027,-0.46761277318000793
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_equip_age,A-signal (trigger),0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.00991162657737732
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_rrf_pressure,B-signal (amplifier/dampener),0.06,-0.018627624958753586
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_health_growth,B-signal (amplifier/dampener),0.05,0.052160389721393585
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.02395649068057537
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.18973276019096375
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012244874611496925
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_hhi,B-signal (amplifier/dampener),0.0,1.872158408164978
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_region_cascade_90,B-signal (amplifier/dampener),1.3862943611198906,-0.06002798676490784
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.01099691353738308
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,B_region_cascade_365,B-signal (amplifier/dampener),1.6094379124341003,0.3007619082927704
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,eval_month,Temporal,8.0,0.006147622596472502
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,mdr_past_deadline,Temporal,0.0,0.0
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,rrf_days_to_deadline,Temporal,148.0,-0.02905239164829254
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,amp_q_pressure,Temporal,0.0,-0.0034563839435577393
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC1,PCA component,3.830865270313241,0.5850898623466492
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC2,PCA component,-0.10798873570208378,-0.21199047565460205
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC3,PCA component,-0.1072428018897719,0.04456440359354019
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC4,PCA component,1.8332750517217533,-0.10969551652669907
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC5,PCA component,2.3942835624168004,-0.2434369921684265
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC6,PCA component,-1.7265943818848566,-0.1773887276649475
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC7,PCA component,-1.8562285134675889,-0.07315969467163086
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC8,PCA component,1.325050138969068,-0.017536116763949394
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC9,PCA component,-0.1489718002593402,0.012618131935596466
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC10,PCA component,-0.016063129731106927,0.06596992909908295
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC11,PCA component,-0.5337447724504016,0.03281528502702713
+13,"Unidade Local de Saúde do Algarve, EPE",PT,33140,2026-08-05,90,PC12,PCA component,-0.45810274354561464,0.5064103603363037
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_pin,A-signal (trigger),0.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_expiry,A-signal (trigger),0.6876712328767123,-0.09257122874259949
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_mdr,A-signal (trigger),0.30000000000000004,-0.37557974457740784
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_equip_age,A-signal (trigger),0.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_contract_end_365,A-signal (trigger),1.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_single_bid,B-signal (amplifier/dampener),1.0,0.023818060755729675
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_rrf_pressure,B-signal (amplifier/dampener),0.025,-0.15094928443431854
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_health_growth,B-signal (amplifier/dampener),0.0,-0.31758007407188416
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.017649779096245766
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_election_freeze,B-signal (amplifier/dampener),0.3333333333333333,0.48169657588005066
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_recent_award,B-signal (amplifier/dampener),0.9123287671232877,-0.3850582540035248
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_hhi,B-signal (amplifier/dampener),0.05263157894736841,-0.3107401728630066
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_region_cascade_90,B-signal (amplifier/dampener),0.6931471805599453,-0.05045749247074127
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_region_cascade_180,B-signal (amplifier/dampener),0.6931471805599453,-0.00045746442629024386
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,B_region_cascade_365,B-signal (amplifier/dampener),0.6931471805599453,0.016502568498253822
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,eval_month,Temporal,8.0,-0.024830393493175507
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,mdr_past_deadline,Temporal,0.0,0.0
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,rrf_days_to_deadline,Temporal,,-0.03027951344847679
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,amp_q_pressure,Temporal,0.0,-0.002416025847196579
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC1,PCA component,2.7481386148201414,0.3688408136367798
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC2,PCA component,8.756160884436765,-0.1165272444486618
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC3,PCA component,1.176574213380947,0.13719412684440613
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC4,PCA component,-2.844621998073482,-0.21359243988990784
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC5,PCA component,2.1746804812798635,-0.1690942347049713
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC6,PCA component,-1.4843637472276066,-0.30506840348243713
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC7,PCA component,-0.6096417011766294,0.17583191394805908
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC8,PCA component,0.9126175483826826,-0.10221557319164276
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC9,PCA component,0.6343747552243689,0.4525684416294098
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC10,PCA component,0.14957220048166137,0.17120365798473358
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC11,PCA component,-0.5870469581177558,0.037660229951143265
+14,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-08-07,90,PC12,PCA component,-0.5162392905069355,0.3471948802471161
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_pin,A-signal (trigger),0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_expiry,A-signal (trigger),0.0,0.02430536411702633
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_mdr,A-signal (trigger),0.29863013698630136,-0.21912430226802826
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_equip_age,A-signal (trigger),0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.0066139791160821915
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_rrf_pressure,B-signal (amplifier/dampener),0.03,-0.03748061880469322
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.03859874978661537
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_fiscal_spike,B-signal (amplifier/dampener),0.41999999999999993,-0.3646767735481262
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.16562332212924957
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.01196400448679924
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_hhi,B-signal (amplifier/dampener),0.0,1.3544622659683228
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0005695701111108065
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_region_cascade_90,B-signal (amplifier/dampener),0.6931471805599453,-0.05360355228185654
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_region_cascade_180,B-signal (amplifier/dampener),0.6931471805599453,-0.0005812886520288885
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,B_region_cascade_365,B-signal (amplifier/dampener),0.6931471805599453,0.03654465079307556
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,eval_month,Temporal,8.0,-0.01945078745484352
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,mdr_past_deadline,Temporal,0.0,0.0
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,rrf_days_to_deadline,Temporal,,-0.05632558465003967
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,amp_q_pressure,Temporal,0.0,-0.0039037568494677544
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC1,PCA component,0.7679171949262721,0.15050405263900757
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC2,PCA component,-1.021746965481297,0.0220817681401968
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC3,PCA component,2.0554648471848003,0.34755024313926697
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC4,PCA component,-0.33922341879093393,0.14293071627616882
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC5,PCA component,-0.14809867959182418,-0.32509326934814453
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC6,PCA component,1.306402759161523,0.04151587188243866
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC7,PCA component,-2.2076432528125167,-0.2681991159915924
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC8,PCA component,-0.15893681361749207,0.16854265332221985
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC9,PCA component,0.31613348616358805,-0.022723304107785225
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC10,PCA component,-0.2004792543720891,-0.1450629085302353
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC11,PCA component,0.37340666092943137,0.10442563891410828
+15,Karlovarská krajská nemocnice a.s.,CZ,33111,2026-08-06,90,PC12,PCA component,0.8716636887201078,-0.20118090510368347
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_pin,A-signal (trigger),0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_expiry,A-signal (trigger),0.0,0.04801000654697418
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_cycle,A-signal (trigger),0.0,-1.3100318938086275e-05
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_mdr,A-signal (trigger),0.30000000000000004,-0.4038669466972351
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_equip_age,A-signal (trigger),0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.00991464126855135
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.06897661834955215
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.12971407175064087
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.016188256442546844
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.42892780900001526
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.01335414219647646
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_hhi,B-signal (amplifier/dampener),1.0,-0.7937099933624268
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0003464181500021368
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_region_cascade_90,B-signal (amplifier/dampener),2.302585092994046,-0.08007368445396423
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_region_cascade_180,B-signal (amplifier/dampener),2.995732273553991,0.006598873995244503
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,B_region_cascade_365,B-signal (amplifier/dampener),3.2188758248682006,0.3961414694786072
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,eval_month,Temporal,8.0,-0.012818303890526295
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,mdr_past_deadline,Temporal,0.0,0.0
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,rrf_days_to_deadline,Temporal,,-0.006113116629421711
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,amp_q_pressure,Temporal,0.0,-0.004289104603230953
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC1,PCA component,5.17390561263702,0.35386592149734497
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC2,PCA component,-0.25445819559143057,-0.1549561470746994
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC3,PCA component,1.9883741644838655,0.23405835032463074
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC4,PCA component,1.2096374274776305,0.28187885880470276
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC5,PCA component,-1.849163451673086,0.17358264327049255
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC6,PCA component,0.2955837972653332,0.17118263244628906
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC7,PCA component,1.7405971701613259,-0.1276349425315857
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC8,PCA component,0.34090707134660186,0.11136804521083832
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC9,PCA component,0.26315061929587996,0.09938386082649231
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC10,PCA component,0.040482565909930414,0.10996417701244354
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC11,PCA component,-0.5704710417664287,0.03032468631863594
+16,SYKEHUSINNKJØP HF,NO,33100,2026-08-07,90,PC12,PCA component,0.9513029746561927,-0.05933487415313721
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_pin,A-signal (trigger),0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_expiry,A-signal (trigger),0.0,0.02042047306895256
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_mdr,A-signal (trigger),0.3082191780821918,-0.28952932357788086
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_equip_age,A-signal (trigger),0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.015451951883733273
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_rrf_pressure,B-signal (amplifier/dampener),0.04,-0.022955117747187614
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_health_growth,B-signal (amplifier/dampener),0.65,0.39089733362197876
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_fiscal_spike,B-signal (amplifier/dampener),0.3600000000000001,-0.060107044875621796
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.18034499883651733
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.01203327625989914
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_hhi,B-signal (amplifier/dampener),0.0,1.0891869068145752
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0007618257077410817
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_region_cascade_90,B-signal (amplifier/dampener),1.3862943611198906,-0.0621659979224205
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006712632719427347
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,B_region_cascade_365,B-signal (amplifier/dampener),1.3862943611198906,0.12496395409107208
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,eval_month,Temporal,8.0,-0.014255779795348644
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,mdr_past_deadline,Temporal,0.0,0.0
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,rrf_days_to_deadline,Temporal,140.0,-0.0389099046587944
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,amp_q_pressure,Temporal,0.0,-0.004342770669609308
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC1,PCA component,1.5584081580974862,0.35240039229393005
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC2,PCA component,-0.27154038060156294,-0.1556963324546814
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC3,PCA component,3.10801141459902,0.24423612654209137
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC4,PCA component,2.181500178889812,-0.2562139630317688
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC5,PCA component,-0.8120351101728079,0.2667402923107147
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC6,PCA component,0.7693713274367862,-0.06870650500059128
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC7,PCA component,-2.7472047702520874,-0.12012109905481339
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC8,PCA component,-1.532003619006237,0.022807057946920395
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC9,PCA component,1.1772040035269578,0.40699175000190735
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC10,PCA component,-0.4766094961275787,0.3208024501800537
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC11,PCA component,0.5702305237756636,-0.12532544136047363
+17,DOM ZDRAVLJA KOPRIVNIČKO-KRIŽEVAČKE ŽUPANIJE,HR,33111,2026-08-13,90,PC12,PCA component,3.504792170133107,-0.03401651978492737
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_pin,A-signal (trigger),0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_expiry,A-signal (trigger),0.0,0.047096170485019684
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_cycle,A-signal (trigger),0.0,-1.3100318938086275e-05
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_mdr,A-signal (trigger),0.10684931506849316,-0.3889499604701996
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_equip_age,A-signal (trigger),0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.011473743245005608
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.08418964594602585
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.13068930804729462
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.010823548771440983
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.42201554775238037
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.01335414219647646
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_hhi,B-signal (amplifier/dampener),1.0,-0.7627394795417786
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0003464181500021368
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_region_cascade_90,B-signal (amplifier/dampener),1.3862943611198906,-0.08007368445396423
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006598873995244503
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,B_region_cascade_365,B-signal (amplifier/dampener),1.791759469228055,0.4047350287437439
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,eval_month,Temporal,8.0,-0.00760986004024744
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,mdr_past_deadline,Temporal,0.0,0.0
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,rrf_days_to_deadline,Temporal,,-0.00472090020775795
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,amp_q_pressure,Temporal,0.0,-0.004289104603230953
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC1,PCA component,2.1669868347994554,0.3669164478778839
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC2,PCA component,-0.18926976327770498,-0.09518986195325851
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC3,PCA component,0.5847628528309682,0.1065354272723198
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC4,PCA component,0.5308275072929366,0.45223531126976013
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC5,PCA component,-1.3135019339782825,0.20247980952262878
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC6,PCA component,-0.14301956997931656,0.08213575929403305
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC7,PCA component,1.5288091100559857,-0.13437208533287048
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC8,PCA component,0.2924639718449234,0.10704568028450012
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC9,PCA component,0.07711864191072482,0.040020652115345
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC10,PCA component,-0.08592429207633026,0.0940941870212555
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC11,PCA component,-0.3399173790400507,0.02528870478272438
+18,SYKEHUSINNKJØP HF,NO,33190,2026-08-13,90,PC12,PCA component,1.0326429580793224,-0.09776069223880768
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_pin,A-signal (trigger),0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_expiry,A-signal (trigger),0.0,0.020607398822903633
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_mdr,A-signal (trigger),0.32602739726027397,-0.5283729434013367
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_equip_age,A-signal (trigger),0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_single_bid,B-signal (amplifier/dampener),1.0,0.011091703549027443
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_rrf_pressure,B-signal (amplifier/dampener),0.005,-0.1380959302186966
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_health_growth,B-signal (amplifier/dampener),0.05,0.015945173799991608
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.018795466050505638
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_election_freeze,B-signal (amplifier/dampener),0.6666666666666666,0.13100089132785797
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_recent_award,B-signal (amplifier/dampener),0.7123287671232876,-0.4557434320449829
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_hhi,B-signal (amplifier/dampener),0.16346153846153846,-0.6897542476654053
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_region_cascade_90,B-signal (amplifier/dampener),1.9459101490553132,-0.08444690704345703
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_region_cascade_180,B-signal (amplifier/dampener),1.9459101490553132,0.006712632719427347
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,B_region_cascade_365,B-signal (amplifier/dampener),1.9459101490553132,0.4277845621109009
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,eval_month,Temporal,8.0,-0.006887363735586405
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,mdr_past_deadline,Temporal,0.0,0.0
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,rrf_days_to_deadline,Temporal,,-0.014735343866050243
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,amp_q_pressure,Temporal,0.0,-0.003169819712638855
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC1,PCA component,5.087792039283845,0.44570299983024597
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC2,PCA component,0.28933847443275745,-0.04931313171982765
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC3,PCA component,-0.01500668590631746,0.22068406641483307
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC4,PCA component,0.5327358298593474,0.44108760356903076
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC5,PCA component,1.2100996971043785,-0.42406317591667175
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC6,PCA component,0.21080501526415796,0.17039445042610168
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC7,PCA component,0.7530501954531638,0.20451299846172333
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC8,PCA component,0.2995600360042658,0.12863226234912872
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC9,PCA component,0.3643948284347841,0.23378244042396545
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC10,PCA component,0.16359385109074723,0.03549594432115555
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC11,PCA component,-0.33233781510296917,0.01666863076388836
+19,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-26,90,PC12,PCA component,-0.1290827288234675,0.5524856448173523
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_pin,A-signal (trigger),0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_expiry,A-signal (trigger),0.0,0.020607398822903633
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_mdr,A-signal (trigger),0.32739726027397265,-0.5114141702651978
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_equip_age,A-signal (trigger),0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_single_bid,B-signal (amplifier/dampener),1.0,0.011091703549027443
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_rrf_pressure,B-signal (amplifier/dampener),0.005,-0.13757295906543732
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_health_growth,B-signal (amplifier/dampener),0.05,0.013649803586304188
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.018795466050505638
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_election_freeze,B-signal (amplifier/dampener),0.6666666666666666,0.13100089132785797
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_recent_award,B-signal (amplifier/dampener),0.7095890410958905,-0.4557434320449829
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_hhi,B-signal (amplifier/dampener),0.16346153846153846,-0.6891357898712158
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_region_cascade_90,B-signal (amplifier/dampener),2.0794415416798357,-0.08444690704345703
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_region_cascade_180,B-signal (amplifier/dampener),2.0794415416798357,0.006712632719427347
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,B_region_cascade_365,B-signal (amplifier/dampener),2.0794415416798357,0.41872739791870117
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,eval_month,Temporal,8.0,-0.006887363735586405
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,mdr_past_deadline,Temporal,0.0,0.0
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,rrf_days_to_deadline,Temporal,,-0.014794678427278996
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,amp_q_pressure,Temporal,0.0,-0.003169819712638855
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC1,PCA component,5.3565479991722915,0.4389139413833618
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC2,PCA component,0.2920477549934911,-0.05103654786944389
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC3,PCA component,0.04132452503939923,0.242465540766716
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC4,PCA component,0.6025951310011635,0.4304487109184265
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC5,PCA component,1.0897091724114034,-0.42197921872138977
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC6,PCA component,0.22405474730612085,0.17039445042610168
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC7,PCA component,0.7651944630441826,0.20270739495754242
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC8,PCA component,0.2975823154223643,0.13070465624332428
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC9,PCA component,0.3805579284544896,0.23378244042396545
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC10,PCA component,0.17425384030244442,0.0022757211700081825
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC11,PCA component,-0.35448865672171054,0.01666863076388836
+20,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-08-27,90,PC12,PCA component,-0.13289919000345357,0.5524773001670837
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_pin,A-signal (trigger),0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_expiry,A-signal (trigger),0.0,0.018659355118870735
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_cycle,A-signal (trigger),0.0,-2.080038029816933e-05
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_mdr,A-signal (trigger),0.3082191780821918,-0.3783484995365143
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_equip_age,A-signal (trigger),0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.018925907090306282
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,-0.06839129328727722
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.03929977864027023
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.018424950540065765
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.7352151870727539
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_recent_award,B-signal (amplifier/dampener),0.136986301369863,-0.42566731572151184
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_hhi,B-signal (amplifier/dampener),0.12000000000000002,-2.7465291023254395
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0009297034703195095
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_region_cascade_90,B-signal (amplifier/dampener),0.0,0.001867581158876419
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006712632719427347
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,B_region_cascade_365,B-signal (amplifier/dampener),1.3862943611198906,0.1915207803249359
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,eval_month,Temporal,8.0,-0.009313300251960754
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,mdr_past_deadline,Temporal,0.0,0.0
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,rrf_days_to_deadline,Temporal,,-0.024232259020209312
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,amp_q_pressure,Temporal,0.0,-0.003370023798197508
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC1,PCA component,1.4975728915219482,0.443899929523468
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC2,PCA component,-0.5971478317755076,0.014908959157764912
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC3,PCA component,1.581148179196609,0.22884272038936615
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC4,PCA component,0.3865287565814977,0.3099772334098816
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC5,PCA component,0.333786788904132,-0.19400903582572937
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC6,PCA component,-0.6925323045739361,-0.2993203103542328
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC7,PCA component,0.20796563242022156,0.18333357572555542
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC8,PCA component,0.3656617051349552,0.1732928305864334
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC9,PCA component,0.42326381824985787,0.13391344249248505
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC10,PCA component,0.04500732934052571,0.05738256871700287
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC11,PCA component,-0.5274711298190919,0.0593658946454525
+21,SYKEHUSINNKJØP HF,NO,33141,2026-08-13,90,PC12,PCA component,0.06720743357379383,-0.06596032530069351
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_pin,A-signal (trigger),0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_expiry,A-signal (trigger),0.0,0.02716146782040596
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_cycle,A-signal (trigger),0.0,-1.3528688214137219e-05
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_mdr,A-signal (trigger),0.29863013698630136,-0.4239512085914612
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_equip_age,A-signal (trigger),0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.038425881415605545
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_rrf_pressure,B-signal (amplifier/dampener),0.34500000000000003,-1.1537989377975464
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_health_growth,B-signal (amplifier/dampener),-0.05,-0.7031465172767639
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_fiscal_spike,B-signal (amplifier/dampener),0.25,-0.06033938750624657
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.43928858637809753
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.014955154620110989
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_hhi,B-signal (amplifier/dampener),1.0,-1.508073091506958
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0003674276522360742
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_region_cascade_90,B-signal (amplifier/dampener),0.0,0.00022377230925485492
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_region_cascade_180,B-signal (amplifier/dampener),0.0,0.0002025980211328715
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,B_region_cascade_365,B-signal (amplifier/dampener),0.6931471805599453,0.010083646513521671
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,eval_month,Temporal,8.0,-0.021326689049601555
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,mdr_past_deadline,Temporal,0.0,0.0
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,rrf_days_to_deadline,Temporal,147.0,-0.14190854132175446
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,amp_q_pressure,Temporal,0.0,-0.0022506217937916517
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC1,PCA component,-0.35930112616774995,0.13962578773498535
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC2,PCA component,-0.09574272973979152,-0.5364856719970703
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC3,PCA component,0.8483998394075611,0.3141845464706421
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC4,PCA component,0.30013523018259597,0.22523361444473267
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC5,PCA component,0.25522896207941786,0.5201001167297363
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC6,PCA component,2.652657163605097,-0.4789153039455414
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC7,PCA component,0.15613298725381938,0.2482810765504837
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC8,PCA component,0.8598106506328465,-0.07412447780370712
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC9,PCA component,-0.3798331970598602,-0.09892731159925461
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC10,PCA component,0.03274315814344156,0.06397313624620438
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC11,PCA component,0.1761240210469148,0.058181699365377426
+22,Hospital Universitario 12 de Octubre,ES,33100,2026-08-06,90,PC12,PCA component,-0.09798294107262931,0.6575205326080322
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_pin,A-signal (trigger),0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_expiry,A-signal (trigger),0.0,0.04568410664796829
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_cycle,A-signal (trigger),0.0,-1.3100318938086275e-05
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_mdr,A-signal (trigger),0.30000000000000004,-0.4386252164840698
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_equip_age,A-signal (trigger),0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_single_bid,B-signal (amplifier/dampener),1.0,0.004634644836187363
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,0.06152046471834183
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_health_growth,B-signal (amplifier/dampener),0.1,0.13168615102767944
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.013064833357930183
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.3092999756336212
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012688023038208485
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_hhi,B-signal (amplifier/dampener),1.0,-0.8624086380004883
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0003464181500021368
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_region_cascade_90,B-signal (amplifier/dampener),2.0794415416798357,-0.08007368445396423
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_region_cascade_180,B-signal (amplifier/dampener),2.0794415416798357,0.006598873995244503
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,B_region_cascade_365,B-signal (amplifier/dampener),2.0794415416798357,0.38511890172958374
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,eval_month,Temporal,8.0,-0.021246392279863358
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,mdr_past_deadline,Temporal,0.0,0.0
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,rrf_days_to_deadline,Temporal,,-0.0028473713900893927
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,amp_q_pressure,Temporal,0.0,-0.0036459327675402164
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC1,PCA component,3.9098897283448597,0.3424920439720154
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC2,PCA component,0.38582160342604815,-0.056509505957365036
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC3,PCA component,1.034828363311075,0.21804633736610413
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC4,PCA component,1.1220654525120966,0.44730237126350403
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC5,PCA component,-0.7645479068481823,0.21675841510295868
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC6,PCA component,0.5546409445051133,0.15218394994735718
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC7,PCA component,2.458278667486027,-0.9880287051200867
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC8,PCA component,0.18447437804113065,-0.13514304161071777
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC9,PCA component,0.1507177273554497,0.07918336987495422
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC10,PCA component,-0.020919962269650483,0.03975902125239372
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC11,PCA component,-0.4202403683149294,-0.003508244175463915
+23,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-07,90,PC12,PCA component,1.3978811017360246,-0.023644717410206795
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_pin,A-signal (trigger),0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_expiry,A-signal (trigger),0.0,0.034950606524944305
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_cycle,A-signal (trigger),0.0,-1.3100318938086275e-05
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_mdr,A-signal (trigger),0.31643835616438354,-0.5319790840148926
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_equip_age,A-signal (trigger),0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_single_bid,B-signal (amplifier/dampener),1.0,0.008077742531895638
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_rrf_pressure,B-signal (amplifier/dampener),0.0,-0.007730237208306789
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_health_growth,B-signal (amplifier/dampener),0.0,-0.9663352370262146
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_fiscal_spike,B-signal (amplifier/dampener),0.0,0.009742758236825466
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.8910460472106934
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.014057275839149952
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_hhi,B-signal (amplifier/dampener),1.0,-1.0791844129562378
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0003464181500021368
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_region_cascade_90,B-signal (amplifier/dampener),0.0,0.0065798768773674965
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006598873995244503
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,B_region_cascade_365,B-signal (amplifier/dampener),1.6094379124341003,0.3673810064792633
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,eval_month,Temporal,8.0,-0.02338072657585144
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,mdr_past_deadline,Temporal,0.0,0.0
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,rrf_days_to_deadline,Temporal,,-0.05041719228029251
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,amp_q_pressure,Temporal,0.0,-0.0028531658463180065
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC1,PCA component,1.765733924156121,0.4171585440635681
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC2,PCA component,0.23109126575564085,-0.030026614665985107
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC3,PCA component,0.49670644679413944,0.009850483387708664
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC4,PCA component,0.18781786840857853,0.38197940587997437
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC5,PCA component,0.3353920620522022,0.03354673087596893
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC6,PCA component,0.5580019695147409,0.14690186083316803
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC7,PCA component,2.5507930802708216,-1.0301529169082642
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC8,PCA component,0.5219122143953513,0.06738953292369843
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC9,PCA component,-0.08667979680645085,-0.0697879046201706
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC10,PCA component,-0.028325087937788238,-0.19896091520786285
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC11,PCA component,-0.3779174982034791,-0.09265578538179398
+24,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-08-19,90,PC12,PCA component,0.9137259142267375,-0.16650092601776123
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_pin,A-signal (trigger),0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_expiry,A-signal (trigger),0.0,0.02197885327041149
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_cycle,A-signal (trigger),0.0,-1.3528688214137219e-05
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_mdr,A-signal (trigger),0.29863013698630136,-0.4008241593837738
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_equip_age,A-signal (trigger),0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_contract_end_365,A-signal (trigger),0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,A_contract_end_180,A-signal (trigger),0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_single_bid,B-signal (amplifier/dampener),0.0,-0.05728160962462425
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_rrf_pressure,B-signal (amplifier/dampener),0.34500000000000003,-1.450175404548645
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_health_growth,B-signal (amplifier/dampener),-0.05,-0.8404581546783447
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_fiscal_spike,B-signal (amplifier/dampener),0.25,-0.10406119376420975
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_maintenance,B-signal (amplifier/dampener),0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_election_freeze,B-signal (amplifier/dampener),0.0,-0.7778589725494385
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_recent_award,B-signal (amplifier/dampener),0.0,0.012663192115724087
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_hhi,B-signal (amplifier/dampener),0.09090909090909091,-3.2932162284851074
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_mod_count_12m,B-signal (amplifier/dampener),0.0,0.0003521577164065093
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_region_cascade_90,B-signal (amplifier/dampener),1.3862943611198906,-0.011607440188527107
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_region_cascade_180,B-signal (amplifier/dampener),1.3862943611198906,0.006244030315428972
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,B_region_cascade_365,B-signal (amplifier/dampener),1.3862943611198906,0.15785528719425201
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,eval_month,Temporal,8.0,-0.007544136140495539
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,mdr_deadline_within_365d,Temporal,0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,mdr_past_deadline,Temporal,0.0,0.0
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,rrf_days_to_deadline,Temporal,147.0,-0.14271046221256256
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,amp_q_pressure,Temporal,0.0,-0.0026988647878170013
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC1,PCA component,2.014803479169094,0.4496559202671051
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC2,PCA component,-0.39478412991236855,-0.817156970500946
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC3,PCA component,1.7318637556727272,0.24788875877857208
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC4,PCA component,1.0918959724631574,0.17714038491249084
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC5,PCA component,-0.6678889455473586,-0.26774245500564575
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC6,PCA component,1.9520702266645669,0.012681080028414726
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC7,PCA component,-1.1319229855193607,-0.4545307755470276
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC8,PCA component,0.8172919821709516,0.047097448259592056
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC9,PCA component,0.13379451674579615,-0.019852688536047935
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC10,PCA component,0.2884709157695533,-0.1412588506937027
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC11,PCA component,-0.30420571407635033,-0.0019028664100915194
+25,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-08-06,90,PC12,PCA component,-1.0886112644922894,-0.24247214198112488
