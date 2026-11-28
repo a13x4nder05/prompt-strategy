@@ -1,0 +1,232 @@
+{
+  "total_rows": 8652,
+  "positive_examples": 8214,
+  "negative_examples": 438,
+  "n_features": 28,
+  "n_pcs": 12,
+  "variance_explained_80pct": 0.8036219095023872,
+  "features_dropped_sparse": [
+    "days_since_last_tender",
+    "buyer_avg_interval_days",
+    "buyer_cycle_regularity",
+    "days_since_last_award",
+    "last_award_tenders_received",
+    "avg_tenders_received",
+    "single_bid_rate",
+    "last_award_value",
+    "days_to_contract_end",
+    "days_since_pin",
+    "region_same_cpv_count_90d",
+    "region_same_cpv_count_180d",
+    "region_same_cpv_count_365d",
+    "region_any_medtech_count_90d",
+    "days_since_first_regional_tender",
+    "country_cpv_count_90d",
+    "country_cpv_count_180d",
+    "country_cpv_yoy_growth",
+    "country_medtech_count_90d",
+    "eu_cpv_count_90d",
+    "eu_cpv_yoy_growth",
+    "cpv_trending",
+    "buyer_maintenance_count_12m",
+    "region_maintenance_count_12m",
+    "country_cpv_avg_value_1yr",
+    "country_cpv_max_value_1yr",
+    "avg_lot_duration_days",
+    "avg_lot_value",
+    "max_lot_value",
+    "avg_lots_per_tender"
+  ],
+  "feature_coverage": {
+    "buyer_medtech_count_all": 1.0,
+    "buyer_tender_count_12m": 1.0,
+    "has_prior_award": 1.0,
+    "has_contract_end": 1.0,
+    "contract_end_in_365d": 1.0,
+    "contract_end_in_180d": 1.0,
+    "modification_count_12m": 1.0,
+    "cancellation_count": 1.0,
+    "has_active_pin": 1.0,
+    "eval_month": 0.936,
+    "eval_quarter": 0.936,
+    "is_q4": 0.936,
+    "is_q2": 0.936,
+    "days_to_year_end": 0.936,
+    "days_since_year_start": 0.936,
+    "mdr_days_remaining": 0.936,
+    "mdr_deadline_within_365d": 0.936,
+    "mdr_deadline_within_180d": 0.936,
+    "mdr_deadline_past": 0.936,
+    "rrf_country": 0.936,
+    "rrf_days_to_deadline": 0.936,
+    "rrf_critical": 0.936,
+    "fiscal_spike_multiplier": 0.936,
+    "in_fiscal_spike_season": 0.936,
+    "pct_imaging_over_10yr": 0.936,
+    "equip_age_signal": 0.936,
+    "has_eu_funds": 0.936,
+    "has_framework": 0.936
+  },
+  "signal_classification": {
+    "buyer_medtech_count_all": "A",
+    "buyer_tender_count_12m": "B",
+    "has_prior_award": "A",
+    "has_contract_end": "B",
+    "contract_end_in_365d": "A",
+    "contract_end_in_180d": "A",
+    "modification_count_12m": "B",
+    "cancellation_count": "B",
+    "has_active_pin": "A",
+    "eval_month": "B",
+    "eval_quarter": "B",
+    "is_q4": "B",
+    "is_q2": "B",
+    "days_to_year_end": "A",
+    "days_since_year_start": "B",
+    "mdr_days_remaining": "A",
+    "mdr_deadline_within_365d": "A",
+    "mdr_deadline_within_180d": "A",
+    "mdr_deadline_past": "A",
+    "rrf_country": "B",
+    "rrf_days_to_deadline": "B",
+    "rrf_critical": "B",
+    "fiscal_spike_multiplier": "B",
+    "in_fiscal_spike_season": "B",
+    "pct_imaging_over_10yr": "A",
+    "equip_age_signal": "A",
+    "has_eu_funds": "B",
+    "has_framework": "B"
+  },
+  "pca_loadings": {
+    "days_since_year_start": {
+      "max_loading": 0.433,
+      "primary_pc": "PC1",
+      "direction": "amplifier"
+    },
+    "days_to_year_end": {
+      "max_loading": -0.433,
+      "primary_pc": "PC1",
+      "direction": "dampener"
+    },
+    "eval_month": {
+      "max_loading": 0.432,
+      "primary_pc": "PC1",
+      "direction": "amplifier"
+    },
+    "eval_quarter": {
+      "max_loading": 0.427,
+      "primary_pc": "PC1",
+      "direction": "amplifier"
+    },
+    "is_q4": {
+      "max_loading": 0.368,
+      "primary_pc": "PC1",
+      "direction": "amplifier"
+    },
+    "has_prior_award": {
+      "max_loading": 0.42,
+      "primary_pc": "PC2",
+      "direction": "amplifier"
+    },
+    "has_eu_funds": {
+      "max_loading": 0.398,
+      "primary_pc": "PC2",
+      "direction": "amplifier"
+    },
+    "has_framework": {
+      "max_loading": 0.398,
+      "primary_pc": "PC2",
+      "direction": "amplifier"
+    },
+    "rrf_country": {
+      "max_loading": 0.467,
+      "primary_pc": "PC3",
+      "direction": "amplifier"
+    },
+    "pct_imaging_over_10yr": {
+      "max_loading": 0.474,
+      "primary_pc": "PC6",
+      "direction": "amplifier"
+    },
+    "equip_age_signal": {
+      "max_loading": 0.474,
+      "primary_pc": "PC6",
+      "direction": "amplifier"
+    },
+    "rrf_days_to_deadline": {
+      "max_loading": 0.411,
+      "primary_pc": "PC3",
+      "direction": "amplifier"
+    },
+    "mdr_deadline_within_365d": {
+      "max_loading": 0.458,
+      "primary_pc": "PC4",
+      "direction": "amplifier"
+    },
+    "mdr_deadline_within_180d": {
+      "max_loading": 0.45,
+      "primary_pc": "PC4",
+      "direction": "amplifier"
+    },
+    "contract_end_in_365d": {
+      "max_loading": 0.423,
+      "primary_pc": "PC5",
+      "direction": "amplifier"
+    },
+    "contract_end_in_180d": {
+      "max_loading": 0.408,
+      "primary_pc": "PC5",
+      "direction": "amplifier"
+    },
+    "has_contract_end": {
+      "max_loading": 0.318,
+      "primary_pc": "PC5",
+      "direction": "amplifier"
+    },
+    "buyer_tender_count_12m": {
+      "max_loading": 0.457,
+      "primary_pc": "PC7",
+      "direction": "amplifier"
+    },
+    "buyer_medtech_count_all": {
+      "max_loading": 0.44,
+      "primary_pc": "PC7",
+      "direction": "amplifier"
+    },
+    "mdr_days_remaining": {
+      "max_loading": 0.473,
+      "primary_pc": "PC8",
+      "direction": "amplifier"
+    },
+    "in_fiscal_spike_season": {
+      "max_loading": 0.461,
+      "primary_pc": "PC8",
+      "direction": "amplifier"
+    },
+    "has_active_pin": {
+      "max_loading": 0.533,
+      "primary_pc": "PC9",
+      "direction": "amplifier"
+    },
+    "cancellation_count": {
+      "max_loading": 0.523,
+      "primary_pc": "PC9",
+      "direction": "amplifier"
+    },
+    "modification_count_12m": {
+      "max_loading": 0.794,
+      "primary_pc": "PC11",
+      "direction": "amplifier"
+    },
+    "mdr_deadline_past": {
+      "max_loading": 0.831,
+      "primary_pc": "PC10",
+      "direction": "amplifier"
+    },
+    "is_q2": {
+      "max_loading": 0.729,
+      "primary_pc": "PC12",
+      "direction": "amplifier"
+    }
+  }
+}
