@@ -13,7 +13,9 @@ Splits (no look-ahead: every training window ends before the first test cutoff):
          Test is in the eForms era, where contract end dates exist.
   early  train 2019-01..2021-01, test 2022-01..2022-10 (y12), all pre-eForms. A check that results hold.
 Metrics: ROC AUC, average precision, precision and recall in the top 1,000 pairs per cutoff, and coverage
-(share of all calls in the window that come from a pair the panel already knew)."""
+(share of all calls in the window that come from a pair the panel already knew). The same metrics on "quiet"
+pairs (no call in the last 12 months): frequent buyers are easy to predict, the quiet ones are where an early
+signal is worth something."""
 import json, os, pathlib, warnings
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -60,6 +62,7 @@ def model(seed):
 
 
 def fit_predict(tr, te, cols, y, seeds=SEEDS):
+    cols = [c for c in cols if tr[c].notna().any()]  # e.g. contract-end fields before eForms
     return np.mean([model(s).fit(tr[cols], tr[y]).predict_proba(te[cols])[:, 1] for s in seeds], axis=0)
 
 
@@ -67,9 +70,15 @@ def scores(te, s, y):
     t = te[[y, "cutoff"]].assign(s=s)
     top = t.sort_values("s", ascending=False).groupby("cutoff").head(K)
     pos = t.groupby("cutoff")[y].sum()
+    q = (te.A_calls_1y == 0).values  # quiet pairs: no call in the last 12 months, where early warning matters
+    tq = t[q]
+    topq = tq.sort_values("s", ascending=False).groupby("cutoff").head(K)
     return dict(auc=roc_auc_score(t[y], s), avg_precision=average_precision_score(t[y], s),
                 precision_at_k=top[y].mean(),
-                recall_at_k=(top.groupby("cutoff")[y].sum() / pos).mean(), base_rate=t[y].mean())
+                recall_at_k=(top.groupby("cutoff")[y].sum() / pos).mean(), base_rate=t[y].mean(),
+                quiet_share_of_rows=q.mean(), quiet_base_rate=tq[y].mean(),
+                quiet_auc=roc_auc_score(tq[y], tq.s), quiet_avg_precision=average_precision_score(tq[y], tq.s),
+                quiet_precision_at_k=topq[y].mean())
 
 
 def coverage(p, notices, a, b, months):
@@ -86,7 +95,6 @@ def coverage(p, notices, a, b, months):
 
 def run(p, notices, split):
     A, Bd, Br, PL = families(p)
-    A = A + ["A_cpv4"]
     sets = {"A": A, "A_plus_placebo": A + PL, "A_plus_Bd": A + Bd, "A_plus_Br": A + Br, "A_plus_Bd_Br": A + Bd + Br}
     out, imp, abl = {}, None, {}
     for y, (t0, t1, s0, s1) in SPLITS[split].items():
@@ -120,6 +128,7 @@ def run(p, notices, split):
                                                          auc=s["auc"], gain_ap_over_A=s["avg_precision"] - base)
             # permutation importance of the full model on a test sample
             cols = sets["A_plus_Bd_Br"]
+            cols = [c for c in cols if tr[c].notna().any()]
             m = model(0).fit(tr[cols], tr[y])
             smp = te.sample(min(len(te), 150_000), random_state=0)
             pi = permutation_importance(m, smp[cols], smp[y], scoring="average_precision", n_repeats=5,
@@ -143,7 +152,8 @@ def plot(imp, path):
 if __name__ == "__main__":
     p = load()
     notices = pd.read_parquet(ROOT / "data" / "ted_buyer_notices.parquet")
-    summary = {}
+    out_json = RES / "model_summary.json"
+    summary = json.loads(out_json.read_text()) if out_json.exists() else {}
     for split in (os.environ.get("SPLITS", "main,early").split(",")):
         res, imp, abl = run(p, notices, split)
         summary[split] = res
@@ -153,4 +163,4 @@ if __name__ == "__main__":
         abl.to_csv(sub / "family_ablation.csv")
         plot(imp, sub / "feature_importance_top20.png")
         print(abl.round(4).to_string())
-    (RES / "model_summary.json").write_text(json.dumps(summary, indent=2, default=float))
+        out_json.write_text(json.dumps(summary, indent=2, default=float))

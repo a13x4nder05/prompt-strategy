@@ -6,6 +6,5 @@ data/win-before-the-tender-drops/.cache/
 
 # local environment and raw pulls
 .venv/
-first_iteration/data_raw/
 .DS_Store
-first_iteration/ted_pull.log
+

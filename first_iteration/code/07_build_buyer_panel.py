@@ -211,9 +211,11 @@ def add_regional_B(p):
     """Join iteration 1's regional B features (already taken as of t-2) by the buyer's NUTS2 and the cutoff year."""
     rp = pd.read_parquet(DATA / "panel_region_year.parquet")
     rel = pd.read_csv(ROOT / "results" / "B_feature_relevance.csv")
-    keep = [f for f in rel.feature if any(k in f for k in ("units_", "exams_", "gdp", "unemployment", "gov_balance",
-                                                             "gov_debt", "inflation", "cohesion"))][:15]
-    keep = [k for k in keep if k in rp]
+    fam = ("units_", "exams_", "gdp_p", "unemployment", "gov_balance", "gov_debt", "inflation")
+    drop = ("spend", "health_exp", "capex", "wb_health")  # spending family: no gain in iteration 1
+    keep = [f for f in rel.feature if any(k in f for k in fam) and not any(k in f for k in drop)][:15]
+    keep += [f for f in rp if f.startswith("B_cohesion")]  # EU cohesion health money, all columns
+    keep = list(dict.fromkeys(k for k in keep if k in rp))
     r = rp[["nuts2", "year", "calls_med", "A_calls_lag1", "A_calls_trend"] + keep].rename(
         columns={"nuts2": "buyer_nuts2", "A_calls_lag1": "Br_region_calls_lag1", "A_calls_trend": "Br_region_calls_trend",
                  **{k: "Br_" + k[2:] for k in keep}}).drop(columns="calls_med")
