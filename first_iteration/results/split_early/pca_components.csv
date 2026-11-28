@@ -1,0 +1,11 @@
+PC,explained_var,spearman_with_target,spearman_with_A_residual,top_loadings
+PC1,0.2717884877052744,-0.20302150145132747,0.011944565423746861,"health_exp_hf1_pc_gdp(+0.26), health_exp_tot_hf_pc_gdp(+0.25), exams_mri_per_100k(+0.25), health_exp_hf1_eur_hab(+0.24)"
+PC2,0.1424815292652302,0.2649777184732333,0.1371105418333494,"wb_beds_per_1000(+0.32), beds_per_100k(+0.32), inpatient_discharges_per_100k(+0.27), beds_total(+0.24)"
+PC3,0.12117360392057212,0.2272354940781577,0.07285486701451291,"gov_debt_pc_gdp(+0.38), units_mammo_per_100k(+0.31), unemployment_rate(+0.28), wb_pop_65plus_pct(+0.27)"
+PC4,0.08096476084376773,0.08060790554118981,-0.06710742374393927,"gov_capex_hospital_mio_eur(+0.40), gov_capex_health_mio_eur(+0.38), units_ct_scan_per_100k(-0.27), units_rad_per_100k(-0.27)"
+PC5,0.06121508181992708,0.12719724753376396,0.04783766313352355,"gov_spend_hospital_pc_gdp(+0.41), units_gamma_per_100k(+0.34), exams_ct_scan_per_100k(+0.32), exams_pet_scan_per_100k(+0.28)"
+PC6,0.04623794817448107,-0.36614521006863093,-0.07972881267641892,"population(+0.36), gov_capex_health_pc_gdp(-0.33), exams_ct_scan_per_100k(+0.33), units_gamma_per_100k(+0.30)"
+PC7,0.03982333977888955,-0.20157677317726697,-0.05600356508200559,"gov_spend_health_pc_gdp(+0.33), gov_spend_hospital_pc_gdp(+0.32), pop_share_65plus(+0.30), population(+0.28)"
+PC8,0.032516564546307934,0.04095966266340704,0.1045531593753007,"physicians_per_100k(+0.41), gov_capex_health_pc_gdp(+0.38), units_rad_per_100k(-0.32), gov_capex_medprod_mio_eur(-0.28)"
+PC9,0.027407902565607847,-0.03971969819374517,0.10129996098036219,"inflation_hicp(+0.40), gov_balance_pc_gdp(-0.39), cancer_death_rate_std(-0.36), death_rate_std(+0.26)"
+PC10,0.022172209224326625,0.16096394653201712,0.1079943402248431,"inflation_hicp(+0.47), gdp_pps_per_hab(+0.44), pop_share_65plus(-0.28), gov_capex_medprod_mio_eur(+0.24)"
