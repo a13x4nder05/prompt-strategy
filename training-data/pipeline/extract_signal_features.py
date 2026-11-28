@@ -9,15 +9,16 @@ One row per buyer x CPV x evaluation_point.
 
 import duckdb
 import json
+import random
 import pandas as pd
 import numpy as np
 from datetime import date, timedelta
 from collections import defaultdict
 
 TODAY = date(2026, 11, 28)
-DATA = '/mnt/c/Users/hanne/prompt-strategy/win-before-the-tender-drops/data'
-NOTICES_PATH = f'{DATA}/notices.parquet'
-OUT_PATH = '/mnt/c/Users/hanne/prompt-strategy/signal_features.csv'
+ROOT         = '/mnt/c/Users/hanne/prompt-strategy/training-data'
+NOTICES_PATH = f'{ROOT}/raw/notices.parquet'
+OUT_PATH     = f'{ROOT}/pipeline/signal_features.csv'
 
 MEDTECH_PREFIXES = {
     '33100', '33110', '33111', '33112', '33113', '33115',
@@ -41,9 +42,11 @@ MDR_DEADLINES = {
     '33180': date(2028, 5, 26),
 }
 
-RRF_HIGH   = {'PL', 'RO', 'IT', 'ES', 'GR', 'HR', 'PT'}
-Q4_HIGH    = {'CZ', 'HR', 'ES', 'SE', 'SK'}
-Q2_HIGH    = {'FI'}
+RRF_HIGH        = {'PL', 'RO', 'IT', 'ES', 'GR', 'HR', 'PT'}
+RRF_DEADLINE    = date(2026, 12, 31)
+Q4_HIGH         = {'CZ', 'HR', 'ES', 'SE', 'SK'}
+Q2_HIGH         = {'FI'}
+NEG_SAMPLES_PER_BUYER = 3  # eval_dates sampled per negative buyer+CPV
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -278,6 +281,31 @@ def compute_features(buyer_key, cpv_prefix, country, eval_date,
     # Amplifier: fiscal pressure
     row['amp_q_pressure'] = q_pressure(country, eval_date)
 
+    # ── Temporal features (inline — no merge needed, always populated) ──
+    row['eval_month']           = eval_date.month
+    row['eval_quarter']         = (eval_date.month - 1) // 3 + 1
+    year_end = date(eval_date.year, 12, 31)
+    row['days_to_year_end']     = (year_end - eval_date).days
+    row['days_since_year_start']= (eval_date - date(eval_date.year, 1, 1)).days
+
+    mdr_deadline = MDR_DEADLINES.get(cpv_prefix)
+    if mdr_deadline:
+        days_left = (mdr_deadline - eval_date).days
+        row['mdr_days_remaining']       = days_left
+        row['mdr_deadline_within_365d'] = 1 if 0 < days_left <= 365 else 0
+        row['mdr_deadline_within_180d'] = 1 if 0 < days_left <= 180 else 0
+        row['mdr_past_deadline']        = 1 if days_left <= 0 else 0
+    else:
+        row['mdr_days_remaining']       = None
+        row['mdr_deadline_within_365d'] = 0
+        row['mdr_deadline_within_180d'] = 0
+        row['mdr_past_deadline']        = 0
+
+    if country in RRF_HIGH:
+        row['rrf_days_to_deadline'] = (RRF_DEADLINE - eval_date).days
+    else:
+        row['rrf_days_to_deadline'] = None
+
     return row
 
 
@@ -302,6 +330,7 @@ def main():
     print(f"  {len(comp_df)} competition notices (positive labels)")
 
     rows = []
+    pos_eval_dates = []  # collect to sample for negatives
 
     # ── Positive examples ────────────────────────────────────────
     # For each competition, evaluate at 90 / 180 / 365 days before it
@@ -328,10 +357,14 @@ def main():
             feat['label_tender_date']     = str(comp_date)
             feat['source_tender_id']      = comp_row['tender_id']
             rows.append(feat)
+            pos_eval_dates.append((eval_date, horizon))
 
     # ── Negative examples ────────────────────────────────────────
-    # Buyer+CPV pairs with awards but NO subsequent competition in the data
+    # Buyer+CPV pairs with awards but NO competition anywhere in the dataset.
+    # FIX: evaluate at sampled historical dates (same distribution as positives)
+    # so eval_date cannot distinguish label=1 from label=0.
     print("Generating negative examples...")
+    random.seed(42)
     award_df = df[(df['notice_type'] == 'award') & df['cpv_prefix'].notna()]
     comp_keys = set(zip(comp_df['buyer_key'], comp_df['cpv_prefix']))
 
@@ -345,18 +378,21 @@ def main():
             continue
         seen_neg.add(key)
 
-        eval_date = TODAY  # evaluate at today for negative examples
-        feat = compute_features(
-            buyer_key, cpv_prefix, award_row['country'], eval_date,
-            pins, expiries, cycles, mods, single_bids, maint_buyers, last_awards
-        )
-        feat['buyer_name']            = award_row['buyer_name']
-        feat['nuts2']                 = award_row['nuts2']
-        feat['horizon_days']          = 0
-        feat['label_tender_appeared'] = 0
-        feat['label_tender_date']     = None
-        feat['source_tender_id']      = award_row['tender_id']
-        rows.append(feat)
+        # Sample NEG_SAMPLES_PER_BUYER (eval_date, horizon) pairs from positive pool.
+        # Only sample dates where no competition exists for this buyer+CPV.
+        samples = random.choices(pos_eval_dates, k=NEG_SAMPLES_PER_BUYER)
+        for eval_date, horizon in samples:
+            feat = compute_features(
+                buyer_key, cpv_prefix, award_row['country'], eval_date,
+                pins, expiries, cycles, mods, single_bids, maint_buyers, last_awards
+            )
+            feat['buyer_name']            = award_row['buyer_name']
+            feat['nuts2']                 = award_row['nuts2']
+            feat['horizon_days']          = horizon
+            feat['label_tender_appeared'] = 0
+            feat['label_tender_date']     = None
+            feat['source_tender_id']      = award_row['tender_id']
+            rows.append(feat)
 
     out = pd.DataFrame(rows)
 
@@ -367,9 +403,12 @@ def main():
                 'signal_cycle_n_tenders', 'signal_mdr_days']
     amp_cols = ['amp_single_bid', 'amp_mod_count', 'amp_days_since_award',
                 'amp_maintenance_buyer', 'amp_rrf_country', 'amp_q_pressure']
+    tmp_cols = ['eval_month', 'eval_quarter', 'days_to_year_end', 'days_since_year_start',
+                'mdr_days_remaining', 'mdr_deadline_within_365d', 'mdr_deadline_within_180d',
+                'mdr_past_deadline', 'rrf_days_to_deadline']
     lbl_cols = ['label_tender_appeared', 'label_tender_date', 'source_tender_id']
 
-    ordered = [c for c in id_cols + sig_cols + amp_cols + lbl_cols if c in out.columns]
+    ordered = [c for c in id_cols + sig_cols + amp_cols + tmp_cols + lbl_cols if c in out.columns]
     out = out[ordered]
 
     out.to_csv(OUT_PATH, index=False)

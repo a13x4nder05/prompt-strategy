@@ -28,11 +28,19 @@ fiscal    = pd.read_csv(f"{BASE}/external_fiscal.csv")     # country, q_spike_mu
 rrf       = pd.read_csv(f"{BASE}/external_rrf.csv")        # country, pressure_score, rrf_health_eur_bn
 elections = pd.read_csv(f"{BASE}/external_elections.csv")  # country, election_dampener, govt_change_recent
 
-# Equipment age: load if available, else use COCIR fallback
-equip_path = f"{BASE}/external_equipment_age.csv"
+# Equipment age: load summary (country+CPV level), aggregate to country level
+equip_path = f"{BASE}/external_equipment_age_summary.csv"
 if os.path.exists(equip_path):
-    equip = pd.read_csv(equip_path)
-    print("  Equipment age: loaded from TED API")
+    eq_raw = pd.read_csv(equip_path)
+    # Weight by total_awards to get country-level percentage
+    eq_raw["_w_pct"] = eq_raw["pct_equipment_over_10yr"] * eq_raw["total_awards_2015_2018"]
+    equip = (eq_raw.groupby("buyer_country")
+             .apply(lambda g: pd.Series({
+                 "pct_imaging_over_10yr": g["_w_pct"].sum() / g["total_awards_2015_2018"].sum()
+             }))
+             .reset_index()
+             .rename(columns={"buyer_country": "country"}))
+    print(f"  Equipment age: loaded from TED API summary ({len(equip)} countries)")
 else:
     # COCIR 2021 fallback — country-level % of imaging over 10yr old
     equip = pd.DataFrame([

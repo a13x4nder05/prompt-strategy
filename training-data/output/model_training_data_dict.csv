@@ -1,0 +1,37 @@
+column,type,description
+buyer_key,id,Buyer identifier (buyer_id or buyer_name)
+buyer_name,id,Buyer organisation name
+country,id,ISO 3166-1 alpha-2 country code
+cpv_prefix,id,First 5 digits of CPV code (MedTech category)
+eval_date,id,Date at which features are evaluated (no future data used)
+horizon_days,id,"Days before competition notice (90/180/365 for positives, same distribution for negatives)"
+A_pin,A-signal,"Prior Information Notice published within 180 days (1=yes, 0=no)"
+A_expiry,A-signal,"Contract expiry proximity 0–1 (1=expiring today, 0=730+ days out)"
+A_cycle,A-signal,Buyer procurement cycle signal 0–1 (predicted next tender proximity)
+A_mdr,A-signal,"MDR regulatory deadline proximity 0–1 (1=imminent, 0=730+ days or no deadline)"
+A_equip_age,A-signal,"% of imaging fleet >10yr old (imaging CPVs only, else 0)"
+B_single_bid,B-amplifier,Buyer has at least one single-bid award in this CPV (1=yes)
+B_rrf_pressure,B-amplifier,RRF health allocation normalised 0–1 (€20B max scale)
+B_health_growth,B-amplifier,"Eurostat health spend YoY growth, normalised −1 to +1"
+B_fiscal_spike,B-amplifier,"Fiscal quarter spike multiplier minus 1, clipped 0–1"
+B_maintenance,B-amplifier,Buyer issued a maintenance contract in past 12m (1=yes)
+B_election_freeze,B-dampener,Post-election procurement freeze risk 0–1 (from elections CSV)
+B_recent_award,B-dampener,Recently awarded contract dampener 0–1 (1=awarded within 7 days)
+eval_month,temporal,"Month of evaluation date (1–12), captures seasonality"
+mdr_deadline_within_365d,temporal,MDR deadline falls within 365 days of eval_date (1=yes)
+mdr_past_deadline,temporal,MDR deadline already passed at eval_date (1=yes)
+rrf_days_to_deadline,temporal,Days until RRF N+2 spending deadline (null if not RRF country)
+amp_q_pressure,temporal,Fiscal pressure quarter flag: 1 if eval_date is in Q4 (CZ/HR/ES/SE/SK) or Q2 (FI)
+PC1,PCA,PCA component PC1 — denoised signal composite
+PC2,PCA,PCA component PC2 — denoised signal composite
+PC3,PCA,PCA component PC3 — denoised signal composite
+PC4,PCA,PCA component PC4 — denoised signal composite
+PC5,PCA,PCA component PC5 — denoised signal composite
+PC6,PCA,PCA component PC6 — denoised signal composite
+PC7,PCA,PCA component PC7 — denoised signal composite
+PC8,PCA,PCA component PC8 — denoised signal composite
+PC9,PCA,PCA component PC9 — denoised signal composite
+PC10,PCA,PCA component PC10 — denoised signal composite
+PC11,PCA,PCA component PC11 — denoised signal composite
+label_tender_appeared,label,"1 = competition notice published within horizon_days, 0 = never competed"
+label_tender_date,label,Actual competition publication date (null for negatives)
