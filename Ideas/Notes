@@ -1,1 +1,48 @@
 **Notes from docs**
+Notes
+**Base**
+Aim: to be able to see the deal before it appears.
+The goal is to provide the counterparty with the data so that it can be early and get the single bid deal
+
+Machine learning problem
+Data modelling and finding singlas in the data
+We need to gather data
+This needs to be done to find possible tender opportunities
+
+Check afterwards / bonus:
+
+From the user perspective (company):
+Put in context
+Algorithm filters out the incumbents
+Outputs possible deals with score set
+
+**Singals ideas**
+Protests, election outcomes and sentiment online.
+
+Gathering healthcare investment data from
+Analyzing budgets to see if state actors reach theirs, and if they have outstanding
+This information can be used to 
+
+Scraping large pdf’s 
+
+Widespread pandemics
+
+Anticipating signal
+
+Signal chronology?
+
+Example:
+1. News about budget increase 2. Board meeting 3. Building contract …
+
+Core Idea:
+Backtest for early signals using the provided dataset
+Find signals and their correlated frequency for their tender, PCA?
+Using a new model, we use these signals to predict up and coming tenders.
+
+**Main requirements:**
+
+
+Signals
+Appropriate features
+
+
