@@ -55,7 +55,7 @@ More regional B data won't move the result.
 | 8 | `code/08_buyer_model.py` | Gradient boosting, comparing A, A + placebo, A + Bd, A + Br and A + Bd + Br. It adds family ablation and permutation importance. Splits: main (train 2019–2024, test 2025) and early (train 2019–2021, test 2022). Every training window closes before the test starts. |
 | 9 | `code/09_incumbents_and_feed.py` | The incumbent model, the challenge check, and the 2027 feed (cutoff 2026-12-01). The feed's stages follow the whiteboard's standing guesses: <ul><li>p12 < 0.5 → dropped</li><li>p(incumbent keeps) ≥ 0.5 → "incumbent renewal", only reported</li><li>the rest → "outstanding", for supplier matching</li></ul> |
 
-To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-learn scipy matplotlib requests pandas`, then run steps 6–9 from `code/`. Step 7 takes about 4 minutes, step 8 about 30 and step 9 about 10.
+To rerun: `python -m venv .venv`, then `pip install -r requirements.txt` with that venv's pip (`.venv/bin/pip` on macOS/Linux, `.venv\Scripts\pip` on Windows), then run steps 6–9 from `code/`. Step 7 reads TED only by default; `PANEL_NATIONAL=1` also reads the national portal pulls (see the caveats in `notice_files()`). Step 7 takes about 4 minutes, step 8 about 30 and step 9 about 10.
 
 ### Results files (`results/buyer_level/`)
 

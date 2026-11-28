@@ -52,7 +52,7 @@ def pull(rng):
                      f"AND publication-date<{b}",
             "fields": FIELDS, "limit": 250, "paginationMode": "ITERATION"}
     n = 0
-    with open(f, "w") as fh:
+    with open(f, "w", encoding="utf-8") as fh:
         while True:
             for attempt in range(40):
                 try:

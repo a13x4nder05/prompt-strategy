@@ -35,7 +35,7 @@ def first(x):
 def load_inst():
     rows = []
     for f in sorted(glob.glob(str(ROOT / "data_raw" / "ted_inst" / "ted_inst_*.jsonl"))):
-        with open(f) as fh:
+        with open(f, encoding="utf-8") as fh:
             for line in fh:
                 x = json.loads(line)
                 name = s7.norm_name(first(x.get("buyer-name")))

@@ -17,7 +17,7 @@ Feature families (prefix tells the family):
 
 Buyer identity is country + normalised name, because pre-eForms TED notices have no buyer id (guess: name
 variants of one buyer stay split; the 'buyer-identifier' field could merge them for 2024+)."""
-import glob, json, pathlib, re, unicodedata
+import glob, json, os, pathlib, re, unicodedata
 import numpy as np, pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -31,6 +31,10 @@ ISO3 = {"AUT": "AT", "BEL": "BE", "BGR": "BG", "HRV": "HR", "CYP": "CY", "CZE": 
 CUTOFFS = list(pd.date_range("2018-01-01", "2026-10-01", freq="QS")) + [pd.Timestamp("2026-12-01")]
 LOOKBACK_Y = 6
 REGIONAL_B = ["imaging", "economy", "cohesion"]   # families with a gain over placebo in both iteration 1 splits
+# national files in notice schema (file name prefix before the last "_"); see notice_files()
+NATIONAL_SOURCES = {"france", "netherlands", "pl_bzp", "poland", "it_cig", "italy", "spain", "romania",
+                    "portugal", "ted_bulk"}
+TED_API_START = "2016-11-01"  # first month of the step 6 pull
 
 
 def norm_name(s):
@@ -45,6 +49,7 @@ def norm_name(s):
 def cpv_groups(codes):
     out = set()
     for c in codes if isinstance(codes, list) else []:
+        c = str(c).split("-")[0].strip()  # French and Dutch portals append the check digit: "33140000-0"
         if c.startswith("331"):
             out.add(c[:4])
         elif c == "33000000":
@@ -85,12 +90,41 @@ def single_bid(x):
     return (np.mean([v == 1 for v in t]) if t else np.nan), (np.mean(t) if t else np.nan)
 
 
+def norm_country(c):
+    """TED API gives ISO3 ('POL'); national pulls and the TED bulk CSV give ISO2 ('PL', 'UK', 'GR')."""
+    if not isinstance(c, str):
+        return None
+    c = c.strip().upper()
+    return ISO3.get(c) if len(c) == 3 else {"UK": "GB", "GR": "EL"}.get(c, c) if len(c) == 2 else None
+
+
+def notice_files():
+    """TED API pull, plus national portals only when PANEL_NATIONAL=1.
+
+    Off by default so the README's TED-only results reproduce. When on, only notice-schema sources are read
+    (the *_inst_* files are institution activity with another schema). Known limits when on, not yet handled:
+      - the same procedure can appear in TED and on a national portal under different numbers (double counts);
+      - Italy CIG rows are per lot (about 700k rows), so Italian buyers dominate call counts and targets;
+      - French DECP gives a SIRET, not a name, as buyer-name, so French buyers never merge with their TED rows.
+    Step 21_silent_buyers_national.py joins national data by official buyer ID and is the cleaner route."""
+    files = [(f, "ted") for f in sorted(glob.glob(str(RAW / "ted_med_*.jsonl")))]
+    nat = ROOT / "data_raw" / "national"
+    if os.environ.get("PANEL_NATIONAL") == "1" and nat.exists():
+        for f in sorted(nat.glob("*.jsonl")):
+            src = f.stem.rsplit("_", 1)[0]
+            if src in NATIONAL_SOURCES:
+                files.append((str(f), src))
+    return files
+
+
 def load_notices():
     rows = []
-    for f in sorted(glob.glob(str(RAW / "ted_med_*.jsonl"))):
-        with open(f) as fh:
+    for f, src in notice_files():
+        with open(f, encoding="utf-8") as fh:
             for line in fh:
                 x = json.loads(line)
+                if src == "ted_bulk" and (x.get("publication-date") or "") >= TED_API_START:
+                    continue  # the TED API pull already covers these
                 groups = cpv_groups(x.get("classification-cpv"))
                 buyer = norm_name(first(x.get("buyer-name")))
                 pub = pd.to_datetime((x.get("publication-date") or "")[:10], errors="coerce")
@@ -106,7 +140,7 @@ def load_notices():
                 sb, nb = single_bid(x) if kind == "award" else (np.nan, np.nan)
                 rows.append(dict(
                     pub=pub, kind=kind, subtype=x.get("notice-subtype"), groups=groups,
-                    country=ISO3.get(first(x.get("buyer-country"))), buyer_name=first(x.get("buyer-name")),
+                    source=src, country=norm_country(first(x.get("buyer-country"))), buyer_name=first(x.get("buyer-name")),
                     buyer_norm=buyer, nuts2=nuts2, title=first(x.get("title-proc")),
                     ends=lot_end_dates(x, pub) if kind in ("award", "call") else [],
                     renewals=max([int(r) for r in x.get("renewal-maximum-lot") or [] if str(r).isdigit()] or [np.nan]),
@@ -225,8 +259,8 @@ def add_regional_B(p):
 
 if __name__ == "__main__":
     d = load_notices()
-    print("notices", len(d), d.kind.value_counts().to_dict())
-    keep = ["pubno", "pub", "kind", "subtype", "country", "buyer", "buyer_name", "buyer_nuts2", "groups", "title",
+    print("notices", len(d), d.kind.value_counts().to_dict(), d.source.value_counts().to_dict())
+    keep = ["pubno", "pub", "kind", "subtype", "source", "country", "buyer", "buyer_name", "buyer_nuts2", "groups", "title",
             "renewals", "framework", "eu_funds", "winners", "winner_ids", "single_bid", "n_bids", "value"]
     d2 = d[keep].copy()
     d2["ends"] = d.ends.apply(lambda l: [str(x.date()) for x in l])
