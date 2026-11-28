@@ -1,8 +1,3 @@
-# Predikt — MedTech Tender Prediction Research
-
-*PromptHack 05 · Team Predikt*
-
----
 
 ## What we are building
 
