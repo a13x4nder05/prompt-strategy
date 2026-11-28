@@ -1,0 +1,72 @@
+{
+  "A_pin": {
+    "type": "A",
+    "name": "Prior Information Notice",
+    "direction": "amplifier"
+  },
+  "A_expiry": {
+    "type": "A",
+    "name": "Contract Expiry",
+    "direction": "amplifier"
+  },
+  "A_cycle": {
+    "type": "A",
+    "name": "Buyer Procurement Cycle",
+    "direction": "amplifier"
+  },
+  "A_mdr": {
+    "type": "A",
+    "name": "MDR Compliance Deadline",
+    "direction": "amplifier"
+  },
+  "A_equip_age": {
+    "type": "A",
+    "name": "Equipment Age (imaging >10yr)",
+    "direction": "amplifier"
+  },
+  "B_single_bid": {
+    "type": "B",
+    "name": "Single-bid Incumbent",
+    "direction": "amplifier"
+  },
+  "B_rrf_pressure": {
+    "type": "B",
+    "name": "RRF Spending Pressure",
+    "direction": "amplifier"
+  },
+  "B_health_growth": {
+    "type": "B",
+    "name": "Eurostat Health Spend Growth",
+    "direction": "amplifier"
+  },
+  "B_fiscal_spike": {
+    "type": "B",
+    "name": "Fiscal Q4/Q2 Pressure",
+    "direction": "amplifier"
+  },
+  "B_maintenance": {
+    "type": "B",
+    "name": "Maintenance Surge",
+    "direction": "amplifier"
+  },
+  "B_election_freeze": {
+    "type": "B",
+    "name": "Election Freeze Risk",
+    "direction": "dampener"
+  },
+  "B_mod_count": {
+    "type": "B",
+    "name": "Modification Count",
+    "direction": "dampener"
+  },
+  "B_recent_award": {
+    "type": "B",
+    "name": "Recently Awarded Contract",
+    "direction": "dampener"
+  },
+  "B_govt_change": {
+    "type": "B",
+    "name": "Government Change",
+    "direction": "dampener"
+  }
+}

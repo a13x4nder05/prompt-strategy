@@ -1,0 +1,16 @@
+country,rrf_health_eur_bn,rrf_health_pct,key_programme,deadline,days_to_deadline,pressure_score,data_source
+IT,15.6,8.1,"PNRR Mission 6 (hospital modernisation, 340 CT + 190 MRI + 81 linacs)",2026-08-31,-89,3,hardcoded
+ES,6.9,9.9,INVEAT (796M high-tech equipment),2026-08-31,-89,3,hardcoded
+PL,4.4,12.4,KPO health digitalisation,2026-12-31,33,3,hardcoded
+RO,3.1,10.6,hospital infrastructure,2026-12-31,33,3,hardcoded
+GR,2.1,11.8,hospital equipment + digital health,2026-12-31,33,3,hardcoded
+HR,0.8,12.7,"hospital equipment (linac, mammography, digital diagnostics)",2026-12-31,33,3,hardcoded
+PT,1.2,7.2,SNS digitalisation,2026-12-31,33,3,hardcoded
+SK,0.5,7.9,hospital modernisation,2026-12-31,33,3,hardcoded
+CZ,0.6,8.6,health digitalisation,2026-12-31,33,3,hardcoded
+HU,0.4,6.9,hospital infrastructure,2026-12-31,33,3,hardcoded
+BG,0.5,7.9,healthcare system,2026-12-31,33,3,hardcoded
+LT,0.2,9.1,health infrastructure,2026-12-31,33,3,hardcoded
+LV,0.1,5.6,digital health,2026-12-31,33,3,hardcoded
+EE,0.1,11.1,ehealth,2026-12-31,33,3,hardcoded
+SI,0.1,6.7,health system,2026-12-31,33,3,hardcoded
