@@ -307,6 +307,22 @@ def metrics(y, p, k=None):
                 ap=round(average_precision_score(y, p), 4), prec_top5pct=round(float(np.asarray(y)[top].mean()), 4))
 
 
+def boot_delta(te, p_new, p_base, mask, reps=300, seed=0):
+    """Paired bootstrap over buyers of AP(new) - AP(base): 5th, 50th, 95th percentile."""
+    y = te.y.values[mask]; a, b = p_new[mask], p_base[mask]
+    buyers = te.buyer.values[mask]
+    ub, inv = np.unique(buyers, return_inverse=True)
+    idx_by = [np.where(inv == i)[0] for i in range(len(ub))]
+    rng, out = np.random.default_rng(seed), []
+    for _ in range(reps):
+        pick = np.concatenate([idx_by[i] for i in rng.integers(0, len(ub), len(ub))])
+        if y[pick].min() == y[pick].max():
+            continue
+        out.append(average_precision_score(y[pick], a[pick]) - average_precision_score(y[pick], b[pick]))
+    q = np.percentile(out, [5, 50, 95])
+    return dict(d_ap_p05=round(q[0], 4), d_ap_p50=round(q[1], 4), d_ap_p95=round(q[2], 4))
+
+
 def run_split(panel, name, test_year, countries):
     t0 = pd.Timestamp(f"{test_year}-01-01")
     d = panel[panel.buyer.str[:2].isin(countries)]
@@ -328,7 +344,12 @@ def run_split(panel, name, test_year, countries):
                           ("silent_everywhere", ~te.ted_silent_but_nat_active.values)):
             if mask.sum() < 200 or te.y.values[mask].min() == te.y.values[mask].max():
                 continue
-            res.append(dict(split=name, features=sname, segment=seg, n_feats=len(sc), **metrics(te.y.values[mask], p[mask])))
+            row = dict(split=name, features=sname, segment=seg, n_feats=len(sc), **metrics(te.y.values[mask], p[mask]))
+            if sname != "A" and "A" in preds:
+                row.update(boot_delta(te, p, preds["A"], mask))
+            elif sname == "A":  # national history vs TED-only history
+                row.update(boot_delta(te, p, preds["A_ted"], mask))
+            res.append(row)
     r = pd.DataFrame(res)
     return r, tr, te, preds
 
