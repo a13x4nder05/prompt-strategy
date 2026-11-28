@@ -1,0 +1,5 @@
+# Parquet payload is tracked via git-lfs (see .gitattributes), not ignored.
+# To re-download instead of pulling from LFS:
+#   hf download viran-ai/win-before-the-tender-drops --repo-type dataset \
+#     --local-dir data/win-before-the-tender-drops
+data/win-before-the-tender-drops/.cache/
