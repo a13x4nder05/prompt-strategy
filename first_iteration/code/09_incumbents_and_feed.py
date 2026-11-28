@@ -15,6 +15,9 @@ against the challenge sample.
       below threshold (p12 < 0.5, the board's standing guess) -> dropped
       incumbent renewal (p_keep >= 0.5) -> reported only (board's standing guess), not passed to matching
       outstanding -> passed on to supplier matching (whiteboard step 4, not built yet)
+    Early warnings: quiet pairs (no call in 12 months) with p12 >= 0.3, i.e. calls the market is not expecting.
+    The 0.3 cut is a guess: quiet pairs have a 9% base rate, and in the 2025 backtest about half of the
+    top-ranked quiet pairs did publish a call.
     Buyer names only; no contact details are read or written (dataset terms)."""
 import json, pathlib, re, unicodedata, warnings
 import numpy as np, pandas as pd
@@ -62,6 +65,7 @@ def award_table(notices):
     a = notices[(notices.kind == "award") & notices.winners.apply(lambda w: w is not None and len(w) > 0)]
     a = a[["buyer", "groups", "pub", "winners", "single_bid"]].explode("groups").explode("winners")
     a["supplier"] = a.winners.apply(norm_company)
+    a["supplier_display"] = a.winners.str.replace("&quot;", '"').str.replace("&amp;", "&").str.strip()
     a = a.dropna(subset=["supplier"]).rename(columns={"groups": "cpv4"})
     a["pair"] = a.buyer + "#" + a.cpv4
     return a.drop_duplicates(["pair", "pub", "supplier"]).sort_values("pub").reset_index(drop=True)
@@ -125,7 +129,8 @@ def current_incumbents(a, net, model, F, at):
     for pair, hp in a[a.pub < at].groupby("pair"):
         inc = hp.supplier.value_counts().index[0]
         f = net.features(hp, hp.buyer.iloc[0], inc, at)
-        f.update(pair=pair, incumbent=inc, incumbent_last_win=hp.loc[hp.supplier == inc, "pub"].max().date())
+        f.update(pair=pair, incumbent=hp.loc[hp.supplier == inc, "supplier_display"].value_counts().index[0],
+                 incumbent_last_win=hp.loc[hp.supplier == inc, "pub"].max().date())
         out.append(f)
     df = pd.DataFrame(out)
     df["p_incumbent_keeps"] = model.predict_proba(df[F])[:, 1]
@@ -166,7 +171,11 @@ def challenge_check(p, cols, cut="2026-04-01"):
                    avg_precision_on_challenge_buyers=average_precision_score(sub.challenge_call, sub.s),
                    base_rate=float(sub.challenge_call.mean()),
                    precision_top100=float(sub.nlargest(100, "s").challenge_call.mean()),
-                   auc_freq_baseline=roc_auc_score(sub.challenge_call, sub.A_calls_3y - 0.001 * sub.A_months_since_call.fillna(999)))
+                   auc_freq_baseline=roc_auc_score(sub.challenge_call, sub.A_calls_3y - 0.001 * sub.A_months_since_call.fillna(999)),
+                   # ceiling: score with what TED itself shows happened (perfect foresight on TED). The sample covers
+                   # each buyer's calls only partly, so even this cannot rank the sample's calls perfectly
+                   auc_ceiling_ted_truth=roc_auc_score(sub.challenge_call, sub.y6),
+                   auc_model_vs_ted_truth_same_pairs=roc_auc_score(sub.y6, sub.s))
         nat = w[w.source != "ted"].pair
         sn = sub[~sub.pair.isin(set(w[w.source == "ted"].pair))]
         if sn.pair.isin(set(nat)).nunique() == 2:
@@ -177,14 +186,14 @@ def challenge_check(p, cols, cut="2026-04-01"):
 # ---------------- (c) feed ----------------
 def window_and_evidence(r):
     ev = []
-    if pd.notna(r.A_months_to_contract_end) and -3 <= r.A_months_to_contract_end <= 24:
+    if pd.notna(r.A_months_to_contract_end) and -3 <= r.A_months_to_contract_end <= 15:
         end = r.cutoff + pd.DateOffset(months=int(round(r.A_months_to_contract_end)))
         ev.append(f"contract ends about {end:%Y-%m}")
         start = end - pd.DateOffset(months=9)  # re-tender typically 6-12 months before expiry (industry guidance)
         win = f"{max(start, r.cutoff):%Y-%m} to {max(end - pd.DateOffset(months=3), r.cutoff + pd.DateOffset(months=3)):%Y-%m}"
     elif pd.notna(r.A_due_in_months):
         mid = r.cutoff + pd.DateOffset(months=int(max(round(r.A_due_in_months), 0)))
-        win = f"{mid - pd.DateOffset(months=3):%Y-%m} to {mid + pd.DateOffset(months=3):%Y-%m}"
+        win = f"{max(mid - pd.DateOffset(months=3), r.cutoff):%Y-%m} to {mid + pd.DateOffset(months=3):%Y-%m}"
     else:
         win = "within 12 months"
     if pd.notna(r.A_median_gap) and r.A_calls_all >= 2:
@@ -219,9 +228,10 @@ def feed(p, cols, inc):
     ch = challenge_pairs()
     te["buyer_in_challenge_data"] = te.buyer.isin(set(ch.pair.str.split("#").str[0]))
     te["cpv_group"] = te.cpv4 + " " + te.cpv4.map(CPV_LABEL).fillna("")
+    te["quiet_pair"] = te.A_calls_1y == 0  # no call in the last 12 months: the early warnings
     out = te[["buyer_name", "country", "buyer_nuts2", "cpv_group", "p_call_6m", "p_call_12m", "expected_window",
               "evidence", "stage", "incumbent", "incumbent_last_win", "p_incumbent_keeps", "f_single_bid_rate",
-              "opportunity_score", "buyer_in_challenge_data"]].rename(columns={"f_single_bid_rate": "single_bid_rate",
+              "opportunity_score", "quiet_pair", "buyer_in_challenge_data"]].rename(columns={"f_single_bid_rate": "single_bid_rate",
                                                                                 "buyer_nuts2": "nuts2"})
     return out.sort_values("opportunity_score", ascending=False)
 
@@ -248,9 +258,12 @@ if __name__ == "__main__":
     probable = f[f.stage != "below threshold"]
     probable.to_csv(RES / "feed_2027_probable.csv", index=False)
     probable[probable.buyer_in_challenge_data].to_csv(RES / "feed_2027_challenge_buyers.csv", index=False)
+    early = f[f.quiet_pair & (f.p_call_12m >= 0.3) & (f.stage != "incumbent renewal")]
+    early.to_csv(RES / "feed_2027_early_warnings.csv", index=False)
     stages = f.stage.value_counts().to_dict()
     print("feed stages", stages)
     print(probable[probable.stage == "outstanding"].head(15).to_string())
     summary.update(incumbent_model=inc_res, challenge_check=chk, feed_stages=stages,
-                   feed_probable_challenge_buyers=int(probable.buyer_in_challenge_data.sum()))
+                   feed_probable_challenge_buyers=int(probable.buyer_in_challenge_data.sum()),
+                   feed_early_warnings=int(len(early)))
     (RES / "model_summary.json").write_text(json.dumps(summary, indent=2, default=float))
