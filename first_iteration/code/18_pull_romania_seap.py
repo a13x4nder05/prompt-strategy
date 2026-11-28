@@ -50,7 +50,7 @@ def get_resource_urls():
 
 def process_csv(year, url):
     out_file = OUT / f"romania_{year}.jsonl"
-    if out_file.exists() and out_file.stat().st_size > 500:
+    if (out_file.exists() and out_file.stat().st_size > 500) or out_file.with_suffix(".jsonl.gz").exists():
         print(f"  {year}: already done, skip")
         return
 

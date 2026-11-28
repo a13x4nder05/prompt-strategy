@@ -13,5 +13,7 @@ __pycache__/
 # pull bookkeeping: resume markers and logs
 first_iteration/data_raw/**/*.done
 first_iteration/data_raw/**/*.log
-# national portal pulls (data_raw/national/*.jsonl, ~850 MB) are stored in Git LFS: see .gitattributes
+# national portal pulls: git LFS stores the gzipped copies (*.jsonl.gz, ~140 MB); the plain files the pull
+# scripts write stay local. Run code/gzip_national.py after a pull, then commit the .gz files.
+first_iteration/data_raw/national/*.jsonl
 

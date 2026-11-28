@@ -177,7 +177,7 @@ def parse_atom_entry(entry, is_consultation=False):
     }
 
 def process_zip(url, out_file, is_consultation=False, label=""):
-    if out_file.exists() and out_file.stat().st_size > 500:
+    if (out_file.exists() and out_file.stat().st_size > 500) or out_file.with_suffix(".jsonl.gz").exists():
         print(f"  {label}: already done, skip")
         return
 

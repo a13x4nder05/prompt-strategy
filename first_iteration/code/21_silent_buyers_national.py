@@ -78,11 +78,7 @@ def medtech_groups(codes):
                    if isinstance(c, str) and (c.startswith("331") or c[:8] == "33000000")})
 
 
-def read_jsonl(pattern):
-    for f in sorted(glob.glob(str(pattern))):
-        with open(f, encoding="utf-8") as fh:
-            for line in fh:
-                yield json.loads(line)
+from jsonl_io import read_jsonl  # reads plain .jsonl or the .jsonl.gz copies kept in git LFS
 
 
 # ---------------------------------------------------------------- load

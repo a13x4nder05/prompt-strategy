@@ -19,6 +19,7 @@ Buyer identity is country + normalised name, because pre-eForms TED notices have
 variants of one buyer stay split; the 'buyer-identifier' field could merge them for 2024+)."""
 import glob, json, os, pathlib, re, unicodedata
 import numpy as np, pandas as pd
+from jsonl_io import jsonl_files, open_jsonl
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -110,17 +111,17 @@ def notice_files():
     files = [(f, "ted") for f in sorted(glob.glob(str(RAW / "ted_med_*.jsonl")))]
     nat = ROOT / "data_raw" / "national"
     if os.environ.get("PANEL_NATIONAL") == "1" and nat.exists():
-        for f in sorted(nat.glob("*.jsonl")):
-            src = f.stem.rsplit("_", 1)[0]
+        for f in jsonl_files(nat / "*.jsonl"):  # plain or .jsonl.gz
+            src = pathlib.Path(f).name.split(".")[0].rsplit("_", 1)[0]
             if src in NATIONAL_SOURCES:
-                files.append((str(f), src))
+                files.append((f, src))
     return files
 
 
 def load_notices():
     rows = []
     for f, src in notice_files():
-        with open(f, encoding="utf-8") as fh:
+        with open_jsonl(f) as fh:
             for line in fh:
                 x = json.loads(line)
                 if src == "ted_bulk" and (x.get("publication-date") or "") >= TED_API_START:

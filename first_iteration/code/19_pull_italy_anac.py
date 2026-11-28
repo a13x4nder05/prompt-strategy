@@ -59,7 +59,7 @@ def get_anac_resources():
 
 def process_year(year, url):
     out_file = OUT / f"italy_{year}.jsonl"
-    if out_file.exists() and out_file.stat().st_size > 500:
+    if (out_file.exists() and out_file.stat().st_size > 500) or out_file.with_suffix(".jsonl.gz").exists():
         print(f"  {year}: already done, skip")
         return
 

@@ -148,7 +148,7 @@ def download_year(year):
         return 0
 
     out_file = OUT / f"ted_bulk_{year}.jsonl"
-    if out_file.exists() and out_file.stat().st_size > 500:
+    if (out_file.exists() and out_file.stat().st_size > 500) or out_file.with_suffix(".jsonl.gz").exists():
         print(f"  {year}: already done, skip")
         return -1
 

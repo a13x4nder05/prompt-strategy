@@ -162,7 +162,7 @@ def parse_marche(m, year):
 def process_year(year, url, fmt):
     import tempfile, os
     out_file = OUT / f"france_{year}.jsonl"
-    if out_file.exists() and out_file.stat().st_size > 1000:
+    if (out_file.exists() and out_file.stat().st_size > 1000) or out_file.with_suffix(".jsonl.gz").exists():
         print(f"  {year}: already done, skip")
         return
 
