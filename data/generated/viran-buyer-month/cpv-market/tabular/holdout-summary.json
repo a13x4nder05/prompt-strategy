@@ -1,0 +1,39 @@
+{
+  "source": "/home/alexander/hackathons/prompt-strategy/prompt-strategy/training-data/raw/notices.parquet",
+  "notices": 25355,
+  "categories": 17928,
+  "training_start": "2012-05",
+  "holdout": [
+    "2026-09",
+    "2026-10"
+  ],
+  "buyer_mixture": {
+    "category_recent": 0.08224920765766737,
+    "category_previous": 0.11657079970187138,
+    "division": 0.15153036577166779,
+    "all_categories": 0.11207954448222586,
+    "category_advance_notices": 0.08684255253645413,
+    "uniform": 0.45072752985011344
+  },
+  "uses_text_embeddings": false,
+  "mae": 0.7664251639206133,
+  "mean_poisson_deviance": 2.300438211330742,
+  "actual_total": 37976,
+  "predicted_total": 37702.79491249472,
+  "brier_any_call": 0.1818786536778038,
+  "brier_count_distribution": 0.4971399379162546,
+  "mean_probability_any_call": 0.3933444405068285,
+  "three_month_average_baseline": {
+    "mae": 0.6970526826899732,
+    "mean_poisson_deviance": 4.529802044882756,
+    "actual_total": 37976,
+    "predicted_total": 36355.66666666667,
+    "brier_any_call": 0.19785328540347566,
+    "brier_count_distribution": 0.5222458066824156,
+    "mean_probability_any_call": 0.3342338750384624
+  },
+  "buyer_log_loss_divisions": 3.4741337975910693,
+  "buyer_log_loss_market_baseline_divisions": 3.9301880487244323,
+  "category_months": 34325,
+  "tested_division_procedure_assignments": 3457
+}

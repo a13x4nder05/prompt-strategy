@@ -1,0 +1,11 @@
+outputs/
+outputs-synthetic/
+data/
+.cache/
+*.joblib
+*.parquet
+*.sqlite*
+*.npy
+__pycache__/
+.pytest_cache/
+.venv/

@@ -1,0 +1,55 @@
+{
+  "category": "33",
+  "month": "2026-12",
+  "trained_through": "2026-10",
+  "last_available_notice_date": "2026-11-26",
+  "expected_total_new_calls": 37.04815673828125,
+  "poisson_80_percent_interval": [
+    29,
+    45
+  ],
+  "new_or_unidentified_buyer_share": 0.5686822296566774,
+  "named_buyer_ids": 5565,
+  "top_named_buyers": [
+    {
+      "country": "NO",
+      "buyer_id": "916879067",
+      "buyer_name": "SYKEHUSINNKJ\u00d8P HF",
+      "share_of_next_calls": 0.004643310222519597,
+      "expected_new_calls": 0.1720260849083696,
+      "probability_at_least_one": 0.15804278949463305
+    },
+    {
+      "country": "FI",
+      "buyer_id": "1567535-0",
+      "buyer_name": "HUS-yhtym\u00e4",
+      "share_of_next_calls": 0.003967864451045453,
+      "expected_new_calls": 0.14700206409858624,
+      "probability_at_least_one": 0.13670780450571984
+    },
+    {
+      "country": "FI",
+      "buyer_id": "3221326-2",
+      "buyer_name": "Pohjois-Pohjanmaan hyvinvointialue",
+      "share_of_next_calls": 0.003454983656291266,
+      "expected_new_calls": 0.12800077602647886,
+      "probability_at_least_one": 0.12014730364461097
+    },
+    {
+      "country": "SE",
+      "buyer_id": "232100-0016",
+      "buyer_name": "Stockholms l\u00e4ns sjukv\u00e5rdsomr\u00e5de",
+      "share_of_next_calls": 0.002926023443214851,
+      "expected_new_calls": 0.10840377514410918,
+      "probability_at_least_one": 0.10273477011944407
+    },
+    {
+      "country": "SE",
+      "buyer_id": "2321000024",
+      "buyer_name": "Region Uppsala",
+      "share_of_next_calls": 0.002871318368297685,
+      "expected_new_calls": 0.10637705295419861,
+      "probability_at_least_one": 0.10091441871762685
+    }
+  ]
+}

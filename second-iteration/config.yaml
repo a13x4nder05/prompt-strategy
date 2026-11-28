@@ -1,0 +1,66 @@
+dataset:
+  notices: ../training-data/raw/notices.parquet
+  documents: /tmp/viran-hf-documents-5cd45379.parquet
+  revision: "local Git LFS snapshot, repository 6b3ab3c884b2c0cc4edfda9063303bcdc878edc1"
+  expected_hashes:
+    notices: d2d482877117088d07aaa4d86bc34f74dc6ee0661d81a4cb1c265ac845152bf9
+    documents: 5cd45379d996d94f5af1b8668ccdb4d4ea44fd7caebfa4ed7c6f2d4355dc5268
+  aliases: null
+  document_availability: null
+  belgian_activation_metadata: true
+coverage:
+  start: 2025-12-01
+  end: 2026-11-26
+  min_calls_per_cohort_month: 2
+  # Source/country cohorts. Identity remains namespaced by source unless an explicit alias is supplied.
+  cohorts: [ted:FI, ted:NO, ted:SE, ted:PL, ted:DK, ted:DE, ted:FR, ted:NL, ted:IT, ted:ES, ted:BE, ted:LT, hilma:FI, doffin:NO, tenderned:NL, e_publicatie:BE, rhr:EE, iub:LV, eavrop:SE, enarocanje:SI, ezak_cz:CZ]
+examples:
+  lookback_days: 60
+  horizon_days: 14
+  step_days: 7
+  category_digits: 3
+  min_train_distinct_calls: 8
+  history_warmup_origins: 2
+  # Short, preselected pilot with independently dated attachments in all three splits.
+  train: [2026-02-14, 2026-08-29]
+  validation: [2026-09-19, 2026-09-26]
+  test: [2026-10-17, 2026-10-31]
+vocabulary:
+  path: cpv-2008-en.tsv
+  revision: "CPV 2008, Regulation (EC) No 213/2008"
+  source: https://docs.ted.europa.eu/eforms/latest/reference/code-lists/cpv.html
+encoder:
+  kind: e5
+  revision: intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3
+  directory: /tmp/tender-signals-e5
+  passage_tokens: 220
+  overlap: 30
+  batch_size: 32
+  threads: 4
+  workers: 3
+model:
+  seed: 233
+  projection_dim: 48
+  top_notices: 4
+  chunks_per_notice: 1
+  epochs: 10
+  patience: 2
+  batch_size: 256
+  negatives_per_bag: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+alerts:
+  weekly_budget: 15
+  review_sample_per_arm: 12
+  require_advance_cue: true
+  openai_model: null
+output: outputs
+linked:
+  version: 2
+  fit_before: 2026-07-15
+  max_lead_days: 180
+  passages_per_notice: 4
+  negatives_per_positive: 4
+  negative_lookback_days: 45
+  rank_temperature: 0.25
+  rank_l2: 0.10

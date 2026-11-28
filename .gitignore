@@ -7,4 +7,7 @@ data/win-before-the-tender-drops/.cache/
 # local environment and raw pulls
 .venv/
 .DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
 

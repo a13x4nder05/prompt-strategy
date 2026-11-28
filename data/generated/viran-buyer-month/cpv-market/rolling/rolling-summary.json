@@ -1,0 +1,57 @@
+{
+  "test_months": [
+    "2026-06",
+    "2026-10"
+  ],
+  "division_months": 225,
+  "division_count_metrics": {
+    "xgboost": {
+      "mae": 17.25872329990069,
+      "mean_poisson_deviance": 17.23412419576177,
+      "actual_total": 8229,
+      "predicted_total": 5155.411119073629,
+      "brier_any_call": 0.0315999664274899,
+      "brier_count_distribution": 0.9672798597123609,
+      "mean_probability_any_call": 0.9621577327446932
+    },
+    "three_month_mean": {
+      "mae": 11.574814814814818,
+      "mean_poisson_deviance": 9.659584083088072,
+      "actual_total": 8229,
+      "predicted_total": 6236.0,
+      "brier_any_call": 0.03536796253423973,
+      "brier_count_distribution": 0.9645180618346323,
+      "mean_probability_any_call": 0.9517017658734267
+    }
+  },
+  "division_80_percent_interval_coverage": 0.5022222222222222,
+  "all_prefix_category_months": 79284,
+  "all_prefix_count_metrics": {
+    "xgboost": {
+      "mae": 0.8750542656409839,
+      "mean_poisson_deviance": 3.3037333093860055,
+      "actual_total": 91304,
+      "predicted_total": 83101.36982863396,
+      "brier_any_call": 0.210238866277719,
+      "brier_count_distribution": 0.5550775205953695,
+      "mean_probability_any_call": 0.39224958743958144
+    },
+    "three_month_mean": {
+      "mae": 0.7832601785984562,
+      "mean_poisson_deviance": 6.1415784461699685,
+      "actual_total": 91304,
+      "predicted_total": 71307.33333333334,
+      "brier_any_call": 0.22325519859485088,
+      "brier_count_distribution": 0.5750310915577673,
+      "mean_probability_any_call": 0.3106563872936435
+    }
+  },
+  "buyer_allocation": {
+    "buyer_log_loss_divisions": 3.1816749754067084,
+    "buyer_log_loss_market_baseline_divisions": 3.6022353070775064,
+    "division_procedure_assignments": 8229,
+    "known_buyer_assignments": 2777,
+    "top_five_hits": 118,
+    "top_five_share_of_known_calls": 0.04249189773136478
+  }
+}

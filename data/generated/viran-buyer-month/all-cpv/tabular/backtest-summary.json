@@ -1,0 +1,35 @@
+{
+  "source": "/home/alexander/hackathons/prompt-strategy/prompt-strategy/training-data/raw/notices.parquet",
+  "usable_dated_notices": 22024,
+  "first_notice_month": "2012-05",
+  "last_notice_month": "2026-11",
+  "first_test_month": "2026-06",
+  "last_test_month": "2026-10",
+  "final_model_trained_through": "2026-10",
+  "final_training_buyer_months": 51787,
+  "forecast_cpv_codes_at_training_end": 4933,
+  "distinct_cpv_codes_with_scored_rows": 4777,
+  "test_buyer_cpv_months": 73830706,
+  "positive_buyer_cpv_months": 6280,
+  "positive_rows_for_previously_unseen_codes": 421,
+  "observed_procedure_cpv_assignments": 6508,
+  "brier_event": "At least one new competition procedure for this buyer and exact CPV",
+  "brier_count_definition": "Unnormalized multiclass Brier over Poisson counts",
+  "models": {
+    "xgboost": {
+      "brier_any_call": 8.490184821216705e-05,
+      "brier_count_distribution": 0.0001698385707938604,
+      "predicted_total": 10851.95624871442
+    },
+    "recent_call_rate": {
+      "brier_any_call": 9.407450932123882e-05,
+      "brier_count_distribution": 0.00018676778689024102,
+      "predicted_total": 8161.26564766195
+    },
+    "always_zero": {
+      "brier_any_call": 8.505946021970859e-05,
+      "brier_count_distribution": 0.00017011892043941718,
+      "predicted_total": 0.0
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "training_end": "2026-07-01",
+  "test_start": "2026-08-01",
+  "horizon_days": 30,
+  "train_rows": 26407,
+  "test_rows": 25661,
+  "train_events": 1296,
+  "train_days_observed": 770318.0,
+  "models": {
+    "constant": {
+      "daily_rate": 0.0016824220646538184,
+      "scores": {
+        "7": {
+          "brier": 0.009499130600565432,
+          "mean_forecast": 0.011707877562207236,
+          "observed_rate": 0.00958653209150072
+        },
+        "14": {
+          "brier": 0.016295752194177053,
+          "mean_forecast": 0.023278680727402835,
+          "observed_rate": 0.016523128482911813
+        },
+        "30": {
+          "brier": 0.02824571286378222,
+          "mean_forecast": 0.04922007920407383,
+          "observed_rate": 0.028642687346557033
+        }
+      }
+    },
+    "with_features": {
+      "log_daily_intercept": -6.606610313097594,
+      "coefficients": {
+        "history_calls": -0.19916167766355694,
+        "past_value": 0.39770365619553133
+      },
+      "scores": {
+        "7": {
+          "brier": 0.009481601638863984,
+          "mean_forecast": 0.010920496936142894,
+          "observed_rate": 0.00958653209150072
+        },
+        "14": {
+          "brier": 0.016369902053921026,
+          "mean_forecast": 0.02156595575191605,
+          "observed_rate": 0.016523128482911813
+        },
+        "30": {
+          "brier": 0.028972733291873526,
+          "mean_forecast": 0.04499953906127259,
+          "observed_rate": 0.028642687346557033
+        }
+      }
+    }
+  }
+}

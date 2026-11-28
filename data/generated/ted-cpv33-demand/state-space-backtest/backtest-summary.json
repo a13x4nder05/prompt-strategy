@@ -1,0 +1,85 @@
+{
+  "first_test_month": "2025-11",
+  "last_test_month": "2026-10",
+  "test_months": 12,
+  "actual_spike_months": 1,
+  "spike_definition": "actual > floor(last-year count times the 90th percentile of past actual/last-year ratios)",
+  "spike_alert_probability": 0.5,
+  "models": {
+    "same_month_last_year": {
+      "mae": 253.16666666666666,
+      "rmse": 310.9782950625333,
+      "bias_forecast_minus_actual": -117.0
+    },
+    "saved_full": {
+      "mae": 346.6740998065793,
+      "rmse": 392.79943717692703,
+      "bias_forecast_minus_actual": 43.50385214201723,
+      "interval_80_covered_months": 8,
+      "interval_80_coverage": 0.6666666666666666,
+      "interval_80_mean_width": 815.3333333333334,
+      "spike_brier": 0.06317556824622474,
+      "spike_alerts": 0,
+      "spike_alerts_correct": 0,
+      "spike_precision": null,
+      "spike_recall": 0.0
+    },
+    "rolling_history": {
+      "mae": 239.96948349066227,
+      "rmse": 290.30007362706266,
+      "bias_forecast_minus_actual": -10.489301089937081,
+      "interval_80_covered_months": 10,
+      "interval_80_coverage": 0.8333333333333334,
+      "interval_80_mean_width": 853.0833333333334,
+      "spike_brier": 0.05621689913004701,
+      "spike_alerts": 0,
+      "spike_alerts_correct": 0,
+      "spike_precision": null,
+      "spike_recall": 0.0
+    },
+    "rolling_full": {
+      "mae": 337.461685812687,
+      "rmse": 386.05590414030576,
+      "bias_forecast_minus_actual": 82.96439085160955,
+      "interval_80_covered_months": 9,
+      "interval_80_coverage": 0.75,
+      "interval_80_mean_width": 829.3333333333334,
+      "spike_brier": 0.06539374369931819,
+      "spike_alerts": 0,
+      "spike_alerts_correct": 0,
+      "spike_precision": null,
+      "spike_recall": 0.0
+    },
+    "calendar_adjusted_last_year": {
+      "mae": 267.44119513209904,
+      "rmse": 293.43525201846074,
+      "bias_forecast_minus_actual": -81.70904410235073
+    },
+    "state_space_fixed_parameters": {
+      "mae": 194.496682707237,
+      "rmse": 240.29854342468826,
+      "bias_forecast_minus_actual": 42.50364829783219,
+      "interval_80_covered_months": 10,
+      "interval_80_coverage": 0.8333333333333334,
+      "interval_80_mean_width": 715.6123188272549,
+      "spike_brier": 0.011058385276044068,
+      "spike_alerts": 1,
+      "spike_alerts_correct": 1,
+      "spike_precision": 1.0,
+      "spike_recall": 1.0
+    },
+    "state_space_refit": {
+      "mae": 193.75680538300222,
+      "rmse": 239.3270131780016,
+      "bias_forecast_minus_actual": 42.41828932904318,
+      "interval_80_covered_months": 10,
+      "interval_80_coverage": 0.8333333333333334,
+      "interval_80_mean_width": 708.0773824247299,
+      "spike_brier": 0.011021765747417521,
+      "spike_alerts": 1,
+      "spike_alerts_correct": 1,
+      "spike_precision": 1.0,
+      "spike_recall": 1.0
+    }
+  }
+}

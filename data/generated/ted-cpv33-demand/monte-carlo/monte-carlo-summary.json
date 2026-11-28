@@ -1,0 +1,45 @@
+{
+  "simulation_method": "Moving-block bootstrap of real training log-rate residuals after calendar, season, trend and eForms adjustment",
+  "seed": 33033,
+  "block_length_months": 6,
+  "simulations": 200,
+  "training_months_per_simulation": 95,
+  "test_months_per_simulation": 12,
+  "test_start": "2025-11",
+  "test_end": "2026-10",
+  "forecast_count": 2400,
+  "models": {
+    "state_space": {
+      "mae": 200.3874077181914,
+      "rmse": 281.9462945559435,
+      "mape": 0.07007990603292195,
+      "simulation_mae_p10": 113.57629692796846,
+      "simulation_mae_p90": 306.9370930449712
+    },
+    "same_month_last_year": {
+      "mae": 317.17083333333335,
+      "rmse": 409.21212306903453,
+      "mape": 0.1083377412380697,
+      "simulation_mae_p10": 210.825,
+      "simulation_mae_p90": 434.8666666666666
+    },
+    "calendar_adjusted_last_year": {
+      "mae": 284.5582538066593,
+      "rmse": 370.82713950786393,
+      "mape": 0.09788611297139888,
+      "simulation_mae_p10": 186.7885916000476,
+      "simulation_mae_p90": 404.18674467790026
+    }
+  },
+  "state_space_win_rate_vs_last_year": 0.94,
+  "state_space_win_rate_vs_adjusted_last_year": 0.89,
+  "state_space_interval_80_coverage": 0.8141666666666667,
+  "spike_alert_probability_threshold": 0.5,
+  "spike_count": 307,
+  "spike_alert_count": 143,
+  "spike_true_alert_count": 99,
+  "spike_precision": 0.6923076923076923,
+  "spike_recall": 0.32247557003257327,
+  "spike_brier": 0.08100527646047813,
+  "constant_10_percent_spike_brier": 0.11233333333333334
+}

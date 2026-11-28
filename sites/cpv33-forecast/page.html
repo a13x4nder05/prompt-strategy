@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore monthly TED tender forecasts and Viran market forecasts by CPV division.">
+<title>Tender Forecast Explorer</title>
+<style>
+  :root{color-scheme:light;--ink:#14243a;--muted:#536478;--blue:#235eee;--edge:#dce5ef;--page:#f2f6fb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+  main{max-width:78rem;margin:auto;padding:clamp(1.25rem,4vw,3.75rem)}
+  header{margin-bottom:1.65rem}
+  .category{font-size:.875rem;font-weight:700;color:#3e5876;margin:0 0 .35rem}
+  h1{font-size:clamp(2rem,5vw,3.25rem);letter-spacing:-.055em;line-height:1.06;margin:0 0 .65rem}
+  header>p:last-child{color:var(--muted);margin:0;max-width:58ch}
+  .panel{background:#fff;border:1px solid var(--edge);border-radius:1.2rem;padding:clamp(.8rem,2.5vw,1.65rem);box-shadow:0 10px 26px #2037570c}
+  .toolbar,.controls,.legend{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+  .toolbar{justify-content:space-between}
+  h2{font-size:1.2rem;margin:0}
+  label,.legend,.details>div>span{font-size:.875rem;font-weight:650;color:var(--muted)}
+  select{appearance:none;border:1px solid var(--edge);border-radius:.55rem;background:white;color:var(--ink);padding:.43rem 1.7rem .43rem .6rem;font:inherit;font-size:.875rem}
+  .select{position:relative}
+  .select:after{content:"";position:absolute;right:.7rem;top:42%;width:.4rem;height:.4rem;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);pointer-events:none}
+  .details{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin:1.2rem 0 .8rem;padding:.9rem 1rem;background:#f3f7ff;border:1px solid #e5edff;border-radius:.8rem}
+  .details strong{display:block;font-size:clamp(.98rem,2vw,1.3rem);font-variant-numeric:tabular-nums}
+  .legend{gap:.45rem 1rem;margin-top:.8rem}
+  .legend span{display:flex;align-items:center;gap:.4rem}
+  .swatch{width:1.2rem;height:0;border-top:3px solid #263e60;border-radius:3px}
+  .swatch.later{border-color:#8b9db7}
+  .swatch.forecast{border-style:dashed;border-color:var(--blue)}
+  .swatch.interval{height:.62rem;border:0;background:#bcceff}
+  .graph{position:relative;margin-top:.4rem}
+  canvas{display:block;width:100%;height:clamp(18rem,43vw,29rem);cursor:crosshair;touch-action:pan-y}
+  .range-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.75rem;margin:.5rem 0}
+  input[type="range"]{width:100%;min-width:0;accent-color:var(--blue)}
+  small{display:block;color:var(--muted);font-size:.8125rem;margin-top:.85rem}
+  .simulation{margin-top:2rem}
+  .simulation-header{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+  .simulation-header p{color:var(--muted);margin:.35rem 0 0;max-width:68ch}
+  .simulation-header h2{font-size:1.5rem;letter-spacing:-.03em}
+  .simulation-stats{margin:.85rem 0 0;padding:.7rem .85rem;background:#e8effb;border-radius:.65rem;color:#344867;font-size:.875rem}
+  .market{margin-top:2rem;scroll-margin-top:1rem}
+  .market .details{margin-top:.9rem}
+  .market .graph canvas{height:clamp(16rem,34vw,23rem)}
+  .market table{width:100%;border-collapse:collapse;font-size:.875rem;margin-top:.45rem}
+  .market th,.market td{padding:.48rem .15rem;text-align:left;border-bottom:1px solid var(--edge)}
+  .market th:last-child,.market td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .market td:first-child{overflow-wrap:anywhere}
+  .market h3{font-size:1rem;margin:1.1rem 0 .25rem}
+  .market .source{margin:.25rem 0 0;color:var(--muted);font-size:.875rem}
+  .market .toolbar>div:first-child{min-width:12rem}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  @media(max-width:520px){.details{gap:.5rem;padding:.6rem}.details>div>span{font-size:.8125rem}.range-row{gap:.35rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="category">TED / CPV division 33</p>
+    <h1>Tender forecast explorer</h1>
+    <p>Hover over a month to see what the model would have forecast after that month ended.</p>
+  </header>
+  <section class="panel" id="historical-panel" aria-labelledby="chart-title">
+    <div class="toolbar">
+      <h2 id="chart-title">New calls per month</h2>
+      <div class="controls">
+        <label for="horizon">Forecast horizon</label>
+        <span class="select"><select id="horizon">
+          <option value="3">3 months</option>
+          <option value="6">6 months</option>
+          <option value="12" selected>12 months</option>
+          <option value="all">All available</option>
+        </select></span>
+      </div>
+    </div>
+    <div class="details" id="details" aria-live="polite">
+      <div><span>Selected month</span><strong id="origin"></strong></div>
+      <div><span id="count-label">Actual new calls</span><strong id="actual"></strong></div>
+      <div><span id="forecast-label">Next month forecast</span><strong id="next"></strong></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="swatch"></i> History used</span>
+      <span><i class="swatch later"></i> <span id="later-label">Actuals after selection</span></span>
+      <span><i class="swatch forecast"></i> Forecast</span>
+      <span><i class="swatch interval"></i> 80% prediction interval</span>
+    </div>
+    <div class="graph">
+      <canvas id="chart" tabindex="0" role="img" aria-label="Monthly TED calls. Use left and right arrow keys to change the forecast month.">
+        Use the forecast origin slider to select a month.
+      </canvas>
+    </div>
+    <div class="range-row">
+      <label for="month">Forecast origin</label>
+      <input type="range" id="month" value="0" min="0" step="1">
+    </div>
+    <small id="note"></small>
+    <small id="scope">Division 33 includes medical equipment, pharmaceuticals, and personal care products. Counts exclude TED-marked amendments.</small>
+  </section>
+  <section class="panel market" id="market-forecast" aria-labelledby="market-title">
+    <div class="toolbar">
+      <div>
+        <h2 id="market-title">CPV market forecast</h2>
+        <p class="source">Viran procurement sample · One month ahead</p>
+      </div>
+      <div class="controls">
+        <label for="market-cpv">CPV division</label>
+        <span class="select"><select id="market-cpv"></select></span>
+      </div>
+    </div>
+    <div class="details" aria-live="polite">
+      <div><span>Forecast month</span><strong id="market-date"></strong></div>
+      <div><span>Expected calls</span><strong id="market-expected"></strong></div>
+      <div><span>Recorded calls</span><strong id="market-actual"></strong></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="swatch"></i> History available</span>
+      <span><i class="swatch later"></i> Later actuals</span>
+      <span><i class="swatch forecast"></i> Selected forecast</span>
+      <span><i class="swatch interval"></i> Model’s 80% interval</span>
+    </div>
+    <div class="graph">
+      <canvas id="market-chart" tabindex="0" role="img"
+        aria-label="Observed and forecast new calls by CPV division. Use left and right arrow keys to change the forecast month."></canvas>
+    </div>
+    <div class="range-row">
+      <label for="market-month">Forecast month</label>
+      <input type="range" id="market-month" min="0" step="1">
+    </div>
+    <small id="market-note"></small>
+    <small id="market-performance"></small>
+    <h3>Highest-ranked known buyers</h3>
+    <table>
+      <thead><tr><th scope="col">Public buyer</th><th scope="col">Chance of a call</th></tr></thead>
+      <tbody id="market-buyers"></tbody>
+    </table>
+    <small id="market-unknown"></small>
+  </section>
+  <section class="simulation" aria-labelledby="simulation-title">
+    <div class="simulation-header">
+      <div>
+        <h2 id="simulation-title">Monte Carlo simulations</h2>
+        <p>Explore synthetic TED histories built by resampling blocks of variation from the real training data.</p>
+      </div>
+      <div class="controls">
+        <label for="simulation-picker">Simulated dataset</label>
+        <span class="select"><select id="simulation-picker"></select></span>
+      </div>
+    </div>
+    <div id="simulated-chart"></div>
+    <p id="simulation-stats" class="simulation-stats"></p>
+  </section>
+</main>
+<script id="forecast-data" type="application/json">/* FORECAST_DATA */</script>
+<script>
+"use strict";
+const payload = JSON.parse(document.querySelector("#forecast-data").textContent);
+const formatNumber = new Intl.NumberFormat("en");
+const dateLabel = new Intl.DateTimeFormat("en", {month:"short", year:"numeric", timeZone:"UTC"});
+const labelMonth = month => dateLabel.format(new Date(month + "-01T00:00:00Z"));
+const monthIndex = month => Number(month.slice(0, 4)) * 12 + Number(month.slice(5)) - 1;
+
+function mountChart(root, initial, prefix = "") {
+  const control = name => root.querySelector("#" + prefix + name);
+  const canvas = control("chart");
+  const context = canvas.getContext("2d");
+  const horizon = control("horizon");
+  const picker = control("month");
+  const labels = Object.fromEntries(["origin", "actual", "next", "forecast-label", "note"].map(id => [id, control(id)]));
+  let data, start, lastActual, earliest, lastForecast, lastMonth, horizonLimits, selected, chartX;
+
+  function configure(series, keepSelection = false) {
+    const oldMonth = keepSelection ? data.actual[selected][0] : series.defaultOrigin;
+    data = series;
+    start = monthIndex(data.actual[0][0]);
+    lastActual = data.actual.length - 1;
+    earliest = Object.keys(data.forecasts)[0];
+    lastForecast = Object.values(data.forecasts).at(-1).at(-1)[0];
+    lastMonth = Math.max(lastActual, monthIndex(lastForecast) - start);
+    const largestActual = Math.max(...data.actual.map(row => row[1]));
+    horizonLimits = Object.fromEntries(["3", "6", "12", "all"].map(value => [
+      value,
+      Math.max(largestActual, ...Object.values(data.forecasts).flatMap(rows =>
+        (value === "all" ? rows : rows.slice(0, Number(value))).map(row => row[3]))),
+    ]));
+    const index = data.actual.findIndex(([month]) => month === oldMonth);
+    selected = index < 0 ? 0 : index;
+    picker.max = lastActual;
+    draw();
+  }
+
+  function line(points, color, width, dash = []) {
+    if (!points.length) return;
+    context.beginPath();
+    context.setLineDash(dash);
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    points.forEach(([x, y], i) => i ? context.lineTo(x, y) : context.moveTo(x, y));
+    context.stroke();
+    context.setLineDash([]);
+  }
+
+  function draw() {
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const density = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    context.setTransform(density, 0, 0, density, 0, 0);
+    context.font = "12px system-ui, sans-serif";
+    const left = width < 520 ? 47 : 57, right = width - 13, top = 22, bottom = height - 33;
+    const x = index => left + index * (right - left) / lastMonth;
+    chartX = {left, right};
+
+    const origin = data.actual[selected][0];
+    const available = data.forecasts[origin] || [];
+    const points = horizon.value === "all" ? available : available.slice(0, Number(horizon.value));
+    const maximum = horizonLimits[horizon.value];
+    const scaleStep = Math.max(500, Math.ceil(maximum / 2500) * 500);
+    const limit = Math.ceil(maximum / scaleStep) * scaleStep;
+    const y = value => bottom - value * (bottom - top) / limit;
+    const actual = data.actual.map((row, i) => [x(i), y(row[1])]);
+    const forecastX = row => x(monthIndex(row[0]) - start);
+
+    for (let value = 0; value <= limit; value += scaleStep) {
+      const level = y(value);
+      line([[left, level], [right, level]], "#e6edf6", 1);
+      context.fillStyle = "#596b83";
+      context.textAlign = "right";
+      context.fillText(formatNumber.format(value), left - 7, level + 4);
+    }
+
+    const yearStep = width < 520 ? 24 : 12;
+    for (let i = (12 - start % 12) % 12; i <= lastMonth; i += yearStep) {
+      context.fillStyle = "#596b83";
+      context.textAlign = "center";
+      context.fillText(String(Math.floor((start + i) / 12)), x(i), bottom + 21);
+    }
+
+    if (points.length) {
+      const upper = points.map(row => [forecastX(row), y(row[3])]);
+      const lower = points.map(row => [forecastX(row), y(row[2])]).reverse();
+      context.beginPath();
+      [actual[selected], ...upper, ...lower].forEach(([a,b], i) => i ? context.lineTo(a,b) : context.moveTo(a,b));
+      context.closePath();
+      context.fillStyle = "#d9e4ff";
+      context.fill();
+    }
+
+    line(actual.slice(selected), "#8b9db7", 1.7);
+    line(actual.slice(0, selected + 1), "#263e60", 2.2);
+    line([[x(selected), top], [x(selected), bottom]], "#6f85a2", 1, [4, 4]);
+    line([actual[selected], ...points.map(row => [forecastX(row), y(row[1])])], "#235eee", 2.5, [7, 4]);
+    if (points.length === 1) {
+      const [month, value] = points[0];
+      context.beginPath();context.arc(x(monthIndex(month) - start), y(value), 3.5, 0, 2 * Math.PI);
+      context.fillStyle = "#235eee";context.fill();
+    }
+
+    context.beginPath();
+    context.arc(...actual[selected], 5, 0, Math.PI * 2);
+    context.fillStyle = "#235eee"; context.fill();
+    context.strokeStyle = "#fff"; context.lineWidth = 2; context.stroke();
+
+    picker.value = selected;
+    picker.setAttribute("aria-valuetext", labelMonth(origin));
+    labels.origin.textContent = labelMonth(origin);
+    labels.actual.textContent = formatNumber.format(data.actual[selected][1]);
+    if (available.length) {
+      const [nextMonth, estimate, low, high] = available[0];
+      labels["forecast-label"].textContent = labelMonth(nextMonth) + " forecast";
+      labels.next.textContent = formatNumber.format(estimate);
+      labels.next.title = "80% interval: " + formatNumber.format(low) + " to " + formatNumber.format(high);
+      labels.note.textContent = "Forecasts use history through the selected month. The saved TED calendar runs through " + labelMonth(lastForecast) + ".";
+    } else {
+      labels["forecast-label"].textContent = "Next month forecast";
+      labels.next.textContent = "Unavailable";
+      labels.next.removeAttribute("title");
+      labels.note.textContent = "Forecasts start in " + labelMonth(earliest) + ", once the model has 24 months of training history.";
+    }
+  }
+
+  function select(index) {
+    const next = Math.max(0, Math.min(lastActual, index));
+    if (next === selected) return;
+    selected = next;
+    draw();
+  }
+  function pointAt(event) {
+    if (!chartX) return;
+    const left = canvas.getBoundingClientRect().left;
+    const ratio = (event.clientX - left - chartX.left) / (chartX.right - chartX.left);
+    select(Math.round(ratio * lastMonth));
+  }
+  canvas.addEventListener("pointermove", event => {if (event.pointerType === "mouse" || event.buttons) pointAt(event);});
+  canvas.addEventListener("pointerdown", pointAt);
+  canvas.addEventListener("keydown", event => {
+    const steps = {ArrowLeft:-1, ArrowRight:1, PageUp:-12, PageDown:12};
+    if (!(event.key in steps)) return;
+    event.preventDefault();
+    select(selected + steps[event.key]);
+  });
+  picker.addEventListener("input", () => select(Number(picker.value)));
+  horizon.addEventListener("change", draw);
+  configure(initial);
+  new ResizeObserver(draw).observe(canvas);
+  return series => configure(series, true);
+}
+
+const historical = document.querySelector("#historical-panel");
+const simulated = historical.cloneNode(true);
+simulated.removeAttribute("id");
+simulated.querySelectorAll("[id]").forEach(element => {element.id = "sim-" + element.id;});
+simulated.querySelectorAll("label[for]").forEach(label => {label.htmlFor = "sim-" + label.htmlFor;});
+simulated.setAttribute("aria-labelledby", "sim-chart-title");
+simulated.querySelector("#sim-chart-title").textContent = "Simulated calls per month";
+simulated.querySelector("#sim-count-label").textContent = "Simulated new calls";
+simulated.querySelector("#sim-later-label").textContent = "Simulated outcomes after selection";
+simulated.querySelector("#sim-scope").textContent = "The synthetic backtest uses each simulation’s final 12 months.";
+simulated.querySelector("#sim-chart").setAttribute("aria-label", "Simulated monthly calls. Use arrow keys to change the forecast month.");
+document.querySelector("#simulated-chart").append(simulated);
+
+mountChart(historical, payload.historical);
+const updateSimulation = mountChart(simulated, payload.simulations[0], "sim-");
+const datasetPicker = document.querySelector("#simulation-picker");
+const stats = document.querySelector("#simulation-stats");
+payload.simulations.forEach((simulation, index) => {
+  const option = document.createElement("option");
+  option.value = index;
+  option.textContent = simulation.label;
+  datasetPicker.append(option);
+});
+function updateSimulationStats(simulation) {
+  const summary = payload.monteCarlo;
+  const allMae = Math.round(summary.models.state_space.mae);
+  stats.textContent = simulation.label + " missed by " + formatNumber.format(simulation.mae)
+    + " calls per test month on average. Across all "
+    + formatNumber.format(summary.simulations) + " simulations, the average miss was "
+    + formatNumber.format(allMae) + " calls.";
+}
+datasetPicker.addEventListener("change", () => {
+  const simulation = payload.simulations[Number(datasetPicker.value)];
+  updateSimulation(simulation);
+  updateSimulationStats(simulation);
+});
+updateSimulationStats(payload.simulations[0]);
+
+function mountMarket(market) {
+  const element = id => document.querySelector("#market-" + id);
+  const category = element("cpv"), slider = element("month"), canvas = element("chart");
+  const ctx = canvas.getContext("2d");
+  const decimal = new Intl.NumberFormat("en", {maximumFractionDigits: 1});
+  const percent = new Intl.NumberFormat("en", {style: "percent", maximumFractionDigits: 1});
+  const monthShort = new Intl.DateTimeFormat("en", {month: "short", timeZone: "UTC"});
+  const divisionNames = {"33": "Medical and related products", "45": "Construction work"};
+  let selectedMonth, hitArea;
+  for (const code of Object.keys(market.divisions).sort()) {
+    const option = document.createElement("option");
+    option.value = code;
+    option.textContent = divisionNames[code] ? code + " · " + divisionNames[code] : "CPV " + code;
+    category.append(option);
+  }
+  category.value = "33";
+  const test = market.backtest;
+  const tested = test.division_count_metrics;
+  element("performance").textContent = labelMonth(market.firstTestMonth) + "–" + labelMonth(market.lastTestMonth)
+    + " backtest across divisions. Average count error " + decimal.format(tested.xgboost.mae)
+    + " calls for XGBoost and " + decimal.format(tested.three_month_mean.mae)
+    + " for the three-month average. The model interval covered "
+    + percent.format(test.division_80_percent_interval_coverage) + " of recorded totals.";
+
+  function plot(series, selected) {
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const density = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    ctx.font = "12px system-ui, sans-serif";
+    const first = monthIndex(series.actual[0][0]);
+    const last = monthIndex(series.forecasts.at(-1).month);
+    const left = width < 500 ? 43 : 53, right = width - 17, top = 23, bottom = height - 36;
+    const x = month => left + (monthIndex(month) - first) * (right - left) / (last - first);
+    const maximum = Math.max(1, ...series.actual.map(point => point[1]), series.partial[1],
+                             ...series.forecasts.map(row => row.interval[1]));
+    const magnitude = 10 ** Math.floor(Math.log10(maximum / 4));
+    const step = Math.max(1, [1, 2, 5, 10].find(n => n * magnitude >= maximum / 4) * magnitude);
+    const ceiling = Math.ceil(maximum / step) * step;
+    const y = value => bottom - value * (bottom - top) / ceiling;
+    hitArea = {left, right, first, last};
+    function line(points, color, weight, dash = []) {
+      if (!points.length) return;
+      ctx.beginPath();
+      ctx.setLineDash(dash);
+      ctx.lineWidth = weight;
+      ctx.strokeStyle = color;
+      points.forEach(([a, b], index) => index ? ctx.lineTo(a, b) : ctx.moveTo(a, b));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    function dot(a, b, color, radius, solid = true) {
+      ctx.beginPath();
+      ctx.arc(a, b, radius, 0, Math.PI * 2);
+      ctx.fillStyle = solid ? color : "#fff";
+      ctx.strokeStyle = solid ? "#fff" : color;
+      ctx.lineWidth = 2;
+      ctx.fill();
+      ctx.stroke();
+    }
+    for (let tick = 0; tick <= ceiling; tick += step) {
+      line([[left, y(tick)], [right, y(tick)]], "#e6edf6", 1);
+      ctx.fillStyle = "#596b83";
+      ctx.textAlign = "right";
+      ctx.fillText(formatNumber.format(tick), left - 7, y(tick) + 4);
+    }
+    const ticks = [...series.actual.map(([month]) => month), series.partial[0], series.forecasts.at(-1).month];
+    for (const [index, month] of ticks.entries()) {
+      if (index % (width < 520 ? 4 : 2) !== 0 || x(month) > right - 5) continue;
+      const stamp = new Date(month + "-01T00:00:00Z");
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#596b83";
+      ctx.fillText(month.slice(5) === "01" || index === 0 ? labelMonth(month) : monthShort.format(stamp),
+                   x(month), bottom + 22);
+    }
+    const prior = series.actual.filter(([month]) => month < selected.month);
+    const later = series.actual.filter(([month]) => month >= selected.month);
+    const points = rows => rows.map(([month, count]) => [x(month), y(count)]);
+    line(points(prior), "#263e60", 2.2);
+    line(points(prior.slice(-1).concat(later)), "#8b9db7", 1.8);
+    dot(x(series.partial[0]), y(series.partial[1]), "#8b9db7", 4, false);
+    const forecastX = x(selected.month);
+    line([[forecastX, top], [forecastX, bottom]], "#6f85a2", 1, [4, 4]);
+    line([[forecastX, y(selected.interval[0])], [forecastX, y(selected.interval[1])]], "#bcceff", 10);
+    const lastBefore = selected.month > series.partial[0] ? series.partial : prior.at(-1);
+    if (lastBefore) {
+      line([...points([lastBefore]), [forecastX, y(selected.estimate)]], "#235eee", 2.3, [7, 4]);
+    }
+    if (later[0]?.[0] === selected.month) dot(forecastX, y(later[0][1]), "#526e93", 4);
+    dot(forecastX, y(selected.estimate), "#235eee", 5);
+  }
+
+  function update() {
+    const series = market.divisions[category.value];
+    let index = series.forecasts.findIndex(row => row.month === selectedMonth);
+    if (index < 0) index = series.forecasts.length - 1;
+    const selected = series.forecasts[index];
+    selectedMonth = selected.month;
+    slider.max = series.forecasts.length - 1;
+    slider.value = index;
+    slider.setAttribute("aria-valuetext", labelMonth(selected.month));
+    element("date").textContent = labelMonth(selected.month);
+    element("expected").textContent = decimal.format(selected.estimate);
+    const actual = series.actual.find(([month]) => month === selected.month);
+    const partial = selected.month === series.partial[0];
+    element("actual").textContent = actual ? formatNumber.format(actual[1]) :
+      partial ? formatNumber.format(series.partial[1]) + " (partial)" : "Pending";
+    element("note").textContent = "Fitted through " + labelMonth(selected.trainedThrough)
+      + ". Latest notice in the Viran snapshot " + market.lastNoticeDate
+      + ". The open dot marks the incomplete month.";
+    const buyerRows = selected.buyers.map(buyer => {
+      const row = document.createElement("tr");
+      const name = row.insertCell();
+      name.textContent = buyer.name + " (" + buyer.country + ")";
+      row.insertCell().textContent = percent.format(buyer.probability);
+      return row;
+    });
+    element("buyers").replaceChildren(...buyerRows);
+    element("unknown").textContent = percent.format(selected.unknownShare)
+      + " of expected calls are assigned to new or unidentified buyers.";
+    plot(series, selected);
+  }
+
+  function slide(index) {
+    const forecasts = market.divisions[category.value].forecasts;
+    const next = forecasts[Math.max(0, Math.min(forecasts.length - 1, index))].month;
+    if (next !== selectedMonth) {
+      selectedMonth = next;
+      update();
+    }
+  }
+  function pointAt(event) {
+    if (!hitArea) return;
+    const {left, right, first, last} = hitArea;
+    const offset = (event.clientX - canvas.getBoundingClientRect().left - left) / (right - left);
+    const index = Math.round(first + offset * (last - first));
+    const forecasts = market.divisions[category.value].forecasts;
+    const nearest = forecasts.reduce((best, row, i) =>
+      Math.abs(monthIndex(row.month) - index) < Math.abs(monthIndex(forecasts[best].month) - index) ? i : best, 0);
+    slide(nearest);
+  }
+  category.addEventListener("change", update);
+  slider.addEventListener("input", () => slide(Number(slider.value)));
+  canvas.addEventListener("pointerdown", pointAt);
+  canvas.addEventListener("pointermove", event => {if (event.pointerType === "mouse" || event.buttons) pointAt(event);});
+  canvas.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    slide(Number(slider.value) + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  update();
+  new ResizeObserver(() => {
+    const series = market.divisions[category.value];
+    plot(series, series.forecasts.find(row => row.month === selectedMonth));
+  }).observe(canvas);
+}
+mountMarket(payload.market);
+</script>
+</body>
+</html>

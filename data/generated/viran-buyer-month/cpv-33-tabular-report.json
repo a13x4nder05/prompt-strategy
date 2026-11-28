@@ -1,0 +1,42 @@
+{
+  "cpv": "33",
+  "training_months": [
+    "2026-03",
+    "2026-08"
+  ],
+  "holdout_months": [
+    "2026-09",
+    "2026-10"
+  ],
+  "training_rows": 10869,
+  "holdout_rows": 8127,
+  "holdout_positive_rows": 211,
+  "holdout_features": 46,
+  "holdout_pca_components": {},
+  "final_model_training_through": "2026-10",
+  "final_model_features": 46,
+  "final_pca_components": {},
+  "embedded_notice_texts": 0,
+  "embedded_document_files": 0,
+  "holdout_metrics": {
+    "constant_rate": {
+      "mae": 0.0711804234196701,
+      "mean_poisson_deviance": 0.2643313492102334,
+      "actual_total": 285,
+      "predicted_total": 309.5572729781948
+    },
+    "recent_call_rate": {
+      "mae": 0.06945615730895821,
+      "mean_poisson_deviance": 0.20239967759313635,
+      "actual_total": 285,
+      "predicted_total": 382.6119698224308
+    },
+    "tabular_xgboost": {
+      "mae": 0.05978115815524907,
+      "mean_poisson_deviance": 0.19423381951528093,
+      "actual_total": 285,
+      "predicted_total": 291.35035397671163
+    }
+  },
+  "model": "/home/alexander/hackathons/prompt-strategy/prompt-strategy/data/generated/viran-buyer-month/cpv-33-tabular.joblib"
+}

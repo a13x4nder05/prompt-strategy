@@ -1,0 +1,70 @@
+{
+  "model": "negative_binomial_nb2",
+  "cpv_prefix": "33",
+  "target": "new_calls",
+  "horizon_months": 1,
+  "exposure_column": "forecast_month_weekdays",
+  "feature_order": [
+    "new_calls_lag_1",
+    "new_calls_mean_3",
+    "new_calls_lag_12",
+    "prior_notices_sum_3",
+    "facility_calls_sum_6",
+    "maintenance_calls_sum_6",
+    "medical_it_calls_sum_6",
+    "season_sin",
+    "season_cos",
+    "eforms_regime"
+  ],
+  "log1p_features": [
+    "new_calls_lag_1",
+    "new_calls_mean_3",
+    "new_calls_lag_12",
+    "prior_notices_sum_3",
+    "facility_calls_sum_6",
+    "maintenance_calls_sum_6",
+    "medical_it_calls_sum_6"
+  ],
+  "means": {
+    "new_calls_lag_1": 7.673441995901523,
+    "new_calls_mean_3": 7.677205874409089,
+    "new_calls_lag_12": 7.622747997217236,
+    "prior_notices_sum_3": 5.93559247394422,
+    "facility_calls_sum_6": 6.5213990885757,
+    "maintenance_calls_sum_6": 5.73120216623722,
+    "medical_it_calls_sum_6": 4.578650299677543,
+    "season_sin": 0.00911605688194147,
+    "season_cos": -0.005263157894736896,
+    "eforms_regime": 0.25263157894736843
+  },
+  "scales": {
+    "new_calls_lag_1": 0.2004374740151093,
+    "new_calls_mean_3": 0.15878240327921936,
+    "new_calls_lag_12": 0.20219559012666588,
+    "prior_notices_sum_3": 0.2492651162324817,
+    "facility_calls_sum_6": 0.1123532805678498,
+    "maintenance_calls_sum_6": 0.27453674616911894,
+    "medical_it_calls_sum_6": 0.2041425607948844,
+    "season_sin": 0.7051845989239673,
+    "season_cos": 0.708945610125589,
+    "eforms_regime": 0.43452141980105885
+  },
+  "coefficients": {
+    "intercept": 4.607335033665512,
+    "new_calls_lag_1": 0.0068651883485645465,
+    "new_calls_mean_3": -0.0374432547409448,
+    "new_calls_lag_12": 0.11216085272506353,
+    "prior_notices_sum_3": -0.0007626954182550441,
+    "facility_calls_sum_6": -0.02779528100028601,
+    "maintenance_calls_sum_6": 0.09412572205374409,
+    "medical_it_calls_sum_6": -0.008271049143467856,
+    "season_sin": 0.011824306511621573,
+    "season_cos": -0.017933319863646494,
+    "eforms_regime": 0.007676161539412912
+  },
+  "alpha": 0.012292195537975349,
+  "training_months": 95,
+  "first_training_month": "2017-12",
+  "last_training_month": "2025-10",
+  "training_log_likelihood": -657.5050808868762
+}

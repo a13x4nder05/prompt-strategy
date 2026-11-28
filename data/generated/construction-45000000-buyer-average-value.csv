@@ -1,0 +1,315 @@
+buyer_key,cpv,currency,calls,valued_calls,known_value,total_value,buyer_name,days_in_sample,average_known_value_per_day
+BE:id:0890082292_1486,45000000,EUR,1,0,0.00,,Brussels Airport Company nv,5311,0.0
+BE:id:117,45000000,EUR,1,0,0.00,,Centre Hospitalier Universitaire de Liège,5311,0.0
+BG:id:000351864,45000000,EUR,4,4,1473441.10,1473441.10,ОБЩИНА СТРЕЛЧА,5311,277.4319525513086
+BG:id:000455457,45000000,EUR,1,1,1000000.00,1000000.00,"ПЛОВДИВСКИ УНИВЕРСИТЕТ ""ПАИСИЙ ХИЛЕНДАРСКИ""",5311,188.28845791752966
+BG:id:129000273,45000000,EUR,1,0,0.00,,Военномедицинска академия,5311,0.0
+CH:id:3083e0b8-d51b-4c42-996e-c2e391b44dc7,45000000,EUR,1,0,0.00,,Spitalanlagengesellschaft HOCH Health Ostschweiz,5311,0.0
+CH:id:b94374f8-3374-47ac-9c94-a2ecdaf3d99a,45000000,EUR,2,0,0.00,,Universitätsspital Basel,5311,0.0
+CY:name:δήμος λάρνακας,45000000,EUR,1,1,11950000.00,11950000.00,Δήμος Λάρνακας,5311,2250.0470721144793
+CY:name:τμήμα δημοσίων έργων,45000000,EUR,1,0,0.00,,Τμήμα Δημοσίων Έργων,5311,0.0
+CZ:id:27256391,45000000,EUR,1,0,0.00,,"Oblastní nemocnice Kolín, a.s., nemocnice Středočeského kraje",5311,0.0
+CZ:id:44555482,45000000,EUR,1,0,0.00,,"Základní škola a Mateřská škola Ústí nad Labem, Nová 1432/5, příspěvková organizace",5311,0.0
+CZ:id:65993390,45000000,EUR,1,0,0.00,,Ředitelství silnic a dálnic s. p.,5311,0.0
+DE:id:03-0267400000-36,45000000,EUR,1,0,0.00,,Land Niedersachsen vertreten durch das Staatliche Baumanagement Niedersachsen,5311,0.0
+DE:id:034010000000-0-95,45000000,EUR,1,0,0.00,,Stadt Delmenhorst,5311,0.0
+DE:id:05316-31001-10,45000000,EUR,1,0,0.00,,Stadt Leverkusen - Fachbereich Recht und Vergabestelle,5311,0.0
+DE:id:08-A5728-38,45000000,EUR,1,1,34042510.67,34042510.67,"Vermögen und Bau Baden-Württemberg, Amt Freiburg",5311,6409.81183769535
+DE:id:Berichtseinheit-ID 00006194,45000000,EUR,1,0,0.00,,"Hansestadt Lübeck, Bereich 5.061.2 - Fachbereichsdienste / Submission",5311,0.0
+DE:id:DE 132367647,45000000,EUR,1,0,0.00,,Studierendenwerk Oberfranken Anstalt des öffentlichen Rechts,5311,0.0
+DE:id:DE149065628,45000000,EUR,1,0,0.00,,Studierendenwerk Mainz Anstalt des öffentlichen Rechts,5311,0.0
+DE:id:ORG-0001,45000000,EUR,1,0,0.00,,Stadt Münster - Zentrale Rechtsdienstleistungen und Vergabemanagement,5311,0.0
+DE:id:ORG-7001,45000000,EUR,1,0,0.00,,Regionalverband Saarbrücken,5311,0.0
+DE:id:a95478a5-945a-452e-ac31-df7e5e2f06e2,45000000,EUR,1,0,0.00,,Stadt Oldenburg (Oldb),5311,0.0
+DE:id:t:055317070,45000000,EUR,1,0,0.00,,Landkreis Holzminden / Koordinierungsstelle Schulstruktur,5311,0.0
+DE:name:hochschule für nachhaltige entwicklung eberswalde,45000000,EUR,1,0,0.00,,Hochschule für nachhaltige Entwicklung Eberswalde,5311,0.0
+"DE:name:landeshauptstadt erfurt, stadtverwaltung, stadtkämmerei- verdingungsstelle",45000000,EUR,1,0,0.00,,"Landeshauptstadt Erfurt, Stadtverwaltung, Stadtkämmerei- Verdingungsstelle",5311,0.0
+DK:id:15807830,45000000,EUR,1,0,0.00,,A/S Øresund,5311,0.0
+DK:id:19438414,45000000,EUR,2,0,0.00,,Gentofte Kommune,5311,0.0
+DK:id:19583910,45000000,EUR,1,0,0.00,,Vallensbæk Kommune,5311,0.0
+DK:id:29189366,45000000,EUR,1,0,0.00,,Hillerød Kommune,5311,0.0
+DK:id:29189714,45000000,EUR,1,0,0.00,,Favrskov Kommune,5311,0.0
+DK:id:29189927,45000000,EUR,1,0,0.00,,Holstebro Kommune,5311,0.0
+DK:id:29190623,45000000,EUR,2,0,0.00,,Region Hovedstaden,5311,0.0
+DK:id:30968301,45000000,EUR,1,0,0.00,,Boligkontoret Århus,5311,0.0
+DK:id:32654177,45000000,EUR,1,0,0.00,,Forsyning Helsingør Affald A/S,5311,0.0
+DK:id:40831703,45000000,EUR,1,0,0.00,,Kredsløb Transmission A/S,5311,0.0
+DK:id:42450103,45000000,EUR,1,0,0.00,,Kolding Stadion Tribune ApS,5311,0.0
+DK:id:64942212,45000000,EUR,3,0,0.00,,"Københavns Kommune, Københavns Ejendomme",5311,0.0
+DK:id:66137112,45000000,EUR,1,0,0.00,,Albertslund Kommune,5311,0.0
+DK:id:69116418,45000000,EUR,1,0,0.00,,Fredericia Kommune - Ejendomsafdelingen,5311,0.0
+ES:id:Q3800402D,45000000,EUR,1,0,0.00,,Presidencia del Instituto Insular de Atención Social y Sociosanitaria - IASS,5311,0.0
+FI:id:0101263-6,45000000,EUR,1,0,0.00,,Espoon kaupunki,5311,0.0
+FI:id:0116502-6,45000000,EUR,1,1,450000.00,450000.00,Helsingin ortodoksinen seurakunta,5311,84.72980606288834
+FI:id:0124610-9,45000000,EUR,2,1,40000000.00,,Vantaan kaupunki,5311,7531.538316701186
+FI:id:0129261-5,45000000,EUR,1,1,4800000.00,4800000.00,Mäntsälän kunta,5311,903.7845980041424
+FI:id:0131297-0,45000000,EUR,2,0,0.00,,Raaseporin kaupunki,5311,0.0
+FI:id:0131661-3,45000000,EUR,1,0,0.00,,Tuusulan kunta,5311,0.0
+FI:id:0132947-3,45000000,EUR,1,0,0.00,,Hämeenkyrön kunta,5311,0.0
+FI:id:0133226-9,45000000,EUR,1,0,0.00,,Kaarinan kaupunki,5311,0.0
+FI:id:0134698-6,45000000,EUR,1,0,0.00,,Liedon kaupunki,5311,0.0
+FI:id:0139533-1,45000000,EUR,1,0,0.00,,Salon kaupunki,5311,0.0
+FI:id:0145208-4,45000000,EUR,1,0,0.00,,Asikkalan kunta,5311,0.0
+FI:id:0152563-4,45000000,EUR,1,0,0.00,,Riihimäen kaupunki,5311,0.0
+FI:id:0153082-0,45000000,EUR,1,1,4400000.00,4400000.00,Someron kaupunki,5311,828.4692148371305
+FI:id:0153179-4,45000000,EUR,1,0,0.00,,Tammelan kunta,5311,0.0
+FI:id:0157568-2,45000000,EUR,1,0,0.00,,Valkeakosken kaupunki,5311,0.0
+FI:id:0158221-7,45000000,EUR,1,0,0.00,,Ylöjärven kaupunki,5311,0.0
+FI:id:0158766-7,45000000,EUR,1,1,5000000.00,5000000.00,Iitin kunta,5311,941.4422895876482
+FI:id:0160225-7,45000000,EUR,1,0,0.00,,Kotkan kaupunki,5311,0.0
+FI:id:0161075-9,45000000,EUR,3,1,11000000.00,,Kouvolan kaupunki,5311,2071.1730370928262
+FI:id:0162193-3,45000000,EUR,1,0,0.00,,Lappeenrannan kaupunki,5311,0.0
+FI:id:0165116-3,45000000,EUR,3,1,5600000.00,,Mikkelin kaupunki,5311,1054.415364338166
+FI:id:0170843-0,45000000,EUR,2,0,0.00,,Kiuruveden kaupunki,5311,0.0
+FI:id:0172231-2,45000000,EUR,1,0,0.00,,Leppävirta,5311,0.0
+FI:id:0172718-0,45000000,EUR,2,0,0.00,,Siilinjärven kunta,5311,0.0
+FI:id:0173416-1,45000000,EUR,1,0,0.00,,Varkauden kaupunki,5311,0.0
+FI:id:0174108-9,45000000,EUR,1,0,0.00,,Joutsan kunta,5311,0.0
+FI:id:0174666-4,45000000,EUR,2,0,0.00,,Jyväskylän kaupunki,5311,0.0
+FI:id:0176975-1,45000000,EUR,1,1,400000.00,400000.00,Saarijärven kaupunki,5311,75.31538316701186
+FI:id:0177736-4,45000000,EUR,2,1,200000.00,,Alavuden kaupunki,5311,37.65769158350593
+FI:id:0178008-8,45000000,EUR,1,1,12500000.00,12500000.00,Ilmajoen kunta,5311,2353.605723969121
+FI:id:0178981-6,45000000,EUR,4,4,240000.00,240000.00,Kaustisen kunta,5311,45.18922990020712
+FI:id:0179377-8,45000000,EUR,4,0,0.00,,Kokkolan kaupunki,5311,0.0
+FI:id:0183077-8,45000000,EUR,1,0,0.00,,Nykarleby Stad,5311,0.0
+FI:id:0186002-9,45000000,EUR,2,0,0.00,,Kempeleen kunta,5311,0.0
+FI:id:0186646-3,45000000,EUR,1,0,0.00,,Muhoksen kunta,5311,0.0
+FI:id:0186757-0,45000000,EUR,1,0,0.00,,Nivalan kaupunki,5311,0.0
+FI:id:0187690-1,45000000,EUR,2,0,0.00,,Oulun kaupunki,5311,0.0
+FI:id:0189127-1,45000000,EUR,1,0,0.00,,Pyhäjoen kunta,5311,0.0
+FI:id:0190100-3,45000000,EUR,1,0,0.00,,Taivalkosken kunta,5311,0.0
+FI:id:0191717-9,45000000,EUR,1,0,0.00,,Kemijärven kaupunki,5311,0.0
+FI:id:0201256-6,45000000,EUR,14,2,800035000.00,,"Helsingin kaupunki, kaupunkiympäristön toimiala",5311,150637.35643005083
+FI:id:0203026-2,45000000,EUR,1,0,0.00,,Kauniaisten kaupunki,5311,0.0
+FI:id:0203762-4,45000000,EUR,1,0,0.00,,"Huittisten kaupunki, tekniset palvelut",5311,0.0
+FI:id:0203797-4,45000000,EUR,1,0,0.00,,Ikaalisten kaupunki,5311,0.0
+FI:id:0204403-1,45000000,EUR,1,0,0.00,,PYHÄRANNAN KUNTA,5311,0.0
+FI:id:0204819-8,45000000,EUR,1,1,60000.00,60000.00,Turun kaupunki,5311,11.29730747505178
+FI:id:0205717-4,45000000,EUR,2,1,10000000.00,,Nokian kaupunki,5311,1882.8845791752965
+FI:id:0207669-0,45000000,EUR,1,1,5000000.00,5000000.00,Nurmeksen kaupunki,5311,941.4422895876482
+FI:id:0208852-8,45000000,EUR,2,0,0.00,,Kauhavan kaupunki,5311,0.0
+FI:id:0209046-8,45000000,EUR,1,0,0.00,,Kurikan kaupunki,5311,0.0
+FI:id:0209113-7,45000000,EUR,2,0,0.00,,Lapuan kaupunki,5311,0.0
+FI:id:0209602-6,45000000,EUR,1,0,0.00,,"Vaasan kaupunki, Vaasan Talotoimi -liikelaitos",5311,0.0
+FI:id:0210010-1,45000000,EUR,2,0,0.00,,Jokilaaksojen koulutuskuntayhtymä,5311,0.0
+FI:id:0214958-9,45000000,EUR,2,0,0.00,,Kajaanin kaupunki,5311,0.0
+FI:id:0242746-2,45000000,EUR,6,3,19800000.00,,Pohjois-Karjalan hankintatoimi,5311,3728.111466767087
+FI:id:0245896-3,45000000,EUR,1,0,0.00,,Turun yliopisto,5311,0.0
+FI:id:0819616-7,45000000,EUR,1,0,0.00,,Lapin sairaanhoitopiirin kuntayhtymä,5311,0.0
+FI:id:0821653-5,45000000,EUR,2,1,60000000.00,,HUS Kiinteistöt Oy,5311,11297.307475051779
+FI:id:0869681-5,45000000,EUR,1,0,0.00,,Hollolan Tilapalvelu Oy,5311,0.0
+FI:id:0984944-9,45000000,EUR,1,0,0.00,,Oy Turku Energia - Åbo Energi Ab,5311,0.0
+FI:id:0992445-3,45000000,EUR,1,0,0.00,,Koulutuskuntayhtymä OSAO,5311,0.0
+FI:id:1010547-1,45000000,EUR,2,0,0.00,,Väylävirasto,5311,0.0
+FI:id:1027700-3,45000000,EUR,1,1,2500000.00,2500000.00,Loimi-Hämeen Jätehuolto Oy,5311,470.7211447938241
+FI:id:1061512-1,45000000,EUR,1,0,0.00,,Porvoon kaupunki,5311,0.0
+FI:id:1068322-0,45000000,EUR,1,1,16000000.00,16000000.00,Lohjan kaupunki,5311,3012.6153266804745
+FI:id:1503388-4,45000000,EUR,4,3,33200000.00,,Senaatti-kiinteistöt,5311,6251.1768028619845
+FI:id:1736841-8,45000000,EUR,1,1,3500000.00,3500000.00,A-Kruunu Oy,5311,659.0096027113538
+FI:id:1765939-7,45000000,EUR,1,0,0.00,,Uudenmaan Vammaispalvelut Oy,5311,0.0
+FI:id:1791817-6,45000000,EUR,1,0,0.00,,Raahen kaupunki,5311,0.0
+FI:id:1928736-3,45000000,EUR,2,0,0.00,,Seinäjoen kaupunki,5311,0.0
+FI:id:1929519-5,45000000,EUR,1,1,12000000.00,12000000.00,Pöytyän kunta,5311,2259.461495010356
+FI:id:1978283-1,45000000,EUR,1,0,0.00,,Rovaniemen kaupunki,5311,0.0
+FI:id:2047359-3,45000000,EUR,1,1,8200000.00,8200000.00,Siikajoen kunta,5311,1543.9653549237432
+FI:id:2048364-4,45000000,EUR,1,0,0.00,,Mynämäen kunta,5311,0.0
+FI:id:2048903-4,45000000,EUR,2,0,0.00,,Pieksämäen kaupunki,5311,0.0
+FI:id:2268637-3,45000000,EUR,3,3,23400000.00,23400000.00,Suomen Yliopistokiinteistöt Oy,5311,4405.949915270194
+FI:id:2367681-2,45000000,EUR,2,0,0.00,,Keski-Savon Jätehuolto liikelaitoskuntayhtymä,5311,0.0
+FI:id:2567601-5,45000000,EUR,1,0,0.00,,Järvi-Saimaan Palvelut Oy,5311,0.0
+FI:id:2842681-2,45000000,EUR,1,0,0.00,,Aalto-yliopistokiinteistöt Oy,5311,0.0
+FI:id:2863261-6,45000000,EUR,2,2,95380000.00,95380000.00,Tampereen Tilapalvelut Oy,5311,17958.95311617398
+FI:id:3221309-4,45000000,EUR,1,0,0.00,,Päijät-Hämeen hyvinvointialue,5311,0.0
+FI:id:3221313-1,45000000,EUR,1,0,0.00,,Etelä-Karjalan hyvinvointialue,5311,0.0
+FI:id:3221318-2,45000000,EUR,1,1,30000000.00,30000000.00,Keski-Suomen hyvinvointialue/Tilapalvelut,5311,5648.6537375258895
+FI:id:3221323-8,45000000,EUR,1,0,0.00,,Etelä-Pohjanmaan hyvinvointialue,5311,0.0
+FI:id:3221326-2,45000000,EUR,2,0,0.00,,Pohjois-Pohjanmaan hyvinvointialue,5311,0.0
+FI:id:3221331-8,45000000,EUR,1,0,0.00,,Kainuun hyvinvointialue,5311,0.0
+FI:id:3221340-6,45000000,EUR,1,0,0.00,,Keski-Uudenmaan hyvinvointialue,5311,0.0
+FI:id:3469557-6,45000000,EUR,1,1,28000000.00,28000000.00,HUS Kiinteistöt Oy,5311,5272.07682169083
+FI:id:9014643-2,45000000,EUR,2,0,0.00,,Nurmijärven kunta,5311,0.0
+FR:id:444786511,45000000,EUR,1,1,50000000.00,50000000.00,GRDF,5311,9414.422895876483
+FR:name:centre hospitalier de valenciennes,45000000,EUR,1,0,0.00,,Centre Hospitalier de Valenciennes,5311,0.0
+FR:name:chu de montpellier,45000000,EUR,1,1,32000000.00,32000000.00,CHU DE MONTPELLIER,5311,6025.230653360949
+FR:name:chu de poitiers,45000000,EUR,1,1,14360000.00,14360000.00,CHU DE POITIERS,5311,2703.8222556957257
+FR:name:chu rouen normandie,45000000,EUR,1,0,0.00,,CHU ROUEN NORMANDIE,5311,0.0
+FR:name:citivia spl,45000000,EUR,1,0,0.00,,CITIVIA SPL,5311,0.0
+FR:name:collectivité européenne d'alsace,45000000,EUR,1,1,19038600.00,19038600.00,Collectivité européenne d'Alsace,5311,3584.7486349086803
+FR:name:commune de eaubonne,45000000,EUR,1,0,0.00,,COMMUNE DE EAUBONNE,5311,0.0
+FR:name:hopitaux universitaires henri mondor,45000000,EUR,1,0,0.00,,Hopitaux Universitaires Henri Mondor,5311,0.0
+FR:name:région bourgogne franche-comté,45000000,EUR,1,0,0.00,,Région Bourgogne Franche-Comté,5311,0.0
+FR:name:région ile-de-france,45000000,EUR,1,0,0.00,,Région Ile-de-France,5311,0.0
+FR:name:siaap,45000000,EUR,1,0,0.00,,SIAAP,5311,0.0
+FR:name:ville de saint jacques de la lande,45000000,EUR,1,0,0.00,,Ville de Saint Jacques de la Lande,5311,0.0
+FR:name:ville de villeneuve-le-roi,45000000,EUR,1,0,0.00,,Ville de Villeneuve-le-Roi,5311,0.0
+GB:id:05014821,45000000,EUR,1,0,0.00,,The Association of North East Councils Limited (NEPO),5311,0.0
+GB:id:08143249,45000000,EUR,1,0,0.00,,OXFORD DIOCESAN SCHOOLS TRUST,5311,0.0
+GB:id:PBZB-4962-TVLR,45000000,EUR,1,0,0.00,,Government Commercial Agency,5311,0.0
+GB:id:PGBM-5392-PVDH,45000000,EUR,1,0,0.00,,Fusion 21 Foundation,5311,0.0
+GB:id:PTVL-7854-TMRZ,45000000,EUR,1,0,0.00,,Carmarthenshire County Council,5311,0.0
+GB:id:PWHP-1324-QPYH,45000000,EUR,1,0,0.00,,THE EDUCATION ALLIANCE,5311,0.0
+HR:id:10839679016,45000000,EUR,1,0,0.00,,SVEUČILIŠTE U ZADRU,5311,0.0
+IE:id:465172,45000000,EUR,1,0,0.00,,Electricity Supply Board ( ESB ),5311,0.0
+IE:id:CHY 11,45000000,EUR,1,0,0.00,,Trinity College Dublin the University of Dublin_336,5311,0.0
+IE:id:IE47732154U,45000000,EUR,1,0,0.00,,Dublin City Council,5311,0.0
+LU:name:o schock - op der schock asbl,45000000,EUR,1,0,0.00,,O SCHOCK - Op der Schock ASBL,5311,0.0
+LV:id:40003356507,45000000,EUR,1,0,0.00,,Madonas novada pašvaldības SIA “Madonas slimnīca”,5311,0.0
+LV:id:40103857024,45000000,EUR,1,0,0.00,,"SIA ""Rīgas BioEnerģija""",5311,0.0
+LV:id:40203411869,45000000,EUR,1,1,50000000.00,50000000.00,UTILITAS WIND SIA,5311,9414.422895876483
+LV:id:50103807561,45000000,EUR,1,0,0.00,,"SIA ""Rīgas veselības centrs""",5311,0.0
+LV:id:90000048472,45000000,EUR,1,0,0.00,,Ādažu novada pašvaldība,5311,0.0
+NL:id:46793211,45000000,EUR,1,0,0.00,,Stichting Signum,5311,0.0
+NL:name:onderwijsgroep landstede,45000000,EUR,1,0,0.00,,Onderwijsgroep Landstede,5311,0.0
+NL:name:rijksvastgoedbedrijf,45000000,EUR,1,0,0.00,,Rijksvastgoedbedrijf,5311,0.0
+NL:name:waterschap vechtstromen,45000000,EUR,2,0,0.00,,Waterschap Vechtstromen,5311,0.0
+NO:id:811167452,45000000,EUR,1,0,0.00,,AS Den Nationale Scene,5311,0.0
+NO:id:814630722,45000000,EUR,7,0,0.00,,Sykehusbygg HF,5311,0.0
+NO:id:817263992,45000000,EUR,1,0,0.00,,Færder kommune,5311,0.0
+NO:id:820710592,45000000,EUR,4,0,0.00,,Lillestrøm Kommune,5311,0.0
+NO:id:820852982,45000000,EUR,5,0,0.00,,KRISTIANSAND KOMMUNE,5311,0.0
+NO:id:821 311 632,45000000,EUR,4,0,0.00,,Vestland fylkeskommune,5311,0.0
+NO:id:821311632,45000000,EUR,12,0,0.00,,Vestland fylkeskommune,5311,0.0
+NO:id:859223672,45000000,EUR,1,0,0.00,,Time Kommune,5311,0.0
+NO:id:864950582,45000000,EUR,1,0,0.00,,Ringsaker kommune,5311,0.0
+NO:id:867668292,45000000,EUR,1,0,0.00,,Direktoratet for strålevern og atomsikkerhet,5311,0.0
+NO:id:872418032,45000000,EUR,1,0,0.00,,Rana kommune,5311,0.0
+NO:id:874761192,45000000,EUR,2,0,0.00,,Justervesenet,5311,0.0
+NO:id:881894742,45000000,EUR,1,0,0.00,,WSP NORGE AS (Oppdragsgiver),5311,0.0
+NO:id:910209205,45000000,EUR,1,0,0.00,,Asplan Viak AS (Hovedenhet),5311,0.0
+NO:id:912467198,45000000,EUR,1,0,0.00,,Innkjøpskontoret AS,5311,0.0
+NO:id:915 705 243,45000000,EUR,2,0,0.00,,Oslo kommune v/ Kultur- og idrettsbygg Oslo KF,5311,0.0
+NO:id:915251293,45000000,EUR,5,0,0.00,,Rambøll Norge AS (hovedenhet),5311,0.0
+NO:id:915488099,45000000,EUR,1,0,0.00,,Nye Veier AS,5311,0.0
+NO:id:916879067,45000000,EUR,2,0,0.00,,Sykehusinnkjøp HF,5311,0.0
+NO:id:916882807,45000000,EUR,1,0,0.00,,Sandefjord Kommune,5311,0.0
+NO:id:917082308,45000000,EUR,1,0,0.00,,Bane NOR SF,5311,0.0
+NO:id:920125298,45000000,EUR,1,0,0.00,,Asker kommune,5311,0.0
+NO:id:920717152,45000000,EUR,1,0,0.00,,INNLANDET FYLKESKOMMUNE,5311,0.0
+NO:id:921060440,45000000,EUR,2,0,0.00,,Lindesnes kommune,5311,0.0
+NO:id:921234554,45000000,EUR,1,0,0.00,,DRAMMEN KOMMUNE,5311,0.0
+NO:id:921875533,45000000,EUR,1,0,0.00,,Åfjord kommune,5311,0.0
+NO:id:923 954 791,45000000,EUR,2,0,0.00,,Oslo kommune v/ Renovasjons- og gjenvinningsetaten,5311,0.0
+NO:id:924 599 545,45000000,EUR,2,0,0.00,,Oslo kommune v/ Oslobygg KF,5311,0.0
+NO:id:926 723 022,45000000,EUR,1,0,0.00,,Lyngen kommune,5311,0.0
+NO:id:929882385,45000000,EUR,4,0,0.00,,Vestfold fylkeskommune,5311,0.0
+NO:id:929882989,45000000,EUR,5,0,0.00,,Telemark fylkeskommune,5311,0.0
+NO:id:930068128,45000000,EUR,1,0,0.00,,Troms Fylkeskommune,5311,0.0
+NO:id:930580783,45000000,EUR,3,0,0.00,,Akershus fylkeskommune,5311,0.0
+NO:id:934602900,45000000,EUR,1,0,0.00,,Stord Vatn og Avløp AS,5311,0.0
+NO:id:938 634 556,45000000,EUR,1,0,0.00,,"Sør-Trøndelag fylkeskommune, Bygge- og eiendomstjenesten",5311,0.0
+NO:id:938 801 363,45000000,EUR,1,0,0.00,,Sarpsborg kommune,5311,0.0
+NO:id:938583986,45000000,EUR,1,0,0.00,,Notodden kommune,5311,0.0
+NO:id:938587051,45000000,EUR,1,0,0.00,,Levanger kommune,5311,0.0
+NO:id:938644500,45000000,EUR,2,0,0.00,,Vågan Kommune,5311,0.0
+NO:id:938712441,45000000,EUR,3,0,0.00,,ALSTAHAUG KOMMUNE,5311,0.0
+NO:id:938726027,45000000,EUR,1,0,0.00,,Melhus Kommune,5311,0.0
+NO:id:938801363,45000000,EUR,1,0,0.00,,Sarpsborg kommune,5311,0.0
+NO:id:939 760 946,45000000,EUR,1,0,0.00,,Volda Kommune,5311,0.0
+NO:id:940 101 808,45000000,EUR,3,0,0.00,,Tromsø kommune,5311,0.0
+NO:id:940039541,45000000,EUR,1,0,0.00,,Fredrikstad kommune,5311,0.0
+NO:id:940100925,45000000,EUR,1,0,0.00,,Ringerike Kommune,5311,0.0
+NO:id:940155223,45000000,EUR,4,0,0.00,,Gjøvikregionen - Anskaffelser,5311,0.0
+NO:id:940330408,45000000,EUR,1,0,0.00,,Karlsøy kommune,5311,0.0
+NO:id:940667852,45000000,EUR,1,0,0.00,,Lurøy Kommune,5311,0.0
+NO:id:940802652,45000000,EUR,4,0,0.00,,Råde Kommune,5311,0.0
+NO:id:942 110 286,45000000,EUR,1,0,0.00,,Sør-Varanger kommune,5311,0.0
+NO:id:942110464,45000000,EUR,7,0,0.00,,Trondheim kommune,5311,0.0
+NO:id:943 485 437,45000000,EUR,1,0,0.00,,Vestby kommune,5311,0.0
+NO:id:944073787,45000000,EUR,2,0,0.00,,Haugesund Kommune,5311,0.0
+NO:id:944183779,45000000,EUR,7,0,0.00,,Møre og Romsdal Fylkeskommune,5311,0.0
+NO:id:944383565,45000000,EUR,1,0,0.00,,Nesodden kommune,5311,0.0
+NO:id:944496394,45000000,EUR,3,0,0.00,,Eigersund Kommune,5311,0.0
+NO:id:944588132,45000000,EUR,1,0,0.00,,Alta kommune,5311,0.0
+NO:id:954 597 482,45000000,EUR,1,0,0.00,,Viken Vest Innkjøpssamarbeid (VVI),5311,0.0
+NO:id:959 469 059,45000000,EUR,2,0,0.00,,Narvik kommune,5311,0.0
+NO:id:959272204,45000000,EUR,3,0,0.00,,Movar Iks,5311,0.0
+NO:id:959469059,45000000,EUR,1,0,0.00,,Narvik kommune,5311,0.0
+NO:id:961381096,45000000,EUR,1,0,0.00,,Skjåk kommune,5311,0.0
+NO:id:962392687,45000000,EUR,1,0,0.00,,Norconsult,5311,0.0
+NO:id:963296746,45000000,EUR,1,0,0.00,,Kristiansand kommune,5311,0.0
+NO:id:964 338 531,45000000,EUR,2,0,0.00,,"Bergen kommune, Etat for utbygging",5311,0.0
+NO:id:964 948 054,45000000,EUR,2,0,0.00,,Eidskog kommune,5311,0.0
+NO:id:964 965 048,45000000,EUR,1,0,0.00,,OFA IKS,5311,0.0
+NO:id:964 966 575,45000000,EUR,1,0,0.00,,OFA IKS,5311,0.0
+NO:id:964338531,45000000,EUR,5,0,0.00,,Bergen kommune - Etat for bygg og eiendom,5311,0.0
+NO:id:964951284,45000000,EUR,1,0,0.00,,Horten kommune,5311,0.0
+NO:id:964951462,45000000,EUR,1,0,0.00,,Flå kommune,5311,0.0
+NO:id:964965137,45000000,EUR,2,0,0.00,,Sandnes kommune,5311,0.0
+NO:id:964965226,45000000,EUR,5,0,0.00,,Stavanger kommune,5311,0.0
+NO:id:964967636,45000000,EUR,1,0,0.00,,Kvinnherad kommune,5311,0.0
+NO:id:964969590,45000000,EUR,2,0,0.00,,Hå kommune,5311,0.0
+NO:id:964980543,45000000,EUR,1,0,0.00,,Sula kommune,5311,0.0
+NO:id:964982953,45000000,EUR,5,0,0.00,,Nordland fylkeskommune,5311,0.0
+NO:id:964994307,45000000,EUR,1,0,0.00,,Værøy Kommune,5311,0.0
+NO:id:967032271,45000000,EUR,1,0,0.00,,Sweco Norge AS (Hovedenhet),5311,0.0
+NO:id:970 490 361,45000000,EUR,1,0,0.00,,Bjerkreim kommune,5311,0.0
+NO:id:970205039,45000000,EUR,3,0,0.00,,Norges vassdrags- og energidirektorat (NVE),5311,0.0
+NO:id:970491589,45000000,EUR,1,0,0.00,,Modum kommune,5311,0.0
+NO:id:971 032 081,45000000,EUR,1,0,0.00,,Statens vegvesen,5311,0.0
+NO:id:971 045 698,45000000,EUR,5,0,0.00,,Rogaland fylkeskommune,5311,0.0
+NO:id:971032081,45000000,EUR,5,0,0.00,,Statens vegvesen,5311,0.0
+NO:id:971045698,45000000,EUR,3,0,0.00,,Rogaland fylkeskommune,5311,0.0
+NO:id:971185589,45000000,EUR,1,0,0.00,,Oslo kommune v/ Vann- og avløpsetaten,5311,0.0
+NO:id:971203420,45000000,EUR,1,0,0.00,,Fiskeridirektoratet,5311,0.0
+NO:id:971278374,45000000,EUR,2,0,0.00,,STATSBYGG,5311,0.0
+NO:id:972 417 807,45000000,EUR,1,0,0.00,,Finansdepartementet,5311,0.0
+NO:id:972418013,45000000,EUR,1,0,0.00,,Bodø kommune,5311,0.0
+NO:id:974 761 424,45000000,EUR,1,0,0.00,,Departementenes sikkerhets- og serviceorganisasjon,5311,0.0
+NO:id:974 780 747,45000000,EUR,1,0,0.00,,Oslo kommune v/ Boligbygg Oslo KF,5311,0.0
+NO:id:974761157,45000000,EUR,2,0,0.00,,Politiets fellestjenester,5311,0.0
+NO:id:974780747,45000000,EUR,1,0,0.00,,Oslo kommune v/ Boligbygg Oslo KF,5311,0.0
+NO:id:975936333,45000000,EUR,1,0,0.00,,REMIDT IKS,5311,0.0
+NO:id:975950662,45000000,EUR,2,0,0.00,,Forsvarsbygg,5311,0.0
+NO:id:979364857,45000000,EUR,1,0,0.00,,COWI AS,5311,0.0
+NO:id:983335543,45000000,EUR,1,0,0.00,,Abakus AS,5311,0.0
+NO:id:984 070 659,45000000,EUR,2,0,0.00,,Oslo kommune v/ Undervisningsbygg Oslo KF,5311,0.0
+NO:id:984195796,45000000,EUR,1,0,0.00,,Domstoladministrasjonen,5311,0.0
+NO:id:986930264,45000000,EUR,1,0,0.00,,Omega 365 Areal AS på vegne av Bømlo kommune,5311,0.0
+NO:id:991324968,45000000,EUR,2,0,0.00,,Helse Sør-Øst RHF,5311,0.0
+NO:id:991891919,45000000,EUR,2,0,0.00,,Kristiansund kommune,5311,0.0
+NO:id:996 922 766,45000000,EUR,1,0,0.00,,Oslo kommune v/ Bymiljøetaten,5311,0.0
+NO:id:997391853,45000000,EUR,2,0,0.00,,Inderøy kommune,5311,0.0
+NO:id:Justervesenet,45000000,EUR,1,0,0.00,,Justervesenet,5311,0.0
+PL:id:2090001440,45000000,EUR,1,0,0.00,,Miasto Poznań Poznańskie Ośrodki Sportu i Rekreacji Samorządowy Zakład Budżetowy,5311,0.0
+PL:id:351506868,45000000,EUR,1,0,0.00,,5 Wojskowy Szpital Kliniczny z Poliklinika SP ZOZ w Krakowie,5311,0.0
+PL:id:5811960802,45000000,EUR,1,0,0.00,,Powiat Kwidzyński- Starostwo Powiatowe w Kwidzynie,5311,0.0
+PL:id:6110111181,45000000,EUR,1,0,0.00,,Gmina Mysłakowice,5311,0.0
+PL:id:6262988582,45000000,EUR,1,0,0.00,,Gmina Bytom,5311,0.0
+PL:id:6452538356,45000000,EUR,1,0,0.00,,GMINA ŚWIERKLANIEC,5311,0.0
+PL:id:6511706371,45000000,EUR,1,0,0.00,,GMINA MIEJSKA ŻORY,5311,0.0
+PL:id:7822377160,45000000,EUR,1,0,0.00,,ENEA Operator sp. z o.o.,5311,0.0
+PL:id:7981458221,45000000,EUR,1,0,0.00,,Gmina Stara Błotnica,5311,0.0
+PL:id:8341874000,45000000,EUR,1,0,0.00,,MIASTO I GMINA KIERNOZIA,5311,0.0
+PL:id:8522211119,45000000,EUR,1,0,0.00,,Uniwersytecki Szpital Kliniczny nr 1 im. prof. Tadeusza Sokołowskiego PUM w Szczecinie,5311,0.0
+PL:id:8522596059,45000000,EUR,1,0,0.00,,Gmina Miasto Szczecin Zarząd Dróg i Transportu Miejskiego w Szczecinie,5311,0.0
+PL:id:9661330466,45000000,EUR,1,0,0.00,,Białostockie Centrum Onkologii im. M. Skłodowskiej-Curie w Białymstoku,5311,0.0
+PL:id:9662068473,45000000,EUR,1,0,0.00,,BIAŁOSTOCKI PARK NAUKOWO - TECHNOLOGICZNY,5311,0.0
+PL:id:NIP 9491763544,45000000,EUR,1,0,0.00,,SP ZOZ Miejski Szpital Zespolony,5311,0.0
+PL:id:REGON: 000288366 -00028,45000000,EUR,1,0,0.00,,Narodowy Instytut Onkologii im. Marii Skłodowskiej-Curie - Państwowy Instytut Badawczy Oddział w Gliwicach,5311,0.0
+PT:id:501617582,45000000,EUR,1,1,5008490.00,5008490.00,Universidade de Coimbra,5311,943.0408585953681
+RO:id:4240677,45000000,EUR,1,0,0.00,,Municipiul Medias,5311,0.0
+RO:id:4634515,45000000,EUR,1,0,0.00,,Municipiul Orastie,5311,0.0
+SE:id:2021004607,45000000,EUR,2,0,0.00,,Fortifikationsverket,5311,0.0
+SE:id:212000-0068,45000000,EUR,1,0,0.00,,Huddinge kommun,5311,0.0
+SE:id:212000-1355,45000000,EUR,1,0,0.00,,"Göteborgs Stad, Stadsfastighetsförvaltningen",5311,0.0
+SE:id:212000-1389,45000000,EUR,1,0,0.00,,Lysekils kommun,5311,0.0
+SE:id:212000-2627,45000000,EUR,1,0,0.00,,Umeå kommun,5311,0.0
+SE:id:212000-2643,45000000,EUR,1,0,0.00,,Skellefteå kommun,5311,0.0
+SE:id:2120000761,45000000,EUR,1,0,0.00,,Oskarshamns kommun,5311,0.0
+SE:id:2120001355,45000000,EUR,1,0,0.00,,"Göteborgs Stad, Stadsfastighetsförvaltningen",5311,0.0
+SE:id:2120001363,45000000,EUR,2,0,0.00,,Mölndals stad,5311,0.0
+SE:id:2120001447,45000000,EUR,1,0,0.00,,Lerums kommun,5311,0.0
+SE:id:2120002239,45000000,EUR,1,0,0.00,,Borlänge kommun,5311,0.0
+SE:id:2321000131,45000000,EUR,1,0,0.00,,Västra Götalandsregionen,5311,0.0
+SE:id:2321000164,45000000,EUR,1,0,0.00,,Region Örebro Län,5311,0.0
+SE:id:556015-3354,45000000,EUR,1,0,0.00,,Jönköping Energi AB,5311,0.0
+SE:id:5567366215,45000000,EUR,1,0,0.00,,Futurum Fastigheter i Örebro AB,5311,0.0
+SE:id:5567701437,45000000,EUR,1,0,0.00,,Telge Inköp AB,5311,0.0
+SE:id:556797–0818,45000000,EUR,1,0,0.00,,Swedavia AB,5311,0.0
+SE:name:rikshem ab,45000000,EUR,1,0,0.00,,Rikshem AB,5311,0.0
+SK:id:00151564,45000000,EUR,1,0,0.00,,DataCentrum,5311,0.0
+SK:id:00305049,45000000,EUR,1,0,0.00,,Obec Plavecký Štvrtok,5311,0.0
+SK:id:30807484,45000000,EUR,1,0,0.00,,Sociálna poisťovňa,5311,0.0
+SK:id:31263089,45000000,EUR,1,0,0.00,,"Základná škola, Staničná 13, Košice",5311,0.0
+SK:id:36211541,45000000,EUR,1,0,0.00,,"MH Teplárenský holding, a.s.",5311,0.0
+SK:id:56398255,45000000,EUR,1,0,0.00,,Slovenská televízia a rozhlas,5311,0.0

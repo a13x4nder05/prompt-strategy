@@ -1,0 +1,51 @@
+{
+  "cpv": "33",
+  "first_training_month": "2026-03",
+  "first_test_month": "2026-06",
+  "last_test_month": "2026-10",
+  "test_rows": 15723,
+  "positive_rows": 412,
+  "observed_positive_rate": 0.026203650702792087,
+  "brier_event": "At least one new matching competition procedure for a buyer in the forecast month",
+  "probability_mapping": "Poisson with mean equal to the predicted count",
+  "brier_count_definition": "Unnormalized sum of squared errors over all possible counts",
+  "brier_training_prevalence": 0.025524395606715506,
+  "models": {
+    "always_zero": {
+      "mae": 0.036443426826941426,
+      "mean_poisson_deviance": 1.4718672547480491,
+      "actual_total": 573,
+      "predicted_total": 0.0,
+      "brier_any_call": 0.026203650702792087,
+      "brier_count_distribution": 0.052407301405584174,
+      "mean_probability_any_call": 0.0
+    },
+    "constant_rate": {
+      "mae": 0.07319922793490583,
+      "mean_poisson_deviance": 0.2760152746071571,
+      "actual_total": 573,
+      "predicted_total": 609.8291066616137,
+      "brier_any_call": 0.025660243381862995,
+      "brier_count_distribution": 0.05176223180963181,
+      "mean_probability_any_call": 0.03804300409351808
+    },
+    "recent_call_rate": {
+      "mae": 0.0692043328910553,
+      "mean_poisson_deviance": 0.2038300144611211,
+      "actual_total": 573,
+      "predicted_total": 711.7478866641402,
+      "brier_any_call": 0.02345502144864258,
+      "brier_count_distribution": 0.048869143452319026,
+      "mean_probability_any_call": 0.04031594837680553
+    },
+    "tabular_xgboost": {
+      "mae": 0.060989829611038174,
+      "mean_poisson_deviance": 0.20026698239508264,
+      "actual_total": 573,
+      "predicted_total": 573.006540725939,
+      "brier_any_call": 0.023602107615465412,
+      "brier_count_distribution": 0.04880516616137597,
+      "mean_probability_any_call": 0.031221036024623585
+    }
+  }
+}
