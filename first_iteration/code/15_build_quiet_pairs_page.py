@@ -4,7 +4,7 @@ A quiet pair is a buyer x CPV group with no medtech call in the 12 months before
 For each one: the 2027 chance of a call (step 9's model), whether the whole buyer is silent in medtech or
 still buys in other groups, the buyer type, how long the pair has been silent, its call history, and the
 institution signals from steps 10-12 (health building works, equipment maintenance, hospital IT, EU funds).
-UK buyers are left out (no TED notices after Brexit).
+UK buyers are left out in step 7 (they left TED at Brexit).
 Outputs: results/buyer_level/quiet_pairs_2027.csv and quiet_pairs_2027.html (self-contained, works offline)."""
 import json, pathlib
 import numpy as np, pandas as pd
@@ -15,7 +15,7 @@ RES = ROOT / "results" / "buyer_level"
 
 def build():
     f = pd.read_csv(RES / "feed_2027_all_pairs.csv")
-    f = f[f.quiet_pair & (f.country != "GB")].copy()
+    f = f[f.quiet_pair].copy()
     f["cpv4"] = f.cpv_group.str[:4]
     p = pd.read_parquet(ROOT / "data" / "panel_buyer_cpv_quarter.parquet")
     p = p[p.cutoff == "2026-12-01"][["pair", "buyer_name", "country", "cpv4", "A_months_since_call", "A_calls_all",
@@ -158,7 +158,7 @@ dt{color:var(--fg)}dd{margin:0}
 </header>
 
 <section class="kpis" aria-label="Headline figures">
-  <div class="kpi"><span class="v" id="k-all"></span><span class="l">Quiet pairs (UK left out)</span></div>
+  <div class="kpi"><span class="v" id="k-all"></span><span class="l">Quiet pairs</span></div>
   <div class="kpi"><span class="v" id="k-silent"></span><span class="l">Buyer silent in all medtech</span></div>
   <div class="kpi"><span class="v" id="k-30"></span><span class="l">Chance of a call 0.3 or more</span></div>
   <div class="kpi"><span class="v" id="k-ins"></span><span class="l">With an institution signal</span></div>

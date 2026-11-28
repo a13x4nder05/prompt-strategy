@@ -15,6 +15,7 @@ Feature families (prefix tells the family):
   Br_ regional external prior from iteration 1: the B families that held up there (imaging installed base,
       economy and fiscal room, EU cohesion health money), taken as of t-2, by the buyer's NUTS2 region.
 
+UK buyers are left out: they left TED at Brexit (1 Jan 2021), so their later years are missing.
 Buyer identity is country + normalised name, because pre-eForms TED notices have no buyer id (guess: name
 variants of one buyer stay split; the 'buyer-identifier' field could merge them for 2024+)."""
 import glob, json, pathlib, re, unicodedata
@@ -116,6 +117,9 @@ def load_notices():
                     single_bid=sb, n_bids=nb, value=pd.to_numeric(first(x.get("tender-value")), errors="coerce"),
                     pubno=x.get("publication-number")))
     d = pd.DataFrame(rows).drop_duplicates("pubno")
+    # Brexit: UK buyers left TED on 1 Jan 2021, so from then on their pairs look silent and teach the model that
+    # UK buyers never call. UK buyers are left out of the whole pipeline (panel, models, incumbents, feeds).
+    d = d[d.country != "GB"]
     d["buyer"] = d.country.fillna("XX") + "|" + d.buyer_norm
     # buyer's main region: most common NUTS2 over its notices
     reg = d.dropna(subset=["nuts2"]).groupby("buyer").nuts2.agg(lambda s: s.value_counts().index[0])

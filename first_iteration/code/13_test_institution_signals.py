@@ -5,7 +5,7 @@ or a placebo (5 random buyer-constant columns). Splits as step 8 (12-month windo
 2025, and train 2019..2021-01 / test 2022. Scores are averaged over 3 seeds. Reported on:
   quiet          pairs with no call in 12 months
   quiet buyers   the hardest part: the buyer had no medtech call in any group in 12 months
-UK buyers are left out (the UK left TED after Brexit, so their pairs are trivially negative).
+UK buyers are left out in step 7 (they left TED at Brexit).
 Output: results/quiet_pairs/institution_test.csv"""
 import pathlib, warnings
 import numpy as np, pandas as pd
@@ -23,7 +23,7 @@ def load():
     p = pd.read_parquet(ROOT / "data" / "panel_buyer_cpv_quarter.parquet")
     i = pd.read_parquet(ROOT / "data" / "panel_institution.parquet").drop(columns=["buyer"])
     p = p.merge(i, on=["pair", "cutoff"], how="left")
-    p = p[p.country != "GB"].copy()
+    p = p.copy()
     for c in ("A_country", "I_type", "I_legal", "I_activity"):
         p[c] = p[c].astype("category")
     p["A_cpv4"] = p.cpv4.astype("category")

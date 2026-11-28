@@ -8,3 +8,8 @@ data/win-before-the-tender-drops/.cache/
 .venv/
 .DS_Store
 
+
+# resume markers and run logs from the pull and test scripts
+*.done
+*.next
+*.log

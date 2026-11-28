@@ -6,7 +6,7 @@
 
 The first version below counted calls per NUTS2 region and year. The whiteboard ("Tender Foresight Pipeline") and Viran's brief ("spot demand before the tender is published") need something a company can act on: **which buyer will publish a call in which CPV group, and when**. The refinement rebuilds the model at that level and adds whiteboard step 3 (filter and incumbents) and an output feed.
 
-**Unit:** buyer × 4-digit medtech CPV group (331x, 3300) × quarter, 2018–2026. **Target:** the buyer publishes a medtech call in that group within 6 or 12 months. **History:** 490,316 medtech TED notices, Nov 2016 to Nov 2026, pulled again with the buyer and the eForms contract fields kept: 48,521 buyer × CPV pairs, 16,601 buyers.
+**Unit:** buyer × 4-digit medtech CPV group (331x, 3300) × quarter, 2018–2026. **Target:** the buyer publishes a medtech call in that group within 6 or 12 months. **History:** 485,700 medtech TED notices, Nov 2016 to Nov 2026, pulled again with the buyer and the eForms contract fields kept: 46,746 buyer × CPV pairs, 15,784 buyers. **UK buyers are left out** (Brexit): they left TED on 1 Jan 2021, so from then on every UK pair looked silent and taught the model that UK buyers never call. Dropping them changed the scores by less than 0.005.
 
 ### The short answer
 
@@ -15,22 +15,22 @@ The first version below counted calls per NUTS2 region and year. The whiteboard 
 
   | | AUC | Avg. precision | Precision, top 1,000 |
   |---|---|---|---|
-  | Frequency baseline | 0.66 | 0.16 | 0.23 |
-  | Signal A | 0.82 | 0.35 | 0.48 |
+  | Frequency baseline | 0.65 | 0.16 | 0.23 |
+  | Signal A | 0.81 | 0.34 | 0.47 |
 
-  The pre-eForms test (2022) gives the same picture: on quiet pairs, A has AUC 0.79 and average precision 0.32.
-- **Signal B adds little, and mostly on quiet pairs.** All B together lifts quiet-pair AUC by 0.006 (2025) and 0.009 (2022), where a placebo adds nothing. On all pairs it changes nothing.
-  - **PINs and market consultations** are the only B family with a gain in both splits (+0.0013 and +0.0001 average precision). `Bd_months_since_pin` is the top B feature.
-  - **Modifications, direct awards, single bids, EU funds, framework:** about zero.
-  - **Iteration 1's regional B** (imaging base, economy, cohesion money): −0.004 overall, so at buyer level it is only a weak prior for quiet pairs.
-- **eForms contract end dates help (+0.003 average precision)**, but they only exist on notices since about Nov 2023, and for 28–38% of pairs.
+  The pre-eForms test (2022) gives the same picture: on quiet pairs, A has AUC 0.78 and average precision 0.33.
+- **Signal B adds little, and mostly on quiet pairs.** All B together lifts quiet-pair AUC by 0.006 (2025) and 0.004 (2022), where a placebo adds nothing. On all pairs it changes nothing.
+  - **PINs and market consultations** beat the placebo in both splits (+0.0009 and +0.0015 average precision), the most of any family in 2025. Over A alone the gain is about zero. `Bd_months_since_pin` is the top B feature.
+  - **Modifications and direct awards** beat the placebo slightly (+0.0005 in both splits). **Single bids, EU funds, framework:** about zero.
+  - **Iteration 1's regional B** (imaging base, economy, cohesion money): −0.005 overall in 2025, so at buyer level it is only a weak prior for quiet pairs.
+- **eForms contract end dates help (+0.002 average precision)**, but they only exist on notices since about Nov 2023, and for 28–38% of pairs.
 - **The strongest single feature is the buyer's total medtech calls in the last 12 months.** Activity anywhere at the buyer predicts activity in each group.
 - **Coverage is the main limit.** Only 67% of the calls in a 12-month window come from a buyer × CPV pair the panel already knew. The other third are buyers or categories with no TED history in 6 years. A pair-level model can't see those; they need text or plan signals (whiteboard step 2, A4).
 - **Incumbents (whiteboard step 3, OECD OPSI approach):**
   - The pair's main earlier supplier wins the next award only 26% of the time.
   - A buyer-supplier network model predicts when it does with AUC 0.77, against 0.69 for the supplier's past share alone.
-  - In the feed, 386 of 6,224 probable calls are labelled "incumbent renewal".
-- **Single bids are common.** The median probable pair had a single bid in 55% of its past awards, which matches the 40% single-bid rate in the challenge data. This is the "be early, be the only bidder" opportunity from the notes.
+  - In the feed, 381 of 6,250 probable calls are labelled "incumbent renewal".
+- **Single bids are common.** The median probable pair had a single bid in 56% of its past awards, which matches the 40% single-bid rate in the challenge data. This is the "be early, be the only bidder" opportunity from the notes.
 - **Check against the challenge sample.** Scored on 2026-04-01 for the next 6 months:
   - Among challenge buyers, the model ranks the sample's calls at AUC 0.64, the same as the frequency baseline. On national-only calls it gets 0.58.
   - The ceiling is low: even scoring with what TED itself shows happened only reaches 0.77, because the sample covers each buyer's calls only partly.
@@ -45,6 +45,107 @@ The first version below counted calls per NUTS2 region and year. The whiteboard 
 More regional B data won't move the result.
 
 **Follow-up: quiet pairs and institution data.** Steps 10–13 study the quiet pairs, who they are, where the model misses them, and whether data about the institutions helps. See [QUIET_PAIRS.md](QUIET_PAIRS.md).
+
+## National-only tenders and the missing whiteboard sources (steps 16–20)
+
+The iteration-1 caveat on the whiteboard said the counts are "TED notices, not national-only tenders" and that "RRF, OpenTender, COCIR and EUDAMED are not pulled yet". Steps 16–20 pull all four and build a table of the medtech tenders that never reach TED. Nothing here feeds the model yet; that is the next step.
+
+### The short answer
+
+- **National-only tenders are a large, separate market.** OpenTender holds 458,204 medtech records (CPV 331x, 3300) for 2017–2024 in 30 countries. **234,483 of them are national-only**, from 8,689 buyers. 3,935 of those buyers never appear in our TED pull at all, so the TED panel cannot see them.
+- **Most are small or not open to bid.**
+  - 90% of those with a value are below the EU threshold.
+  - By procedure: 111,660 direct awards, 45,645 open calls, 30,322 framework call-offs, 18,784 invited procedures, 28,072 unknown.
+  - For a supplier the 45,645 **open calls** are the directly winnable part. The direct awards and call-offs still show which buyers buy what, and when.
+- **Coverage depends on the country.** OpenTender has national portal data only for some countries:
+
+  | Country | Records 2017–24 | National-only | Open calls among them | National data |
+  |---|---|---|---|---|
+  | Italy | 117,103 | 103,048 | 4,902 | ANAC, all years |
+  | Portugal | 120,006 | 64,362 | 6,528 | BASE, all years |
+  | Spain | 59,532 | 38,292 | 10,079 | PLACSP (no links; matched against TED) |
+  | Poland | 60,855 | 14,899 | 14,841 | to 2020 only |
+  | Romania, Croatia, France, Slovenia, Hungary | 3,700–17,900 each | 840–2,917 each | | all years |
+  | Latvia, Slovakia, Czechia, Switzerland, Austria, Ireland, Lithuania, Bulgaria, Estonia | | about 200–2,000 each | | some sources or years |
+  | Nordics, Germany, Belgium, Netherlands, Greece, Luxembourg, Malta, Cyprus, Iceland | | about 0 | | TED only |
+
+  So for the Nordics, Germany and the Benelux, national-only tenders stay unseen. Those countries need their own portals (e.g. Hilma, Doffin, DTVP).
+- **TED matching is the hard part.** A national record is "national-only" if OpenTender did not take it from TED and either
+  - it is below the EU threshold, or
+  - TED has no notice from the same buyer for that CPV group within 45 days.
+
+  The buyer + CPV + date matcher finds 96% of the records OpenTender took from TED. But it also "finds" a TED notice for 46% of below-threshold records, which are almost never on TED: big hospitals publish every few weeks. TED has no titles before eForms to tell two tenders apart. So the count is conservative above the threshold.
+- **COCIR gives equipment age per country**, for the imaging and radiotherapy CPV groups (33111, 33113, 33114/33117, 33115, 33151):
+  - **Imaging:** the shares under 5, 6–10 and over 10 years old.
+    - CT, MRI, PET and interventional X-ray for 1998–2020 (2021 edition) and 2022 (2023 edition).
+    - CT, MRI, PET/CT and mammography at the end of 2025 (2026 edition, published 24 Nov 2026).
+    - Mammography covers 6 countries. The 2026 edition drops interventional X-ray, and part of its PET/CT data is confidential (24 countries, 14 of them partial).
+  - **Radiotherapy (2025 edition):** linacs at the end of 2024, in bands of under 7, 7–10 and over 10 years.
+  - **Ageing is easing.** EU CT units over 10 years old fell from 27% (2022) to 20% (2025), against COCIR's rule of at most 10%. The Baltics went from 55% to 27%, Croatia from 35% to 14%.
+  - **Oldest CT in 2025:** Slovenia (34%), Slovakia (33%), Germany and Hungary (30%). France (5%) is the youngest.
+  - **Oldest linacs:** Portugal (45% over 10 years), Ireland (44%), Germany (36%). These are replacement candidates for 33151.
+  - It is a country-level prior, like iteration 1's imaging base, not a hospital-level trigger.
+- **EUDAMED: actors yes, certificates no.**
+  - The official Public EUDAMED API (DG SANTE data platform, no key) has 51,813 actors: 33,261 manufacturers, plus authorised representatives, importers and notified bodies, each with its SRN, status and country. These can be joined to TED award winners.
+  - The certificate data (issued, suspended, withdrawn) is not in the official API. The public search site has it, but it answered our script with 429 and asked automated clients to use the official API. So certificates are not pulled. They would need a manual export.
+- **RRF:** the crawl of the Commission's project pages (step 18) is still running. Its results and the RRF model test follow in the next commit.
+
+### How it works
+
+| Step | Script | What it does |
+|---|---|---|
+| 16 | `code/16_pull_opentender.py` | Downloads OpenTender's yearly OCDS files per country from the OCP Data Registry (30 countries, 2016–2025; UK, EU institutions and OpenTender's TED copy left out). Keeps only medtech records, labels each by source (TED link or id / national portal link / none), and drops all contact points. About 10 minutes, 83 MB kept. |
+| 17 | `code/17_pull_eudamed_actors.py` | Pages through the official Public EUDAMED API's actors (1,000 per page). Keeps SRN, name, type, status, VAT number, country and town. Drops e-mails, phones, street addresses and the named regulatory-compliance person. |
+| 18 | `code/18_pull_rrf_projects.py` | Walks the Commission's RRF project pages (reforms-investments.ec.europa.eu, about 5,000 projects). Keeps those about health care and opens each one for its measure, country, EU contribution and description. Slow on purpose (5 s per request); about 1 hour. |
+| 19 | `code/19_extract_cocir_age_profile.py` | Reads the COCIR imaging PDFs (2021, 2023, 2026) and the radiotherapy PDF (2025) into country × modality × year age shares and units per million. The 2021 and 2023 values come from the PDF text (4 rows that don't add up to about 100% are dropped). The 2026 and radiotherapy PDFs draw the country names as graphics, so their values were read from the rendered charts into two CSVs in `data_raw/cocir/`. The script stops unless every one of those values matches the PDF's own text layer and each row adds up to 98–102%. |
+| 20 | `code/20_build_national_tenders.py` | Normalises OpenTender buyers and CPV groups the same way as step 7, matches them to TED buyers (exact or token-set similarity ≥ 90 within the country), flags TED matches, EU threshold and procedure class, and writes the national-only table and summaries. |
+| 21 | `code/21_new_signal_features.py` | Builds the N_ (national history, 24-month gap), NF_ (12-month gap, sensitivity only), C_ (COCIR) and, once step 18 is done, R_ (RRF) features for each panel row. About 1 minute. |
+| 22 | `code/22_test_new_signals.py` | Adds each family to the full model and compares it with the two placebos, on both test years and five segments. About 10 minutes. |
+
+Extra packages: `.venv/bin/pip install pypdf rapidfuzz pillow`.
+
+**Data files:** `data/opentender_medtech.parquet` (all records, with flags), `data/national_tenders.parquet`, `data/eudamed_actors.parquet`, `data/cocir_age_profile.parquet`, `data/cocir_radiotherapy_age.parquet`, `data/cocir_density.parquet`, `data/rrf_health_projects.parquet`. **Summaries:** `results/national/` (coverage by country, national-only by country × year × procedure, by CPV group, and by buyer).
+
+### Caveats
+
+- **OpenTender is CC BY-NC-SA 4.0.** It is fine for the hackathon and research, but not for a commercial product without a separate licence. It ends in Dec 2024 (Italy in Mar 2024, Poland in Aug 2022), so it gives history, not the 2025–26 present.
+- **Portugal's BASE and Italy's ANAC include every small purchase.** One Portuguese hospital alone has 11,182 national-only records, mostly direct awards. Use `proc_class` before counting them as calls.
+- **The procedure classes come from national labels mapped by keyword** (e.g. "AFFIDAMENTO DIRETTO" → direct, "Concurso público" → open call). Spain's numeric codes follow the PLACSP code list (1 open, 3 negotiated without publication, 7 call-off, 9 simplified open). About 12% stay "unknown".
+- **Values are often missing or estimates.** The threshold test uses the sub-central supplies threshold of each year (€209k–221k).
+- **COCIR data comes from the makers' installed bases** (Canon, GE, Philips and Siemens, plus Fujifilm for mammography, and Accuray, Elekta and Varian for linacs). It is per country, not per hospital.
+  - The 2021 tables are read assuming missing columns are the oldest years.
+  - In the 2026 and radiotherapy editions the countries were matched to values by reading the charts. The values themselves are checked against the PDF text; the matching relies on the chart order.
+  - In the 2026 edition Belgium includes Luxembourg (`BE+LU`) and Italy includes Malta (`IT+MT`).
+- **Not done yet:**
+  - national-only calls as part of the target, so the model also predicts national calls (coverage would rise above 67%);
+  - the RRF model test (waiting for step 18);
+  - EUDAMED actors joined to incumbents in the feed.
+
+### Do the new sources help the model? (steps 21–22)
+
+Step 21 turns the new data into features for every panel row. Step 22 adds each family to the full model (A + Bd + Br) and compares it with two placebos: random values per buyer, and random values per country and year. Scores are the gain in average precision (AP) and AUC over the full model, 12-month window, averaged over 3 seeds.
+
+- **National-only history (N_)**: per buyer and CPV group, the national calls, direct awards and all national-only tenders in 3 years, and months since the last one.
+  - It uses a **24-month gap**: only records from before cutoff − 24 months count. That is how old OpenTender's data (ending Dec 2024) will be at the 2027 feed's cutoff.
+  - Each OpenTender buyer is linked to its single closest TED buyer: 3,253 panel buyers, 191,951 records, 13 countries.
+- **COCIR age (C_)**: the country's share of CT, MRI and PET units over 10 years old and aged 6–10, and its change. Imaging rows only, each value from its publication date.
+
+Results on silent buyers (no medtech call in any group for 12 months) in countries with national data, where national history should matter most:
+
+| Added to the full model | 2025 test, AP | 2025 test, AUC | 2022 test, AP | 2022 test, AUC |
+|---|---|---|---|---|
+| National history, 24-month gap | **+0.005** | **+0.012** | not measurable | not measurable |
+| National history, 12-month gap (sensitivity) | +0.002 | +0.006 | **+0.010** | **+0.020** |
+| COCIR age | +0.002 | −0.002 | −0.001 | 0.000 |
+| Placebo, per buyer | −0.007 | −0.008 | −0.002 | +0.002 |
+| Placebo, per country and year | +0.002 | −0.002 | −0.002 | −0.005 |
+
+- **National history helps where TED is blind.** It improves silent buyers in countries with national data, beyond both placebos. On all pairs the gain is about zero, because active buyers are already easy to predict.
+- **The gain is small in absolute terms.** On these buyers AP is about 0.13, so +0.005 to +0.010 is a 4–8% relative gain.
+- **The 2022 test cannot measure the 24-month version.** Its training cutoffs (2019–21) would need national data from before 2017, so the family is empty there.
+- **Fresher data looks more valuable.** In the 2022 test the 12-month version gives the largest gain of any family so far, even though it only entered training at the last cutoff. In 2025 it came out smaller than the 24-month version, so the evidence is suggestive, not settled. It is the case for a live national feed for Italy, Portugal, Spain and Poland.
+- **COCIR adds nothing.** The model already knows the country, and COCIR changes slowly within a country. It is better shown as context in the feed for imaging pairs.
+- Full table (all segments: all pairs, quiet, silent buyers, national data, imaging): `results/new_signals/new_signal_test.csv`.
 
 ### How it works
 
@@ -62,9 +163,9 @@ To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-l
 - `model_summary.json`: every score, for both splits, both windows, all pairs and quiet pairs. It also holds the incumbent model, the challenge check and the feed counts.
 - `feature_importance.csv` and `feature_importance_top20.png` (blue A, orange Bd, green Br), and `family_ablation.csv`. `split_early/` holds the same for the 2022 test.
 - The feeds, ranked by opportunity score (p12 × (1 − p(incumbent keeps))). Each row has the expected window, evidence, incumbent, single-bid rate and stage:
-  - `feed_2027_probable.csv`: 6,224 pairs with p12 ≥ 0.5.
-  - `feed_2027_early_warnings.csv`: 1,972 quiet pairs with p12 ≥ 0.3.
-  - `feed_2027_challenge_buyers.csv`: 2,001 probable pairs whose buyer is in the challenge data.
+  - `feed_2027_probable.csv`: 6,250 pairs with p12 ≥ 0.5.
+  - `feed_2027_early_warnings.csv`: 1,965 quiet pairs with p12 ≥ 0.3.
+  - `feed_2027_challenge_buyers.csv`: 2,020 probable pairs whose buyer is in the challenge data.
   - `feed_2027_all_pairs.csv`: every pair scored.
 
 ### Caveats
