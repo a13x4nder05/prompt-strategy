@@ -22,3 +22,4 @@ first_iteration/data_raw/national/*.jsonl
 *.done
 *.next
 *.log
+.venv-win/

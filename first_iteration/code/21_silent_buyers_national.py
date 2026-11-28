@@ -370,7 +370,9 @@ def main():
     print(prof.round(3).to_string(), flush=True)
 
     allres = []
-    for name, yr, ctry in (("test2025", 2025, ["IT", "PL"]), ("test2022", 2022, ["IT"])):
+    # Poland's national notices start in 2021, so it joins from the 2023 test (1 year of history)
+    for name, yr, ctry in (("test2022", 2022, ["IT"]), ("test2023", 2023, ["IT", "PL"]),
+                           ("test2024", 2024, ["IT", "PL"]), ("test2025", 2025, ["IT", "PL"])):
         r, tr, te, preds = run_split(panel, name, yr, ctry)
         print(f"\n{name}: train {len(tr):,} rows ({tr.cutoff.min().date()}..{tr.cutoff.max().date()}), test {len(te):,}", flush=True)
         print(r.pivot_table(index="features", columns="segment", values="ap").round(4).to_string(), flush=True)
@@ -386,6 +388,17 @@ def main():
     g = g.assign(d_ap_vs_A=g.ap - base.ap.reindex(g.index).values, d_auc_vs_A=g.auc - base.auc.reindex(g.index).values,
                  d_ap_vs_placebo=g.ap - plac.ap.reindex(g.index).values).reset_index()
     g.round(4).to_csv(OUT / "family_gain.csv", index=False)
+    # across test years: a family counts only if it beats the row placebo in most years
+    pr = res[res.features == "A+placebo_row"].set_index(["split", "segment"]).d_ap_p50
+    agg = res.dropna(subset=["d_ap_p50"]).assign(
+        beats_noise=lambda r: r.d_ap_p50 > pr.reindex(pd.MultiIndex.from_frame(r[["split", "segment"]])).values,
+        ci_above_0=lambda r: r.d_ap_p05 > 0)
+    agg = agg.groupby(["segment", "features"]).agg(
+        years=("split", "nunique"), d_ap_median=("d_ap_p50", "median"), d_ap_min=("d_ap_p50", "min"),
+        years_beat_noise=("beats_noise", "sum"), years_ci_above_0=("ci_above_0", "sum"),
+        auc_mean=("auc", "mean"), ap_mean=("ap", "mean")).round(4)
+    agg.to_csv(OUT / "family_across_years.csv")
+    print(agg.to_string(), flush=True)
     summary = dict(events=int(len(ev)), buyers=int(ev.buyer.nunique()), panel_rows=int(len(panel)),
                    results=g.round(4).to_dict("records"))
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1, default=str))

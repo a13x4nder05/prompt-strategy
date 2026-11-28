@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Signal Pitch</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5e59;--accent:#1f5f8b;--card:#fff;--line:#e4e1da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;--muted:#a8a69f;--accent:#7fb6dc;--card:#1f1f1d;--line:#33322f}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--muted:#a8a69f;--accent:#7fb6dc;--card:#1f1f1d;--line:#33322f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 .3em}
+h2{font-size:1.15rem;margin:2em 0 .6em;color:var(--accent)}
+p.lead{font-size:1.15rem;color:var(--muted);margin:0 0 1.5em}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1em 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.step b{display:block;margin-bottom:4px}
+.step span{color:var(--muted);font-size:.92rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+tr:last-child td{border-bottom:0}
+.tbd{color:var(--accent);font-weight:600}
+ul{padding-left:1.2em}
+li{margin:.3em 0}
+.note{color:var(--muted);font-size:.9rem;margin-top:2em}
+</style>
+</head>
+<body>
+<main>
+<h1>The building comes first</h1>
+<p class="lead">Viran sells structured tender intelligence. We add the earliest signal there is: the building. When a hospital or care facility plans a new wing or a renovation, public data says what it will contain, what equipment the rules require, and which of it will become a tender, often 1–2 years before the tender appears.</p>
+
+<h2>What the system does</h2>
+<div class="flow">
+  <div class="step"><b>1. Find the project</b><span>Funding decisions and project registers: Italy's CUP codes, Finnish investment plans and project plans.</span></div>
+  <div class="step"><b>2. Read what it contains</b><span>An LLM extracts units, beds, operating rooms, imaging, cost and dates from the plan.</span></div>
+  <div class="step"><b>3. Required equipment</b><span>Rules turn units into items and quantities: national minimum requirements plus regional per-bed checklists.</span></div>
+  <div class="step"><b>4. Predicted tenders</b><span>A model trained on linked projects and contracts says what gets its own tender, who publishes it, and when.</span></div>
+</div>
+
+<h2>Three answers per item</h2>
+<table>
+<tr><th>Outcome</th><th>What it means for a supplier</th></tr>
+<tr><td>Bundled into the construction contract</td><td>No separate tender; talk to the main contractor.</td></tr>
+<tr><td>Its own tender</td><td>The opportunity: who will publish it, and in which window.</td></tr>
+<tr><td>Call-off from an existing framework</td><td>Only the framework's suppliers can sell; know this before investing in a bid.</td></tr>
+</table>
+
+<h2>Why it matters</h2>
+<ul>
+<li><b>Years of lead time, not months.</b> History-based models see the next repeat purchase; the building shows new demand.</li>
+<li><b>Demand nobody sees.</b> For Italian and Polish buyers with no medtech call for a year, 77–89% of their next calls never appear on TED (our silent-buyer study).</li>
+<li><b>It complements the call model.</b> A new-demand stream next to the repeat-buying model, not a replacement.</li>
+</ul>
+
+<h2>How we prove it</h2>
+<ul>
+<li><b>Train where the data is richest.</b> Italy links every public investment project (CUP, since 2003) to its contracts (CIG), with construction milestones and phase dates.</li>
+<li><b>Keep the model country-neutral.</b> Unit types, beds, project type, cost and timing relative to milestones, with equipment as EU procurement codes (CPV).</li>
+<li><b>Adapt per country.</b> A small adapter covers who buys, what is bundled and typical lead times, calibrated on a few local projects.</li>
+<li><b>Backtest in Finland.</b> For [Assi / Uusi Tays] the model predicted <span class="tbd">[X of Y]</span> of the equipment tenders that followed, within <span class="tbd">[N]</span> months.</li>
+</ul>
+
+<p class="note">Status: data sources verified; proof of concept in progress. Bracketed figures are filled in from the backtest. Buyer names and IDs only, no contact data.</p>
+</main>
+</body>
+</html>
