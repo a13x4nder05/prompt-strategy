@@ -17,6 +17,13 @@ B_fiscal_spike,B-amplifier,"Fiscal quarter spike multiplier minus 1, clipped 0�
 B_maintenance,B-amplifier,Buyer issued a maintenance contract in past 12m (1=yes)
 B_election_freeze,B-dampener,Post-election procurement freeze risk 0–1 (from elections CSV)
 B_recent_award,B-dampener,Recently awarded contract dampener 0–1 (1=awarded within 7 days)
+A_contract_end_365,A-signal,"Contract expiry within 365 days (binary, 1=yes)"
+A_contract_end_180,A-signal,"Contract expiry within 180 days (binary, 1=yes)"
+B_hhi,B-amplifier,"Supplier HHI 0–1 for this buyer+CPV (1=single vendor lock, 0=no history)"
+B_mod_count_12m,B-dampener,Modification count in past 12m normalised 0–1 (5+ mods = 1.0)
+B_region_cascade_90,B-amplifier,log1p regional same-CPV competitions in past 90 days
+B_region_cascade_180,B-amplifier,log1p regional same-CPV competitions in past 180 days
+B_region_cascade_365,B-amplifier,log1p regional same-CPV competitions in past 365 days
 eval_month,temporal,"Month of evaluation date (1–12), captures seasonality"
 mdr_deadline_within_365d,temporal,MDR deadline falls within 365 days of eval_date (1=yes)
 mdr_past_deadline,temporal,MDR deadline already passed at eval_date (1=yes)
@@ -33,5 +40,6 @@ PC8,PCA,PCA component PC8 — denoised signal composite
 PC9,PCA,PCA component PC9 — denoised signal composite
 PC10,PCA,PCA component PC10 — denoised signal composite
 PC11,PCA,PCA component PC11 — denoised signal composite
+PC12,PCA,PCA component PC12 — denoised signal composite
 label_tender_appeared,label,"1 = competition notice published within horizon_days, 0 = never competed"
 label_tender_date,label,Actual competition publication date (null for negatives)

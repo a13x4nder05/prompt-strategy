@@ -90,6 +90,19 @@ df["B_election_freeze"]= df["election_dampener"].fillna(0) / 3.0
 df["B_recent_award"]   = df["amp_days_since_award"].apply(
     lambda x: float(np.clip(1 - x / 365, 0, 1)) if pd.notna(x) else 0.0)
 
+# ── Step 1: New features from pipeline (HHI, modifications, regional) ─────────
+# HHI: supplier concentration 0–1; impute 0 (no history = unknown, treated as low lock-in)
+df["B_hhi"]              = df["hhi"].fillna(0.0)
+# Modifications: dampener — high mods = extending, not retendering
+df["B_mod_count_12m"]    = df["modification_count_12m"].fillna(0).clip(upper=5) / 5.0
+# Contract end binary (complement to continuous A_expiry)
+df["A_contract_end_365"] = df["contract_end_in_365d"].fillna(0).astype(float)
+df["A_contract_end_180"] = df["contract_end_in_180d"].fillna(0).astype(float)
+# Regional cascade: normalise by log1p so outlier regions don't dominate
+df["B_region_cascade_90"]  = np.log1p(df["region_same_cpv_90d"].fillna(0))
+df["B_region_cascade_180"] = np.log1p(df["region_same_cpv_180d"].fillna(0))
+df["B_region_cascade_365"] = np.log1p(df["region_same_cpv_365d"].fillna(0))
+
 # ── 6. Keep temporal features (pre-computed inline, no redundant pairs) ────────
 # Drop: eval_quarter, days_to_year_end, days_since_year_start (r>0.95 with eval_month)
 # Drop: mdr_deadline_within_180d (r=0.75 with 365d version)
@@ -104,9 +117,12 @@ TEMPORAL_KEEP = [
 ]
 
 # ── 7. Assemble feature matrix ─────────────────────────────────────────────────
-A_COLS = ["A_pin", "A_expiry", "A_cycle", "A_mdr", "A_equip_age"]
+A_COLS = ["A_pin", "A_expiry", "A_cycle", "A_mdr", "A_equip_age",
+          "A_contract_end_365", "A_contract_end_180"]
 B_COLS = ["B_single_bid", "B_rrf_pressure", "B_health_growth",
-          "B_fiscal_spike", "B_maintenance", "B_election_freeze", "B_recent_award"]
+          "B_fiscal_spike", "B_maintenance", "B_election_freeze", "B_recent_award",
+          "B_hhi", "B_mod_count_12m",
+          "B_region_cascade_90", "B_region_cascade_180", "B_region_cascade_365"]
 ALL_SIGNAL_COLS = A_COLS + B_COLS + TEMPORAL_KEEP
 
 print(f"\nFeature matrix: {len(df)} rows × {len(ALL_SIGNAL_COLS)} signals")
@@ -165,6 +181,13 @@ dict_rows += [
     {"column": "B_maintenance",   "type": "B-amplifier","description": "Buyer issued a maintenance contract in past 12m (1=yes)"},
     {"column": "B_election_freeze","type":"B-dampener","description": "Post-election procurement freeze risk 0–1 (from elections CSV)"},
     {"column": "B_recent_award",  "type": "B-dampener","description": "Recently awarded contract dampener 0–1 (1=awarded within 7 days)"},
+    {"column": "A_contract_end_365","type":"A-signal","description":"Contract expiry within 365 days (binary, 1=yes)"},
+    {"column": "A_contract_end_180","type":"A-signal","description":"Contract expiry within 180 days (binary, 1=yes)"},
+    {"column": "B_hhi",           "type": "B-amplifier","description":"Supplier HHI 0–1 for this buyer+CPV (1=single vendor lock, 0=no history)"},
+    {"column": "B_mod_count_12m", "type": "B-dampener","description":"Modification count in past 12m normalised 0–1 (5+ mods = 1.0)"},
+    {"column": "B_region_cascade_90", "type":"B-amplifier","description":"log1p regional same-CPV competitions in past 90 days"},
+    {"column": "B_region_cascade_180","type":"B-amplifier","description":"log1p regional same-CPV competitions in past 180 days"},
+    {"column": "B_region_cascade_365","type":"B-amplifier","description":"log1p regional same-CPV competitions in past 365 days"},
     {"column": "eval_month",      "type": "temporal","description": "Month of evaluation date (1–12), captures seasonality"},
     {"column": "mdr_deadline_within_365d","type":"temporal","description":"MDR deadline falls within 365 days of eval_date (1=yes)"},
     {"column": "mdr_past_deadline","type":"temporal","description": "MDR deadline already passed at eval_date (1=yes)"},

@@ -1,0 +1,26 @@
+{
+  "train_rows": 3076,
+  "test_rows": 1730,
+  "train_cutoff": "2026-03-01",
+  "n_features": 36,
+  "n_features_structural": 0,
+  "cv_auc_mean": 0.7719564299534742,
+  "cv_auc_std": 0.06749216718566274,
+  "test_auc": 0.8990033888119126,
+  "test_avg_precision": 0.9901183541154002,
+  "test_brier": 0.043969035148620605,
+  "test_f1": 0.9735099337748344,
+  "scale_pos_weight": 15,
+  "top10_features": [
+    "B_health_growth",
+    "B_single_bid",
+    "B_hhi",
+    "B_region_cascade_90",
+    "B_rrf_pressure",
+    "B_election_freeze",
+    "PC2",
+    "B_region_cascade_365",
+    "PC5",
+    "PC6"
+  ]
+}

@@ -1,0 +1,307 @@
+buyer_key,buyer_name,country,cpv_prefix,ref_date,time_days,event,p_90d,p_180d,p_365d,pred_days,stars
+232100-0115,REGION HALLAND,SE,33100,2026-10-30,29,0,0.0,0.0,0.0,inf,1.0
+232100-0206,Region Västernorrland,SE,33190,2026-11-23,5,0,0.0,0.0,0.0,inf,1.0
+232100-0040,Region Östergötland,SE,33190,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+212000-0803,Region Gotland,SE,33100,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+232100-0040,Region Östergötland,SE,33141,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+232100-0016,"Akutsjukhusnämnden, S:t Eriks Ögonsjukhus",SE,33100,2026-10-08,51,0,0.0,0.0,0.0,inf,1.0
+212000-2429,Kramfors kommun,SE,33190,2026-10-02,57,0,0.0,0.0,0.0,inf,1.0
+202100-4508,Statens institutionsstyrelse,SE,33100,2026-11-03,25,0,0.0,0.0,0.0,inf,1.0
+212000-1397,Uddevalla kommun,SE,33100,2026-10-01,58,0,0.0,0.0,0.0,inf,1.0
+232100-0115,REGION HALLAND,SE,33111,2026-11-02,26,0,0.0,0.0,0.0,inf,1.0
+232100-0214,Region Jämtland Härjedalen,SE,33100,2026-11-02,26,0,0.0,0.0,0.0,inf,1.0
+232100-0016,Karolinska Universitetssjukhuset,SE,33112,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+19308667409,Debreceni Egyetem,HU,33140,2026-11-12,16,0,0.0,0.0,0.0,inf,1.0
+15395814213,Kistarcsai Flór Ferenc Kórház,HU,33140,2026-11-16,12,0,0.0,0.0,0.0,inf,1.0
+15837271216,Jászberényi Tankerületi Központ,HU,33190,2026-11-16,12,0,0.0,0.0,0.0,inf,1.0
+19025702243,Magyar Máltai Szeretetszolgálat Egyesület,HU,33141,2026-09-30,59,0,0.0,0.0,0.0,inf,1.0
+19308650206,Szegedi Tudományegyetem,HU,33112,2026-11-19,9,0,0.0,0.0,0.0,inf,1.0
+0055033A,Tallaght University Hospital,IE,33100,2026-09-29,60,0,0.0,0.0,0.0,inf,1.0
+3185049VH,Limerick and Clare Education and Training Board,IE,33100,2026-10-05,54,0,0.0,0.0,0.0,inf,1.0
+3185254WH,Cork Education and Training Board,IE,33110,2026-10-16,43,0,0.0,0.0,0.0,inf,1.0
+20083472,Mayo Sligo and Leitrim ETB,IE,33100,2026-11-20,8,0,0.0,0.0,0.0,inf,1.0
+29190925,Region Midtjylland,DK,33100,2026-10-08,51,0,0.0,0.0,0.0,inf,1.0
+974761157,Politiets fellestjenester,NO,33140,2026-11-06,22,0,0.0,0.0,0.0,inf,1.0
+29190623,Region Hovedstaden,DK,33115,2026-07-29,122,0,0.0,0.0,0.0,inf,1.0
+29190909,Region Syddanmark,DK,33100,2026-08-26,33,1,0.0,0.0,0.0,inf,1.0
+29979812,Københavns Universitet,DK,33140,2026-09-15,74,0,0.0,0.0,0.0,inf,1.0
+29190623,Region Hovedstaden,DK,33100,2026-10-20,39,0,0.0,0.0,0.0,inf,1.0
+26430284500013,Centre Hospitalier Emile Roux,FR,33140,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+188710823,Klaipėdos miesto savivaldybės administracija,LT,33111,2026-09-22,67,0,0.0,0.0,0.0,inf,1.0
+188769070,Jonavos rajono savivaldybės administracija,LT,33100,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+124243848,VšĮ Respublikinė Vilniaus universitetinė ligoninė (PV),LT,33141,2026-10-01,58,0,0.0,0.0,0.0,inf,1.0
+135163499,Lietuvos sveikatos mokslų universiteto ligoninė Kauno klinikos (PV),LT,33190,2026-11-09,19,0,0.0,0.0,0.0,inf,1.0
+306207585,VšĮ Klaipėdos universiteto ligoninė (Perkančioji organizacija),LT,33190,2026-08-24,96,0,0.0,0.0,0.0,inf,1.0
+185332820,Viešoji Įstaiga Vilkaviškio ligoninė,LT,33112,2026-09-22,67,0,0.0,0.0,0.0,inf,1.0
+188608252,Valstybės sienos apsaugos tarnyba prie Lietuvos Respublikos vidaus reikalų ministerijos,LT,33140,2026-10-20,39,0,0.0,0.0,0.0,inf,1.0
+124364561,VšĮ Vilniaus universiteto ligoninė Santaros klinikos (PV),LT,33141,2026-09-16,73,0,0.0,0.0,0.0,inf,1.0
+307488060,VšĮ Vilniaus pirkimų agentūra,LT,33112,2026-10-28,31,0,0.0,0.0,0.0,inf,1.0
+135042394,VšĮ Kauno miesto poliklinika (PV),LT,33150,2026-11-12,16,0,0.0,0.0,0.0,inf,1.0
+135163499,Lietuvos sveikatos mokslų universiteto ligoninė Kauno klinikos (PV),LT,33112,2026-11-10,18,0,0.0,0.0,0.0,inf,1.0
+302913276,Viešoji įstaiga CPO LT,LT,33111,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+188715222,Kretingos rajono savivaldybės administracija,LT,33112,2026-10-15,44,0,0.0,0.0,0.0,inf,1.0
+188726051,Šiaulių rajono savivaldybės administracija,LT,33100,2026-11-11,17,0,0.0,0.0,0.0,inf,1.0
+124364561,VšĮ Vilniaus universiteto ligoninė Santaros klinikos (PV),LT,33140,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+307488060,VšĮ Vilniaus pirkimų agentūra,LT,33100,2026-11-16,12,0,0.0,0.0,0.0,inf,1.0
+302913276,Viešoji įstaiga CPO LT,LT,33141,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+26590673500013,59 CH,FR,33110,2026-10-21,38,0,0.0,0.0,0.0,inf,1.0
+KTE Kerntechnische Entsorgung Karlsruhe GmbH,KTE Kerntechnische Entsorgung Karlsruhe GmbH,DE,33141,2026-11-19,9,0,0.0,0.0,0.0,inf,1.0
+"A.O. ""SANT'ANNA E SAN SEBASTIANO""","A.O. ""SANT'ANNA E SAN SEBASTIANO""",IT,33190,2026-09-08,81,0,0.0,0.0,0.0,inf,1.0
+02201130610,"A.O. ""SANT'ANNA E SAN SEBASTIANO""",IT,33190,2026-09-18,71,0,0.0,0.0,0.0,inf,1.0
+00911350635,IRCCS FONDAZIONE PASCALE,IT,33111,2026-06-24,157,0,0.0,0.0,0.0,inf,1.0
+06908670638,"A.O.U. ""LUIGI VANVITELLI""",IT,33190,2026-09-28,61,0,0.0,0.0,0.0,inf,1.0
+01948180649,A.O. SAN GIUSEPPE MOSCATI,IT,33110,2026-08-26,94,0,0.0,0.0,0.0,inf,1.0
+06328131211,A.S.L. NAPOLI 1 CENTRO,IT,33170,2026-10-09,50,0,0.0,0.0,0.0,inf,1.0
+IRCCS FONDAZIONE PASCALE,IRCCS FONDAZIONE PASCALE,IT,33111,2026-03-12,261,0,0.0,0.0,0.0,inf,1.0
+06328131211,A.S.L. NAPOLI 1 CENTRO,IT,33190,2026-05-29,183,0,0.0,0.0,0.0,inf,1.0
+00098892,Fakultní nemocnice Olomouc,CZ,33140,2026-04-01,241,0,0.0,0.0,0.0,inf,1.0
+90001478,sihtasutus Tartu Ülikooli Kliinikum,EE,33141,2026-05-13,148,1,0.0,0.0,0.0,inf,1.0
+Specialistisch Inkoop Centrum DJI,Specialistisch Inkoop Centrum DJI,NL,33141,2026-06-25,156,0,0.0,0.0,0.0,inf,1.0
+273787680,Specialistisch Inkoop Centrum DJI,NL,33141,2026-06-25,156,0,0.0,0.0,0.0,inf,1.0
+Inkoopsamenwerking Noord Veluwe (ISNV),Inkoopsamenwerking Noord Veluwe (ISNV),NL,33190,2026-09-01,88,0,0.0,0.0,0.0,inf,1.0
+1100110011,Inkoopsamenwerking Noord Veluwe (ISNV),NL,33190,2026-09-01,88,0,0.0,0.0,0.0,inf,1.0
+Stichting Amsterdam UMC,Stichting Amsterdam UMC,NL,33100,2026-06-10,171,0,0.0,0.0,0.0,inf,1.0
+31644435,Stichting Amsterdam UMC,NL,33100,2026-06-10,171,0,0.0,0.0,0.0,inf,1.0
+Universitair Medisch Centrum Utrecht,Universitair Medisch Centrum Utrecht,NL,33110,2026-10-16,43,0,0.0,0.0,0.0,inf,1.0
+0627619593_2838,VZW Samenaankoop AZO,BE,33141,2026-07-10,141,0,0.0,0.0,0.0,inf,1.0
+2838,VZW Samenaankoop AZO,BE,33141,2026-07-10,141,0,0.0,0.0,0.0,inf,1.0
+0266.559.859,AZ Sint-Jan Brugge AV,BE,33113,2026-09-01,88,0,0.0,0.0,0.0,inf,1.0
+1111,AZ Sint-Jan Brugge AV,BE,33113,2026-09-01,88,0,0.0,0.0,0.0,inf,1.0
+0266.559.859,AZ Sint-Jan Brugge AV,BE,33111,2026-10-29,30,0,0.0,0.0,0.0,inf,1.0
+1111,AZ Sint-Jan Brugge AV,BE,33111,2026-10-29,30,0,0.0,0.0,0.0,inf,1.0
+NIP: 7752631681,Kutnowski Szpital Samorządowy Sp. z o.o.,PL,33141,2026-09-14,75,0,0.0,0.0,0.0,inf,1.0
+9532582266,Samodzielny Publiczny Zakład Opieki Zdrowotnej - Szpital Uniwersytecki nr 2 im. dr Jana Biziela w Bydgoszczy,PL,33141,2026-10-06,53,0,0.0,0.0,0.0,inf,1.0
+276271110,Szpital Powiatowy w Zawierciu,PL,33140,2026-10-02,57,0,0.0,0.0,0.0,inf,1.0
+9910498289,Stobrawskie Centrum Medyczne Sp. z o. o.,PL,33141,2026-11-20,8,0,0.0,0.0,0.0,inf,1.0
+7342944765,Miasto Nowy Sącz - Centrum Pozyskiwania Funduszy i Przedsiębiorczości,PL,33190,2026-10-22,37,0,0.0,0.0,0.0,inf,1.0
+6262510567,SP ZOZ WOJEWÓDZKI SZPITAL SPECJALISTYCZNY NR 4 W BYTOMIU,PL,33100,2026-10-01,58,0,0.0,0.0,0.0,inf,1.0
+554-22-35-340,Wojewódzki Szpital Dziecięcy im. J. Brudzińskiego w Bydgoszczy,PL,33100,2026-10-29,30,0,0.0,0.0,0.0,inf,1.0
+6322010013,"Gmina Miasta Jaworzno, Urząd Miejski w Jaworznie",PL,33140,2026-10-21,38,0,0.0,0.0,0.0,inf,1.0
+9111847075,Powiatowy Zespół Szpitali,PL,33100,2026-10-27,32,0,0.0,0.0,0.0,inf,1.0
+NIP 712-21-35-822,Centrum Onkologii Ziemi Lubelskiej im. św. Jana z Dukli,PL,33100,2026-11-17,11,0,0.0,0.0,0.0,inf,1.0
+RAT,North East London NHS Foundation Trust,GB,33190,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+ORG-0001,Hegau-Bodensee-Klinikum GmbH,DE,33100,2026-11-24,4,0,0.0,0.0,0.0,inf,1.0
+Handelsregister Amtsgericht Freiburg - HRB 707769,Hegau-Bodensee-Klinikum GmbH,DE,33100,2026-11-24,4,0,0.0,0.0,0.0,inf,1.0
+ORG-0001,Stadt Castrop-Rauxel,DE,33141,2026-07-03,148,0,0.0,0.0,0.0,inf,1.0
+1698af6e-a096-45d4-a96e-39c0accd6b60,Stadtwerke Verkehrsgesellschaft Frankfurt am Main mbH (VGF),DE,33141,2026-07-06,145,0,0.0,0.0,0.0,inf,1.0
+ORG-0001,BG Klinikum Hamburg gGmbH,DE,33140,2026-08-27,93,0,0.0,0.0,0.0,inf,1.0
+HRB 138923,BG Klinikum Hamburg gGmbH,DE,33140,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+ORG-0001,"Universitätsklinikum Carl Gustav Carus Dresden an der Technischen Universität Dresden, AöR",DE,33190,2026-10-08,14,1,0.0,0.0,0.0,inf,1.0
+Umsatzsteuer-ID: DE140135217,"Universitätsklinikum Carl Gustav Carus Dresden an der Technischen Universität Dresden, AöR",DE,33190,2026-10-12,47,0,0.0,0.0,0.0,inf,1.0
+23114400076,Klinikum St. Georg gGmbH,DE,33190,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+11b7edd9-6895-4f9e-af14-b388fdc01a44,BVC Behörde für Justiz und Verbraucherschutz,DE,33140,2026-10-05,54,0,0.0,0.0,0.0,inf,1.0
+10368,Klinikum Westmünsterland GmbH,DE,33100,2026-10-08,51,0,0.0,0.0,0.0,inf,1.0
+DE150545777,Universitätsklinikum Jena,DE,33100,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+8511000695,GMINA POLICE,PL,33100,2026-11-03,25,0,0.0,0.0,0.0,inf,1.0
+6681580495,SAMODZIELNY PUBLICZNY ZESPÓŁ OPIEKI ZDROWOTNEJ W TURKU,PL,33140,2026-08-24,96,0,0.0,0.0,0.0,inf,1.0
+9111102754,Gmina Długołęka,PL,33141,2026-08-21,99,0,0.0,0.0,0.0,inf,1.0
+7343456306,GMINA PODEGRODZIE,PL,33141,2026-08-28,92,0,0.0,0.0,0.0,inf,1.0
+7681735627,GMINA SŁAWNO,PL,33141,2026-09-09,80,0,0.0,0.0,0.0,inf,1.0
+5542212988,Wojewódzki Szpital Obserwacyjno-Zakaźny im Tadeusza Browicza,PL,33140,2026-07-29,122,0,0.0,0.0,0.0,inf,1.0
+6971598635,Wojewódzki Szpital Wielospecjalistyczny im. dr. Jana Jonstona w Lesznie,PL,33100,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+9930370109,Gmina Żabno,PL,33100,2026-09-29,60,0,0.0,0.0,0.0,inf,1.0
+5631863730,Samodzielny Publiczny Wojewódzki Szpital Specjalistyczny w Chełmie,PL,33141,2026-09-09,80,0,0.0,0.0,0.0,inf,1.0
+6761161205,Małopolski Urząd Wojewódzki w Krakowie,PL,33141,2026-10-05,54,0,0.0,0.0,0.0,inf,1.0
+6431005873,Centrum Leczenia Oparzeń im. dr. Stanisława Sakiela w Siemianowicach Śląskich,PL,33190,2026-09-10,79,0,0.0,0.0,0.0,inf,1.0
+8691291026,Gmina Czchów,PL,33141,2026-10-20,39,0,0.0,0.0,0.0,inf,1.0
+8691663456,SAMODZIELNY PUBLICZNY ZESPÓŁ OPIEKI ZDROWOTNEJ W BRZESKU,PL,33190,2026-09-04,85,0,0.0,0.0,0.0,inf,1.0
+6572285975,ŚWIĘTOKRZYSKIE CENTRUM RATOWNICTWA MEDYCZNEGO I TRANSPORTU SANITARNEGO W KIELCACH,PL,33141,2026-09-02,87,0,0.0,0.0,0.0,inf,1.0
+8762014588,SAMODZIELNY PUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ W RADZYNIU CHEŁMIŃSKIM,PL,33100,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+6772118868,SAMODZIELNY PUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ W SKALE,PL,33140,2026-10-01,58,0,0.0,0.0,0.0,inf,1.0
+5542212988,Wojewódzki Szpital Obserwacyjno-Zakaźny im Tadeusza Browicza,PL,33100,2026-10-12,47,0,0.0,0.0,0.0,inf,1.0
+8522208689,SZCZECIŃSKIE CENTRUM ZDROWIA SAMODZIELNY PUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ,PL,33100,2026-09-22,67,0,0.0,0.0,0.0,inf,1.0
+8531381849,SAMODZIELNY PUBLICZNY ZAKŁAD OPIEKI ZDROWOTNEJ W LIPIANACH,PL,33112,2026-10-23,36,0,0.0,0.0,0.0,inf,1.0
+5451464069,Samodzielny Publiczny Zakład Opieki Zdrowotnej,PL,33112,2026-10-05,54,0,0.0,0.0,0.0,inf,1.0
+7352189299,SAMODZIELNY PUBLICZNY GMINNY OŚRODEK ZDROWIA W ŁAPSZACH NIŻNYCH,PL,33100,2026-10-08,51,0,0.0,0.0,0.0,inf,1.0
+6871785102,GMINA ZAGÓRZ,PL,33190,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+7132991333,Gmina Wysokie,PL,33100,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+5381594311,Samodzielny Publiczny Zakład Opieki Zdrowotnej w Radzyniu Podlaskim,PL,33140,2026-11-23,5,0,0.0,0.0,0.0,inf,1.0
+2364760-8,Sansia Oy,FI,33190,2026-09-15,74,0,0.0,0.0,0.0,inf,1.0
+0244680-7,Geologian tutkimuskeskus,FI,33141,2026-08-09,111,0,0.0,0.0,0.0,inf,1.0
+0988084-1,Hansel Oy,FI,33141,2026-09-24,65,0,0.0,0.0,0.0,inf,1.0
+1552436-8,Suomen Erillisverkot Oy,FI,33141,2026-09-24,65,0,0.0,0.0,0.0,inf,1.0
+3221332-6,Lapin hyvinvointialue,FI,33100,2026-06-02,179,0,0.0,0.0,0.0,inf,1.0
+1567535-0,Helsingin ja Uudenmaan Sairaanhoitopiirin kuntayhtymä,FI,33100,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+2364760-8,Sansia Oy,FI,33140,2026-04-24,218,0,0.0,0.0,0.0,inf,1.0
+0242746-2,Pohjois-Karjalan hankintatoimi,FI,33141,2026-06-26,155,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33100,2026-11-05,23,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33140,2026-11-23,5,0,0.0,0.0,0.0,inf,1.0
+2364760-8,Sansia Oy,FI,33100,2026-11-03,25,0,0.0,0.0,0.0,inf,1.0
+0242746-2,Pohjois-Karjalan hankintatoimi,FI,33140,2026-06-26,155,0,0.0,0.0,0.0,inf,1.0
+3221308-6,Pirkanmaan hyvinvointialue,FI,33100,2026-11-26,2,0,0.0,0.0,0.0,inf,1.0
+0952029-9,Finnish Defence Forces Logistics Command,FI,33100,2026-06-26,155,0,0.0,0.0,0.0,inf,1.0
+3221313-1,Etelä-Karjalan hyvinvointialue,FI,33140,2026-11-20,8,0,0.0,0.0,0.0,inf,1.0
+3221065-1,Varsinais-Suomen hyvinvointialue,FI,33100,2026-11-24,4,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33111,2026-08-13,107,0,0.0,0.0,0.0,inf,1.0
+3221309-4,Päijät-Hämeen hyvinvointialue,FI,33100,2026-09-02,87,0,0.0,0.0,0.0,inf,1.0
+3221313-1,Etelä-Karjalan hyvinvointialue,FI,33100,2026-07-23,128,0,0.0,0.0,0.0,inf,1.0
+1567535-0,HUS-yhtymä,FI,33115,2026-11-19,9,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33110,2026-10-22,37,0,0.0,0.0,0.0,inf,1.0
+3221307-8,Kanta-Hämeen hyvinvointialue,FI,33112,2026-07-30,121,0,0.0,0.0,0.0,inf,1.0
+3221318-2,Keski-Suomen hyvinvointialue,FI,33100,2026-11-11,17,0,0.0,0.0,0.0,inf,1.0
+2274241-9,HSY Helsingin seudun ympäristöpalvelut -kuntayhtymä,FI,33141,2026-06-09,172,0,0.0,0.0,0.0,inf,1.0
+3221323-8,Etelä-Pohjanmaan hyvinvointialue,FI,33100,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+0201256-6,Helsingin kaupungin palvelukeskusliikelaitos,FI,33100,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+3144631-2,Kymenlaakson hyvinvointialueen tuki- ja kiinteistöpalvelut Oy,FI,33100,2026-08-12,108,0,0.0,0.0,0.0,inf,1.0
+0245434-8,Keskusrikospoliisi,FI,33140,2026-08-30,90,0,0.0,0.0,0.0,inf,1.0
+0245432-1,Helsingin poliisilaitos,FI,33140,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+2722581-6,Tuomi Logistiikka Oy,FI,33100,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33115,2026-09-11,78,0,0.0,0.0,0.0,inf,1.0
+1648705-2,Coxa Oy,FI,33100,2026-11-10,18,0,0.0,0.0,0.0,inf,1.0
+0313471-7,Helsingin yliopisto,FI,33115,2026-10-19,40,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33180,2026-10-09,50,0,0.0,0.0,0.0,inf,1.0
+3221323-8,Etelä-Pohjanmaan hyvinvointialue,FI,33112,2026-11-12,16,0,0.0,0.0,0.0,inf,1.0
+3221326-2,Pohjois-Pohjanmaan hyvinvointialue,FI,33141,2026-11-13,15,0,0.0,0.0,0.0,inf,1.0
+3221318-2,Keski-Suomen hyvinvointialue,FI,33111,2026-11-20,8,0,0.0,0.0,0.0,inf,1.0
+916879067,SYKEHUSINNKJØP HF,NO,33190,2026-08-28,75,1,0.0,0.0,0.0,inf,1.0
+916879067,SYKEHUSINNKJØP HF,NO,33100,2026-08-31,66,1,0.0,0.0,0.0,inf,1.0
+975476588,Vest-Telemarkrådet,NO,33190,2026-04-16,226,0,0.0,0.0,0.0,inf,1.0
+975476588,Vest-Telemarkrådet,NO,33100,2026-04-17,225,0,0.0,0.0,0.0,inf,1.0
+935478715,Bærum kommune,NO,33140,2026-10-08,51,0,0.0,0.0,0.0,inf,1.0
+940363586,KÅFJORD KOMMUNE,NO,33100,2026-04-30,212,0,0.0,0.0,0.0,inf,1.0
+935478715,Bærum kommune,NO,33141,2026-10-06,53,0,0.0,0.0,0.0,inf,1.0
+971278374,STATSBYGG,NO,33190,2026-08-12,108,0,0.0,0.0,0.0,inf,1.0
+971278374,STATSBYGG,NO,33100,2026-08-13,107,0,0.0,0.0,0.0,inf,1.0
+994598759,Norsk Helsenett SF,NO,33100,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+995495899,Inven2 AS,NO,33100,2026-09-23,66,0,0.0,0.0,0.0,inf,1.0
+A01004623,Servicio Andaluz de Salud,ES,33100,2026-10-21,38,0,0.0,0.0,0.0,inf,1.0
+A03002951,Servicio de Salud - Servicios Centrales,ES,33100,2026-06-04,88,1,0.0,0.0,0.0,inf,1.0
+A13013773,Hospital Universitario 12 de Octubre,ES,33100,2026-09-11,78,0,0.0,0.0,0.0,inf,1.0
+510745997,"Unidade Local de Saúde do Algarve, EPE",PT,33100,2026-11-02,26,0,0.0,0.0,0.0,inf,1.0
+2021000225,Kriminalvården,SE,33100,2026-04-15,9,1,0.0,0.0,0.0,inf,1.0
+6121542507,Zespół Opieki Zdrowotnej w Bolesławcu,PL,33140,2026-06-19,162,0,0.0,0.0,0.0,inf,1.0
+55133018,Aarhus Kommune,DK,33141,2026-09-07,82,0,0.0,0.0,0.0,inf,1.0
+29189714,Favrskov Kommune,DK,33141,2026-03-25,248,0,0.0,0.0,0.0,inf,1.0
+4364268,Institutul de Biologie si Patologie Celulara '' Nicolae Simionescu'',RO,33141,2026-11-23,5,0,0.0,0.0,0.0,inf,1.0
+2321000131,Västra Götalandsregionen,SE,33100,2026-06-17,164,0,0.0,0.0,0.0,inf,1.0
+508318262,"Unidade Local de Saúde do Tâmega e Sousa, EPE",PT,33100,2026-09-21,68,0,0.0,0.0,0.0,inf,1.0
+121663601,"Многопрофилна болница за активно лечение ""Национална кардиологична болница"" ЕАД",BG,33141,2026-10-15,20,1,0.0,0.0,0.0,inf,1.0
+954-22-69-625,Górnośląskie Centrum Medyczne im. prof. Leszka Gieca Śląskiego Uniwersytetu Medycznego w Katowicach,PL,33100,2026-11-16,12,0,0.0,0.0,0.0,inf,1.0
+6331045778,Samodzielny Publiczny Zakład Opieki Zdrowotnej Wojewódzki Szpital Specjalistyczny Nr 2,PL,33190,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+6111213469,Wojewódzkie Centrum Szpitalne Kotliny Jeleniogórskiej,PL,33140,2026-06-03,178,0,0.0,0.0,0.0,inf,1.0
+1007.Ε84506.0001,ΔΗΜΟΣ ΗΛΙΟΥΠΟΛΗΣ,EL,33100,2026-05-13,82,1,0.0,0.0,0.0,inf,1.0
+29190941,Region Nordjylland,DK,33141,2026-06-22,44,1,0.0,0.0,0.0,inf,1.0
+29190623,Region Hovedstaden,DK,33110,2026-04-13,229,0,0.0,0.0,0.0,inf,1.0
+29190925,Region Midtjylland,DK,33111,2026-05-28,106,1,0.0,0.0,0.0,inf,1.0
+000715054,"УНИВЕРСИТЕТСКА МНОГОПРОФИЛНА БОЛНИЦА ЗА АКТИВНО ЛЕЧЕНИЕ ""СВ. ИВАН РИЛСКИ"" ЕАД",BG,33140,2026-04-08,234,0,0.0,0.0,0.0,inf,1.0
+05018720283,Azienda Zero,IT,33190,2026-04-17,225,0,0.0,0.0,0.0,inf,1.0
+7122410820,1 Wojskowy Szpital Kliniczny z Polikliniką SPZOZ w Lublinie,PL,33113,2026-07-15,136,0,0.0,0.0,0.0,inf,1.0
+15329396241,Közbeszerzési és Ellátási Főigazgatóság,HU,33100,2026-10-14,45,0,0.0,0.0,0.0,inf,1.0
+2321000131,Västra Götalandsregionen,SE,33140,2026-04-21,221,0,0.0,0.0,0.0,inf,1.0
+08436676,Children's Health Ireland (CHI),IE,33140,2026-04-23,219,0,0.0,0.0,0.0,inf,1.0
+7122410820,1 Wojskowy Szpital Kliniczny z Polikliniką SPZOZ w Lublinie,PL,33190,2026-10-13,46,0,0.0,0.0,0.0,inf,1.0
+MT25645419,Department of Contracts,MT,33111,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+26140093100018,CENTRE HOSPITALIER UNIVERSITAIRE CAEN NORMANDIE,FR,33141,2026-05-08,204,0,0.0,0.0,0.0,inf,1.0
+954-22-69-625,Górnośląskie Centrum Medyczne im. prof. Leszka Gieca Śląskiego Uniwersytetu Medycznego w Katowicach,PL,33141,2026-09-18,71,0,0.0,0.0,0.0,inf,1.0
+135163499,Lietuvos sveikatos mokslų universiteto ligoninė Kauno klinikos (PV),LT,33141,2026-09-22,67,0,0.0,0.0,0.0,inf,1.0
+1412,Κτηνιατρικές Υπηρεσιες,CY,33140,2026-04-23,219,0,0.0,0.0,0.0,inf,1.0
+NIP: 9542274017,Uniwersyteckie Centrum Kliniczne im. prof. K. Gibińskiego Śląskiego Uniwersytetu Medycznego w Katowicach,PL,33140,2026-07-20,131,0,0.0,0.0,0.0,inf,1.0
+130345786,УНИВЕРСИТЕТСКА МНОГОПРОФИЛНА БОЛНИЦА ЗА АКТИВНО ЛЕЧЕНИЕ И СПЕШНА МЕДИЦИНА Н.И. ПИРОГОВ ЕАД,BG,33140,2026-09-02,16,1,0.0,0.0,0.0,inf,1.0
+831385737,МЕДИЦИНСКИ УНИВЕРСИТЕТ,BG,33111,2026-05-08,204,0,0.0,0.0,0.0,inf,1.0
+831385737,МЕДИЦИНСКИ УНИВЕРСИТЕТ,BG,33141,2026-07-10,141,0,0.0,0.0,0.0,inf,1.0
+NIP: 8132919313,Uniwersytecki Szpital Kliniczny im. Fryderyka Chopina w Rzeszowie,PL,33190,2026-10-06,53,0,0.0,0.0,0.0,inf,1.0
+3963722,SPITALUL JUDETEAN SATU MARE,RO,33140,2026-04-24,122,1,0.0,0.0,0.0,inf,1.0
+BT502041285,"Serviços de Saúde da Região Autónoma da Madeira, EPERAM (SESARAM; EPERAM)",PT,33190,2026-05-08,204,0,0.0,0.0,0.0,inf,1.0
+36644331,"Stredoslovenský ústav srdcových a cievnych chorôb, a.s.",SK,33111,2026-04-28,214,0,0.0,0.0,0.0,inf,1.0
+2321000230,Region Norrbotten,SE,33140,2026-05-19,193,0,0.0,0.0,0.0,inf,1.0
+9542270611,Samodzielny Publiczny Szpital Kliniczny im. A.Mielęckiego Śląskiego Uniwersytetu Medycznego w Katowicach,PL,33140,2026-06-04,177,0,0.0,0.0,0.0,inf,1.0
+13000501000025,GIP RESAH,FR,33100,2026-03-17,256,0,0.0,0.0,0.0,inf,1.0
+6771694570,Krakowski Szpital Specjalistyczny im. św. Jana Pawła II,PL,33100,2026-10-23,36,0,0.0,0.0,0.0,inf,1.0
+REGON: 810733454,Samodzielny Publiczny Zakład Opieki Zdrowotnej Ministerstwa Spraw Wewnętrznych i Administracji w Szczecinie,PL,33140,2026-10-20,39,0,0.0,0.0,0.0,inf,1.0
+9591291292,Wojewódzki Szpital Zespolony w Kielcach,PL,33111,2026-06-26,155,0,0.0,0.0,0.0,inf,1.0
+25502860,ADMINISTRATIA SPITALELOR SI SERVICIILOR MEDICALE BUCURESTI,RO,33100,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+2321000016,"Akutsjukhusnämnden i Region Stockholm, Södersjukhuset",SE,33100,2026-10-21,38,0,0.0,0.0,0.0,inf,1.0
+954-22-69-625,Górnośląskie Centrum Medyczne im. prof. Leszka Gieca Śląskiego Uniwersytetu Medycznego w Katowicach,PL,33190,2026-07-20,131,0,0.0,0.0,0.0,inf,1.0
+NIP 9570730409,Uniwersyteckie Centrum Kliniczne,PL,33100,2026-07-02,149,0,0.0,0.0,0.0,inf,1.0
+29190925,Region Midtjylland,DK,33141,2026-05-21,191,0,0.0,0.0,0.0,inf,1.0
+8671881486,Wojewódzki Szpital im. Zofii z Zamoyskich Tarnowskiej w Tarnobrzegu,PL,33100,2026-09-04,85,0,0.0,0.0,0.0,inf,1.0
+NIP: 525-000-80-57,Narodowy Instytut Onkologii im. Marii Skłodowskiej-Curie - Państwowy Instytut Badawczy,PL,33170,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+4547125,Institutul Oncologic Prof. Dr. I. Chiricuta Cluj-Napoca,RO,33140,2026-04-08,92,1,0.0,0.0,0.0,inf,1.0
+03990570925,ARES - AZIENDA REGIONALE DELLA SALUTE,IT,33190,2026-09-24,65,0,0.0,0.0,0.0,inf,1.0
+04735061006,A.O. San Giovanni Addolorata,IT,33190,2026-11-05,23,0,0.0,0.0,0.0,inf,1.0
+04735061006,A.O. San Giovanni Addolorata,IT,33140,2026-03-03,270,0,0.0,0.0,0.0,inf,1.0
+000288685,SZPITAL UNIWERSYTECKI W KRAKOWIE,PL,33111,2026-08-05,115,0,0.0,0.0,0.0,inf,1.0
+508 481 287,"Unidade Local de Saúde Santa Maria, E.P.E.",PT,33141,2026-03-03,270,0,0.0,0.0,0.0,inf,1.0
+200105779,СПЕЦИАЛИЗИРАНА БОЛНИЦА ЗА АКТИВНО ЛЕЧЕНИЕ НА ХЕМАТОЛОГИЧНИ ЗАБОЛЯВАНИЯ ЕАД,BG,33100,2026-07-27,124,0,0.0,0.0,0.0,inf,1.0
+508481287,"Unidade Local de Saúde de Santa Maria, EPE",PT,33190,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+124364561,VšĮ Vilniaus universiteto ligoninė Santaros klinikos (PV),LT,33100,2026-03-31,242,0,0.0,0.0,0.0,inf,1.0
+831605806,"УНИВЕРСИТЕТСКА МНОГОПРОФИЛНА БОЛНИЦА ЗА АКТИВНО ЛЕЧЕНИЕ ""ЦАРИЦА ЙОАННА-ИСУЛ"" ЕАД",BG,33140,2026-07-27,124,0,0.0,0.0,0.0,inf,1.0
+5422529292,Samodzielny Publiczny ZOZ Wojewódzki Szpital Zespolony im. Jędrzeja Śniadeckiego w Białymstoku,PL,33140,2026-09-22,67,0,0.0,0.0,0.0,inf,1.0
+26590673500013,Centre Hospitalier de Valenciennes,FR,33141,2026-09-11,78,0,0.0,0.0,0.0,inf,1.0
+"KRS 0000047102, NIP 697-15-98-635, REGON 00031023200000",Wojewódzki Szpital Wielospecjalistyczny im. dr. Jana Jonstona w Lesznie,PL,33100,2026-08-11,109,0,0.0,0.0,0.0,inf,1.0
+Q5855029D,Institut Català de la Salut,ES,33141,2026-08-19,101,0,0.0,0.0,0.0,inf,1.0
+7122410820,1 Wojskowy Szpital Kliniczny z Polikliniką SPZOZ w Lublinie,PL,33115,2026-07-23,128,0,0.0,0.0,0.0,inf,1.0
+02948180308,ARCS - AZIENDA REGIONALE DI COORDINAMENTO PER LA SALUTE,IT,33112,2026-05-18,194,0,0.0,0.0,0.0,inf,1.0
+554-223-10-69,Szpital Uniwersytecki nr 1 im. dr. A. Jurasza w Bydgoszczy,PL,33140,2026-11-25,3,0,0.0,0.0,0.0,inf,1.0
+516726862,"Unidade Local de Saúde de Loures-Odivelas, EPE",PT,33100,2026-10-12,47,0,0.0,0.0,0.0,inf,1.0
+509822932,"Unidade Local de Saúde da Região de Leiria, EPE",PT,33100,2026-09-24,65,0,0.0,0.0,0.0,inf,1.0
+2321000131,Västra Götalandsregionen,SE,33141,2026-06-17,164,0,0.0,0.0,0.0,inf,1.0
+718-16-89-321,Szpital Wojewódzki im. Kardynała Stefana Wyszyńskiego w Łomży,PL,33140,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+510745997,"Unidade Local de Saúde do Algarve, EPE",PT,33111,2026-09-04,85,0,0.0,0.0,0.0,inf,1.0
+222000-0117,Käppalaförbundet,SE,33141,2026-06-11,170,0,0.0,0.0,0.0,inf,1.0
+5321662948,Samodzielny Publiczny Szpital Kliniczny im. Prof. A. Grucy CMKP,PL,33141,2026-09-22,67,0,0.0,0.0,0.0,inf,1.0
+3926731JH,Atlantic Technological University,IE,33190,2026-10-09,50,0,0.0,0.0,0.0,inf,1.0
+NIP: 9372662340,Beskidzkie Centrum Onkologii- Szpital Miejski im. Jana Pawła II w Bielsku-Białej.,PL,33115,2026-07-24,127,0,0.0,0.0,0.0,inf,1.0
+8393179849,Wojewódzki Szpital Specjalistyczny im. Janusza Korczaka w Słupsku Sp. z o. o.,PL,33141,2026-07-14,137,0,0.0,0.0,0.0,inf,1.0
+516726862,"Unidade Local de Saúde de Loures-Odivelas, EPE",PT,33111,2026-10-09,50,0,0.0,0.0,0.0,inf,1.0
+5321662948,Samodzielny Publiczny Szpital Kliniczny im. Prof. A. Grucy CMKP,PL,33100,2026-09-07,82,0,0.0,0.0,0.0,inf,1.0
+NIP 9570730409,Uniwersyteckie Centrum Kliniczne,PL,33141,2026-10-27,32,0,0.0,0.0,0.0,inf,1.0
+5220002529,Uniwersyteckie Centrum Kliniczne Warszawskiego Uniwersytetu Medycznego,PL,33100,2026-09-04,85,0,0.0,0.0,0.0,inf,1.0
+REGON 390647222,POWIAT LUBIŃSKI,PL,33100,2026-11-05,23,0,0.0,0.0,0.0,inf,1.0
+13664791004,ASL Roma 1,IT,33141,2026-06-25,156,0,0.0,0.0,0.0,inf,1.0
+511228848,"Serviço de Saúde da Região Autónoma da Madeira, EPERAM (SESARAM, EPERAM)",PT,33190,2026-11-09,19,0,0.0,0.0,0.0,inf,1.0
+19308681402,Pécsi Tudományegyetem,HU,33140,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+NIP: 5291004702,Samodzielny Publiczny Specjalistyczny Szpital Zachodni im. św. Jana Pawła II w Grodzisku Mazowieckim,PL,33100,2026-10-06,53,0,0.0,0.0,0.0,inf,1.0
+5250008525,Narodowy Instytut Kardiologii Stefana Kardynała Wyszyńskiego - Państwowy Instytut Badawczy,PL,33112,2026-09-23,66,0,0.0,0.0,0.0,inf,1.0
+00098892,Fakultní nemocnice Olomouc,CZ,33141,2026-07-02,25,1,0.0,0.0,0.0,inf,1.0
+205967328,"Многопрофилна болница за активно лечение "" Лозенец "" ЕАД",BG,33140,2026-08-14,106,0,0.0,0.0,0.0,inf,1.0
+113513858,"МБАЛ "" РАХИЛА АНГЕЛОВА"" АД",BG,33100,2026-09-15,74,0,0.0,0.0,0.0,inf,1.0
+REGON: 000288366 -00028,Narodowy Instytut Onkologii im. Marii Skłodowskiej-Curie - Państwowy Instytut Badawczy Oddział w Gliwicach,PL,33100,2026-10-21,38,0,0.0,0.0,0.0,inf,1.0
+7712295780,Samodzielny Szpital Wojewódzki im. Mikołaja Kopernika w Piotrkowie Trybunalskim,PL,33111,2026-09-16,73,0,0.0,0.0,0.0,inf,1.0
+000308270,Szpital Miejski w Siemianowicach Śląskich Sp. z o.o.,PL,33140,2026-11-06,22,0,0.0,0.0,0.0,inf,1.0
+3126853,"Spitalul Clinic Judetean de Urgenta""Sfantul Apostol Andrei""",RO,33140,2026-07-17,134,0,0.0,0.0,0.0,inf,1.0
+03051870834,Azienda Sanitaria Provinciale di Messina - Ufficio Provveditorato,IT,33112,2026-07-24,127,0,0.0,0.0,0.0,inf,1.0
+39983313,OFICIUL NATIONAL PENTRU ACHIZITII CENTRALIZATE,RO,33100,2026-07-28,123,0,0.0,0.0,0.0,inf,1.0
+739-369-67-39,Uniwersytecki Szpital Kliniczny w Olsztynie,PL,33140,2026-10-07,52,0,0.0,0.0,0.0,inf,1.0
+13664791004,ASL Roma 1,IT,33111,2026-08-04,116,0,0.0,0.0,0.0,inf,1.0
+S5100023J,OSAKIDETZA - Servicio Vasco de Salud - OSI Bilbao-Basurto,ES,33140,2026-11-10,18,0,0.0,0.0,0.0,inf,1.0
+S0800471E,Consorci Mar Parc de Salut de Barcelona,ES,33140,2026-08-11,109,0,0.0,0.0,0.0,inf,1.0
+NIP 9491763544,SP ZOZ Miejski Szpital Zespolony,PL,33100,2026-11-05,23,0,0.0,0.0,0.0,inf,1.0
+03051890832,U.O.C. Settore Provveditorato - Azienda Ospedaliera Universitaria Policlinico Gaetano Martino di Messina,IT,33111,2026-08-17,103,0,0.0,0.0,0.0,inf,1.0
+05359681003,Consip S.p.A.,IT,33115,2026-08-18,102,0,0.0,0.0,0.0,inf,1.0
+HADEA,"Health and Digital Executive Agency (HaDEA) , HADEA - Health and Digital Executive Agency",BE,33141,2026-08-24,96,0,0.0,0.0,0.0,inf,1.0
+5055695000,SPLOŠNA BOLNIŠNICA DR. FRANCA DERGANCA Nova Gorica,SI,33140,2026-08-25,21,1,0.0,0.0,0.0,inf,1.0
+7122410820,1 Wojskowy Szpital Kliniczny z Polikliniką SPZOZ w Lublinie,PL,33140,2026-10-23,36,0,0.0,0.0,0.0,inf,1.0
+61383082,Ústřední vojenská nemocnice - Vojenská fakultní nemocnice Praha,CZ,33140,2026-08-31,89,0,0.0,0.0,0.0,inf,1.0
+PL 8212577607,Mazowiecki Szpital Wojewódzki im. św. Jana Pawła II w Siedlcach Sp. z o.o.,PL,33141,2026-10-19,40,0,0.0,0.0,0.0,inf,1.0
+5220002529,Uniwersyteckie Centrum Kliniczne Warszawskiego Uniwersytetu Medycznego,PL,33111,2026-11-04,24,0,0.0,0.0,0.0,inf,1.0
+5242688913,Mazowiecki Szpital Bródnowski Spółka z ograniczoną odpowiedzialnością,PL,33100,2026-11-09,19,0,0.0,0.0,0.0,inf,1.0
+2321000024,Varuförsörjningen,SE,33100,2026-09-11,78,0,0.0,0.0,0.0,inf,1.0
+55143,"Centre Hospitalier de Cayenne ""Andrée ROSEMON""",FR,33141,2026-09-15,74,0,0.0,0.0,0.0,inf,1.0
+2540589,SPITALUL JUDETEAN DE URGENTA VALCEA,RO,33100,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+1181349898,Samodzielny Zespół Publicznych Zakładów Opieki Zdrowotnej im. „Dzieci Warszawy” w Dziekanowie Leśnym,PL,33140,2026-09-25,64,0,0.0,0.0,0.0,inf,1.0
+996986586,ΕΘΝΙΚΗ ΚΕΝΤΡΙΚΗ ΑΡΧΗ ΠΡΟΜΗΘΕΙΩΝ ΥΓΕΙΑΣ,EL,33111,2026-11-04,24,0,0.0,0.0,0.0,inf,1.0
+996986586,ΕΘΝΙΚΗ ΚΕΝΤΡΙΚΗ ΑΡΧΗ ΠΡΟΜΗΘΕΙΩΝ ΥΓΕΙΑΣ,EL,33190,2026-10-28,31,0,0.0,0.0,0.0,inf,1.0
+091569759,ΑΝΤΙΣΕΛ ΑΦΟΙ Α. ΣΕΛΙΔΗ Α.Ε.,EL,33111,2026-10-09,50,0,0.0,0.0,0.0,inf,1.0
+095029193,ΠΑΠΑΠΟΣΤΟΛΟΥ Ν. Α.Ε.,EL,33111,2026-10-09,50,0,0.0,0.0,0.0,inf,1.0
+996986586,ΕΘΝΙΚΗ ΚΕΝΤΡΙΚΗ ΑΡΧΗ ΠΡΟΜΗΘΕΙΩΝ ΥΓΕΙΑΣ,EL,33115,2026-11-05,23,0,0.0,0.0,0.0,inf,1.0
+996986586,ΕΘΝΙΚΗ ΚΕΝΤΡΙΚΗ ΑΡΧΗ ΠΡΟΜΗΘΕΙΩΝ ΥΓΕΙΑΣ,EL,33112,2026-10-28,31,0,0.0,0.0,0.0,inf,1.0
+011651035,INTERMEDICA ΕΜΜ.Τ.ΤΖΑΝΙΔΑΚΗΣ,EL,33111,2026-10-22,37,0,0.0,0.0,0.0,inf,1.0
+2120000084,Haninge kommun,SE,33100,2026-10-05,54,0,0.0,0.0,0.0,inf,1.0
+SSCC,Servicio Andaluz de Salud. Servicios Centrales,ES,33141,2026-10-06,53,0,0.0,0.0,0.0,inf,1.0
+01455570562,ASL Viterbo,IT,33111,2026-10-14,45,0,0.0,0.0,0.0,inf,1.0
+05018720283,Azienda Zero,IT,33141,2026-10-15,44,0,0.0,0.0,0.0,inf,1.0
+03051870834,Azienda Sanitaria Provinciale di Messina - Ufficio Provveditorato,IT,33100,2026-10-22,37,0,0.0,0.0,0.0,inf,1.0
+6482301274,Samodzielny Publiczny Szpital Kliniczny Nr 1 im. prof. S. Szyszko SUM w Katowicach,PL,33100,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+OSAKIDETZA - Servicio Vasco de Salud,OSAKIDETZA - Servicio Vasco de Salud,ES,33141,2026-09-28,61,0,0.0,0.0,0.0,inf,1.0
+OSAKIDETZA - Servicio Vasco de Salud,OSAKIDETZA - Servicio Vasco de Salud,ES,33100,2026-07-14,137,0,0.0,0.0,0.0,inf,1.0
+02915750547,PuntoZero S.c.ar.l.,IT,33190,2026-11-23,5,0,0.0,0.0,0.0,inf,1.0
+90001478,sihtasutus Tartu Ülikooli Kliinikum,EE,33140,2026-11-03,25,0,0.0,0.0,0.0,inf,1.0
+JRJ,Servicio Andaluz de Salud. Hospital Universitario Juan Ramón Jiménez,ES,33100,2026-11-10,18,0,0.0,0.0,0.0,inf,1.0
+4340730,SECTORUL 6 AL MUNICIPIULUI BUCURESTI,RO,33100,2026-11-12,16,0,0.0,0.0,0.0,inf,1.0
+1399632000,SPLOŠNA BOLNIŠNICA IZOLA OSPEDALE GENERALE ISOLA,SI,33100,2026-11-16,12,0,0.0,0.0,0.0,inf,1.0
+13000501000033,GIP RESAH,FR,33111,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+ORG-0001,medius KLINIKEN,DE,33111,2026-11-16,12,0,0.0,0.0,0.0,inf,1.0
+4331210,SPITALUL MUNICIPAL SEBES,RO,33100,2026-11-19,9,0,0.0,0.0,0.0,inf,1.0
+S4611001A,Departamento de Salud Valencia - Arnau de Vilanova - Llíria. Dirección Económica-Gerencia,ES,33100,2026-11-18,10,0,0.0,0.0,0.0,inf,1.0
+9110015338201,Tirol Kliniken GmbH,AT,33140,2026-11-23,5,0,0.0,0.0,0.0,inf,1.0
