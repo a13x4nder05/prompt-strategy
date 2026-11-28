@@ -205,12 +205,60 @@ def build_last_awards(df):
         result[k] = sorted(result[k])
     return result
 
+def build_hhi(df):
+    """Return dict: (buyer_key, cpv_prefix) -> HHI score 0-1.
+    HHI = sum of squared supplier market shares. 1.0 = single vendor lock."""
+    award_df = df[(df['notice_type'] == 'award') & df['cpv_prefix'].notna()]
+    # (buyer_key, cpv_prefix) -> {supplier_id -> award_count}
+    counts = defaultdict(lambda: defaultdict(int))
+    for _, row in award_df.iterrows():
+        awards = parse_json_col(row.get('awards'))
+        for a in awards:
+            sid = a.get('company_id') or a.get('company') or 'unknown'
+            counts[(row['buyer_key'], row['cpv_prefix'])][sid] += 1
+    hhi = {}
+    for key, supplier_counts in counts.items():
+        total = sum(supplier_counts.values())
+        if total == 0:
+            continue
+        hhi[key] = sum((n / total) ** 2 for n in supplier_counts.values())
+    return hhi
+
+def build_modification_counts(df):
+    """Return dict: (buyer_key, cpv_prefix) -> sorted list of modification dates"""
+    mod_df = df[(df['notice_type'] == 'modification') & df['cpv_prefix'].notna()]
+    result = defaultdict(list)
+    for _, row in mod_df.iterrows():
+        result[(row['buyer_key'], row['cpv_prefix'])].append(row['pub_date'])
+    for k in result:
+        result[k] = sorted(result[k])
+    return result
+
+def build_regional_index(df):
+    """Return dict: (country, cpv_prefix) -> sorted list of competition dates.
+    Used to count regional activity as of any eval_date without future leakage."""
+    comp_df = df[(df['notice_type'] == 'competition') & df['cpv_prefix'].notna()]
+    result = defaultdict(list)
+    for _, row in comp_df.iterrows():
+        result[(row['country'], row['cpv_prefix'])].append(row['pub_date'])
+    for k in result:
+        result[k] = sorted(result[k])
+    return result
+
+def count_before(sorted_dates, eval_date, window_days):
+    """Count dates in (eval_date - window_days, eval_date]. Binary search."""
+    import bisect
+    cutoff = eval_date - timedelta(days=window_days)
+    lo = bisect.bisect_right(sorted_dates, cutoff)
+    hi = bisect.bisect_right(sorted_dates, eval_date)
+    return hi - lo
+
 
 # ── feature computation at a point in time ───────────────────────────────────
 
 def compute_features(buyer_key, cpv_prefix, country, eval_date,
                      pins, expiries, cycles, mods, single_bids,
-                     maint_buyers, last_awards):
+                     maint_buyers, last_awards, hhi, mod_dates, regional_idx):
 
     row = {
         'buyer_key': buyer_key,
@@ -281,6 +329,25 @@ def compute_features(buyer_key, cpv_prefix, country, eval_date,
     # Amplifier: fiscal pressure
     row['amp_q_pressure'] = q_pressure(country, eval_date)
 
+    # ── HHI (supplier concentration) ──────────────────────────────────────────
+    # 1.0 = single vendor lock, ~0.1 = many competing suppliers
+    row['hhi'] = hhi.get((buyer_key, cpv_prefix), None)
+
+    # ── Modification count in past 12 months (time-gated) ─────────────────────
+    cutoff_12m = eval_date - timedelta(days=365)
+    all_mods = mod_dates.get((buyer_key, cpv_prefix), [])
+    row['modification_count_12m'] = sum(1 for d in all_mods if cutoff_12m < d <= eval_date)
+
+    # ── Contract expiry binary flags ───────────────────────────────────────────
+    exp_days = row.get('signal_expiry_days')
+    row['contract_end_in_365d'] = 1 if exp_days is not None and 0 < exp_days <= 365 else 0
+    row['contract_end_in_180d'] = 1 if exp_days is not None and 0 < exp_days <= 180 else 0
+
+    # ── Regional cascade signals (time-gated, no future leakage) ──────────────
+    row['region_same_cpv_90d']  = count_before(regional_idx.get((country, cpv_prefix), []), eval_date, 90)
+    row['region_same_cpv_180d'] = count_before(regional_idx.get((country, cpv_prefix), []), eval_date, 180)
+    row['region_same_cpv_365d'] = count_before(regional_idx.get((country, cpv_prefix), []), eval_date, 365)
+
     # ── Temporal features (inline — no merge needed, always populated) ──
     row['eval_month']           = eval_date.month
     row['eval_quarter']         = (eval_date.month - 1) // 3 + 1
@@ -317,13 +384,18 @@ def main():
     print(f"  {len(df)} notices loaded")
 
     print("Building lookup structures...")
-    pins        = build_pins(df)
-    expiries    = build_contract_expiries(df)
-    cycles      = build_buyer_cycles(df)
-    mods        = build_modifications(df)
-    single_bids = build_single_bids(df)
-    maint_buyers= build_maintenance_buyers(df)
-    last_awards = build_last_awards(df)
+    pins         = build_pins(df)
+    expiries     = build_contract_expiries(df)
+    cycles       = build_buyer_cycles(df)
+    mods         = build_modifications(df)
+    single_bids  = build_single_bids(df)
+    maint_buyers = build_maintenance_buyers(df)
+    last_awards  = build_last_awards(df)
+    hhi          = build_hhi(df)
+    mod_dates    = build_modification_counts(df)
+    regional_idx = build_regional_index(df)
+    print(f"  HHI computed for {len(hhi):,} buyer+CPV pairs")
+    print(f"  Regional index: {sum(len(v) for v in regional_idx.values()):,} competition dates indexed")
 
     # All competition notices = positive labels
     comp_df = df[(df['notice_type'] == 'competition') & df['cpv_prefix'].notna()].copy()
@@ -348,7 +420,8 @@ def main():
 
             feat = compute_features(
                 buyer_key, cpv_prefix, country, eval_date,
-                pins, expiries, cycles, mods, single_bids, maint_buyers, last_awards
+                pins, expiries, cycles, mods, single_bids, maint_buyers, last_awards,
+                hhi, mod_dates, regional_idx
             )
             feat['buyer_name']      = comp_row['buyer_name']
             feat['nuts2']           = comp_row['nuts2']
@@ -384,7 +457,8 @@ def main():
         for eval_date, horizon in samples:
             feat = compute_features(
                 buyer_key, cpv_prefix, award_row['country'], eval_date,
-                pins, expiries, cycles, mods, single_bids, maint_buyers, last_awards
+                pins, expiries, cycles, mods, single_bids, maint_buyers, last_awards,
+                hhi, mod_dates, regional_idx
             )
             feat['buyer_name']            = award_row['buyer_name']
             feat['nuts2']                 = award_row['nuts2']
@@ -403,12 +477,14 @@ def main():
                 'signal_cycle_n_tenders', 'signal_mdr_days']
     amp_cols = ['amp_single_bid', 'amp_mod_count', 'amp_days_since_award',
                 'amp_maintenance_buyer', 'amp_rrf_country', 'amp_q_pressure']
+    new_cols = ['hhi', 'modification_count_12m', 'contract_end_in_365d', 'contract_end_in_180d',
+                'region_same_cpv_90d', 'region_same_cpv_180d', 'region_same_cpv_365d']
     tmp_cols = ['eval_month', 'eval_quarter', 'days_to_year_end', 'days_since_year_start',
                 'mdr_days_remaining', 'mdr_deadline_within_365d', 'mdr_deadline_within_180d',
                 'mdr_past_deadline', 'rrf_days_to_deadline']
     lbl_cols = ['label_tender_appeared', 'label_tender_date', 'source_tender_id']
 
-    ordered = [c for c in id_cols + sig_cols + amp_cols + tmp_cols + lbl_cols if c in out.columns]
+    ordered = [c for c in id_cols + sig_cols + amp_cols + new_cols + tmp_cols + lbl_cols if c in out.columns]
     out = out[ordered]
 
     out.to_csv(OUT_PATH, index=False)
