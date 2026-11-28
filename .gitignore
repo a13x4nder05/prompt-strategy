@@ -3,3 +3,9 @@
 #   hf download viran-ai/win-before-the-tender-drops --repo-type dataset \
 #     --local-dir data/win-before-the-tender-drops
 data/win-before-the-tender-drops/.cache/
+
+# local environment and raw pulls
+.venv/
+first_iteration/data_raw/
+.DS_Store
+first_iteration/ted_pull.log
