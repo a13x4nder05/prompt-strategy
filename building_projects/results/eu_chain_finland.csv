@@ -1,0 +1,232 @@
+pid,buyer,title,cutoff,group,p_might,y_might,next_m,observable,P_facility,P_work,R_any_required,A_calls_3y,pubs
+644,Carea-Sairaalat Oy,,2017-12-23,3300,0.24161617,1,3.8107753,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3310,0.4481958,1,1.7739816,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3311,0.3746209,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3312,0.29019898,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3313,0.13103752,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3314,0.32540733,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3315,0.29412368,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3316,0.2987772,1,3.8107753,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3317,0.16479859,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3318,0.2962875,0,,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+644,Carea-Sairaalat Oy,,2017-12-23,3319,0.55317813,1,1.7739816,True,hospital,other,0,0.0,"['516988-2017', '45371-2018']"
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3300,0.5531006,1,3.8764784,True,hospital,other,0,1.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3310,0.821275,1,3.8764784,True,hospital,other,0,5.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3311,0.31198242,1,2.82523,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3312,0.19721779,0,,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3313,0.09047396,0,,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3314,0.2683949,0,,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3315,0.21780403,0,,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3316,0.24221224,1,25.295664,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3317,0.12139476,0,,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3318,0.20887336,1,26.31406,True,hospital,other,0,0.0,['30185-2019']
+1117,HUS-Kiinteistöt Oy,,2019-01-22,3319,0.51299477,1,3.8764784,True,hospital,other,0,0.0,['30185-2019']
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3300,0.7068789,0,,True,hospital,other,0,46.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3310,0.87596756,0,,True,hospital,other,0,15.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3311,0.8126655,0,,True,hospital,other,0,5.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3312,0.64252937,0,,True,hospital,other,0,1.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3313,0.68407565,0,,True,hospital,other,0,2.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3314,0.45236218,0,,True,hospital,other,0,0.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3315,0.40407762,0,,True,hospital,other,0,0.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3316,0.48017687,0,,True,hospital,other,0,0.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3317,0.20932406,0,,True,hospital,other,0,0.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3318,0.39423588,0,,True,hospital,other,0,0.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1216,Varsinais-Suomen sairaanhoitopiirin ky,,2019-04-16,3319,0.70050466,0,,True,hospital,other,0,1.0,"['177038-2019', '177054-2019', '301949-2019', '470513-2019', '470489-2019', '473138-2019']"
+1308,Kirkkonummen kunta,,2019-06-21,3300,0.27436745,1,15.341656,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3310,0.3068246,1,35.085415,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3311,0.09602741,0,36.202366,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3312,0.097650744,1,35.085415,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3313,0.048829082,1,15.341656,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3314,0.21288428,1,35.085415,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3315,0.1149856,0,,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3316,0.10740623,1,35.085415,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3317,0.07248814,0,,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3318,0.13529067,0,36.10381,True,other,other,0,0.0,['288756-2019']
+1308,Kirkkonummen kunta,,2019-06-21,3319,0.3092785,1,29.434954,True,other,other,0,0.0,['288756-2019']
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3300,0.15047476,1,6.6688566,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3310,0.30610615,1,28.219448,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3311,0.2396978,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3312,0.15133002,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3313,0.07568496,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3314,0.18949665,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3315,0.14554109,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3316,0.1738229,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3317,0.08095849,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3318,0.13692819,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1598,Pirkanmaan sairaanhoitopiiri,,2020-03-04,3319,0.38135737,0,,True,hospital,other,0,0.0,"['105670-2020', '127455-2020']"
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3300,0.61748576,1,3.4494088,True,hospital,other,0,1.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3310,0.9037042,1,5.551905,True,hospital,other,0,30.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3311,0.48335865,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3312,0.3663628,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3313,0.16957547,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3314,0.42153877,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3315,0.39737648,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3316,0.46777532,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3317,0.19291496,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3318,0.3795788,0,,True,hospital,other,0,0.0,['127418-2020']
+1610,Pirkanmaan sairaanhoitopiirin kuntayhtymä,,2020-03-17,3319,0.76123905,0,,True,hospital,other,0,4.0,['127418-2020']
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3300,0.15047476,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3310,0.30610615,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3311,0.2396978,1,20.039421,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3312,0.15133002,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3313,0.07568496,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3314,0.18949665,1,9.756899,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3315,0.14554109,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3316,0.1738229,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3317,0.08095849,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3318,0.13692819,0,,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+1691,Länsi-Pohjan sosiaali- ja terveyspalvelujen ja sairaanhoitopiirin kuntayhtymä (LPSHP),,2020-06-09,3319,0.38135737,1,14.356111,True,hospital,other,0,0.0,"['265920-2020', '282818-2020', '391524-2020']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3300,0.8976443,0,,True,hospital,other,0,6.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3310,0.805616,1,3.3837056,True,hospital,other,0,1.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3311,0.9098606,1,3.8436267,True,hospital,other,0,1.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3312,0.5214406,0,,True,hospital,other,0,1.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3313,0.18539865,0,,True,hospital,other,0,0.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3314,0.45983374,0,,True,hospital,other,0,0.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3315,0.41605008,0,,True,hospital,other,0,0.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3316,0.9020375,0,,True,hospital,other,0,4.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3317,0.21036428,0,,True,hospital,other,0,0.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3318,0.40650383,0,,True,hospital,other,0,0.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2063,Lapin sairaanhoitopiirin kuntayhtymä,,2021-06-25,3319,0.92554176,1,0.22996058,True,hospital,other,0,6.0,"['317099-2021', '436699-2021', '455408-2021', '521001-2021']"
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3300,0.43078896,0,,True,hospital,other,0,1.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3310,0.3253723,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3311,0.23743266,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3312,0.18724786,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3313,0.09959652,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3314,0.25110325,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3315,0.21218044,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3316,0.20713618,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3317,0.110568896,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3318,0.19733477,0,,True,hospital,other,0,0.0,['540430-2021']
+2166,Pohjois-Savon sairaanhoitopiirin kuntayhtymä,,2021-10-25,3319,0.479772,0,,True,hospital,other,0,1.0,['540430-2021']
+2305,Limingan kunta,,2022-04-11,3300,0.10587543,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3310,0.1662327,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3311,0.29089332,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3312,0.1386388,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3313,0.09212812,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3314,0.1635185,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3315,0.1309655,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3316,0.12616661,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3317,0.09120739,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3318,0.123809636,0,,True,other,other,0,0.0,['188097-2022']
+2305,Limingan kunta,,2022-04-11,3319,0.264958,0,,True,other,other,0,0.0,['188097-2022']
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3300,0.39257732,0,,False,other,other,0,2.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3310,0.17856242,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3311,0.109453976,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3312,0.29063725,0,,False,other,other,0,1.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3313,0.06733539,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3314,0.51223856,0,,False,other,other,0,1.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3315,0.103116654,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3316,0.11223201,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3317,0.06838805,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3318,0.12152362,0,,False,other,other,0,0.0,"['104391-2024', '160522-2024']"
+3362,Espoon kaupunki,Espoon koulujen ja päiväkotien yhteistoiminnallinen vuokrahanke,2024-02-20,3319,0.3757924,0,,False,other,other,0,1.0,"['104391-2024', '160522-2024']"
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3300,0.77682376,0,,False,hospital,other,0,6.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3310,0.65468985,1,12.483574,False,hospital,other,0,2.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3311,0.7091615,1,12.483574,False,hospital,other,0,1.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3312,0.39188305,0,,False,hospital,other,0,0.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3313,0.91673225,0,,False,hospital,other,0,5.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3314,0.9256869,0,,False,hospital,other,0,6.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3315,0.41605008,0,,False,hospital,other,0,0.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3316,0.4876987,0,,False,hospital,other,0,0.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3317,0.21036428,0,,False,hospital,other,0,0.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3318,0.57166505,0,,False,hospital,other,0,2.0,['746558-2025']
+5801,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja perhekeskuksen hankinta vuokrahankkeena,2025-11-11,3319,0.86456597,1,0.06570302,False,hospital,other,0,3.0,['746558-2025']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3300,0.6749118,1,1.215506,False,other_health,other,0,3.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3310,0.9220897,1,1.9053876,False,other_health,other,0,16.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3311,0.7393483,0,,False,other_health,other,0,2.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3312,0.5774532,0,,False,other_health,other,0,2.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3313,0.84077317,1,1.215506,False,other_health,other,0,5.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3314,0.70382917,0,,False,other_health,other,0,2.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3315,0.53090155,0,,False,other_health,other,0,2.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3316,0.84035194,0,,False,other_health,other,0,5.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3317,0.16276246,0,,False,other_health,other,0,0.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3318,0.47029254,0,,False,other_health,other,0,0.0,['38946-2026']
+6070,Lapin hyvinvointialue,Dynaaminen hankintajärjestelmä sote-asumisyksiköiden vuokrahankkeista Lapin hyvinvointialueella,2026-01-20,3319,0.9275885,1,1.9053876,False,other_health,other,0,15.0,['38946-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3300,0.71606934,0,,False,hospital,other,0,6.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3310,0.61811227,1,9.756899,False,hospital,other,0,2.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3311,0.63761777,1,9.756899,False,hospital,other,0,1.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3312,0.19535504,0,,False,hospital,other,0,0.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3313,0.89535695,0,,False,hospital,other,0,5.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3314,0.9056039,0,,False,hospital,other,0,6.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3315,0.20385976,0,,False,hospital,other,0,0.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3316,0.2192721,0,,False,hospital,other,0,0.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3317,0.12543009,0,,False,hospital,other,0,0.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3318,0.48681483,0,,False,hospital,other,0,2.0,['74099-2026']
+6106,Vantaan ja Keravan hyvinvointialue,Osallistumispyyntö: Tikkurilan terveys- ja sosiaalikeskuksen hankinta vuokrahankkeena,2026-02-02,3319,0.92306036,1,8.639948,False,hospital,other,0,4.0,['74099-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3300,0.2625559,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3310,0.26895466,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3311,0.081950255,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3312,0.07565247,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3313,0.084516145,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3314,0.21697663,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3315,0.0784597,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3316,0.07873309,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3317,0.056814283,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3318,0.12509212,0,,False,other,other,0,0.0,['214794-2026']
+6305,Akaan kaupunki,"Toijalan uusi 8-ryhmäinen päiväkoti, KVR-urakka",2026-03-30,3319,0.33834326,0,,False,other,other,0,0.0,['214794-2026']
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3300,0.27152285,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3310,0.25499666,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3311,0.081950255,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3312,0.07723009,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3313,0.084516145,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3314,0.2422734,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3315,0.07685906,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3316,0.07873309,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3317,0.056814283,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3318,0.12509212,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6443,Espoon kaupunki,Siirtokelpoisten tilaelementtirakennusten hankinta 2026,2026-05-08,3319,0.3223721,0,,False,other,other,0,0.0,"['318032-2026', '392694-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3300,0.475648,0,,False,hospital,other,0,2.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3310,0.8064525,1,4.369251,False,hospital,other,0,1.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3311,0.31476516,0,,False,hospital,other,0,0.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3312,0.18139471,0,,False,hospital,other,0,0.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3313,0.27271324,0,,False,hospital,other,0,0.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3314,0.57862216,0,,False,hospital,other,0,2.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3315,0.1893122,1,4.369251,False,hospital,other,0,0.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3316,0.20439245,0,,False,hospital,other,0,0.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3317,0.10254685,0,,False,hospital,other,0,0.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3318,0.8458867,0,,False,hospital,other,0,3.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6599,Etelä-Karjalan hyvinvointialue,Uusi ympärivuorokautisen palveluasumisen yksikkö vuokramallilla,2026-06-25,3319,0.53329456,0,,False,hospital,other,1,1.0,"['435709-2026', '580819-2026', '605350-2026', '790290-2026']"
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3300,0.87003034,1,4.434954,False,hospital,renovate,0,9.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3310,0.92699337,0,,False,hospital,renovate,0,2.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3311,0.33195877,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3312,0.18223013,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3313,0.16635972,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3314,0.26303926,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3315,0.19320825,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3316,0.24647269,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3317,0.110516384,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3318,0.22699457,0,,False,hospital,renovate,0,0.0,['450401-2026']
+6620,HUS Kiinteistöt Oy,"HUS Naistenkinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-07-01,3319,0.92540956,1,2.0039423,False,hospital,renovate,0,4.0,['450401-2026']
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3300,0.89874357,0,,False,other_health,other,0,3.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3310,0.7283479,0,,False,other_health,other,0,3.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3311,0.27099714,0,,False,other_health,other,0,0.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3312,0.16611804,0,,False,other_health,other,0,0.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3313,0.38317972,0,,False,other_health,other,0,2.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3314,0.22900863,0,,False,other_health,other,0,0.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3315,0.16861069,0,,False,other_health,other,0,0.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3316,0.17755361,0,,False,other_health,other,0,0.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3317,0.09763255,0,,False,other_health,other,0,0.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3318,0.327505,0,,False,other_health,other,0,2.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6747,Länsi-Uudenmaan hyvinvointialue,Osallistumispyyntö: Kirkkonummen ikääntyneiden asumisyksikön vuokratilan hankinta,2026-08-10,3319,0.92648804,1,2.3653088,False,other_health,other,0,5.0,"['553714-2026', '587264-2026', '609603-2026', '649735-2026']"
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3300,0.87003034,1,2.8580816,False,hospital,renovate,0,9.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3310,0.92699337,0,,False,hospital,renovate,0,2.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3311,0.33195877,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3312,0.18223013,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3313,0.16635972,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3314,0.26303926,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3315,0.19320825,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3316,0.24647269,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3317,0.110516384,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3318,0.22699457,0,,False,hospital,renovate,0,0.0,['570124-2026']
+6773,HUS Kiinteistöt Oy,"HUS Naistenklinikan B-osan peruskorjaus, yhteistoiminnallinen projektinjohtourakka",2026-08-18,3319,0.92540956,1,0.42706963,False,hospital,renovate,0,4.0,['570124-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3300,0.2477786,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3310,0.3207914,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3311,0.081247546,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3312,0.0693877,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3313,0.07757897,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3314,0.22567974,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3315,0.07172168,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3316,0.072233126,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3317,0.052021705,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3318,0.120271005,0,,False,rsa,other,0,0.0,['701497-2026']
+6943,Alajärven kaupunki,"KVR-urakka, asumisyksikkö (KEVA)",2026-10-12,3319,0.44389272,0,,False,rsa,other,0,0.0,['701497-2026']
