@@ -41,9 +41,12 @@ Outputs (results/step5/):
   graph_nodes.parquet, graph_edges.parquet   the whole graph (id, label, name, attributes as JSON)
   neo4j/                                     the same as Neo4j bulk-import CSVs (one file per label and type)
   step5_tenders_2027.csv                     one row per predicted tender: window, p, signals, evidence URLs,
-                                             incumbent, competitors
+                                             incumbent, competitors. `signals` holds one text per kind in
+                                             `signal_kinds`, joined with " | " (texts themselves contain "; ")
   step5_company_feed_2027.csv                the feed per company: its opportunities (not incumbent) and its own
-                                             renewals, each with window, p, competitors and evidence links
+                                             renewals, each with window, p, competitors and evidence links. One row
+                                             per company x tender x role; expected_value = p_call_12m x relevance,
+                                             empty for own renewals (they have no relevance)
   step5_summary.json                         graph size and traceability checks
 Buyer and company names only; no contact details (dataset terms)."""
 import json, re
@@ -442,6 +445,9 @@ def write_graph(nodes, edges):
         " \\\n".join(f"  --relationships={p.name}" for p in sorted(neo.glob("rels_*.csv"))) + "\n")
 
 
+SIG_SEP = " | "
+
+
 def tender_table(t, sigs, edges, nodes):
     url = nodes.set_index("id").get("url")
     ev = edges[edges.type == "EVIDENCED_BY"]
@@ -458,7 +464,10 @@ def tender_table(t, sigs, edges, nodes):
     out = t[["tender_id", "deal_type", "stage", "buyer", "buyer_name", "country", "nuts2", "cpv_group", "expected_window",
              "p_call_6m", "p_call_12m", "deal_score", "opportunity_score", "incumbent_step3", "p_incumbent_keeps_step3",
              "p_new_supplier_wins", "single_bid_rate", "early_warning"]].copy()
-    out["signals"] = ["; ".join(s[1] for s in sg) for sg in sigs]
+    # " | ", not "; ": some texts contain "; " (central purchasing body lists, new-category reasons), and the
+    # column must split back into one text per kind in signal_kinds
+    assert not any(" | " in s[1] for sg in sigs for s in sg), "a signal text contains the separator"
+    out["signals"] = [SIG_SEP.join(s[1] for s in sg) for sg in sigs]
     out["signal_kinds"] = [",".join(s[0] for s in sg) for sg in sigs]
     out["n_signals"] = [len(sg) for sg in sigs]
     out["evidence_urls"] = out.tender_id.map(ev_urls)
@@ -499,9 +508,14 @@ def company_feed(tenders, edges, nodes, R):
     tt = tenders.set_index("tender_id")
     for c in ["expected_window", "evidence_urls", "incumbent_step3", "p_incumbent_keeps_step3", "single_bid_rate"]:
         f[c] = f.tender_id.map(tt[c])
-    f["p_call_12m"] = f.p_call_12m.fillna(f.tender_id.map(tt.p_call_12m))
-    f["deal_type"] = f.deal_type.fillna(f.tender_id.map(tt.deal_type))
-    f["expected_value"] = f.expected_value.fillna(f.p_call_12m)
+    f["p_call_12m"] = f.tender_id.map(tt.p_call_12m).fillna(f.p_call_12m)
+    # the tender's deal type, so a "1 open renewal + 3 new buyer" tender (listed once per deal type by step 4)
+    # becomes one row per company
+    f["deal_type"] = f.tender_id.map(tt.deal_type).fillna(f.deal_type)
+    # expected wins only where there is a fit (opportunities); own renewals have no relevance, so none
+    f["expected_value"] = f.p_call_12m * f.relevance
+    f = (f.sort_values("relevance", ascending=False, na_position="last")
+         .drop_duplicates(["supplier_name", "tender_id", "role"]))
     # signals, evidence URLs and context are per tender: join step5_tenders_2027.csv on tender_id (keeps this file
     # under GitHub's 100 MB limit)
     cols = ["supplier_name", "role", "tender_id", "buyer_name", "country", "cpv_group", "deal_type", "expected_window",
@@ -509,7 +523,9 @@ def company_feed(tenders, edges, nodes, R):
             "single_bid_rate", "reason", "supplies_buyer"]
     f = f[cols].rename(columns={"incumbent_step3": "incumbent", "p_incumbent_keeps_step3": "p_incumbent_keeps"})
     f["supplier_name"], f["incumbent"] = f.supplier_name.map(display), f.incumbent.map(display)
-    f = f.sort_values(["supplier_name", "role", "expected_value"], ascending=[True, True, False])
+    f = f.drop_duplicates(["supplier_name", "tender_id", "role"])   # raw names that display the same
+    f = (f.assign(_k=f.expected_value.fillna(f.p_call_12m))
+         .sort_values(["supplier_name", "role", "_k"], ascending=[True, True, False]).drop(columns="_k"))
     f.to_csv(OUT / "step5_company_feed_2027.csv", index=False)
     return f
 

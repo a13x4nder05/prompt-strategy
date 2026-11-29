@@ -8,6 +8,7 @@ dashboard/public/data/:
 - meta.json         headline numbers, lens counts, lookups (CPV groups, countries, signal kinds), backtest table
 - tenders.json      one record per predicted tender (columnar), with its lens, scores, window, signals, bidders, value
 - feed.json         the feed per company: company list plus (company, tender, role, relevance, expected value) rows
+- (map) each tender's lat/lon: its buyer's most common NUTS 3 region in TED, else NUTS 2, else the country
 - graph/b<i>.json   the knowledge graph around buyer i's tenders (nodes, edges, call briefs), loaded on demand
 
 The lens is the deal type in the user's words:
@@ -82,6 +83,73 @@ def _last_call(sig):
     return m.group(1) if m else None
 
 
+# ---- map: each buyer at the label point of its most common NUTS 3 region (TED place of performance)
+OTHER_POINTS = {"MD": (47.01, 28.86), "GE": (41.72, 44.79), "UA": (50.45, 30.52)}  # outside GISCO NUTS
+
+
+def buyer_nuts3():
+    """Most common NUTS 3 code per buyer over its TED medtech notices; cached in data/buyer_nuts3.parquet."""
+    import glob
+    from pipeline.panel import ISO3, norm_name
+    raw = sorted(glob.glob(str(ROOT / "data_raw" / "ted_buyer" / "ted_med_*.jsonl")))
+    cache = ROOT / "data" / "buyer_nuts3.parquet"
+    if cache.exists() and raw and cache.stat().st_mtime > max(pathlib.Path(f).stat().st_mtime for f in raw):
+        return pd.read_parquet(cache).set_index("buyer").nuts3
+    first = lambda v: v[0] if isinstance(v, list) and v else v
+    counts = {}
+    for f in raw:
+        with open(f) as fh:
+            for line in fh:
+                x = json.loads(line)
+                name = norm_name(first(x.get("buyer-name")))
+                cc = ISO3.get(first(x.get("buyer-country")))
+                if not name or not cc:
+                    continue
+                for code in x.get("place-of-performance") or []:
+                    if isinstance(code, str) and len(code) == 5 and code[:2].isalpha() and code[:3] not in ISO3:
+                        k = (f"{cc}|{name}", code.replace("GR", "EL", 1))
+                        counts[k] = counts.get(k, 0) + 1
+                        break
+    c = pd.Series(counts).rename_axis(["buyer", "nuts3"]).reset_index(name="n")
+    c = c.sort_values("n", ascending=False).drop_duplicates("buyer")[["buyer", "nuts3"]]
+    c.to_parquet(cache, index=False)
+    return c.set_index("buyer").nuts3
+
+
+def nuts_points():
+    pts = {}
+    for year in (2021, 2024):   # 2024 last, so it wins where both have the code
+        p = ROOT / "data_raw" / "gisco" / f"NUTS_LB_{year}_4326.geojson"
+        if p.exists():
+            for f in json.loads(p.read_text())["features"]:
+                q = f["properties"]
+                if q.get("LAT") is None:   # some points carry only geometry
+                    lon, lat = (f.get("geometry") or {}).get("coordinates") or (None, None)
+                    if lat is None:
+                        continue
+                    q = {**q, "LAT": lat, "LON": lon}
+                pts[q["NUTS_ID"]] = (round(q["LAT"], 4), round(q["LON"], 4), q["NAME_LATN"])
+    return pts
+
+
+def locate(t):
+    """lat, lon, precision (3 NUTS 3, 2 NUTS 2, 0 country) and region name per tender."""
+    pts = nuts_points()
+    if not pts:
+        print("no GISCO points: run `python run.py pull_nuts_points` for the map")
+    n3 = buyer_nuts3()
+    out = []
+    for b, n2, c in zip(t.buyer, t.nuts2, t.country):
+        for code, prec in ((n3.get(b), 3), (n2 if isinstance(n2, str) else None, 2), (c, 0)):
+            if code and code in pts:
+                out.append((pts[code][0], pts[code][1], prec, pts[code][2]))
+                break
+        else:
+            ll = OTHER_POINTS.get(c)
+            out.append((ll[0], ll[1], 0, c) if ll else (None, None, None, None))
+    return out
+
+
 def dashboard_data():
     s5, s6, sd = _res("step5"), _res("step6"), _res("deals")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -97,19 +165,11 @@ def dashboard_data():
     lens = [_lens(dt) for dt in t.deal_type]
     win = [_window(w) for w in t.expected_window]
     tidx = {tid: i for i, tid in enumerate(t.tender_id)}
+    geo = locate(t)
 
     # buyers: how many predicted tenders each has (across groups) and its cadence in this group
     buyer_n = t.groupby("buyer").tender_id.transform("count")
     buyer_idx = {k: i for i, k in enumerate(pd.unique(t.buyer))}
-
-    # one text per signal kind, from the graph's Signal nodes (the CSV joins texts with "; ", which some texts contain)
-    gn = pd.read_parquet(s5 / "graph_nodes.parquet", columns=["id", "label", "name"])
-    sn = gn[gn.label == "Signal"]
-    sig_text = dict(zip(sn.id, sn.name))
-
-    def sig_list(tid, kinds):
-        ks = kinds.split(",") if isinstance(kinds, str) else []
-        return [sig_text.get(f"S|{tid}|{k}", k) for k in ks]
 
     tenders = {
         "id": t.tender_id.tolist(),
@@ -117,6 +177,10 @@ def dashboard_data():
         "bn": t.buyer_name.tolist(),
         "c": t.country.tolist(),
         "n2": _str(t.nuts2),
+        "lat": [g[0] for g in geo],
+        "lon": [g[1] for g in geo],
+        "geoP": [g[2] for g in geo],
+        "region": [g[3] for g in geo],
         "g": t.group.tolist(),
         "dt": t.deal_type.tolist(),
         "lens": lens,
@@ -132,7 +196,7 @@ def dashboard_data():
         "sbr": _col(t.single_bid_rate),
         "ew": [None if pd.isna(v) else bool(v) if not isinstance(v, str) else v == "True" for v in t.early_warning],
         "inc": _str(t.incumbent_step3),
-        "sig": [sig_list(tid, k) for tid, k in zip(t.tender_id, t.signal_kinds)],
+        "sig": [s.split(" | ") if isinstance(s, str) else [] for s in t.signals],  # one text per signal_kinds entry
         "sk": [s.split(",") if isinstance(s, str) else [] for s in t.signal_kinds],
         "nEv": [len(s.split()) if isinstance(s, str) else 0 for s in t.evidence_urls],
         "ctx": _str(t.context),
@@ -157,9 +221,6 @@ def dashboard_data():
     f = pd.read_csv(s5 / "step5_company_feed_2027.csv", low_memory=False,
                     usecols=["supplier_name", "role", "tender_id", "relevance", "expected_value", "supplies_buyer"])
     f = f[f.tender_id.isin(tidx)]
-    # the step-5 feed lists "1 open renewal + 3 new buyer" tenders once per deal type; keep one row per company x tender
-    f = (f.sort_values("relevance", ascending=False, na_position="last")
-         .drop_duplicates(["supplier_name", "tender_id", "role"]).sort_index())
     names = f.supplier_name.value_counts()
     comp = names.index.tolist()
     cidx = {n: i for i, n in enumerate(comp)}

@@ -764,3 +764,22 @@ Usage: python 19_extract_cocir_age_profile.py
 
 
     main()
+
+
+# ----------------------------------------------------------------------------------------------------
+# pull_nuts_points  (new: map pins for the dashboard)
+# ----------------------------------------------------------------------------------------------------
+def pull_nuts_points():
+    """Eurostat GISCO label points (lat/lon) of every NUTS region, 2021 and 2024 versions, into data_raw/gisco/.
+
+TED place-of-performance codes mix NUTS versions, so both are kept; the dashboard places each buyer at the label
+point of its most common NUTS 3 code. Source: gisco-services.ec.europa.eu (EuroGeographics, free reuse with
+attribution). A few seconds."""
+    out = pathlib.Path(__file__).resolve().parents[1] / "data_raw" / "gisco"
+    out.mkdir(parents=True, exist_ok=True)
+    for year in (2021, 2024):
+        url = f"https://gisco-services.ec.europa.eu/distribution/v2/nuts/geojson/NUTS_LB_{year}_4326.geojson"
+        r = requests.get(url, timeout=120)
+        r.raise_for_status()
+        (out / f"NUTS_LB_{year}_4326.geojson").write_bytes(r.content)
+        print(f"{year}: {len(r.json()['features'])} regions")

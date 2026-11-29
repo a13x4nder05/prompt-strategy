@@ -97,8 +97,8 @@ There is a light and a dark theme.
 
 ## Data problems found while building it
 
-Both are in the step-5 outputs and are worked around in `pipeline/dashboard.py`; see the caveats in [STEPS_5_6.md](../STEPS_5_6.md).
+Building the dashboard turned up three quirks in the step-5 outputs, now fixed in `pipeline/graph.py` (see the caveats in [STEPS_5_6.md](../STEPS_5_6.md)):
 
-- **Repeated feed rows.** `step5_company_feed_2027.csv` lists tenders of type "1 open renewal + 3 new buyer" once per deal type: 3,243 repeated company × tender rows. They gave duplicate list keys in the company view and inflated per-company sums. The export keeps one row per company, tender and role.
-- **Signal texts that contain the separator.** `step5_tenders_2027.csv` joins signal texts with "; ", which 1,090 texts contain (central purchasing body lists, new-category reasons). The detail panel showed fragments as separate signals with the wrong icon. The export takes each signal's text from the graph's Signal node instead.
-- **Own renewals carry an expected value.** In the feed, `expected_value` is `p_call × relevance` for opportunities but falls back to `p_call` for the company's own renewals. Summing it over all rows overstated "expected wins" (220 for one supplier). The dashboard sums it over opportunities only.
+- **Repeated feed rows.** The company feed listed "1 open renewal + 3 new buyer" tenders once per deal type: 3,243 repeated rows. They caused duplicate list keys in the company view and inflated per-company sums. Now one row per company, tender and role.
+- **Signal texts that contained the separator.** `signals` was joined with "; ", which 1,090 texts contain, so the detail panel showed fragments as separate signals. Now joined with " | ", one text per signal kind.
+- **Expected value for own renewals.** `expected_value` fell back to the call chance for a company's own renewals, which overstated "expected wins" (220 for one supplier). It is now empty for own renewals.

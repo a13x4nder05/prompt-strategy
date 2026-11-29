@@ -1,6 +1,8 @@
 neo4j-admin database import full tenderkg \
+  --nodes=nodes_Amount.csv \
   --nodes=nodes_Buyer.csv \
   --nodes=nodes_CPV.csv \
+  --nodes=nodes_CallBrief.csv \
   --nodes=nodes_Company.csv \
   --nodes=nodes_Context.csv \
   --nodes=nodes_Notice.csv \
@@ -10,6 +12,8 @@ neo4j-admin database import full tenderkg \
   --relationships=rels_BOUGHT_FROM.csv \
   --relationships=rels_EVIDENCED_BY.csv \
   --relationships=rels_FUNDED_BY.csv \
+  --relationships=rels_HAS_AMOUNT.csv \
+  --relationships=rels_HAS_BRIEF.csv \
   --relationships=rels_HAS_CONTEXT.csv \
   --relationships=rels_INCUMBENT_OF.csv \
   --relationships=rels_IN_CPV.csv \
