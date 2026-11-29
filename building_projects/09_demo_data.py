@@ -51,15 +51,16 @@ def to_x(df, cols, cats):
 
 class Explainer:
     """Decision path of a row through the tree with the largest |leaf value| (plain dicts: fast)."""
-    def __init__(self, booster, cols, cats):
-        self.b, self.cols, self.cats = booster, cols, cats
+    def __init__(self, booster, cols, cats, ntree=None):
+        self.b, self.cols, self.cats, self.ntree = booster, cols, cats, ntree
         t = booster.trees_to_dataframe()
         self.node = {r.ID: r for r in t.itertuples(index=False)}
         self.leaf = {r.ID: r.Gain for r in t.itertuples(index=False) if r.Feature == "Leaf"}
         self.checked = self.matched = 0
 
     def leaves(self, X):
-        return self.b.predict(xgb.DMatrix(X, enable_categorical=True), pred_leaf=True).astype(int)
+        kw = {"iteration_range": (0, self.ntree)} if self.ntree else {}
+        return self.b.predict(xgb.DMatrix(X, enable_categorical=True), pred_leaf=True, **kw).astype(int)
 
     def path(self, row, leaves):
         vals = np.array([self.leaf[f"{i}-{l}"] for i, l in enumerate(leaves)])
@@ -88,12 +89,41 @@ class Explainer:
         return {"tree": k, "of": len(leaves), "leaf": round(float(vals[k]), 3), "steps": steps, "ok": ok}
 
 
-def score(df, model, cols, cats):
+def score(df, model, cols, cats, ntree=None):
     X = to_x(df, cols, cats)
     d = xgb.DMatrix(X, enable_categorical=True)
-    p = model.predict(d)
-    c = model.predict(d, pred_contribs=True)
+    kw = {"iteration_range": (0, ntree)} if ntree else {}
+    p = model.predict(d, **kw)
+    c = model.predict(d, pred_contribs=True, **kw)
     return X, p, c
+
+
+def contrib_of(c, i, r, cols, cats):
+    fam, top = {}, []
+    for j, f in enumerate(cols):
+        fam[family(f)] = fam.get(family(f), 0) + float(c[i, j])
+        top.append((f, float(c[i, j])))
+    top = sorted(top, key=lambda t: -abs(t[1]))[:8]
+    return {"bias": round(float(c[i, -1]), 3), "fam": {k: round(v, 3) for k, v in fam.items()},
+            "top": [[f, None if pd.isna(r[f]) else (str(r[f]) if f in cats else round(float(r[f]), 3)), round(v, 3)] for f, v in top]}
+
+
+def quantile_eval(q10, q50, q90, lo80, hi80, lo90, hi90, true, base):
+    """Timing accuracy of the EU quantile model (point = q50, calibrated 80/90% bands); PIT from a lognormal
+    fitted through q10/q50/q90."""
+    from scipy.stats import norm
+    true = np.asarray(true, float)
+    mu = np.log(np.maximum(q50, .3)); sg = np.maximum((np.log(np.maximum(q90, .5)) - np.log(np.maximum(q10, .3))) / (2 * 1.2816), .2)
+    pit = norm.cdf((np.log(np.maximum(true, .05)) - mu) / sg)
+    err, berr = np.abs(q50 - true), np.abs(base - true)
+    return {"n": int(len(true)), "coverage80": round(float(((true >= lo80) & (true <= hi80)).mean()), 3),
+            "coverage90": round(float(((true >= lo90) & (true <= hi90)).mean()), 3),
+            "width80_median_months": round(float(np.median(hi80 - np.maximum(lo80, 0))), 1),
+            "median_abs_err_months": round(float(np.median(err)), 2), "within3": round(float((err <= 3).mean()), 3),
+            "within6": round(float((err <= 6).mean()), 3),
+            "baseline": {"constant_months": round(float(base), 1), "median_abs_err_months": round(float(np.median(berr)), 2),
+                         "within3": round(float((berr <= 3).mean()), 3), "within6": round(float((berr <= 6).mean()), 3)},
+            "pit_hist": np.histogram(pit, bins=10, range=(0, 1))[0].tolist()}
 
 
 SIGMA = 1.0   # set in main(): fitted on the earlier half of the Italian test events (training used scale 1.0)
@@ -196,7 +226,8 @@ def main():
                         "_row": i})
         return rows, res
 
-    # Finland
+    # Finland, Italy-only transfer model (kept as a comparison metric)
+    fi_italy_projects = []
     rows, res = build(fr, "FI")
     byp = {}
     for x in res:
@@ -211,7 +242,7 @@ def main():
                             "url": f"https://www.hankintailmoitukset.fi/fi/public/procedure/{int(a.procurementProjectId)}/enotice/{int(a.id)}/",
                             "value": None if pd.isna(a.estimatedValue) or a.estimatedValue <= 0 else float(a.estimatedValue)}
                            for a in eg.head(12).itertuples()]
-        out["projects"].append({
+        fi_italy_projects.append({
             "id": pid, "country": "FI", "name": f.title, "buyer": f.org, "cutoff": str(f.cutoff.date()),
             "observed_until": str(min(f.cutoff + pd.DateOffset(months=H), pd.Timestamp("2023-08-31")).date()),
             "fully_observed": bool(f.observable), "facility": f.P_facility, "work": f.P_work,
@@ -228,7 +259,56 @@ def main():
         fin[y] = {"model": metrics(yy, ss),
                   "baseline_frequency": metrics(yy, obs.A_calls_3y.fillna(0).to_numpy() - 0.001 * obs.A_months_since_call.fillna(999).to_numpy()),
                   "baseline_rules": metrics(yy, obs.R_any_required.to_numpy() + 0.01 * obs.R_n_units.to_numpy())}
-    out["finland_metrics"] = {"projects": int(obs.pid.nunique()), "rows": int(len(obs)), **fin}
+    out["finland_metrics_italy_model"] = {"projects": int(obs.pid.nunique()), "rows": int(len(obs)), **fin}
+
+    # Finland, EU model (sources/12_finland_wide.py via 10_fi_wide_capture.py): Hilma + TED, regions across the reform
+    em = json.loads((MOD / "eu_model_meta.json").read_text())
+    ecols, ecats, ent = em["cols"], em["cats"], em["might_best_iteration"] + 1
+    me = xgb.Booster(); me.load_model(MOD / "eu_might.json")
+    ex_e = Explainer(me, ecols, ecats, ent)
+    fw = pd.read_parquet(DATA / "fi_wide_features.parquet")
+    fwp = pd.read_parquet(DATA / "fi_wide_projects.parquet").set_index("pid")
+    calls = pd.read_parquet(DATA / "fi_wide_calls.parquet")
+    fwm = json.loads((RES / "fi_wide_metrics.json").read_text())
+    Xe, pe, ce = score(fw, me, ecols, ecats, ent)
+    Xw2, pw2, cw2 = score(fw, mw, cols, cats)
+    le, lw2 = ex_e.leaves(Xe), ex_w.leaves(Xw2)
+    data_end = calls.date.max()
+    for pid, g in fw.groupby("pid", sort=False):
+        pr = fwp.loc[pid]
+        c0 = g.cutoff.iloc[0]
+        e = calls[(calls.owner == g.owner.iloc[0]) & (calls.date >= c0) & (calls.date <= c0 + pd.DateOffset(months=H))]
+        items = []
+        for i, r in g.iterrows():
+            eg = e[e.group == r.group].sort_values("date")
+            units = [u for u in fe.UNITS if r.get(f"U_{u}", 0) == 1]
+            law_units = fe.LAWSETS[int(r.law_set)] if pd.notna(r.law_set) else []
+            items.append({"group": r.group, "p_might": round(float(pe[i]), 3), "p_will": round(float(pw2[i]), 3),
+                          "months": round(float(r.t_q50), 1), "tq": [round(float(r.t_q10), 1), round(float(r.t_q50), 1), round(float(r.t_q90), 1)],
+                          "b80": [round(float(r.t80_lo), 1), round(float(r.t80_hi), 1)], "b90": [round(float(r.t90_lo), 1), round(float(r.t90_hi), 1)],
+                          "rules": fe.explain_rules(units, law_units, r.group),
+                          "why_might": contrib_of(ce, i, r, ecols, ecats), "why_will": contrib_of(cw2, i, r, cols, cats),
+                          "path_might": ex_e.path(Xe.iloc[i], le[i]), "path_will": ex_w.path(Xw2.iloc[i], lw2[i]),
+                          "y_might": int(r.y), "y_will": 0,
+                          "actual": [{"date": str(a.date.date()), "title": (str(a.title) if isinstance(a.title, str) and a.title.strip() and a.title != "nan" else f"{a.source.upper()} medtech notice")[:120],
+                                      "source": a.source, "months": round((a.date - c0).days / 30.44, 1), "url": a.url} for a in eg.head(12).itertuples()]})
+        title = pr.title if isinstance(pr.title, str) and pr.title.strip() else f"{pr.buyer} construction (TED)"
+        urls = pr.urls if isinstance(pr.urls, (list, np.ndarray)) else eval(pr.urls) if isinstance(pr.urls, str) else []
+        r0 = g.iloc[0]
+        out["projects"].append({
+            "id": f"FI-{pid}", "country": "FI", "model": "eu", "name": str(title)[:140], "buyer": pr.buyer, "region": pr.region,
+            "cutoff": str(c0.date()), "observed_until": str(min(c0 + pd.DateOffset(months=H), data_end).date()),
+            "fully_observed": bool(pr.scored), "facility": r0.P_facility, "work": r0.P_work, "value": None if pd.isna(r0.P_log_cost) else float(np.expm1(r0.P_log_cost)),
+            "units": [u for u in fe.UNITS if r0.get(f"U_{u}", 0) == 1],
+            "law": {0: None, 2: "VNa 583/2017 s.4 (large 24/7 emergency unit region)", 3: "VNa 583/2017 s.5 (joint 24/7 emergency at central hospital)"}.get(int(r0.law_set)),
+            "sources": [{"label": f"Construction notice {k + 1} ({'Hilma' if 'hankinta' in u else 'TED'})", "url": u} for k, u in enumerate(list(urls)[:4])],
+            "groups": sorted(items, key=lambda x: -x["p_might"])})
+    sc = fwm["scored_to_2023_11"]
+    out["finland_metrics"] = {"source": "EU model (TED, trained without Finland), Hilma + TED outcomes",
+                              "projects": fwm["projects_scored"], "rows": sc["model"]["rows"],
+                              "y_might": {"model": sc["model"], "baseline_frequency": sc["baseline_frequency"],
+                                          "baseline_group_rate": sc["baseline_group_rate"]},
+                              "calibration": sc["calibration"]}
 
     # Italy
     rows, res = build(it, "IT")
@@ -280,9 +360,14 @@ def main():
     fpred = mt.predict(xgb.DMatrix(to_x(fe_, cols, cats), enable_categorical=True))
     out["timeline"] = {"sigma": SIGMA, "horizon": H,
                        "italy_test": dict(timing_eval(ip, ie.next_m, it_med), baseline_note="median lag of the calibration half", eval="later half of the Italian test events; sigma fitted on the earlier half"),
-                       "finland": dict(timing_eval(fpred, fe_.next_m, it_med), baseline_note="median lag of the Italian calibration half")}
+                       "finland_italy_model": dict(timing_eval(fpred, fe_.next_m, it_med), baseline_note="median lag of the Italian calibration half")}
+    ev_ = fw[(fw.y == 1) & fw.scored & fw.next_m.notna()]
+    out["timeline"]["finland"] = dict(quantile_eval(ev_.t_q10.to_numpy(), ev_.t_q50.to_numpy(), ev_.t_q90.to_numpy(), ev_.t80_lo.to_numpy(),
+                                                    ev_.t80_hi.to_numpy(), ev_.t90_lo.to_numpy(), ev_.t90_hi.to_numpy(), ev_.next_m, it_med),
+                                      baseline_note="median lag of the Italian calibration half", model="EU quantile model, conformal-calibrated bands")
     print("timeline", json.dumps(out["timeline"]))
     out["path_check"] = {"will": [ex_w.matched, ex_w.checked], "might": [ex_m.matched, ex_m.checked]}
+    out["path_check"]["eu"] = [ex_e.matched, ex_e.checked]
     print("decision paths ending at xgboost's own leaf:", out["path_check"])
     (RES / "demo_data.json").write_text(json.dumps(out, ensure_ascii=False, default=str, separators=(",", ":")))
     print("projects", len(out["projects"]), "size MB", round((RES / "demo_data.json").stat().st_size / 1e6, 1))

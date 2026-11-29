@@ -230,9 +230,9 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
     const it = D.italy_metrics || {}, fm = D.finland_metrics || {};
     const s = [];
     const tw = it.y_will_transfer?.model, tm = it.y_might_transfer?.model, fmm = fm.y_might?.model, fmb = fm.y_might?.baseline_frequency;
-    if (tw) s.push([tw.auc.toFixed(2), "Italy test AUC, linked tender (last 15% of projects in time)"]);
-    if (tm) s.push([tm.auc.toFixed(2), "Italy test AUC, buyer tenders in the group within 36 months"]);
-    if (fmm) s.push([fmm.auc.toFixed(2), `Finland AUC, same model untouched (${fm.projects} projects; baseline ${fmb ? fmb.auc.toFixed(2) : "–"})`]);
+    if (tw) s.push([tw.auc.toFixed(2), `Italy test AUC, tender tied to the project (baseline ${it.y_will_transfer.baseline_frequency.auc.toFixed(2)})`]);
+    if (tm) s.push([tm.auc.toFixed(2), `Italy test AUC, buyer tenders in the group (baseline ${it.y_might_transfer.baseline_frequency.auc.toFixed(2)})`]);
+    if (fmm) s.push([fmm.auc.toFixed(2), `Finland AUC, EU model never trained on Finland (${fm.projects} projects; baseline ${fmb ? fmb.auc.toFixed(2) : "–"})`]);
     s.push([P.length, "projects you can look up"]);
     $("stats").innerHTML = s.map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><small>${esc(t)}</small></div>`).join("");
     const ex = [P.find(p => /kantasairaala/i.test(p.name)), P.find(p => /tays/i.test(p.name) && p.country === "FI"), P.find(p => p.country === "IT" && p.groups.some(g => g.y_will))].filter(Boolean);
@@ -242,9 +242,11 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
       <div><p><b>Trained on Italy.</b> Every Italian public project has a code (CUP) that later contracts carry, so we know which medtech tenders followed which building. Training uses the first 70% of projects in time, 15% picks the stopping point, and the last 15% is the test.</p></div>
       <div><p><b>Cut off at construction.</b> For each project the model sees only data dated before construction started: the project text, its units, the law, and the buyer's earlier tenders.</p></div>
       <div><p><b>Checked on Finland.</b> The same model, unchanged, is scored on Finnish hospital builds from Hilma. Finnish law (VNa 583/2017) says which units a hospital must have; Italian law lists the equipment per unit.</p></div></div>
-      ${fmm && fmb ? `<p><b>What we found.</b> In Italy the model beats the simple “who bought most recently” baseline (AUC ${tm.auc.toFixed(2)} vs ${it.y_might_transfer.baseline_frequency.auc.toFixed(2)}).
-        In Finland it ${fmm.auc >= fmb.auc ? "also beats it" : "does not yet"} (${fmm.auc.toFixed(2)} vs ${fmb.auc.toFixed(2)}): Finnish buyers publish far fewer, larger notices than Italian ones, so the buyer clock transfers poorly.
-        The timeline gets the month right within ±3 months for ${pct(D.timeline.italy_test.within3)} of Italian and ${pct(D.timeline.finland.within3)} of Finnish first tenders, against ${pct(D.timeline.italy_test.baseline.within3)} and ${pct(D.timeline.finland.baseline.within3)} for a fixed guess.</p>` : ""}`;
+      ${fmm && fmb ? (() => { const fi = D.finland_metrics_italy_model?.y_might, tl = D.timeline;
+        return `<p><b>What we found.</b> The strongest result is the tender tied to a specific project: in Italy the model ranks it at AUC ${tw.auc.toFixed(2)}, against ${it.y_will_transfer.baseline_frequency.auc.toFixed(2)} for “the buyer that bought most recently”.
+        Whether the buyer tenders in a group at all is mostly the buyer's own rhythm: the model only matches that baseline (${tm.auc.toFixed(2)} vs ${it.y_might_transfer.baseline_frequency.auc.toFixed(2)}), and unit and rule signals add nothing there.
+        In Finland the EU model is on par with the baseline (${fmm.auc.toFixed(2)} vs ${fmb.auc.toFixed(2)}) but sharper at the top: ${pct(fmm.precision_at_p80)} of its forecasts above 80% came true, against ${pct(fmb.precision_at_p80)} for the baseline.${fi ? ` The Italy-only model does worse there (${fi.model.auc.toFixed(2)} vs ${fi.baseline_frequency.auc.toFixed(2)}), because Finnish buyers publish fewer, larger notices.` : ""}
+        Timing: within ±3 months for ${pct(tl.italy_test.within3)} of Italian first tenders (fixed guess ${pct(tl.italy_test.baseline.within3)}); in Finland the calibrated bands hold (${pct(tl.finland.coverage80)} inside the 80% band) but the point estimate is no better than a fixed guess.</p>`; })() : ""}`;
   }
 
   /* ---------- search ---------- */
@@ -314,7 +316,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
             <div class="gname"><code>${g.group}</code><span>${esc(D.groups[g.group] || "")}</span></div>
             <div class="bars">
               <div class="bar"><span>Buyer tenders in group</span><span class="track"><span class="fill" style="display:block;width:${(g.p_might * 100).toFixed(1)}%"></span></span><span class="v">${pct(g.p_might)}</span></div>
-              <div class="bar"><span>Tender tied to this project</span><span class="track"><span class="fill" style="display:block;width:${(g.p_will * 100).toFixed(1)}%"></span></span><span class="v">${pct(g.p_will)}</span></div>
+              <div class="bar"><span>${p.model === "eu" ? "Tied to project (IT model)" : "Tender tied to this project"}</span><span class="track"><span class="fill" style="display:block;width:${(g.p_will * 100).toFixed(1)}%"></span></span><span class="v">${pct(g.p_will)}</span></div>
             </div>
             <div class="predline"><span class="pill ${t}">${t}</span>${tw !== "unlikely" ? `<span class="pill ${tw}">tied: ${tw}</span>` : ""}<span class="when">first expected ≈ ${addMonths(p.cutoff, g.months)}</span>
               <button class="pathbtn" type="button" data-g="${i}" data-v="path">Path to decision →</button>
@@ -326,7 +328,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
       }).join("");
     $("ledger").onclick = e => { const b = e.target.closest(".pathbtn"); if (b) (b.dataset.v === "time" ? timeline : modal)(p, gs[+b.dataset.g]); };
     $("foot").textContent = p.country === "FI"
-      ? "Finland: Hilma notices only to 2023-08-31. “Tied to this project” is a stand-in for Italy's CUP link: a later notice sharing a distinctive word with the project title. Buyer notices include routine buying the building did not cause."
+      ? "Finland: buyer forecast from the EU model (trained on TED without Finland); outcomes from Hilma (to 2023-08) and TED, with buyers followed across the 2023 wellbeing-county reform. “Tied to project” comes from the Italian model and has no Finnish check, since Finnish notices carry no project code. Buyer notices include routine buying the building did not cause."
       : "Italy: “linked” contracts carry this project's CUP code in the ANAC register. Owner tenders are the buyer's own medtech procedures (no call-offs, value ≥ €60k) in the same group.";
   }
 
@@ -341,13 +343,13 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
           <h3 id="mtitle"><code style="color:var(--cyan);font-family:var(--mono)">${g.group}</code> ${esc(D.groups[g.group] || "")} · ${pct(prob)}</h3></div>
           <button class="close" type="button" aria-label="Close">×</button></div>
         <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="${kind === "might"}" data-k="might" type="button">Buyer tenders in group (${pct(g.p_might)})</button>
+          <button role="tab" aria-selected="${kind === "might"}" data-k="might" type="button">Buyer tenders in group${p.model === "eu" ? ", EU model" : ""} (${pct(g.p_might)})</button>
           <button role="tab" aria-selected="${kind === "will"}" data-k="will" type="button">Tender tied to project (${pct(g.p_will)})</button></div>
         <div class="net">${network(why, prob)}</div>
         <div class="legend"><span><i style="background:var(--cyan)"></i>pushes the probability up</span><span><i style="background:var(--neg)"></i>pushes it down</span><span>Line width = size of the push (SHAP, log-odds). Inputs use only data before ${p.cutoff}.</span></div>
         <div class="cols">
           <div><h4>Decision path through tree ${path.tree + 1} of ${path.of}</h4>
-            <p class="note" style="margin:0">The tree in the ensemble that moved this prediction most. Each step is a real split the model learned on Italian projects.</p>
+            <p class="note" style="margin:0">The tree in the ensemble that moved this prediction most. Each step is a real split the model learned on ${p.model === "eu" && kind === "might" ? "EU projects from TED (Finland left out)" : "Italian projects"}.</p>
             <ol class="steps">${path.steps.map(([f, op, thr, v, ans]) => `<li><span>${esc(lab(f))} ${op === "in" ? "is one of {" + esc(thr.join(", ")) + "}" : "&lt; " + esc(thr)} <span class="val">(here: ${esc(v ?? "missing")})</span></span><span class="ans ${ans}">${ans}</span></li>`).join("")}
               <li><span>Leaf: ${path.leaf >= 0 ? "+" : ""}${path.leaf} log-odds</span><span class="ans">${path.ok ? "✓ same leaf as the model" : ""}</span></li></ol></div>
           <div><h4>Rules behind this group</h4>
@@ -379,21 +381,28 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
     if (q < .02425) { const r = Math.sqrt(-2 * Math.log(q)); return (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
     if (q > 1 - .02425) { const r = Math.sqrt(-2 * Math.log(1 - q)); return -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
     const r = q - .5, s = r * r; return (((((a[0] * s + a[1]) * s + a[2]) * s + a[3]) * s + a[4]) * s + a[5]) * r / (((((b[0] * s + b[1]) * s + b[2]) * s + b[3]) * s + b[4]) * s + 1); };
-  function curve(med) {
-    const sg = D.timeline.sigma, Hm = D.timeline.horizon, mu = Math.log(Math.max(med, .05)), fh = Phi((Math.log(Hm) - mu) / sg);
+  function curve(med, tq) {
+    // EU quantile model: lognormal through q10 / q50 / q90; Italian AFT model: lognormal(log median, fitted sigma)
+    const sg = tq ? Math.max((Math.log(Math.max(tq[2], .5)) - Math.log(Math.max(tq[0], .3))) / (2 * 1.2816), .2) : D.timeline.sigma;
+    if (tq) med = tq[1];
+    const Hm = D.timeline.horizon, mu = Math.log(Math.max(med, .05)), fh = Phi((Math.log(Hm) - mu) / sg);
     return {pdf: t => t <= 0 || t > Hm ? 0 : Math.exp(-.5 * ((Math.log(t) - mu) / sg) ** 2) / (t * sg * Math.sqrt(2 * Math.PI)) / fh,
       cdf: t => t <= 0 ? 0 : Math.min(1, Phi((Math.log(t) - mu) / sg) / fh),
       q: p => Math.exp(mu + sg * PhiInv(p * fh)), Hm};
   }
   function timeline(p, g) {
-    const c = curve(g.months), Hm = c.Hm, W = 1000, Ht = 330, L = 60, R = 60, T = 24, B = 54, pw = W - L - R, ph = Ht - T - B;
+    const c = curve(g.months, g.tq), Hm = c.Hm, W = 1000, Ht = 330, L = 60, R = 60, T = 24, B = 54, pw = W - L - R, ph = Ht - T - B;
+    const clip = v => Math.min(Math.max(v, 0), Hm);
     const x = m => L + m / Hm * pw;
     const N = 180, ts = Array.from({length: N + 1}, (_, i) => Math.max(.05, i / N * Hm));
     const dens = ts.map(t => g.p_might * c.pdf(t)), dmax = Math.max(...dens, 1e-6);
     const yd = v => T + ph - v / dmax * ph * .92, yc = v => T + ph - v * ph;
     const area = `M${x(0)},${T + ph} ` + ts.map((t, i) => `L${x(t).toFixed(1)},${yd(dens[i]).toFixed(1)}`).join(" ") + ` L${x(Hm)},${T + ph} Z`;
     const cum = ts.map((t, i) => `${i ? "L" : "M"}${x(t).toFixed(1)},${yc(g.p_might * c.cdf(t)).toFixed(1)}`).join(" ");
-    const [l80, l50, m50, u50, u80] = [.1, .25, .5, .75, .9].map(c.q);
+    // bands: calibrated 80/90% (EU model) or the curve's own central 50/80% (Italian model)
+    let [l80, l50, m50, u50, u80] = [.1, .25, .5, .75, .9].map(c.q);
+    let bandNames = ["50%", "80%"];
+    if (g.b80) { [l50, u50] = g.b80.map(clip); [l80, u80] = g.b90.map(clip); m50 = clip(g.tq[1]); bandNames = ["80%", "90%"]; }
     let s = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Probability of the first tender over months after the cutoff, with actual notices">
       <rect x="${x(l80)}" y="${T}" width="${x(u80) - x(l80)}" height="${ph}" fill="rgba(61,139,255,.09)"/>
       <rect x="${x(l50)}" y="${T}" width="${x(u50) - x(l50)}" height="${ph}" fill="rgba(61,139,255,.16)"/>`;
@@ -417,7 +426,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
       const pit = a.pit_hist, pm = Math.max(...pit);
       return `<div><h4>${lbl} <span class="note">(n = ${a.n.toLocaleString()})</span></h4>
         <div class="rules">
-          <div>Inside the 50% band: <b>${pct(a.coverage50)}</b> (target 50%) · inside the 80% band: <b>${pct(a.coverage80)}</b> (target 80%)</div>
+          <div>${[["coverage50", 50], ["coverage80", 80], ["coverage90", 90]].filter(([k]) => a[k] != null).map(([k, t]) => `Inside the ${t}% band: <b>${pct(a[k])}</b> (target ${t}%)`).join(" · ")}</div>
           <div>Median error <b>${a.median_abs_err_months} m</b> vs ${a.baseline.median_abs_err_months} m for “always ${a.baseline.constant_months} m”</div>
           <div>Within ±3 months <b>${pct(a.within3)}</b> vs ${pct(a.baseline.within3)} · within ±6 months <b>${pct(a.within6)}</b> vs ${pct(a.baseline.within6)}</div></div>
         <svg viewBox="0 0 300 90" style="width:100%;max-width:340px" role="img" aria-label="PIT histogram">
@@ -430,12 +439,12 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
         <button class="close" type="button" aria-label="Close">×</button></div>
       <div class="net">${s}</div>
       <div class="legend"><span><i style="background:var(--cyan)"></i>chance the first tender lands in that month</span><span><i style="background:var(--blue)"></i>cumulative chance (right axis)</span>
-        <span><i style="background:rgba(61,139,255,.45)"></i>50% and 80% bands</span><span><i style="background:var(--hit)"></i>actual notices (click to open)</span></div>
-      <p class="note" style="margin:0">Forecast made on ${p.cutoff}: first tender most likely around <b>${addMonths(p.cutoff, m50)}</b>, 80% band ${addMonths(p.cutoff, l80)} to ${addMonths(p.cutoff, u80)}.
-        ${first ? `Actual first notice: <b>${first.date}</b> (+${first.months} m), ${first.months >= l50 && first.months <= u50 ? "inside the 50% band" : first.months >= l80 && first.months <= u80 ? "inside the 80% band" : "outside the 80% band"}.` : "No notice in this group in the window."}</p>
+        <span><i style="background:rgba(61,139,255,.45)"></i>${bandNames[0]} and ${bandNames[1]} bands${g.b80 ? " (calibrated)" : ""}</span><span><i style="background:var(--hit)"></i>actual notices (click to open)</span></div>
+      <p class="note" style="margin:0">Forecast made on ${p.cutoff}: first tender most likely around <b>${addMonths(p.cutoff, m50)}</b>, ${bandNames[1]} band ${addMonths(p.cutoff, l80)} to ${addMonths(p.cutoff, u80)}.
+        ${first ? `Actual first notice: <b>${first.date}</b> (+${first.months} m), ${first.months >= l50 && first.months <= u50 ? `inside the ${bandNames[0]} band` : first.months >= l80 && first.months <= u80 ? `inside the ${bandNames[1]} band` : `outside the ${bandNames[1]} band`}.` : "No notice in this group in the window."}</p>
       <h4 style="margin:0;font:600 14px var(--display)">How accurate is the timeline? Held-out data only</h4>
-      <div class="cols">${acc("italy_test", "Italy, later test projects")}${acc("finland", "Finland, observed projects")}</div>
-      <p class="note" style="margin:0">Curve: XGBoost survival model (log-normal, spread σ = ${tl.sigma.toFixed(2)} fitted on the earlier half of the Italian test events), cut at 36 months and scaled by the tender probability. Accuracy is for the first tender, given that one happened.</p>`;
+      <div class="cols">${acc("italy_test", "Italy, later test projects (Italian model)")}${acc("finland", "Finland (EU model, Finland never in training)")}</div>
+      <p class="note" style="margin:0">${g.tq ? `Curve: EU quantile model (10th / 50th / 90th percentile, log-normal fitted through them), bands widened on validation data so they hold their stated coverage.` : `Curve: XGBoost survival model (log-normal, spread σ = ${tl.sigma.toFixed(2)} fitted on the earlier half of the Italian test events), cut at 36 months.`} Scaled by the tender probability. Accuracy is for the first tender, given that one happened.</p>`;
     const close = () => { $("modal").hidden = true; document.removeEventListener("keydown", esck); };
     const esck = e => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", esck);
