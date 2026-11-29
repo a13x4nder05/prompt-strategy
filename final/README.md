@@ -94,6 +94,8 @@ Dashboard:
 cd first_iteration && ../.venv/bin/python run.py dashboard_data && cd dashboard && npm install && npm run dev
 ```
 
+The committed 2027 feeds were scored with the third-iteration forecaster, whose monthly training panel (`third-iteration/data/`) is not in git. Without it, `build_feed` still runs and falls back to the iteration-1 model (12-month AUC 0.883 against the forecaster's 0.885 on the same rows), and it prints that it did.
+
 Extra packages beyond pandas/scikit-learn: `xgboost`, `lightgbm`, `statsmodels`, `scipy`, `rapidfuzz`, `pyarrow` (macOS: `brew install libomp`).
 
 ---
