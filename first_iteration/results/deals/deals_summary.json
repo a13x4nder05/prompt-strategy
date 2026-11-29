@@ -1,0 +1,190 @@
+{
+  "coverage_of_called_pairs": [
+    {
+      "cutoff": "2024-01-01",
+      "pairs_called": 9456,
+      "type1_known_pair": 0.6192893401015228,
+      "type2_known_buyer_new_group": 0.15397631133671744,
+      "type3_buyer_first_seen_after_cutoff": 0.22673434856175972
+    },
+    {
+      "cutoff": "2024-04-01",
+      "pairs_called": 9424,
+      "type1_known_pair": 0.6480263157894737,
+      "type2_known_buyer_new_group": 0.1693548387096774,
+      "type3_buyer_first_seen_after_cutoff": 0.1826188455008489
+    },
+    {
+      "cutoff": "2024-07-01",
+      "pairs_called": 9658,
+      "type1_known_pair": 0.6601780907020087,
+      "type2_known_buyer_new_group": 0.17053220128390972,
+      "type3_buyer_first_seen_after_cutoff": 0.16928970801408158
+    },
+    {
+      "cutoff": "2024-10-01",
+      "pairs_called": 9806,
+      "type1_known_pair": 0.6702019171935549,
+      "type2_known_buyer_new_group": 0.17122170099938813,
+      "type3_buyer_first_seen_after_cutoff": 0.1585763818070569
+    },
+    {
+      "cutoff": "2025-01-01",
+      "pairs_called": 10185,
+      "type1_known_pair": 0.6686303387334315,
+      "type2_known_buyer_new_group": 0.1731958762886598,
+      "type3_buyer_first_seen_after_cutoff": 0.15817378497790868
+    },
+    {
+      "cutoff": "2025-04-01",
+      "pairs_called": 10942,
+      "type1_known_pair": 0.6585633339426065,
+      "type2_known_buyer_new_group": 0.17675013708645587,
+      "type3_buyer_first_seen_after_cutoff": 0.16468652897093766
+    },
+    {
+      "cutoff": "2025-07-01",
+      "pairs_called": 11004,
+      "type1_known_pair": 0.67075608869502,
+      "type2_known_buyer_new_group": 0.16948382406397675,
+      "type3_buyer_first_seen_after_cutoff": 0.15976008724100327
+    },
+    {
+      "cutoff": "2025-10-01",
+      "pairs_called": 10866,
+      "type1_known_pair": 0.6800110436223081,
+      "type2_known_buyer_new_group": 0.15958034235229154,
+      "type3_buyer_first_seen_after_cutoff": 0.16040861402540033
+    }
+  ],
+  "type2_new_group_model": {
+    "model": {
+      "rows": 374790,
+      "base_rate": 0.018557058619493583,
+      "auc": 0.8517680892167752,
+      "avg_precision": 0.14225627190759854,
+      "precision_top500_per_quarter": 0.297
+    },
+    "baseline_country_popularity": {
+      "rows": 374790,
+      "base_rate": 0.018557058619493583,
+      "auc": 0.7009753312309479,
+      "avg_precision": 0.037525584261254186,
+      "precision_top500_per_quarter": 0.025500000000000002
+    },
+    "baseline_basket": {
+      "rows": 374790,
+      "base_rate": 0.018557058619493583,
+      "auc": 0.6608319920659579,
+      "avg_precision": 0.030271138162827768,
+      "precision_top500_per_quarter": 0.019
+    },
+    "reliability": [
+      {
+        "band": "[0.0, 0.05)",
+        "n": 340798,
+        "pred": 0.01,
+        "obs": 0.01
+      },
+      {
+        "band": "[0.05, 0.1)",
+        "n": 22675,
+        "pred": 0.069,
+        "obs": 0.071
+      },
+      {
+        "band": "[0.1, 0.2)",
+        "n": 9285,
+        "pred": 0.134,
+        "obs": 0.155
+      },
+      {
+        "band": "[0.2, 0.3)",
+        "n": 1579,
+        "pred": 0.239,
+        "obs": 0.259
+      },
+      {
+        "band": "[0.3, 0.5)",
+        "n": 426,
+        "pred": 0.357,
+        "obs": 0.413
+      },
+      {
+        "band": "[0.5, 1.0)",
+        "n": 27,
+        "pred": 0.594,
+        "obs": 0.556
+      }
+    ],
+    "brier": 0.016941965138713225,
+    "validation": null,
+    "test_range": [
+      "2025-01-01",
+      "2025-10-01"
+    ],
+    "new_buyers_only": {
+      "rows": 46537,
+      "base_rate": 0.03678793218299418,
+      "auc": 0.793766041094391,
+      "avg_precision": 0.16066316157132712,
+      "precision_top100_per_quarter": 0.3425
+    },
+    "ablation_avg_precision": {
+      "without_basket": 0.13680917527871195,
+      "without_national": 0.1396283081496588,
+      "without_institution": 0.14190722370145176
+    }
+  },
+  "type3_new_buyers": {
+    "step11_pair_model_on_new_buyers": {
+      "rows": 8595,
+      "base_rate": 0.25270506108202445,
+      "auc": 0.7821361437329992,
+      "avg_precision": 0.5796591364735497,
+      "precision_top100_per_quarter": 0.7825
+    },
+    "step11_pair_model_on_established": {
+      "rows": 126846,
+      "base_rate": 0.20979770745628556,
+      "auc": 0.8883228679655877,
+      "avg_precision": 0.7306141496213558,
+      "precision_top100_per_quarter": 0.9975
+    },
+    "any_call_next_12m": {
+      "new_buyers": 0.2620260106549671,
+      "established_buyers": 0.2511021050241984
+    },
+    "new_buyers_2021_25": 6163,
+    "look_like_renames": 0.12607496349180594,
+    "premedtech_backtest": {
+      "rows": 11328,
+      "first_call_rate_12m": 0.045550847457627115,
+      "by_signal": {
+        "equipment maintenance": {
+          "size": 1772,
+          "mean": 0.0593
+        },
+        "health building": {
+          "size": 6878,
+          "mean": 0.0381
+        },
+        "medical IT": {
+          "size": 2678,
+          "mean": 0.0556
+        }
+      }
+    }
+  },
+  "deals_2027": {
+    "1 open renewal": 3901,
+    "3 new buyer (no medtech notice yet)": 496,
+    "3 new buyer": 474,
+    "2 new category, known buyer": 165
+  },
+  "thresholds": {
+    "type1_keep_max": 0.25,
+    "type2_p_min": 0.3,
+    "type3_p_min": 0.3
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "split": {
+    "scheme": "asis",
+    "validation": "TED awards in the purge gap before the test (not used to train)",
+    "test_start": "2025-09-01"
+  },
+  "candidate_recall_test": 0.7896527569298509,
+  "link features (step 3)": {
+    "supplier_all": {
+      "suppliers": 4548,
+      "precision_at_10": 0.16183050983512723,
+      "recall_at_10": 0.3778450160944209,
+      "base_rate": 0.04223459588807807
+    },
+    "supplier_newcomer": {
+      "suppliers": 2238,
+      "precision_at_10": 0.08959583386527087,
+      "recall_at_10": 0.29728103122328303,
+      "base_rate": 0.024721782698767424
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8565,
+      "hit_at_10": 0.5709281961471103,
+      "mrr": 0.29175439539899445
+    },
+    "auc_rows": 0.8185258458296429,
+    "avg_precision_rows": 0.17809974994468022
+  },
+  "link + fit features": {
+    "supplier_all": {
+      "suppliers": 4548,
+      "precision_at_10": 0.1596757165193841,
+      "recall_at_10": 0.3739863607183975,
+      "base_rate": 0.04223459588807807
+    },
+    "supplier_newcomer": {
+      "suppliers": 2238,
+      "precision_at_10": 0.0888362270734925,
+      "recall_at_10": 0.2926464107452201,
+      "base_rate": 0.024721782698767424
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8565,
+      "hit_at_10": 0.5656742556917689,
+      "mrr": 0.2835931321649697
+    },
+    "auc_rows": 0.8150802028613223,
+    "avg_precision_rows": 0.1794123948451646
+  },
+  "cascade (fit features + title blend)": {
+    "supplier_all": {
+      "suppliers": 4548,
+      "precision_at_10": 0.16066516242967432,
+      "recall_at_10": 0.3755392514013582,
+      "base_rate": 0.04223459588807807
+    },
+    "supplier_newcomer": {
+      "suppliers": 2238,
+      "precision_at_10": 0.09133846121111536,
+      "recall_at_10": 0.2947884202867436,
+      "base_rate": 0.024721782698767424
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8565,
+      "hit_at_10": 0.5685931115002919,
+      "mrr": 0.2839755369383745
+    },
+    "auc_rows": 0.8175318295810897,
+    "avg_precision_rows": 0.18277657058501004
+  },
+  "blend_coefficients": {
+    "logit_model": 0.9794,
+    "title_sim": 0.8476,
+    "has_title": -0.6106
+  },
+  "baseline market share": {
+    "supplier_all": {
+      "suppliers": 4548,
+      "precision_at_10": 0.102463755217713,
+      "recall_at_10": 0.2673941059919697,
+      "base_rate": 0.04223459588807807
+    },
+    "supplier_newcomer": {
+      "suppliers": 2238,
+      "precision_at_10": 0.06881835397250947,
+      "recall_at_10": 0.22731010164763843,
+      "base_rate": 0.024721782698767424
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8565,
+      "hit_at_10": 0.542790426152948,
+      "mrr": 0.2767176988818913
+    },
+    "auc_rows": 0.6634414939211264,
+    "avg_precision_rows": 0.06557842133223742
+  },
+  "feed_2027": {
+    "tenders": 4540,
+    "match_rows": 44841,
+    "suppliers_in_feed": 9863,
+    "by_deal_type": {
+      "1 open renewal": 3901,
+      "3 new buyer": 474,
+      "2 new category, known buyer": 165
+    }
+  }
+}

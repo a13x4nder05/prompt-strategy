@@ -1,6 +1,6 @@
 # Quiet pairs: can data about the institutions find the calls nobody expects?
 
-*28 Nov 2026. Steps 10–13 in `code/`, results in `results/quiet_pairs/`. Guesses are marked **(guess)**.*
+*28 Nov 2026. Steps 10–13 (now stages in `pipeline/panel.py` and `pipeline/call_model.py`), results in `results/quiet_pairs/`. Guesses are marked **(guess)**.*
 
 A **quiet pair** is a buyer × CPV group with no medtech call in the last 12 months. These are the calls a supplier would not see coming, so they are where early warning is worth most. This note asks who the quiet buyers are, where the model misses them, and whether data about the institutions behind them helps.
 

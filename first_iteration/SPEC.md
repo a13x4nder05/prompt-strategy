@@ -1,6 +1,6 @@
 # First iteration: specification
 
-*Medtech tender foresight, iteration 1. Written 28 Nov 2026 from the code in `code/` (steps 1–15) and the results in `results/`. This file says what the pipeline does and how. [README.md](README.md) and [QUIET_PAIRS.md](QUIET_PAIRS.md) hold the findings in more depth. Guesses are marked **(guess)**.*
+*Medtech tender foresight, iteration 1. Written 28 Nov 2026 from the code (steps 1–25, now the stages of `pipeline/`, run with `run.py`) and the results in `results/`. This file says what the pipeline does and how. [README.md](README.md) and [QUIET_PAIRS.md](QUIET_PAIRS.md) hold the findings in more depth. Guesses are marked **(guess)**.*
 
 ---
 
@@ -73,7 +73,7 @@ TED's search only returns CPV-coded notices from Nov 2016, so every history star
 
 ## 4. Pipeline
 
-Run the scripts in `code/` in order. Each reads the outputs of earlier steps.
+Run the stages with `python run.py <stage>` (list: `python run.py --list`), in the order listed; each reads the outputs of earlier stages. The step numbers below are the old script numbers; the table in README "Code layout" maps each to its stage.
 
 ```
            first version (region × year)                    refinement (buyer × CPV × quarter)
@@ -91,11 +91,11 @@ Run the scripts in `code/` in order. Each reads the outputs of earlier steps.
 
 | Step | Script | Input | Output | Runtime |
 |---|---|---|---|---|
-| 1 | `01_pull_ted_history.py [y0] [y1]` | TED API, query `classification-cpv=33*`, month by month | `data_raw/ted/ted_cpv33_YYYYMM.jsonl` (804,573 notices) | ~25 min |
+| 1 | `pull_ted.pull_ted_history` | TED API, query `classification-cpv=33*`, month by month | `data_raw/ted/ted_cpv33_YYYYMM.jsonl` (804,573 notices) | ~25 min |
 | 2 | `02_pull_B_sources.py` | Eurostat, cohesion, World Bank (Eurostat via `eurostat.py`, cached in `data_raw/eurostat/`) | `data/B_long.parquet` (`geo, year, feature, value`; 109,474 rows, 51 series) | minutes |
-| 3 | `03_build_panel.py` | steps 1, 2 | `data/panel_region_year.parquet` (3,470 rows = 347 NUTS2 × 2017–2026), `data/ted_notices_slim.parquet` | minutes |
-| 4 | `04_feature_relevance.py` (`SPLIT=late` or `early`) | step 3 | `results/` (late) or `results/split_early/` | minutes |
-| 5 | `05_challenge_check_and_2027_outlook.py` | steps 3, 4, challenge sample | `results/challenge_2026_rank_check.csv`, `results/outlook_2027_by_region.csv` | minutes |
+| 3 | `region.build_region_panel` | steps 1, 2 | `data/panel_region_year.parquet` (3,470 rows = 347 NUTS2 × 2017–2026), `data/ted_notices_slim.parquet` | minutes |
+| 4 | `region.region_relevance` (`SPLIT=late` or `early`) | step 3 | `results/` (late) or `results/split_early/` | minutes |
+| 5 | `region.region_outlook` | steps 3, 4, challenge sample | `results/challenge_2026_rank_check.csv`, `results/outlook_2027_by_region.csv` | minutes |
 
 **Step 3, panel.**
 - Region = first NUTS code (≥ 4 chars, not an ISO3 country) in `place-of-performance`, cut to NUTS2. `GR→EL`, `UK→GB`.
@@ -117,10 +117,10 @@ Run the scripts in `code/` in order. Each reads the outputs of earlier steps.
 
 | Step | Script | Input | Output | Runtime |
 |---|---|---|---|---|
-| 6 | `06_pull_ted_buyer_history.py [y0] [y1] [threads]` | TED API, query `classification-cpv=331* OR classification-cpv=33000000` | `data_raw/ted_buyer/ted_med_YYYYMM.jsonl` | ~1 h (3 threads, TED rate limit) |
-| 7 | `07_build_buyer_panel.py` | step 6, `panel_region_year.parquet`, `results/B_feature_relevance.csv` | `data/ted_buyer_notices.parquet` (490,316 notices), `data/panel_buyer_cpv_quarter.parquet` (1,044,452 rows × 69 cols) | ~4 min |
-| 8 | `08_buyer_model.py` (`SPLITS=main,early`) | step 7 | `results/buyer_level/model_summary.json`, `feature_importance*.{csv,png}`, `family_ablation.csv`, same under `split_early/` | ~30 min |
-| 9 | `09_incumbents_and_feed.py` | steps 7, 8, challenge sample | feeds (§6), adds `incumbent_model`, `challenge_check`, `feed_*` to `model_summary.json` | ~10 min |
+| 6 | `pull_ted.pull_ted_buyers` | TED API, query `classification-cpv=331* OR classification-cpv=33000000` | `data_raw/ted_buyer/ted_med_YYYYMM.jsonl` | ~1 h (3 threads, TED rate limit) |
+| 7 | `panel.build_panel` | step 6, `panel_region_year.parquet`, `results/B_feature_relevance.csv` | `data/ted_buyer_notices.parquet` (490,316 notices), `data/panel_buyer_cpv_quarter.parquet` (1,044,452 rows × 69 cols) | ~4 min |
+| 8 | `call_model.evaluate_call_model` (`SPLITS=main,early`) | step 7 | `results/buyer_level/model_summary.json`, `feature_importance*.{csv,png}`, `family_ablation.csv`, same under `split_early/` | ~30 min |
+| 9 | `feed.build_feed` | steps 7, 8, challenge sample | feeds (§6), adds `incumbent_model`, `challenge_check`, `feed_*` to `model_summary.json` | ~10 min |
 
 **Step 6, fields pulled.** `publication-number, publication-date, notice-type, notice-subtype, procedure-type, buyer-name, buyer-identifier, buyer-country, place-of-performance, classification-cpv, title-proc, contract-duration-start-date-lot, contract-duration-end-date-lot, duration-period-value-lot, duration-period-unit-lot, renewal-maximum-lot, framework-agreement-lot, contract-conclusion-date, winner-name, winner-identifier, winner-country, received-submissions-type-code, received-submissions-type-val, tender-value, tender-value-cur, eu-funds-programme-lot`. Multilingual names keep the first language. Pagination uses `ITERATION` mode, 250 per page; 429 → wait 1.5 s and retry, other errors back off up to 30 s, 40 attempts. A `YYYYMM.done` file marks a finished month, so the pull can resume.
 
@@ -214,10 +214,10 @@ Models use `Br_*` columns only where coverage is > 30%.
 
 | Step | Script | Input | Output |
 |---|---|---|---|
-| 10 | `10_pull_ted_institution_activity.py [y0] [y1] [threads]` | TED API, query `classification-cpv=45215* OR 50421* OR 48814*` | `data_raw/ted_inst/ted_inst_YYYYMM.jsonl` (59,772 notices), `data_raw/ted_inst_pull.log` |
-| 11 | `11_quiet_pairs_profile.py` | step 7 | `results/quiet_pairs/profile_{buyer_state,buyer_type,country,cpv4,history,silence}.csv`, `test_predictions.parquet` |
-| 12 | `12_institution_features.py` | steps 7, 10, 11 | `data/panel_institution.parquet` (1,044,452 rows × 17 cols) |
-| 13 | `13_test_institution_signals.py` | steps 7, 12 | `results/quiet_pairs/institution_test.csv`, `institution_test.log` |
+| 10 | `pull_ted.pull_ted_institutions` | TED API, query `classification-cpv=45215* OR 50421* OR 48814*` | `data_raw/ted_inst/ted_inst_YYYYMM.jsonl` (59,772 notices), `data_raw/ted_inst_pull.log` |
+| 11 | `call_model.profile_quiet_pairs` | step 7 | `results/quiet_pairs/profile_{buyer_state,buyer_type,country,cpv4,history,silence}.csv`, `test_predictions.parquet` |
+| 12 | `panel.build_institution_features` | steps 7, 10, 11 | `data/panel_institution.parquet` (1,044,452 rows × 17 cols) |
+| 13 | `call_model.test_institution_signals` | steps 7, 12 | `results/quiet_pairs/institution_test.csv`, `institution_test.log` |
 
 **Step 10** pulls three CPV families that plausibly come *before* a medtech call by the same buyer, plus TED's `buyer-legal-type` and `main-activity`:
 - `45215*`: building health facilities
@@ -252,15 +252,15 @@ Each writes one self-contained HTML file (data, CSS and JS inline, no library, w
 
 | Step | Script | Reads | Writes |
 |---|---|---|---|
-| 14 | `14_build_feed_page.py` | `feed_2027_probable.csv`, `feed_2027_early_warnings.csv`, `model_summary.json` | `feed_2027.html`: headline numbers, charts, a filterable and sortable table, definitions |
-| 15 | `15_build_quiet_pairs_page.py` | `feed_2027_all_pairs.csv`, panel and institution panel at 2026-12-01, `profile_buyer_state.csv` | `results/buyer_level/quiet_pairs_2027.csv`, `quiet_pairs_2027.html` |
-| 24 | `24_build_step3_page.py` | `results/step3/step3_tenders_2027.csv`, `step3_likely_suppliers_2027.csv`, `step3_summary.json` | `step3_2027.html`: the step with its 2027 counts, filter backtest, top-5 test against baselines, a filterable table of probable calls and early warnings (7,639 rows) with each pair's top 5 likely suppliers |
+| 14 | `pages.feed_page` | `feed_2027_probable.csv`, `feed_2027_early_warnings.csv`, `model_summary.json` | `feed_2027.html`: headline numbers, charts, a filterable and sortable table, definitions |
+| 15 | `pages.quiet_pairs_page` | `feed_2027_all_pairs.csv`, panel and institution panel at 2026-12-01, `profile_buyer_state.csv` | `results/buyer_level/quiet_pairs_2027.csv`, `quiet_pairs_2027.html` |
+| 24 | `pages.step3_page` | `results/step3/step3_tenders_2027.csv`, `step3_likely_suppliers_2027.csv`, `step3_summary.json` | `step3_2027.html`: the step with its 2027 counts, filter backtest, top-5 test against baselines, a filterable table of probable calls and early warnings (7,639 rows) with each pair's top 5 likely suppliers |
 
 Step 15 keeps quiet pairs outside GB and adds the buyer state (silent in all medtech, or active in other groups), buyer type, months since the pair's last call and last notice, call history, and an `institution_signals` text.
 
 ### 4.5 Whiteboard step 3 in full (step 23)
 
-`23_filter_match_incumbents.py [n_train_awards] [n_test_awards]` reads steps 6, 7, 9, 11, 16, 21 and the challenge notices, and writes `results/step3/`. About 10 minutes.
+`incumbents.build_step3` reads steps 6, 7, 9, 11, 16, 21 and the challenge notices, and writes `results/step3/`. About 10 minutes.
 
 **(a) Filters.** Each is backtested on the 2025 test quarters: probable rows of `results/quiet_pairs/test_predictions.parquet` (score ≥ 0.5), central purchasing bodies themselves left out. A filter may drop pairs only if flagged pairs call clearly less often than the rest; none does, so only the probability cut drops.
 
@@ -455,7 +455,7 @@ On macOS, XGBoost (step 23) also needs the OpenMP runtime:
 brew install libomp
 ```
 
-Then run from `first_iteration/code/`, in order: 01 → 05, 06 → 09, 10 → 13, 14, 15, 16 → 22, 23, 24. Step 4 runs twice (`SPLIT=late`, then `SPLIT=early`). The challenge sample must be at `data/win-before-the-tender-drops/` in the repo root (git-lfs, or `hf download viran-ai/win-before-the-tender-drops --repo-type dataset`).
+Then, from `first_iteration/`: the pulls one by one (`python run.py pull_ted_buyers`, …; hours, rate-limited), then `python run.py all` (data, models, pages; `region` separately, it needs the step-1 pull), or `python run.py heavy` for everything after the pulls under both evaluation schemes. `region_relevance` runs both of its splits itself. The challenge sample must be at `data/win-before-the-tender-drops/` in the repo root (git-lfs, or `hf download viran-ai/win-before-the-tender-drops --repo-type dataset`).
 
 | Step | Approximate time |
 |---|---|

@@ -1,0 +1,287 @@
+{
+  "main": {
+    "y12": {
+      "freq_baseline": {
+        "auc": 0.8183392375097841,
+        "avg_precision": 0.6173547430091273,
+        "precision_at_k": 0.877,
+        "recall_at_k": 0.11876994864246201,
+        "base_rate": 0.21583701148753326,
+        "quiet_share_of_rows": 0.7155300926602555,
+        "quiet_base_rate": 0.09712406552555251,
+        "quiet_auc": 0.6640716322335918,
+        "quiet_avg_precision": 0.1724854479772176,
+        "quiet_precision_at_k": 0.23
+      },
+      "A": {
+        "auc": 0.8805202211848875,
+        "avg_precision": 0.7225074282497939,
+        "precision_at_k": 0.964,
+        "recall_at_k": 0.13055251257316874,
+        "base_rate": 0.21583701148753326,
+        "quiet_share_of_rows": 0.7155300926602555,
+        "quiet_base_rate": 0.09712406552555251,
+        "quiet_auc": 0.811923266837949,
+        "quiet_avg_precision": 0.3536902494091328,
+        "quiet_precision_at_k": 0.486
+      },
+      "A_plus_placebo": {
+        "auc": 0.8800155744921687,
+        "avg_precision": 0.722168376782204,
+        "precision_at_k": 0.963,
+        "recall_at_k": 0.13041719464288454,
+        "base_rate": 0.21583701148753326,
+        "quiet_share_of_rows": 0.7155300926602555,
+        "quiet_base_rate": 0.09712406552555251,
+        "quiet_auc": 0.8110961251256125,
+        "quiet_avg_precision": 0.35405306143771875,
+        "quiet_precision_at_k": 0.486
+      },
+      "A_plus_Bd": {
+        "auc": 0.8810381919597505,
+        "avg_precision": 0.7237728725455989,
+        "precision_at_k": 0.964,
+        "recall_at_k": 0.13055256759536865,
+        "base_rate": 0.21583701148753326,
+        "quiet_share_of_rows": 0.7155300926602555,
+        "quiet_base_rate": 0.09712406552555251,
+        "quiet_auc": 0.8127760668665331,
+        "quiet_avg_precision": 0.35707349688621004,
+        "quiet_precision_at_k": 0.4885
+      },
+      "A_plus_Br": {
+        "auc": 0.8795649226721385,
+        "avg_precision": 0.7210433061137802,
+        "precision_at_k": 0.9665,
+        "recall_at_k": 0.13089111002097867,
+        "base_rate": 0.21583701148753326,
+        "quiet_share_of_rows": 0.7155300926602555,
+        "quiet_base_rate": 0.09712406552555251,
+        "quiet_auc": 0.8118726709981312,
+        "quiet_avg_precision": 0.35323074234580626,
+        "quiet_precision_at_k": 0.4855
+      },
+      "A_plus_Bd_Br": {
+        "auc": 0.880332933115725,
+        "avg_precision": 0.7222613653341009,
+        "precision_at_k": 0.9665,
+        "recall_at_k": 0.13089111002097867,
+        "base_rate": 0.21583701148753326,
+        "quiet_share_of_rows": 0.7155300926602555,
+        "quiet_base_rate": 0.09712406552555251,
+        "quiet_auc": 0.8130254040405734,
+        "quiet_avg_precision": 0.3549497974790449,
+        "quiet_precision_at_k": 0.494
+      },
+      "coverage_of_calls_by_known_pairs": 0.6752915359727631,
+      "rows_train": 377701,
+      "rows_test": 68422,
+      "ranges": {
+        "train": [
+          "2019-01-01",
+          "2022-10-01"
+        ],
+        "test": [
+          "2025-07-01",
+          "2025-10-01"
+        ]
+      },
+      "validation": {
+        "range": [
+          "2023-10-01",
+          "2024-04-01"
+        ],
+        "avg_precision_by_rounds": {
+          "100": 0.6257503629518689,
+          "250": 0.6277553133002818,
+          "500": 0.6249583425610734,
+          "800": 0.6222731678829825
+        },
+        "chosen_rounds": 250,
+        "split_info": {
+          "rows": 771448,
+          "kept_rows": 543025,
+          "train_rows": 377701,
+          "val_rows": 96902,
+          "test_rows": 68422,
+          "shares_of_kept": [
+            0.696,
+            0.178,
+            0.126
+          ],
+          "purged_rows": 228423,
+          "train_range": [
+            "2019-01-01",
+            "2022-10-01"
+          ],
+          "val_range": [
+            "2023-10-01",
+            "2024-04-01"
+          ],
+          "test_range": [
+            "2025-07-01",
+            "2025-10-01"
+          ],
+          "purge": "<DateOffset: months=12>"
+        }
+      }
+    },
+    "y6": {
+      "freq_baseline": {
+        "auc": 0.8334260665075232,
+        "avg_precision": 0.5644886529927419,
+        "precision_at_k": 0.8353333333333334,
+        "recall_at_k": 0.15805734047843398,
+        "base_rate": 0.1522910404041374,
+        "quiet_share_of_rows": 0.7029186635037408,
+        "quiet_base_rate": 0.0572345948900123,
+        "quiet_auc": 0.6747490804975826,
+        "quiet_avg_precision": 0.11572029692786187,
+        "quiet_precision_at_k": 0.175
+      },
+      "A": {
+        "auc": 0.8849862261344584,
+        "avg_precision": 0.6491101589557489,
+        "precision_at_k": 0.9156666666666666,
+        "recall_at_k": 0.17326001380427355,
+        "base_rate": 0.1522910404041374,
+        "quiet_share_of_rows": 0.7029186635037408,
+        "quiet_base_rate": 0.0572345948900123,
+        "quiet_auc": 0.82672660225457,
+        "quiet_avg_precision": 0.24752509640720444,
+        "quiet_precision_at_k": 0.332
+      },
+      "A_plus_placebo": {
+        "auc": 0.8846646652748199,
+        "avg_precision": 0.6487597355970589,
+        "precision_at_k": 0.9133333333333333,
+        "recall_at_k": 0.17282077271552754,
+        "base_rate": 0.1522910404041374,
+        "quiet_share_of_rows": 0.7029186635037408,
+        "quiet_base_rate": 0.0572345948900123,
+        "quiet_auc": 0.8254578317856037,
+        "quiet_avg_precision": 0.2475200019713804,
+        "quiet_precision_at_k": 0.338
+      },
+      "A_plus_Bd": {
+        "auc": 0.8852500833357172,
+        "avg_precision": 0.6490157689249796,
+        "precision_at_k": 0.9106666666666666,
+        "recall_at_k": 0.172321274477666,
+        "base_rate": 0.1522910404041374,
+        "quiet_share_of_rows": 0.7029186635037408,
+        "quiet_base_rate": 0.0572345948900123,
+        "quiet_auc": 0.8271309784713282,
+        "quiet_avg_precision": 0.2518803844889279,
+        "quiet_precision_at_k": 0.33866666666666667
+      },
+      "A_plus_Br": {
+        "auc": 0.8849539055411975,
+        "avg_precision": 0.6470586989212584,
+        "precision_at_k": 0.9123333333333333,
+        "recall_at_k": 0.17262698614929825,
+        "base_rate": 0.1522910404041374,
+        "quiet_share_of_rows": 0.7029186635037408,
+        "quiet_base_rate": 0.0572345948900123,
+        "quiet_auc": 0.8281162949921993,
+        "quiet_avg_precision": 0.2482390864342877,
+        "quiet_precision_at_k": 0.3363333333333333
+      },
+      "A_plus_Bd_Br": {
+        "auc": 0.8853314699718612,
+        "avg_precision": 0.6475428915164666,
+        "precision_at_k": 0.9093333333333333,
+        "recall_at_k": 0.1720642980836055,
+        "base_rate": 0.1522910404041374,
+        "quiet_share_of_rows": 0.7029186635037408,
+        "quiet_base_rate": 0.0572345948900123,
+        "quiet_auc": 0.8292310203440196,
+        "quiet_avg_precision": 0.25355776519550033,
+        "quiet_precision_at_k": 0.3416666666666667
+      },
+      "coverage_of_calls_by_known_pairs": 0.7511356406289126,
+      "rows_train": 504853,
+      "rows_test": 104123,
+      "ranges": {
+        "train": [
+          "2019-01-01",
+          "2023-10-01"
+        ],
+        "test": [
+          "2025-10-01",
+          "2026-04-01"
+        ]
+      },
+      "validation": {
+        "range": [
+          "2024-07-01",
+          "2025-01-01"
+        ],
+        "avg_precision_by_rounds": {
+          "100": 0.6263040296106629,
+          "250": 0.627359697329248,
+          "500": 0.6248454190070627,
+          "800": 0.6220967964287757
+        },
+        "chosen_rounds": 250,
+        "split_info": {
+          "rows": 841225,
+          "kept_rows": 708838,
+          "train_rows": 504853,
+          "val_rows": 99862,
+          "test_rows": 104123,
+          "shares_of_kept": [
+            0.712,
+            0.141,
+            0.147
+          ],
+          "purged_rows": 132387,
+          "train_range": [
+            "2019-01-01",
+            "2023-10-01"
+          ],
+          "val_range": [
+            "2024-07-01",
+            "2025-01-01"
+          ],
+          "test_range": [
+            "2025-10-01",
+            "2026-04-01"
+          ],
+          "purge": "<DateOffset: months=6>"
+        }
+      }
+    }
+  },
+  "incumbent_model": {
+    "rows_train": 26913,
+    "rows_test": 33255,
+    "keep_rate_test": 0.21927529694782738,
+    "auc": 0.7253860794008536,
+    "avg_precision": 0.457790527922772,
+    "auc_share_baseline": 0.6480827055270371
+  },
+  "challenge_check": {
+    "cutoff": "2026-04-01",
+    "challenge_calls_in_window": 1187,
+    "share_of_challenge_calls_from_known_pairs": 0.6874473462510531,
+    "share_known_ted_source": 0.7750342935528121,
+    "share_known_national_source": 0.6334563345633456,
+    "challenge_buyer_pairs_scored": 3822,
+    "auc_on_challenge_buyers": 0.6389818402410865,
+    "avg_precision_on_challenge_buyers": 0.31660725165847914,
+    "base_rate": 0.21350078492935637,
+    "precision_top100": 0.39,
+    "auc_freq_baseline": 0.643546852373684,
+    "auc_ceiling_ted_truth": 0.7719891100152636,
+    "auc_model_vs_ted_truth_same_pairs": 0.8029920130697743,
+    "auc_national_only_calls": 0.5817157186291427
+  },
+  "feed_stages": {
+    "below threshold": 30011,
+    "outstanding": 5223,
+    "incumbent renewal": 283
+  },
+  "feed_probable_challenge_buyers": 1859,
+  "feed_early_warnings": 1795
+}

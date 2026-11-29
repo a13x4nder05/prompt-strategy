@@ -2,6 +2,22 @@
 
 *Built 28 Nov 2026. A first version: numbers are indicative, guesses are marked **(guess)**.*
 
+> **Reviewed and rerun 29 Nov 2026: see [REVIEW.md](REVIEW.md).** The review found that eForms corrigenda were counted as new calls (about a third of 2024–26 "calls"), fixed the incumbent probability (horizon, stale national data, newcomer model, supplier names), added the two deal types the panel could not see (new category at a known buyer, new buyer), built whiteboard step 4 (matching tenders to suppliers), and added a purged 70/15/15 time split next to the original one. Numbers in the sections below are from before the review unless REVIEW.md repeats them.
+
+## Code layout
+
+All code is in `pipeline/`, run through one entry point (the old numbered scripts in `code/` were merged into it):
+
+```bash
+python run.py --list
+```
+
+```bash
+python run.py heavy
+```
+
+`heavy` reruns everything after the data pulls, under both evaluation schemes (`asis` and `70_15_15`, see `pipeline/common.py`), logging each stage to `results/logs/<scheme>/`. Groups: `data`, `models`, `pages`, `all`; `pulls` and `region` run on their own. REVIEW.md has the module-to-old-step table; the step numbers used below are the old script numbers.
+
 ## Refinement: from regions to buyers (steps 6–9)
 
 The first version below counted calls per NUTS2 region and year. The whiteboard ("Tender Foresight Pipeline") and Viran's brief ("spot demand before the tender is published") need something a company can act on: **which buyer will publish a call in which CPV group, and when**. The refinement rebuilds the model at that level and adds whiteboard step 3 (filter and incumbents) and an output feed.
@@ -83,8 +99,8 @@ Step 9 built only part of the board's step 3: the 0.5 probability cut, and a TED
 
 | Step | Script | What it does |
 |---|---|---|
-| 23 | `code/23_filter_match_incumbents.py` | <ul><li>**Filters:** flags each pair at the cutoff and backtests the flags on the 2025 probable pairs.</li><li>**Graph:** joins TED eForms winners (from Nov 2023) with OpenTender's suppliers (TED rows before Nov 2023, national rows all years). OpenTender buyers are linked to TED buyers with step 21's matcher; suppliers are normalised as in step 9.</li><li>**Link model:** one row per award × candidate supplier, with features from awards before the award's quarter: pair wins, share, recency and rank; buyer wins and groups won; buyer and supplier degree and their product (preferential attachment); 5-year market share and rank in country × group; supplier activity; Adamic-Adar on the country graph (all groups, and the group alone). XGBoost, as on the board (leaf-wise trees with 31 leaves, 300 rounds, row and column subsampling 0.8), seeds 0–2. sklearn's HistGradientBoosting with the same setup gave the same test scores to within 0.008. Training uses 90,000 sampled awards from 2019 to Aug 2025.</li><li>**Labels:** p12 < 0.5 → below threshold; main earlier supplier's p(win) ≥ 0.5 → incumbent renewal; else outstanding, with the top 10 likely suppliers.</li></ul> About 10 minutes; `python 23_filter_match_incumbents.py 3000 1500` runs a quick trial on fewer awards. |
-| 24 | `code/24_build_step3_page.py` | Builds [`step3_2027.html`](step3_2027.html), one self-contained page (works offline, same look as the feed page): the step drawn with its 2027 counts, the filter backtest, the top-5 test against the baselines, and a filterable table of every probable call and early warning. Click a row for its top 5 likely suppliers and the reasons behind them. Rerun after step 23; a few seconds. |
+| 23 | `pipeline/incumbents.py` (`build_step3`) | <ul><li>**Filters:** flags each pair at the cutoff and backtests the flags on the 2025 probable pairs.</li><li>**Graph:** joins TED eForms winners (from Nov 2023) with OpenTender's suppliers (TED rows before Nov 2023, national rows all years). OpenTender buyers are linked to TED buyers with step 21's matcher; suppliers are normalised as in step 9.</li><li>**Link model:** one row per award × candidate supplier, with features from awards before the award's quarter: pair wins, share, recency and rank; buyer wins and groups won; buyer and supplier degree and their product (preferential attachment); 5-year market share and rank in country × group; supplier activity; Adamic-Adar on the country graph (all groups, and the group alone). XGBoost, as on the board (leaf-wise trees with 31 leaves, 300 rounds, row and column subsampling 0.8), seeds 0–2. sklearn's HistGradientBoosting with the same setup gave the same test scores to within 0.008. Training uses 90,000 sampled awards from 2019 to Aug 2025.</li><li>**Labels:** p12 < 0.5 → below threshold; main earlier supplier's p(win) ≥ 0.5 → incumbent renewal; else outstanding, with the top 10 likely suppliers.</li></ul> About 10 minutes; `python incumbents.build_step3 3000 1500` runs a quick trial on fewer awards. |
+| 24 | `pipeline/pages.py` (`step3_page`) | Builds [`step3_2027.html`](step3_2027.html), one self-contained page (works offline, same look as the feed page): the step drawn with its 2027 counts, the filter backtest, the top-5 test against the baselines, and a filterable table of every probable call and early warning. Click a row for its top 5 likely suppliers and the reasons behind them. Rerun after step 23; a few seconds. |
 
 Reads steps 6, 7, 9, 11, 16 and 21 and the challenge notices. Needs `rapidfuzz` (step 21) and `xgboost` (`.venv/bin/pip install xgboost`; on macOS also `brew install libomp`).
 
@@ -155,13 +171,13 @@ The iteration-1 caveat on the whiteboard said the counts are "TED notices, not n
 
 | Step | Script | What it does |
 |---|---|---|
-| 16 | `code/16_pull_opentender.py` | Downloads OpenTender's yearly OCDS files per country from the OCP Data Registry (30 countries, 2016–2025; UK, EU institutions and OpenTender's TED copy left out). Keeps only medtech records, labels each by source (TED link or id / national portal link / none), and drops all contact points. About 10 minutes, 83 MB kept. |
-| 17 | `code/17_pull_eudamed_actors.py` | Pages through the official Public EUDAMED API's actors (1,000 per page). Keeps SRN, name, type, status, VAT number, country and town. Drops e-mails, phones, street addresses and the named regulatory-compliance person. |
-| 18 | `code/18_pull_rrf_projects.py` | Walks the Commission's RRF project pages (reforms-investments.ec.europa.eu, about 5,000 projects). Keeps those that mention health and opens each one for its measure, country, EU contribution and description. Marks the ones about health care itself and whether the amount is the project's or the measure's. Slow on purpose (5 s per request); about 3 hours, because the site rate-limits. |
-| 19 | `code/19_extract_cocir_age_profile.py` | Reads the COCIR imaging PDFs (2021, 2023, 2026) and the radiotherapy PDF (2025) into country × modality × year age shares and units per million. The 2021 and 2023 values come from the PDF text (4 rows that don't add up to about 100% are dropped). The 2026 and radiotherapy PDFs draw the country names as graphics, so their values were read from the rendered charts into two CSVs in `data_raw/cocir/`. The script stops unless every one of those values matches the PDF's own text layer and each row adds up to 98–102%. |
-| 20 | `code/20_build_national_tenders.py` | Normalises OpenTender buyers and CPV groups the same way as step 7, matches them to TED buyers (exact or token-set similarity ≥ 90 within the country), flags TED matches, EU threshold and procedure class, and writes the national-only table and summaries. |
-| 21 | `code/21_new_signal_features.py` | Builds the N_ (national history, 24-month gap), NF_ (12-month gap, sensitivity only), C_ (COCIR) and R_ (RRF) features for each panel row. About 1 minute. |
-| 22 | `code/22_test_new_signals.py` | Adds each family to the full model and compares it with the two placebos, on both test years and five segments. About 10 minutes. |
+| 16 | `pipeline/pull_sources.py` (`pull_opentender`) | Downloads OpenTender's yearly OCDS files per country from the OCP Data Registry (30 countries, 2016–2025; UK, EU institutions and OpenTender's TED copy left out). Keeps only medtech records, labels each by source (TED link or id / national portal link / none), and drops all contact points. About 10 minutes, 83 MB kept. |
+| 17 | `pipeline/pull_sources.py` (`pull_eudamed`) | Pages through the official Public EUDAMED API's actors (1,000 per page). Keeps SRN, name, type, status, VAT number, country and town. Drops e-mails, phones, street addresses and the named regulatory-compliance person. |
+| 18 | `pipeline/pull_sources.py` (`pull_rrf`) | Walks the Commission's RRF project pages (reforms-investments.ec.europa.eu, about 5,000 projects). Keeps those that mention health and opens each one for its measure, country, EU contribution and description. Marks the ones about health care itself and whether the amount is the project's or the measure's. Slow on purpose (5 s per request); about 3 hours, because the site rate-limits. |
+| 19 | `pipeline/pull_sources.py` (`extract_cocir`) | Reads the COCIR imaging PDFs (2021, 2023, 2026) and the radiotherapy PDF (2025) into country × modality × year age shares and units per million. The 2021 and 2023 values come from the PDF text (4 rows that don't add up to about 100% are dropped). The 2026 and radiotherapy PDFs draw the country names as graphics, so their values were read from the rendered charts into two CSVs in `data_raw/cocir/`. The script stops unless every one of those values matches the PDF's own text layer and each row adds up to 98–102%. |
+| 20 | `pipeline/panel.py` (`build_national_tenders`) | Normalises OpenTender buyers and CPV groups the same way as step 7, matches them to TED buyers (exact or token-set similarity ≥ 90 within the country), flags TED matches, EU threshold and procedure class, and writes the national-only table and summaries. |
+| 21 | `pipeline/panel.py` (`build_new_signal_features`) | Builds the N_ (national history, 24-month gap), NF_ (12-month gap, sensitivity only), C_ (COCIR) and R_ (RRF) features for each panel row. About 1 minute. |
+| 22 | `pipeline/call_model.py` (`test_new_signals`) | Adds each family to the full model and compares it with the two placebos, on both test years and five segments. About 10 minutes. |
 
 Extra packages: `.venv/bin/pip install pypdf rapidfuzz pillow`.
 
@@ -214,12 +230,12 @@ Results on silent buyers (no medtech call in any group for 12 months) in countri
 
 | Step | Script | What it does |
 |---|---|---|
-| 6 | `code/06_pull_ted_buyer_history.py` | Pulls TED medtech notices with buyer name and id, CPV, place, procedure, and eForms lot fields: contract start and end, duration, renewals, framework, winners, bid counts, value, EU funds. No contact details. About 1 hour, because TED rate-limits (3 threads). |
-| 7 | `code/07_build_buyer_panel.py` | Builds the panel. Each quarterly cutoff uses only notices published before it. The features: <ul><li>**A:** the clock: calls, interval, how overdue, anniversaries, contract ends, imaging 7–10 years ago, buyer size, country, CPV.</li><li>**Bd:** B from the data itself: PINs, modifications, direct awards, single bids, EU funds, framework.</li><li>**Br:** iteration 1's regional B, the three families that held up, as of t−2.</li></ul> |
-| 8 | `code/08_buyer_model.py` | Gradient boosting, comparing A, A + placebo, A + Bd, A + Br and A + Bd + Br. It adds family ablation and permutation importance. Splits: main (train 2019–2024, test 2025) and early (train 2019–2021, test 2022). Every training window closes before the test starts. |
-| 9 | `code/09_incumbents_and_feed.py` | The incumbent model, the challenge check, and the 2027 feed (cutoff 2026-12-01). The feed's stages follow the whiteboard's standing guesses: <ul><li>p12 < 0.5 → dropped</li><li>p(incumbent keeps) ≥ 0.5 → "incumbent renewal", only reported</li><li>the rest → "outstanding", for supplier matching</li></ul> Step 23 replaces these stages with the full step 3. |
+| 6 | `pipeline/pull_ted.py` (`pull_ted_buyers`) | Pulls TED medtech notices with buyer name and id, CPV, place, procedure, and eForms lot fields: contract start and end, duration, renewals, framework, winners, bid counts, value, EU funds. No contact details. About 1 hour, because TED rate-limits (3 threads). |
+| 7 | `pipeline/panel.py` (`build_panel`) | Builds the panel. Each quarterly cutoff uses only notices published before it. The features: <ul><li>**A:** the clock: calls, interval, how overdue, anniversaries, contract ends, imaging 7–10 years ago, buyer size, country, CPV.</li><li>**Bd:** B from the data itself: PINs, modifications, direct awards, single bids, EU funds, framework.</li><li>**Br:** iteration 1's regional B, the three families that held up, as of t−2.</li></ul> |
+| 8 | `pipeline/call_model.py` (`evaluate_call_model`) | Gradient boosting, comparing A, A + placebo, A + Bd, A + Br and A + Bd + Br. It adds family ablation and permutation importance. Splits: main (train 2019–2024, test 2025) and early (train 2019–2021, test 2022). Every training window closes before the test starts. |
+| 9 | `pipeline/feed.py` (`build_feed`) | The incumbent model, the challenge check, and the 2027 feed (cutoff 2026-12-01). The feed's stages follow the whiteboard's standing guesses: <ul><li>p12 < 0.5 → dropped</li><li>p(incumbent keeps) ≥ 0.5 → "incumbent renewal", only reported</li><li>the rest → "outstanding", for supplier matching</li></ul> Step 23 replaces these stages with the full step 3. |
 
-To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-learn scipy matplotlib requests pandas`, then run steps 6–9 from `code/`. Step 7 takes about 4 minutes, step 8 about 30 and step 9 about 10.
+To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-learn scipy matplotlib requests pandas`, then `python run.py data` and `python run.py models` (see "Code layout" at the top). `build_panel` takes about 5 minutes, `evaluate_call_model` about 30 and `build_feed` about 10.
 
 ### Results files (`results/buyer_level/`)
 
@@ -261,13 +277,13 @@ To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-l
 
 | Step | Script | What it does |
 |---|---|---|
-| 1 | `code/01_pull_ted_history.py` | Pulls all TED notices with a CPV 33* code, Nov 2016 to Nov 2026 (804,573 notices) from the public TED API. It keeps only counting fields: no contact details. |
-| 2 | `code/02_pull_B_sources.py` | Pulls the B data (51 series) from Eurostat, EU cohesion open data and the World Bank into `data/B_long.parquet`. |
-| 3 | `code/03_build_panel.py` | Builds the NUTS2 region × year panel (347 regions, 2017–2026). It counts medtech calls (TED `cn-*` notices, CPV 331* or 33000000) and builds the A features (lags, awards 4–7 years back, PINs, long-run mean). B values are taken **as of year t−2** to avoid look-ahead, plus 3-year change versions (about 100 B columns). |
-| 4 | `code/04_feature_relevance.py` | Fits gradient boosting for A only, A + placebo, B only and A + B. Then runs permutation importance, mutual information (with the target and with the A-model residual), PCA on B, ablation by source family, and the surge AUC. `SPLIT=early` reruns it on 2019–21 → 2022–23. |
-| 5 | `code/05_challenge_check_and_2027_outlook.py` | Ranks regions against the challenge sample's 2026 calls and writes a 2027 outlook per region, next to the challenge data's own A signal (medtech lot contract ends 2026–28). |
+| 1 | `pipeline/pull_ted.py` (`pull_ted_history`) | Pulls all TED notices with a CPV 33* code, Nov 2016 to Nov 2026 (804,573 notices) from the public TED API. It keeps only counting fields: no contact details. |
+| 2 | `pipeline/pull_sources.py` (`pull_b_sources`) | Pulls the B data (51 series) from Eurostat, EU cohesion open data and the World Bank into `data/B_long.parquet`. |
+| 3 | `pipeline/region.py` (`build_region_panel`) | Builds the NUTS2 region × year panel (347 regions, 2017–2026). It counts medtech calls (TED `cn-*` notices, CPV 331* or 33000000) and builds the A features (lags, awards 4–7 years back, PINs, long-run mean). B values are taken **as of year t−2** to avoid look-ahead, plus 3-year change versions (about 100 B columns). |
+| 4 | `pipeline/region.py` (`region_relevance`) | Fits gradient boosting for A only, A + placebo, B only and A + B. Then runs permutation importance, mutual information (with the target and with the A-model residual), PCA on B, ablation by source family, and the surge AUC. `SPLIT=early` reruns it on 2019–21 → 2022–23. |
+| 5 | `pipeline/region.py` (`region_outlook`) | Ranks regions against the challenge sample's 2026 calls and writes a 2027 outlook per region, next to the challenge data's own A signal (medtech lot contract ends 2026–28). |
 
-To rerun: `pip install pyarrow duckdb scikit-learn scipy matplotlib requests`, then run steps 1–5 from `code/`. Step 1 takes about 25 minutes; the others take a few minutes.
+To rerun: `pip install pyarrow duckdb scikit-learn scipy matplotlib requests`, then `python run.py pull_ted_history` and `python run.py region`. The pull takes about 25 minutes; the others take a few minutes.
 
 ## B sources used
 
