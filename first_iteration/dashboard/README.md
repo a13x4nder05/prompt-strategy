@@ -47,12 +47,16 @@ The data and `node_modules/` are not committed. `python run.py --scheme 70_15_15
 
 **Map**
 
-Every call matching the filters, on OpenStreetMap, limited to Europe: no wrapping world, and panning stops at Europe's edges.
+Every call matching the filters, on OpenStreetMap. The world is shown once: it doesn't repeat sideways, and panning stops at its edges.
 - **One pin per buyer.** The number is its calls, and the ring shows their deal types. Nearby buyers merge into rings; click to zoom in.
 - **Zoomed in:** clustering stops at zoom 13, buyer names show from zoom 11, and buyers sharing a point are laid out on a small spiral rather than stacked.
 - **Popups** list the buyer's calls; click one for its details.
 - **Placement:** each buyer sits at its postal address from its latest TED notices (eForms buyer street, postcode and city, `python run.py pull_buyer_addresses`), geocoded with OpenStreetMap Nominatim (`python run.py geocode_buyers`, about an hour, cached in `data_raw/geocode/`). Where the street can't be found it falls back to the postcode, then the city, then the buyer's NUTS 3 region centre (Eurostat GISCO, `python run.py pull_nuts_points`). The popup says which.
-- Calls in overseas regions (Réunion, Guadeloupe, …) are outside the map and listed in the Opportunities table.
+- **Coverage (29 Nov 2026):**
+  - 1,497 of 2,837 buyers at their street address, 1,199 at their postcode and 43 at their city.
+  - The other 98 sit at their NUTS 3, NUTS 2 or country centre (mostly pre-medtech buyers with no TED address).
+  - By call: 49% at an address, 47% at a postcode, 3% at a region or country centre.
+- The map shows one copy of the world. It opens on mainland Europe; overseas territories (Réunion, Guadeloupe, …) are a zoom-out away.
 
 **Graph**
 
