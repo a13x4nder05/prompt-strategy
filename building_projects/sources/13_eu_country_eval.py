@@ -17,7 +17,7 @@ fe, MOD, RES = eu.fe, eu.MOD, eu.RES
 
 
 def main():
-    meta = json.loads((MOD / "eu_model_meta.json").read_text())
+    meta = json.loads((MOD / f"eu_model_meta{eu.SUFFIX}.json").read_text())
     ev = eu.med_events(); p = eu.projects(); f = eu.features(p)
     proj_n = p.country.value_counts()
     rows = f.loc[f.index.repeat(len(fe.GROUPS))].reset_index(drop=True)
@@ -36,7 +36,7 @@ def main():
     cut = ob.drop_duplicates("pid").sort_values("cutoff").cutoff
     t70 = cut.iloc[int(len(cut) * .70)]
     held = rows[(rows.cutoff >= t70) | rows.country.eq("FIN")]
-    m = xgb.Booster(); m.load_model(MOD / "eu_might.json")
+    m = xgb.Booster(); m.load_model(MOD / f"eu_might{eu.SUFFIX}.json")
     held = held.assign(p=m.predict(xgb.DMatrix(eu.to_x(held, meta["cols"], meta["cats"]), enable_categorical=True),
                                    iteration_range=(0, meta["might_best_iteration"] + 1)))
     out = []
@@ -53,7 +53,7 @@ def main():
                 r.update(n_p80=int(hi.sum()), precision_p80=round(float(y[hi].mean()), 3))
         out.append(r)
     o = pd.DataFrame(out).sort_values("projects_ted", ascending=False)
-    o.to_csv(RES / "eu_country_eval.csv", index=False)
+    o.to_csv(RES / f"eu_country_eval{eu.SUFFIX}.csv", index=False)
     print(o.to_string(index=False))
 
 

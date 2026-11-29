@@ -36,6 +36,23 @@ RES, MOD = BP / "results", BP / "models"
 H = 36
 END = pd.Timestamp("2026-11-28")
 SEED = 0
+import os
+ALIASES = os.environ.get("EU_ALIASES") == "1"          # map buyers to clusters from sources/15_buyer_aliases.py
+NATIONAL = os.environ.get("EU_NATIONAL") == "1"        # add OpenTender national construction (sources/14)
+SUFFIX = ("_alias" if ALIASES else "") + ("_nat" if NATIONAL else "")
+ISO2 = {"AUT": "AT", "BEL": "BE", "BGR": "BG", "HRV": "HR", "CYP": "CY", "CZE": "CZ", "DNK": "DK", "EST": "EE", "FIN": "FI",
+        "FRA": "FR", "DEU": "DE", "GRC": "GR", "HUN": "HU", "ISL": "IS", "IRL": "IE", "ITA": "IT", "LVA": "LV", "LTU": "LT",
+        "LUX": "LU", "MLT": "MT", "NLD": "NL", "NOR": "NO", "POL": "PL", "PRT": "PT", "ROU": "RO", "SVK": "SK", "SVN": "SI",
+        "ESP": "ES", "SWE": "SE", "CHE": "CH", "GBR": "GB", "LIE": "LI", "MNE": "ME", "SRB": "RS", "MKD": "MK"}
+ISO3 = {v: k for k, v in ISO2.items()}
+
+
+def alias_map():
+    if not ALIASES:
+        return None
+    a = pd.read_parquet(BP / "data" / "buyer_alias.parquet")
+    to3 = lambda k: ISO3.get(k.split("|", 1)[0], k.split("|", 1)[0]) + "|" + k.split("|", 1)[1]
+    return dict(zip(a.key.map(to3), a.cluster.map(to3)))
 
 CPV_UNITS = {"45215142": "icu", "45215143": "imaging", "45215145": "imaging", "45215146": "lab", "45215148": "cardio"}
 ML = {  # multilingual title keywords (en, de, fr, es, pl, sv) on top of fe.UNITS (it, fi)
@@ -92,7 +109,11 @@ def med_events():
         d = str(x.get("publication-date", ""))[:10]
         for g in gs:
             out.append((f"{c}|{b}", g, d, x.get("publication-number")))
-    e = pd.DataFrame(out, columns=["owner", "group", "date", "pub"]).drop_duplicates(["owner", "group", "pub"])
+    e = pd.DataFrame(out, columns=["owner", "group", "date", "pub"])
+    am = alias_map()
+    if am:
+        e["owner"] = e.owner.map(lambda k: am.get(k, k))
+    e = e.drop_duplicates(["owner", "group", "pub"])
     e["date"] = pd.to_datetime(e.date, errors="coerce")
     return e
 
@@ -116,7 +137,31 @@ def projects():
         rows.append({"owner": f"{c}|{b}", "country": c, "buyer": first(x.get("buyer-name")), "title": title,
                      "date": tdate(x.get("publication-date")), "cpv": cp, "pub": x.get("publication-number"),
                      "value": val, "end": max(ends) if ends else pd.NaT, "activity": str(first(x.get("main-activity")) or "")})
+    if NATIONAL:
+        import gzip, glob
+        for f in sorted(glob.glob(str(BP / "data_raw" / "opentender_construction" / "*_*.jsonl.gz"))):
+            cc = pathlib.Path(f).name.split("_")[0]
+            try:
+                with gzip.open(f, "rt") as fh:
+                    for line in fh:
+                        x = json.loads(line)
+                        if x.get("source") == "ted":           # TED copies are already in ted_inst
+                            continue
+                        b = norm_name(x.get("buyer_name"))
+                        if not b:
+                            continue
+                        c3 = ISO3.get(cc, cc)
+                        rows.append({"owner": f"{c3}|{b}", "country": c3, "buyer": x.get("buyer_name"), "title": x.get("title") or "",
+                                     "date": pd.to_datetime(x.get("date") or None, errors="coerce"), "cpv": x.get("cpvs") or [],
+                                     "pub": x.get("ocid"), "value": pd.to_numeric(x.get("value"), errors="coerce"), "end": pd.NaT,
+                                     "activity": "health" if any(v.startswith("452151") for v in (x.get("cpvs") or [])) else "",
+                                     "src": "national"})
+            except (EOFError, OSError):
+                continue
     d = pd.DataFrame(rows).dropna(subset=["date"])
+    am = alias_map()
+    if am:
+        d["owner"] = d.owner.map(lambda k: am.get(k, k))
     d["key"] = d.title.str.lower().str.replace(r"[^a-zà-ÿåäöæøœß ]", " ", regex=True).str.split().str[:12].str.join(" ")
     d = d.sort_values("date")
     g = d.groupby(["owner", "key"], sort=False).agg(
@@ -224,7 +269,7 @@ def main():
         return m.predict(xgb.DMatrix(to_x(d, c, cats), enable_categorical=True), iteration_range=(0, m.best_iteration + 1))
 
     m = fit(cols)
-    m.save_model(MOD / "eu_might.json")
+    m.save_model(MOD / f"eu_might{SUFFIX}.json")
     for name, d in (("test", te), ("finland_holdout", fin)):
         y, q = d.y_might.to_numpy(), d.A_quiet.to_numpy() == 1
         base = d.group.map(tr.groupby("group").y_might.mean()).to_numpy()
@@ -252,10 +297,10 @@ def main():
                 subsample=0.8, colsample_bytree=0.8, tree_method="hist", nthread=3, seed=SEED)
     dq = lambda d: xgb.DMatrix(to_x(d, cols, cats), d.next_m.to_numpy(), enable_categorical=True)
     qm = xgb.train(qprm, dq(etr), 3000, evals=[(dq(eva), "val")], early_stopping_rounds=150, verbose_eval=False)
-    qm.save_model(MOD / "eu_timing_quantiles.json")
+    qm.save_model(MOD / f"eu_timing_quantiles{SUFFIX}.json")
     qv0 = qm.predict(dq(eva), iteration_range=(0, qm.best_iteration + 1)); tv0 = eva.next_m.to_numpy()
     sc0 = np.maximum(qv0[:, 0] - tv0, tv0 - qv0[:, 2])
-    (MOD / "eu_model_meta.json").write_text(json.dumps({
+    (MOD / f"eu_model_meta{SUFFIX}.json").write_text(json.dumps({
         "cols": cols, "cats": cats, "horizon": H, "quantiles": [0.1, 0.5, 0.9],
         "calibration_widen_months": {"80": float(np.quantile(sc0, 0.8)), "90": float(np.quantile(sc0, 0.9))},
         "might_best_iteration": int(m.best_iteration), "timing_best_iteration": int(qm.best_iteration),
@@ -282,12 +327,12 @@ def main():
         log("timing", name, met[f"timing_{name}"])
     imp = m.get_score(importance_type="gain")
     met["top_features_gain"] = dict(sorted(((k, round(v, 1)) for k, v in imp.items()), key=lambda t: -t[1])[:15])
-    (RES / "eu_chain_metrics.json").write_text(json.dumps(met, indent=1, ensure_ascii=False, default=str))
+    (RES / f"eu_chain_metrics{SUFFIX}.json").write_text(json.dumps(met, indent=1, ensure_ascii=False, default=str))
     out = rows[rows.country.eq("FIN")].assign(p_might=pr(m, rows[rows.country.eq("FIN")], cols))
     pf = p.set_index(p.index)
     out = out.join(pf[["buyer", "title", "pubs"]], on="pid")
     out[["pid", "buyer", "title", "cutoff", "group", "p_might", "y_might", "next_m", "observable", "P_facility", "P_work",
-         "R_any_required", "A_calls_3y", "pubs"]].to_csv(RES / "eu_chain_finland.csv", index=False)
+         "R_any_required", "A_calls_3y", "pubs"]].to_csv(RES / f"eu_chain_finland{SUFFIX}.csv", index=False)
     log("done")
 
 
