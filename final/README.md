@@ -94,7 +94,7 @@ Dashboard:
 cd first_iteration && ../.venv/bin/python run.py dashboard_data && cd dashboard && npm install && npm run dev
 ```
 
-Extra packages beyond pandas/scikit-learn: `xgboost`, `lightgbm`, `rapidfuzz`, `pyarrow` (macOS: `brew install libomp`).
+Extra packages beyond pandas/scikit-learn: `xgboost`, `lightgbm`, `statsmodels`, `scipy`, `rapidfuzz`, `pyarrow` (macOS: `brew install libomp`).
 
 ---
 

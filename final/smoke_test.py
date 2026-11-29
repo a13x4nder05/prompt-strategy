@@ -22,7 +22,7 @@ def check(name, ok, detail=""):
 
 
 # 1. packages
-for mod in ["pandas", "numpy", "sklearn", "xgboost", "lightgbm", "rapidfuzz", "pyarrow"]:
+for mod in ["pandas", "numpy", "sklearn", "xgboost", "lightgbm", "statsmodels", "scipy", "rapidfuzz", "pyarrow"]:
     try:
         importlib.import_module(mod)
         check(f"import {mod}", True)
