@@ -72,6 +72,8 @@ def main():
                               planned_end=("data_termine_contrattuale", "max"), actual_end=("actual_end", "max"),
                               handover=("handover", "max"), n_works_cigs=("cig", "nunique"))
     p = p.join(m, on="CUP")
+    p.loc[p.works_start.notna(), ["CUP", "cup_date", "design_appr", "works_start", "planned_end", "actual_end", "handover",
+                                  "n_works_cigs"]].to_csv(RES / "it_cup_milestones.csv", index=False)
     log("CUPs with works start", int(p.works_start.notna().sum()), "planned end", int(p.planned_end.notna().sum()),
         "actual end", int(p.actual_end.notna().sum()))
 
