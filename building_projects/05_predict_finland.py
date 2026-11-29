@@ -40,7 +40,9 @@ def row(p, KW):
 def main():
     meta = json.loads((MOD / "features.json").read_text())
     clf, aft = xgb.Booster(), xgb.Booster()
-    clf.load_model(MOD / "clf.json"); aft.load_model(MOD / "aft.json")
+    clf.load_model(MOD / "clf.json")
+    # timing from the building-works model (nature 03) when present: hospital builds, not equipment CUPs
+    aft.load_model(MOD / ("aft_building.json" if (MOD / "aft_building.json").exists() else "aft.json"))
     notices = pd.read_csv(RES / "fi_chain_notices.csv", parse_dates=["date"])
     notices["groups"] = notices.cpv.fillna("").str.findall(r"\d{8}").apply(lambda c: sorted({x[:4] for x in c if x.startswith("33")}))
     out = {}

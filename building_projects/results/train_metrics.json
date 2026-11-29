@@ -30,6 +30,18 @@
   "baseline_median_abs_err_months": 17.97,
   "best_iter": 11
  },
+ "aft_building_works": {
+  "train_events": 1266,
+  "test_events": 4249,
+  "median_abs_err_months": 19.72,
+  "baseline_train_median_abs_err_months": 26.48,
+  "spearman": 0.238,
+  "train_lag_quartiles": {
+   "0.25": 4.5,
+   "0.5": 21.2,
+   "0.75": 50.4
+  }
+ },
  "clf_top_features_gain": {
   "CODICE_NATURA_INTERVENTO": 557.6,
   "group": 332.3,

@@ -19,6 +19,7 @@ def main():
     pred = json.loads((RES / "fi_predictions.json").read_text())
     ch = pd.read_csv(RES / "fi_chains.csv").head(12)
     c, a, so = met["classifier"], met["aft"], poc["same_owner_0_48m"]
+    ab = met["aft_building_works"]
     lift = c["precision_top1pct"] / c["test_pos_rate"]
 
     def proj_table(name, p):
@@ -29,13 +30,13 @@ def main():
             bar = f'<span class="bar" style="width:{100 * r["p_tender_48m"] / mx:.0f}%"></span>'
             rows.append(f'<tr><td><code>{r["group"]}</code> {E(r["name"])}</td><td class="num barcell">{bar}'
                         f'<span>{r["p_tender_48m"]:.3f}</span></td>'
-                        f'<td class="num">{r["actual_notices"]}</td>'
+                        f'<td class="num">{r["pred_date"][:7]}</td><td class="num">{r["actual_notices"]}</td>'
                         f'<td class="num">{r["actual_first"] or "–"}</td>'
                         f'<td class="num">{"" if r["actual_months_to_first"] is None else r["actual_months_to_first"]}</td>'
                         f'<td><span class="pill {"ok" if hit else "no"}">{"tendered" if hit else "none seen"}</span></td></tr>')
         return f'''<section class="proj"><h3>{E(name)}</h3>
 <p class="meta">Construction start {p["start"]} · est. cost € {n(p["cost_eur"])} · {p["actual_medtech_notices_after_start"]} medtech notices by the buyer from start to 2023-08</p>
-<div class="scroll"><table><thead><tr><th>CPV group</th><th>Model P(tender ≤ 48 m)</th><th>Actual notices</th><th>First</th><th>Months after start</th><th></th></tr></thead>
+<div class="scroll"><table><thead><tr><th>CPV group</th><th>Model P(tender ≤ 48 m)</th><th>Predicted first</th><th>Actual notices</th><th>First</th><th>Months after start</th><th></th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div></section>'''
 
     chain_rows = "".join(
@@ -131,13 +132,13 @@ Casa della Comunità…). Time split: projects from 2018–2020 for training, 20
 <div class="stats">
 <div class="stat"><b>{c["auc"]:.2f}</b><small>test ROC AUC, {n(c["test_rows"])} project × group rows</small></div>
 <div class="stat"><b>{c["precision_top1pct"]:.0%}</b><small>precision in the top 1% of scores, {lift:.0f}× the {c["test_pos_rate"]:.1%} base rate</small></div>
-<div class="stat"><b>{a["median_abs_err_months_events"]:.1f} m</b><small>timing model, median abs. error on 2023+ projects</small></div>
+<div class="stat"><b>{ab["median_abs_err_months"]:.0f} m</b><small>timing error for building works (median abs., 2022+ projects); baseline {ab["baseline_train_median_abs_err_months"]:.0f} m</small></div>
 </div>
 <div class="two">
 <div><h3>Test AUC by CPV group</h3><div class="scroll"><table><thead><tr><th>Group</th><th>AUC</th></tr></thead><tbody>{grp_auc}</tbody></table></div></div>
-<div class="note"><p>Read the timing number with care. Most direct CUP links are equipment purchases, and their contract follows the project code within weeks.
-For hospital builds the lag is years (the same-owner median is {so["lag_months_quartiles_all_pairs"]["0.5"]:.0f} months), so the timing model still underestimates
-those. Next step: fit timing on building projects only, starting from the first works contract.</p></div>
+<div class="note"><p>Timing is the hard part. For public-works projects, the first linked medtech tender comes a median of {ab["train_lag_quartiles"]["0.5"]:.0f} months
+after the project code is issued (IQR {ab["train_lag_quartiles"]["0.25"]:.0f}–{ab["train_lag_quartiles"]["0.75"]:.0f} months). The works-only timing model beats a constant guess
+({ab["median_abs_err_months"]:.0f} vs {ab["baseline_train_median_abs_err_months"]:.0f} months median error, Spearman {ab["spearman"]:.2f}). It is still coarse, and the per-bed equipment rules should sharpen it.</p></div>
 </div></section>
 
 <section><h2>Finland: backtest on two hospital builds</h2>
@@ -159,7 +160,7 @@ followed by medtech notices (CPV 331).</p>
 <section><h2>What's next</h2>
 <ul>
 <li>Add the required equipment lists from Italian law (DPR 14/1/1997, DM 77/2022, the DGR 327/04 per-bed ICU counts) as features alongside units and beds.</li>
-<li>Fit the timing model on hospital builds, starting from the first works contract.</li>
+<li>Start the timing clock at the first works contract instead of the project code, and add bed and unit counts.</li>
 <li>Pull Hilma's eForms notices (2023-09 onward) to close the Assi and Uusi Tays backtest up to opening.</li>
 </ul></section>
 </main>'''

@@ -147,6 +147,22 @@ def main():
     aft_all = xgb.train(aprm, dm(ev.to_numpy()), aft.best_iteration + 1)
     aft_all.save_model(MOD / "aft.json")
 
+    # 3. timing for building works only (nature 03 = public works): equipment CUPs dominate the events above and
+    # their contract follows the CUP within weeks, which is not what a hospital build looks like
+    bw = (ev & (rows.CODICE_NATURA_INTERVENTO.astype(str) == "03")).to_numpy()
+    b_tr, b_te = bw & (yr <= 2021).to_numpy(), bw & (yr >= 2022).to_numpy()
+    btr, bte = dm(b_tr), dm(b_te)
+    aftb = xgb.train(aprm, btr, 600, evals=[(bte, "test")], early_stopping_rounds=40, verbose_eval=100)
+    pb = aftb.predict(bte, iteration_range=(0, aftb.best_iteration + 1))
+    tb = lo[b_te]
+    met["aft_building_works"] = {"train_events": int(b_tr.sum()), "test_events": int(b_te.sum()),
+                                 "median_abs_err_months": round(float(np.median(np.abs(pb - tb))), 2),
+                                 "baseline_train_median_abs_err_months": round(float(np.median(np.abs(np.median(lo[b_tr]) - tb))), 2),
+                                 "spearman": round(float(pd.Series(pb).corr(pd.Series(tb), method="spearman")), 3),
+                                 "train_lag_quartiles": pd.Series(lo[b_tr]).quantile([.25, .5, .75]).round(1).to_dict()}
+    log(json.dumps(met["aft_building_works"]))
+    xgb.train(aprm, dm(bw), aftb.best_iteration + 1).save_model(MOD / "aft_building.json")
+
     imp = clf_all.get_score(importance_type="gain")
     met["clf_top_features_gain"] = dict(sorted(((k, round(v, 1)) for k, v in imp.items()), key=lambda t: -t[1])[:15])
     met["base_rate_by_group_48m"] = rows[obs].assign(y=y[obs]).groupby("group").y.mean().round(4).to_dict()
