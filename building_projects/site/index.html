@@ -1,0 +1,481 @@
+<title>Tender Foresight</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one centred search on a moving network field; results as a two-column ledger (forecast | what happened) */
+:root {
+  --bg: #03060d; --panel: #0a1222; --panel-2: #0f1a30; --line: #1c2a47; --fg: #e6edf8; --muted: #8594b3;
+  --blue: #3d8bff; --cyan: #5ad1ff; --blue-soft: rgba(61,139,255,.16);
+  --hit: #4fd6a0; --miss: #ff7a8a; --warn: #f5c26b; --neg: #8a6cff;
+  --display: "Sora", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--cyan); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+
+/* home */
+#home { min-height: 86vh; display: grid; align-content: center; justify-items: center; gap: 1.4rem; text-align: center; padding-block: 3rem; }
+#home h1 { font-size: clamp(34px, 6vw, 64px); font-weight: 700; letter-spacing: -.02em; line-height: 1.02; }
+#home h1 span { color: var(--blue); }
+.sub { color: var(--muted); max-width: 58ch; font-size: 16px; margin: 0; }
+.search { position: relative; width: min(680px, 100%); }
+.search input { width: 100%; font: 500 18px/1 var(--body); color: var(--fg); background: rgba(10,18,34,.82);
+  border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem 1.1rem 3rem; backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 0 var(--blue-soft); transition: box-shadow .2s, border-color .2s; }
+.search input:focus { border-color: var(--blue); box-shadow: 0 0 0 6px var(--blue-soft); outline: none; }
+.search svg { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; }
+.dropdown { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; max-height: 360px; overflow-y: auto; text-align: left; z-index: 5; }
+.dropdown button { display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; width: 100%; background: none; border: 0;
+  color: var(--fg); padding: .65rem .9rem; text-align: left; cursor: pointer; font: inherit; border-bottom: 1px solid var(--line); }
+.dropdown button:hover, .dropdown button.active { background: var(--panel-2); }
+.dropdown .cc { grid-row: span 2; font: 500 11px/1 var(--mono); color: var(--cyan); border: 1px solid var(--line); border-radius: 6px; padding: .35rem .4rem; align-self: center; }
+.dropdown .nm { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown .meta { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.chip { font: 500 13px/1 var(--body); color: var(--fg); background: rgba(15,26,48,.8); border: 1px solid var(--line); border-radius: 999px; padding: .55rem .85rem; cursor: pointer; }
+.chip:hover { border-color: var(--blue); }
+.stats { display: flex; flex-wrap: wrap; gap: 2.2rem; justify-content: center; margin-top: 1rem; }
+.stat { display: grid; gap: .1rem; }
+.stat b { font: 700 26px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: 12.5px; max-width: 22ch; }
+.how { max-width: 860px; display: grid; gap: .8rem; text-align: left; background: rgba(10,18,34,.78); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; margin-top: 1.5rem; }
+.how h2 { font-size: 17px; }
+.how p { margin: 0; color: var(--muted); }
+.how .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.how .row div { min-width: 0; }
+.how b { color: var(--fg); font-weight: 600; }
+
+/* result */
+#result { padding-top: 1.2rem; display: grid; gap: 1.2rem; }
+.top { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+.back { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: .55rem .8rem; cursor: pointer; font: inherit; }
+.back:hover { border-color: var(--blue); }
+.top .search { flex: 1; min-width: 240px; }
+.top .search input { font-size: 15px; padding: .75rem 1rem .75rem 2.6rem; border-radius: 10px; }
+.proj { background: rgba(10,18,34,.86); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; display: grid; gap: .7rem; }
+.proj h2 { font-size: clamp(20px, 3vw, 28px); }
+.facts { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--muted); font-size: 13.5px; }
+.facts b { color: var(--fg); font-weight: 500; }
+.cutoff { display: inline-flex; gap: .5rem; align-items: center; font: 500 12.5px/1 var(--mono); color: var(--cyan); background: var(--blue-soft); border-radius: 8px; padding: .5rem .7rem; width: fit-content; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag { font: 500 12px/1 var(--mono); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: .35rem .5rem; }
+.src { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.score { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: 13.5px; color: var(--muted); }
+.score b { color: var(--fg); font-variant-numeric: tabular-nums; }
+.ledger { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(10,18,34,.86); }
+.lhead, .lrow { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.lhead > div { padding: .8rem 1.1rem; font: 500 11.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.lhead > div:first-child, .lrow > .pred { border-right: 1px solid var(--line); }
+.lrow { border-bottom: 1px solid var(--line); }
+.lrow:last-child { border-bottom: 0; }
+.lrow > div { padding: .9rem 1.1rem; min-width: 0; display: grid; gap: .5rem; align-content: start; }
+.gname { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+.gname code { font: 500 13px var(--mono); color: var(--cyan); }
+.gname span { font-weight: 500; }
+.bars { display: grid; gap: .35rem; }
+.bar { display: grid; grid-template-columns: 9.5rem 1fr 3.2rem; gap: .6rem; align-items: center; font-size: 12.5px; color: var(--muted); }
+.bar .track { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 3px; }
+.bar .v { font: 500 12.5px var(--mono); color: var(--fg); text-align: right; font-variant-numeric: tabular-nums; }
+.predline { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.pill { font: 500 11.5px/1 var(--mono); border-radius: 999px; padding: .35rem .55rem; white-space: nowrap; border: 1px solid transparent; }
+.pill.likely { background: var(--blue-soft); color: var(--cyan); border-color: rgba(90,209,255,.35); }
+.pill.possible { background: rgba(245,194,107,.12); color: var(--warn); }
+.pill.unlikely { background: rgba(133,148,179,.12); color: var(--muted); }
+.pill.hit { background: rgba(79,214,160,.13); color: var(--hit); }
+.pill.miss { background: rgba(255,122,138,.13); color: var(--miss); }
+.pill.quiet { background: rgba(133,148,179,.1); color: var(--muted); }
+.when { font: 500 12.5px var(--mono); color: var(--muted); }
+.pathbtn { justify-self: start; background: none; border: 1px solid var(--blue); color: var(--cyan); border-radius: 8px; padding: .45rem .7rem; font: 500 12.5px var(--body); cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
+.pathbtn:hover { background: var(--blue-soft); }
+.acts { display: grid; gap: .35rem; }
+.act { display: grid; grid-template-columns: 5.6rem 1fr auto; gap: .6rem; font-size: 13px; align-items: baseline; }
+.act .d { font: 500 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.act a, .act span.t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.act .m { font: 500 11.5px var(--mono); color: var(--muted); }
+.act .lk { color: var(--hit); font: 500 10.5px var(--mono); margin-left: .3rem; }
+.none { color: var(--muted); font-size: 13px; }
+.note { color: var(--muted); font-size: 13px; max-width: 90ch; }
+
+/* modal */
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(2,4,9,.78); backdrop-filter: blur(4px); display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { width: min(1040px, 100%); max-height: 100%; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.4rem; display: grid; gap: 1rem; }
+.shead { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.shead h3 { font-size: 20px; }
+.close { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 8px; width: 2.2rem; height: 2.2rem; cursor: pointer; font-size: 18px; }
+.tabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+.tabs button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: .5rem .8rem; cursor: pointer; font: 500 13px var(--body); }
+.tabs button[aria-selected="true"] { border-color: var(--blue); color: var(--fg); background: var(--blue-soft); }
+.net { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.net svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.net text { font-family: var(--body); }
+.edge { fill: none; stroke-linecap: round; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+.legend { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .4rem; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.cols > div { min-width: 0; display: grid; gap: .5rem; align-content: start; }
+.cols h4 { margin: 0; font: 600 14px var(--display); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 1.6rem 1fr auto; gap: .6rem; align-items: baseline; font-size: 13px; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.steps li::before { counter-increment: s; content: counter(s); font: 500 11px var(--mono); color: var(--cyan); }
+.steps .ans { font: 500 11.5px var(--mono); }
+.steps .ans.yes { color: var(--hit); } .steps .ans.no { color: var(--warn); } .steps .ans.missing { color: var(--muted); }
+.steps .val { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.rules { display: grid; gap: .4rem; font-size: 13px; }
+.rules div { padding: .5rem .6rem; border-left: 2px solid var(--blue); background: var(--panel-2); border-radius: 0 8px 8px 0; }
+.rules b { font-weight: 600; }
+@media (max-width: 760px) {
+  .lhead { display: none; }
+  .lrow { grid-template-columns: 1fr; }
+  .lrow > .pred { border-right: 0; border-bottom: 1px dashed var(--line); }
+  .bar { grid-template-columns: 7.5rem 1fr 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .edge { animation: none; } }
+</style>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <section id="home">
+    <div class="eyebrow">PromptHack 05 · Viran · building projects → medtech tenders</div>
+    <h1>Which medtech tenders will this building <span>trigger</span>?</h1>
+    <p class="sub">Type a hospital or health-centre project. The model only sees what was public before construction started,
+      then shows its forecast next to what the buyer actually tendered.</p>
+    <div class="search" id="s1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q1" type="search" autocomplete="off" placeholder="e.g. Kantasairaalahanke, Tays, ospedale di comunità…" aria-label="Search a building project">
+      <div class="dropdown" id="d1" hidden></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="stats" id="stats"></div>
+    <div class="how" id="how"></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="top">
+      <button class="back" id="back" type="button">← New search</button>
+      <div class="search" id="s2">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q2" type="search" autocomplete="off" placeholder="Search another project" aria-label="Search another project">
+        <div class="dropdown" id="d2" hidden></div>
+      </div>
+    </div>
+    <div class="proj" id="proj"></div>
+    <div class="ledger" id="ledger"></div>
+    <p class="note" id="foot"></p>
+  </section>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+(() => {
+  /* ---------- moving background: drifting nodes, links between near ones ---------- */
+  const cv = document.getElementById("bg"), cx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, pts = [];
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, W * H / 16000));
+    pts = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .6}));
+  }
+  function frame() {
+    cx.clearRect(0, 0, W, H);
+    const g = cx.createRadialGradient(W * .5, H * .38, 0, W * .5, H * .38, Math.max(W, H) * .7);
+    g.addColorStop(0, "rgba(29,78,216,.20)"); g.addColorStop(1, "rgba(3,6,13,0)");
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    for (const p of pts) {
+      if (!reduce) { p.x += p.vx; p.y += p.vy; }
+      if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 140) { cx.strokeStyle = `rgba(61,139,255,${(1 - d / 140) * .28})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    }
+    for (const p of pts) { cx.fillStyle = "rgba(90,209,255,.75)"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  addEventListener("resize", () => { size(); if (reduce) frame(); });
+  size(); frame();
+
+  /* ---------- data ---------- */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const pct = v => (v * 100).toFixed(0) + "%";
+  const eur = v => v == null ? "–" : "€ " + (v >= 1e6 ? (v / 1e6).toFixed(1) + " M" : Math.round(v / 1e3) + " k");
+  let D = null, P = [], byId = {};
+  const tier = (p, kind) => { const [a, b] = kind === "will" ? [.5, .2] : [.6, .35]; return p >= a ? "likely" : p >= b ? "possible" : "unlikely"; };
+  const addMonths = (iso, m) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + Math.round(m * 30.44)); return d.toISOString().slice(0, 7); };
+
+  fetch("demo_data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    D = d; P = d.projects; P.forEach(p => byId[p.id] = p);
+    home(); route();
+  }).catch(e => { $("stats").innerHTML = `<p class="note">Could not load the project data (demo_data.json): ${esc(e.message)}. Reload the page to try again.</p>`; });
+
+  function home() {
+    const it = D.italy_metrics || {}, fm = D.finland_metrics || {};
+    const s = [];
+    const tw = it.y_will_transfer?.model, tm = it.y_might_transfer?.model, fmm = fm.y_might?.model, fmb = fm.y_might?.baseline_frequency;
+    if (tw) s.push([tw.auc.toFixed(2), "Italy test AUC, linked tender (last 15% of projects in time)"]);
+    if (tm) s.push([tm.auc.toFixed(2), "Italy test AUC, buyer tenders in the group within 36 months"]);
+    if (fmm) s.push([fmm.auc.toFixed(2), `Finland AUC, same model untouched (${fm.projects} projects; baseline ${fmb ? fmb.auc.toFixed(2) : "–"})`]);
+    s.push([P.length, "projects you can look up"]);
+    $("stats").innerHTML = s.map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><small>${esc(t)}</small></div>`).join("");
+    const ex = [P.find(p => /kantasairaala/i.test(p.name)), P.find(p => /tays/i.test(p.name) && p.country === "FI"), P.find(p => p.country === "IT" && p.groups.some(g => g.y_will))].filter(Boolean);
+    $("chips").innerHTML = ex.map(p => `<button class="chip" data-id="${esc(p.id)}" type="button">${p.country === "FI" ? "Finland" : "Italy"} · ${esc(p.name.slice(0, 48))}</button>`).join("");
+    $("chips").onclick = e => { const b = e.target.closest("[data-id]"); if (b) open(b.dataset.id); };
+    $("how").innerHTML = `<h2>How it works</h2><div class="row">
+      <div><p><b>Trained on Italy.</b> Every Italian public project has a code (CUP) that later contracts carry, so we know which medtech tenders followed which building. Training uses the first 70% of projects in time, 15% picks the stopping point, and the last 15% is the test.</p></div>
+      <div><p><b>Cut off at construction.</b> For each project the model sees only data dated before construction started: the project text, its units, the law, and the buyer's earlier tenders.</p></div>
+      <div><p><b>Checked on Finland.</b> The same model, unchanged, is scored on Finnish hospital builds from Hilma. Finnish law (VNa 583/2017) says which units a hospital must have; Italian law lists the equipment per unit.</p></div></div>
+      ${fmm && fmb ? `<p><b>What we found.</b> In Italy the model beats the simple “who bought most recently” baseline (AUC ${tm.auc.toFixed(2)} vs ${it.y_might_transfer.baseline_frequency.auc.toFixed(2)}).
+        In Finland it ${fmm.auc >= fmb.auc ? "also beats it" : "does not yet"} (${fmm.auc.toFixed(2)} vs ${fmb.auc.toFixed(2)}): Finnish buyers publish far fewer, larger notices than Italian ones, so the buyer clock transfers poorly.
+        The timeline gets the month right within ±3 months for ${pct(D.timeline.italy_test.within3)} of Italian and ${pct(D.timeline.finland.within3)} of Finnish first tenders, against ${pct(D.timeline.italy_test.baseline.within3)} and ${pct(D.timeline.finland.baseline.within3)} for a fixed guess.</p>` : ""}`;
+  }
+
+  /* ---------- search ---------- */
+  function search(q) {
+    q = q.trim().toLowerCase(); if (q.length < 2) return [];
+    const t = q.split(/\s+/);
+    return P.map(p => { const h = (p.name + " " + (p.buyer || "") + " " + p.id).toLowerCase(); const ok = t.every(w => h.includes(w)); return ok ? [p, h.indexOf(t[0])] : null; })
+      .filter(Boolean).sort((a, b) => (a[0].country === "FI" ? 0 : 1) - (b[0].country === "FI" ? 0 : 1) || a[1] - b[1]).slice(0, 30).map(x => x[0]);
+  }
+  function wire(inp, dd) {
+    let act = -1, list = [];
+    const draw = () => {
+      list = search(inp.value); act = -1;
+      if (!list.length) { dd.hidden = !inp.value.trim(); dd.innerHTML = inp.value.trim().length >= 2 ? `<div class="none" style="padding:.8rem .9rem">No project matches “${esc(inp.value)}”. Try a buyer or a place.</div>` : ""; return; }
+      dd.innerHTML = list.map((p, i) => `<button type="button" data-id="${esc(p.id)}"><span class="cc">${p.country}</span><span class="nm">${esc(p.name)}</span><span class="meta">${esc(p.buyer || "")} · cutoff ${p.cutoff}</span></button>`).join("");
+      dd.hidden = false;
+    };
+    inp.addEventListener("input", draw);
+    inp.addEventListener("focus", draw);
+    inp.addEventListener("keydown", e => {
+      const bs = [...dd.querySelectorAll("button")];
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = (act + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length; bs.forEach((b, i) => b.classList.toggle("active", i === act)); bs[act]?.scrollIntoView({block: "nearest"}); }
+      if (e.key === "Enter") { e.preventDefault(); const p = list[Math.max(act, 0)]; if (p) open(p.id); }
+      if (e.key === "Escape") dd.hidden = true;
+    });
+    dd.addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) open(b.dataset.id); });
+    document.addEventListener("click", e => { if (!e.target.closest(".search")) dd.hidden = true; });
+  }
+  wire($("q1"), $("d1")); wire($("q2"), $("d2"));
+  $("back").onclick = () => { location.hash = ""; };
+
+  function open(id) { $("d1").hidden = $("d2").hidden = true; location.hash = "p-" + id; }
+  function route() {
+    const h = location.hash.slice(1);
+    if (h.startsWith("p-") && byId[h.slice(2)]) { render(byId[h.slice(2)]); $("home").hidden = true; $("result").hidden = false; scrollTo(0, 0); }
+    else { $("home").hidden = false; $("result").hidden = true; }
+  }
+  addEventListener("hashchange", () => D && route());
+
+  /* ---------- result ---------- */
+  function outcome(g, p) {
+    const hap = g.actual && g.actual.length > 0;
+    const t = tier(g.p_might, "might");
+    if (hap && t !== "unlikely") return ["hit", "Forecast hit"];
+    if (hap) return ["miss", "Missed"];
+    if (t === "likely") return ["miss", "False alarm"];
+    return ["quiet", p.fully_observed ? "Correctly quiet" : "Nothing yet"];
+  }
+  function render(p) {
+    const gs = p.groups;
+    const hits = gs.filter(g => outcome(g, p)[0] === "hit").length, happened = gs.filter(g => g.actual?.length).length;
+    const flagged = gs.filter(g => tier(g.p_might, "might") !== "unlikely").length;
+    $("proj").innerHTML = `
+      <div class="eyebrow">${p.country === "FI" ? "Finland · verification (model trained on Italy only)" : "Italy · test split (never seen in training)"}</div>
+      <h2>${esc(p.name)}</h2>
+      <div class="facts"><span>Buyer <b>${esc(p.buyer || "–")}</b></span><span>Facility <b>${esc(p.facility)}</b></span><span>Work <b>${esc(p.work)}</b></span><span>Value <b>${eur(p.value)}</b></span></div>
+      <span class="cutoff">Model sees data before ${p.cutoff} · outcomes checked to ${p.observed_until}${p.fully_observed ? "" : " (partly observed)"}</span>
+      ${p.units.length ? `<div class="tags">${p.units.map(u => `<span class="tag">${esc(u.replace("_", " "))}</span>`).join("")}</div>` : ""}
+      ${p.law ? `<div class="src">Law: ${esc(p.law)}</div>` : ""}
+      <div class="src">${p.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : `<span>${esc(s.label)}</span>`).join("")}</div>
+      <div class="score"><span>Groups flagged <b>${flagged}</b> of ${gs.length}</span><span>Groups that got tenders <b>${happened}</b></span><span>Flagged and happened <b>${hits}</b></span></div>`;
+    $("ledger").innerHTML = `<div class="lhead"><div>Forecast as of ${p.cutoff}</div><div>What actually happened (36 months)</div></div>` +
+      gs.map((g, i) => {
+        const [oc, ol] = outcome(g, p), t = tier(g.p_might, "might"), tw = tier(g.p_will, "will");
+        const acts = (g.actual || []).map(a => `<div class="act"><span class="d">${a.date}</span>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.title)}">${esc(a.title)}</a>` : `<span class="t">${esc(a.title)}</span>`}<span class="m">+${a.months} m${a.linked ? '<span class="lk">linked</span>' : ""}</span></div>`).join("");
+        return `<div class="lrow"><div class="pred">
+            <div class="gname"><code>${g.group}</code><span>${esc(D.groups[g.group] || "")}</span></div>
+            <div class="bars">
+              <div class="bar"><span>Buyer tenders in group</span><span class="track"><span class="fill" style="display:block;width:${(g.p_might * 100).toFixed(1)}%"></span></span><span class="v">${pct(g.p_might)}</span></div>
+              <div class="bar"><span>Tender tied to this project</span><span class="track"><span class="fill" style="display:block;width:${(g.p_will * 100).toFixed(1)}%"></span></span><span class="v">${pct(g.p_will)}</span></div>
+            </div>
+            <div class="predline"><span class="pill ${t}">${t}</span>${tw !== "unlikely" ? `<span class="pill ${tw}">tied: ${tw}</span>` : ""}<span class="when">first expected ≈ ${addMonths(p.cutoff, g.months)}</span>
+              <button class="pathbtn" type="button" data-g="${i}" data-v="path">Path to decision →</button>
+              <button class="pathbtn" type="button" data-g="${i}" data-v="time">Timeline</button></div>
+          </div><div class="act-col">
+            <div class="predline"><span class="pill ${oc}">${ol}</span>${g.actual?.length ? `<span class="when">${g.actual.length}${g.actual.length >= 12 ? "+" : ""} notice${g.actual.length > 1 ? "s" : ""}, first +${g.actual[0].months} m</span>` : ""}</div>
+            ${acts ? `<div class="acts">${acts}</div>` : `<div class="none">No medtech notice in this group by this buyer.</div>`}
+          </div></div>`;
+      }).join("");
+    $("ledger").onclick = e => { const b = e.target.closest(".pathbtn"); if (b) (b.dataset.v === "time" ? timeline : modal)(p, gs[+b.dataset.g]); };
+    $("foot").textContent = p.country === "FI"
+      ? "Finland: Hilma notices only to 2023-08-31. “Tied to this project” is a stand-in for Italy's CUP link: a later notice sharing a distinctive word with the project title. Buyer notices include routine buying the building did not cause."
+      : "Italy: “linked” contracts carry this project's CUP code in the ANAC register. Owner tenders are the buyer's own medtech procedures (no call-offs, value ≥ €60k) in the same group.";
+  }
+
+  /* ---------- path to decision ---------- */
+  function modal(p, g) {
+    let kind = "might";
+    const draw = () => {
+      const why = kind === "will" ? g.why_will : g.why_might, path = kind === "will" ? g.path_will : g.path_might;
+      const prob = kind === "will" ? g.p_will : g.p_might;
+      $("sheet").innerHTML = `
+        <div class="shead"><div><div class="eyebrow">Path to decision · ${esc(p.name.slice(0, 60))}</div>
+          <h3 id="mtitle"><code style="color:var(--cyan);font-family:var(--mono)">${g.group}</code> ${esc(D.groups[g.group] || "")} · ${pct(prob)}</h3></div>
+          <button class="close" type="button" aria-label="Close">×</button></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="${kind === "might"}" data-k="might" type="button">Buyer tenders in group (${pct(g.p_might)})</button>
+          <button role="tab" aria-selected="${kind === "will"}" data-k="will" type="button">Tender tied to project (${pct(g.p_will)})</button></div>
+        <div class="net">${network(why, prob)}</div>
+        <div class="legend"><span><i style="background:var(--cyan)"></i>pushes the probability up</span><span><i style="background:var(--neg)"></i>pushes it down</span><span>Line width = size of the push (SHAP, log-odds). Inputs use only data before ${p.cutoff}.</span></div>
+        <div class="cols">
+          <div><h4>Decision path through tree ${path.tree + 1} of ${path.of}</h4>
+            <p class="note" style="margin:0">The tree in the ensemble that moved this prediction most. Each step is a real split the model learned on Italian projects.</p>
+            <ol class="steps">${path.steps.map(([f, op, thr, v, ans]) => `<li><span>${esc(lab(f))} ${op === "in" ? "is one of {" + esc(thr.join(", ")) + "}" : "&lt; " + esc(thr)} <span class="val">(here: ${esc(v ?? "missing")})</span></span><span class="ans ${ans}">${ans}</span></li>`).join("")}
+              <li><span>Leaf: ${path.leaf >= 0 ? "+" : ""}${path.leaf} log-odds</span><span class="ans">${path.ok ? "✓ same leaf as the model" : ""}</span></li></ol></div>
+          <div><h4>Rules behind this group</h4>
+            ${g.rules.length ? `<div class="rules">${g.rules.map(r => `<div><b>${esc(r.unit.replace("_", " "))}</b> (${r.from === "law" ? "required by law for this facility" : "named in the project text"}): ${esc(r.source)}</div>`).join("")}</div>`
+              : `<p class="note" style="margin:0">No unit in this project requires this group under the rule set.</p>`}
+            <h4>What happened</h4>
+            ${g.actual?.length ? `<div class="acts">${g.actual.slice(0, 6).map(a => `<div class="act"><span class="d">${a.date}</span>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : `<span class="t">${esc(a.title)}</span>`}<span class="m">+${a.months} m</span></div>`).join("")}</div>` : `<p class="note" style="margin:0">No medtech notice in this group within 36 months.</p>`}
+          </div></div>`;
+      $("sheet").querySelector(".close").onclick = close;
+      $("sheet").querySelectorAll("[data-k]").forEach(b => b.onclick = () => { kind = b.dataset.k; draw(); });
+    };
+    const close = () => { $("modal").hidden = true; document.removeEventListener("keydown", esck); };
+    const esck = e => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", esck);
+    $("modal").onclick = e => { if (e.target === $("modal")) close(); };
+    draw(); $("modal").hidden = false; $("sheet").querySelector(".close").focus();
+  }
+
+  /* ---------- timeline: truncated lognormal from the timing model ---------- */
+  const erf = x => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x);
+    return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x)); };
+  const Phi = z => .5 * (1 + erf(z / Math.SQRT2));
+  const PhiInv = p => { // Acklam
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239],
+      b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+      c = [-.007784894002430293, -.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [.007784695709041462, .3224671290700398, 2.445134137142996, 3.754408661907416];
+    const q = Math.min(Math.max(p, 1e-9), 1 - 1e-9);
+    if (q < .02425) { const r = Math.sqrt(-2 * Math.log(q)); return (((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+    if (q > 1 - .02425) { const r = Math.sqrt(-2 * Math.log(1 - q)); return -(((((c[0] * r + c[1]) * r + c[2]) * r + c[3]) * r + c[4]) * r + c[5]) / ((((d[0] * r + d[1]) * r + d[2]) * r + d[3]) * r + 1); }
+    const r = q - .5, s = r * r; return (((((a[0] * s + a[1]) * s + a[2]) * s + a[3]) * s + a[4]) * s + a[5]) * r / (((((b[0] * s + b[1]) * s + b[2]) * s + b[3]) * s + b[4]) * s + 1); };
+  function curve(med) {
+    const sg = D.timeline.sigma, Hm = D.timeline.horizon, mu = Math.log(Math.max(med, .05)), fh = Phi((Math.log(Hm) - mu) / sg);
+    return {pdf: t => t <= 0 || t > Hm ? 0 : Math.exp(-.5 * ((Math.log(t) - mu) / sg) ** 2) / (t * sg * Math.sqrt(2 * Math.PI)) / fh,
+      cdf: t => t <= 0 ? 0 : Math.min(1, Phi((Math.log(t) - mu) / sg) / fh),
+      q: p => Math.exp(mu + sg * PhiInv(p * fh)), Hm};
+  }
+  function timeline(p, g) {
+    const c = curve(g.months), Hm = c.Hm, W = 1000, Ht = 330, L = 60, R = 60, T = 24, B = 54, pw = W - L - R, ph = Ht - T - B;
+    const x = m => L + m / Hm * pw;
+    const N = 180, ts = Array.from({length: N + 1}, (_, i) => Math.max(.05, i / N * Hm));
+    const dens = ts.map(t => g.p_might * c.pdf(t)), dmax = Math.max(...dens, 1e-6);
+    const yd = v => T + ph - v / dmax * ph * .92, yc = v => T + ph - v * ph;
+    const area = `M${x(0)},${T + ph} ` + ts.map((t, i) => `L${x(t).toFixed(1)},${yd(dens[i]).toFixed(1)}`).join(" ") + ` L${x(Hm)},${T + ph} Z`;
+    const cum = ts.map((t, i) => `${i ? "L" : "M"}${x(t).toFixed(1)},${yc(g.p_might * c.cdf(t)).toFixed(1)}`).join(" ");
+    const [l80, l50, m50, u50, u80] = [.1, .25, .5, .75, .9].map(c.q);
+    let s = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Probability of the first tender over months after the cutoff, with actual notices">
+      <rect x="${x(l80)}" y="${T}" width="${x(u80) - x(l80)}" height="${ph}" fill="rgba(61,139,255,.09)"/>
+      <rect x="${x(l50)}" y="${T}" width="${x(u50) - x(l50)}" height="${ph}" fill="rgba(61,139,255,.16)"/>`;
+    for (let m = 0; m <= Hm; m += 6) s += `<line x1="${x(m)}" x2="${x(m)}" y1="${T}" y2="${T + ph}" stroke="var(--line)" stroke-width="1"/>
+      <text x="${x(m)}" y="${T + ph + 18}" fill="var(--muted)" font-size="12" text-anchor="middle" font-family="var(--mono)">+${m} m</text>
+      <text x="${x(m)}" y="${T + ph + 34}" fill="var(--muted)" font-size="11" text-anchor="middle" font-family="var(--mono)">${addMonths(p.cutoff, m)}</text>`;
+    for (let v = 0; v <= 1; v += .25) s += `<text x="${W - R + 8}" y="${yc(v) + 4}" fill="var(--muted)" font-size="11" font-family="var(--mono)">${v * 100}%</text>`;
+    s += `<path d="${area}" fill="rgba(90,209,255,.22)" stroke="var(--cyan)" stroke-width="2"/>
+      <path d="${cum}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/>
+      <line x1="${x(m50)}" x2="${x(m50)}" y1="${T}" y2="${T + ph}" stroke="var(--cyan)" stroke-width="1.5" stroke-dasharray="2 3"/>
+      <text x="${x(m50) + 5}" y="${T + 12}" fill="var(--cyan)" font-size="11.5" font-family="var(--mono)">median ${addMonths(p.cutoff, m50)}</text>`;
+    const obsEnd = (new Date(p.observed_until) - new Date(p.cutoff)) / 864e5 / 30.44;
+    if (obsEnd < Hm - .5) s += `<rect x="${x(obsEnd)}" y="${T}" width="${x(Hm) - x(obsEnd)}" height="${ph}" fill="rgba(3,6,13,.6)"/>
+      <text x="${(x(obsEnd) + x(Hm)) / 2}" y="${T + ph / 2}" fill="var(--muted)" font-size="12" text-anchor="middle">no data after ${p.observed_until}</text>`;
+    (g.actual || []).forEach((a, i) => { const xx = x(Math.min(a.months, Hm));
+      s += `<a href="${esc(a.url || "#")}" target="_blank" rel="noopener"><line x1="${xx}" x2="${xx}" y1="${T + 6}" y2="${T + ph}" stroke="var(--hit)" stroke-width="${i ? 2 : 3}"/>
+        <circle cx="${xx}" cy="${T + 6}" r="${i ? 4 : 6}" fill="var(--hit)"><title>${esc(a.date + " · " + a.title)}</title></circle></a>`; });
+    s += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="var(--muted)" stroke-width="1"/></svg>`;
+    const first = g.actual?.[0];
+    const tl = D.timeline, acc = (k, lbl) => { const a = tl[k]; if (!a) return "";
+      const pit = a.pit_hist, pm = Math.max(...pit);
+      return `<div><h4>${lbl} <span class="note">(n = ${a.n.toLocaleString()})</span></h4>
+        <div class="rules">
+          <div>Inside the 50% band: <b>${pct(a.coverage50)}</b> (target 50%) · inside the 80% band: <b>${pct(a.coverage80)}</b> (target 80%)</div>
+          <div>Median error <b>${a.median_abs_err_months} m</b> vs ${a.baseline.median_abs_err_months} m for “always ${a.baseline.constant_months} m”</div>
+          <div>Within ±3 months <b>${pct(a.within3)}</b> vs ${pct(a.baseline.within3)} · within ±6 months <b>${pct(a.within6)}</b> vs ${pct(a.baseline.within6)}</div></div>
+        <svg viewBox="0 0 300 90" style="width:100%;max-width:340px" role="img" aria-label="PIT histogram">
+          ${pit.map((v, i) => `<rect x="${10 + i * 28}" y="${70 - v / pm * 58}" width="24" height="${v / pm * 58}" fill="var(--blue)" opacity=".75"/>`).join("")}
+          <line x1="10" x2="290" y1="${70 - (a.n / 10) / pm * 58}" y2="${70 - (a.n / 10) / pm * 58}" stroke="var(--cyan)" stroke-dasharray="3 3"/>
+          <text x="10" y="86" fill="var(--muted)" font-size="10" font-family="var(--mono)">PIT: flat = well calibrated (dashed); U-shape = bands too narrow</text></svg></div>`; };
+    $("sheet").innerHTML = `
+      <div class="shead"><div><div class="eyebrow">Timeline · ${esc(p.name.slice(0, 60))}</div>
+        <h3 id="mtitle"><code style="color:var(--cyan);font-family:var(--mono)">${g.group}</code> ${esc(D.groups[g.group] || "")} · ${pct(g.p_might)} within 36 months</h3></div>
+        <button class="close" type="button" aria-label="Close">×</button></div>
+      <div class="net">${s}</div>
+      <div class="legend"><span><i style="background:var(--cyan)"></i>chance the first tender lands in that month</span><span><i style="background:var(--blue)"></i>cumulative chance (right axis)</span>
+        <span><i style="background:rgba(61,139,255,.45)"></i>50% and 80% bands</span><span><i style="background:var(--hit)"></i>actual notices (click to open)</span></div>
+      <p class="note" style="margin:0">Forecast made on ${p.cutoff}: first tender most likely around <b>${addMonths(p.cutoff, m50)}</b>, 80% band ${addMonths(p.cutoff, l80)} to ${addMonths(p.cutoff, u80)}.
+        ${first ? `Actual first notice: <b>${first.date}</b> (+${first.months} m), ${first.months >= l50 && first.months <= u50 ? "inside the 50% band" : first.months >= l80 && first.months <= u80 ? "inside the 80% band" : "outside the 80% band"}.` : "No notice in this group in the window."}</p>
+      <h4 style="margin:0;font:600 14px var(--display)">How accurate is the timeline? Held-out data only</h4>
+      <div class="cols">${acc("italy_test", "Italy, later test projects")}${acc("finland", "Finland, observed projects")}</div>
+      <p class="note" style="margin:0">Curve: XGBoost survival model (log-normal, spread σ = ${tl.sigma.toFixed(2)} fitted on the earlier half of the Italian test events), cut at 36 months and scaled by the tender probability. Accuracy is for the first tender, given that one happened.</p>`;
+    const close = () => { $("modal").hidden = true; document.removeEventListener("keydown", esck); };
+    const esck = e => { if (e.key === "Escape") close(); };
+    document.addEventListener("keydown", esck);
+    $("modal").onclick = e => { if (e.target === $("modal")) close(); };
+    $("sheet").querySelector(".close").onclick = close;
+    $("modal").hidden = false; $("sheet").querySelector(".close").focus();
+  }
+
+  const lab = f => (D.labels && D.labels[f]) || f;
+  const famOf = f => f === "group" ? "group" : f.split("_")[0];
+  function network(why0, prob) {
+    const why = {bias: why0.bias,
+      families: Object.fromEntries(Object.entries(why0.fam).map(([k, v]) => [D.families[k] || k, v])),
+      top: why0.top.map(([f, v, c]) => ({feature: f, label: lab(f), value: v, contrib: c, family: D.families[famOf(f)] || famOf(f)}))};
+    const W = 1000, top = why.top.slice(0, 8), fams = Object.entries(why.families).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+    const H = Math.max(top.length, fams.length) * 58 + 70;
+    const ix = 250, fx = 620, ox = 900;
+    const iy = i => 45 + i * ((H - 90) / Math.max(1, top.length - 1));
+    const fy = i => 45 + i * ((H - 90) / Math.max(1, fams.length - 1));
+    const oy = H / 2;
+    const mx = Math.max(...top.map(t => Math.abs(t.contrib)), ...fams.map(f => Math.abs(f[1])), .01);
+    const w = v => 1 + 9 * Math.abs(v) / mx, col = v => v >= 0 ? "var(--cyan)" : "var(--neg)";
+    const famIdx = Object.fromEntries(fams.map((f, i) => [f[0], i]));
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Contributions from inputs through feature families to the output">`;
+    s += `<text x="${ix}" y="22" fill="var(--muted)" font-size="12" text-anchor="end">INPUTS (value)</text><text x="${fx}" y="22" fill="var(--muted)" font-size="12" text-anchor="middle">FAMILIES</text><text x="${ox}" y="22" fill="var(--muted)" font-size="12" text-anchor="middle">OUTPUT</text>`;
+    top.forEach((t, i) => { const j = famIdx[t.family]; if (j == null) return;
+      s += `<path class="edge" d="M${ix + 8},${iy(i)} C${(ix + fx) / 2},${iy(i)} ${(ix + fx) / 2},${fy(j)} ${fx - 12},${fy(j)}" stroke="${col(t.contrib)}" stroke-width="${w(t.contrib)}" opacity=".8"/>`; });
+    fams.forEach((f, j) => { s += `<path class="edge" d="M${fx + 12},${fy(j)} C${(fx + ox) / 2},${fy(j)} ${(fx + ox) / 2},${oy} ${ox - 34},${oy}" stroke="${col(f[1])}" stroke-width="${w(f[1])}" opacity=".85"/>`; });
+    top.forEach((t, i) => {
+      const v = t.value == null ? "missing" : String(t.value).slice(0, 14);
+      s += `<circle cx="${ix}" cy="${iy(i)}" r="7" fill="var(--panel-2)" stroke="${col(t.contrib)}" stroke-width="2"/>
+        <text x="${ix - 16}" y="${iy(i) - 3}" fill="var(--fg)" font-size="13" text-anchor="end">${esc(t.label.slice(0, 34))}</text>
+        <text x="${ix - 16}" y="${iy(i) + 13}" fill="var(--muted)" font-size="11.5" text-anchor="end" font-family="var(--mono)">= ${esc(v)} · ${t.contrib >= 0 ? "+" : ""}${t.contrib}</text>`; });
+    fams.forEach((f, j) => { s += `<rect x="${fx - 12}" y="${fy(j) - 14}" width="24" height="28" rx="6" fill="var(--panel-2)" stroke="${col(f[1])}" stroke-width="2"/>
+        <text x="${fx + 20}" y="${fy(j) - 2}" fill="var(--fg)" font-size="13">${esc(f[0])}</text>
+        <text x="${fx + 20}" y="${fy(j) + 14}" fill="var(--muted)" font-size="11.5" font-family="var(--mono)">${f[1] >= 0 ? "+" : ""}${f[1].toFixed(2)}</text>`; });
+    s += `<circle cx="${ox}" cy="${oy}" r="34" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+      <text x="${ox}" y="${oy + 6}" fill="var(--fg)" font-size="18" font-weight="700" text-anchor="middle" font-family="var(--display)">${pct(prob)}</text>
+      <text x="${ox}" y="${oy + 54}" fill="var(--muted)" font-size="11.5" text-anchor="middle" font-family="var(--mono)">base ${why.bias >= 0 ? "+" : ""}${why.bias}</text>`;
+    return s + "</svg>";
+  }
+})();
+</script>
