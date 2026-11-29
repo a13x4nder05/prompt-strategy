@@ -6,6 +6,12 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "first_iteration"],
       "port": 8765
+    },
+    {
+      "name": "deck-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8766", "--bind", "127.0.0.1", "--directory", "C:/Users/hanne/AppData/Local/Temp/claude/8d75eb0405d432db/bfd60395-7861-40af-a413-8eeab3b70f28/scratchpad/preview"],
+      "port": 8766
     }
   ]
 }
