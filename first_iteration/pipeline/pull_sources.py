@@ -783,3 +783,80 @@ attribution). A few seconds."""
         r.raise_for_status()
         (out / f"NUTS_LB_{year}_4326.geojson").write_bytes(r.content)
         print(f"{year}: {len(r.json()['features'])} regions")
+
+
+# ----------------------------------------------------------------------------------------------------
+# geocode_buyers  (new: buyer addresses -> coordinates for the dashboard map)
+# ----------------------------------------------------------------------------------------------------
+def geocode_buyers():
+    """Geocode the buyer addresses from pull_buyer_addresses with OpenStreetMap Nominatim.
+
+Tries street + postcode + city, then postcode + city, then city, each restricted to the buyer's country; the
+first hit wins and its precision is kept (address, postcode, city). Nominatim's usage policy allows one request
+per second, so this takes about an hour for 2,800 buyers; every answer is cached in
+data_raw/geocode/nominatim.jsonl and reruns only ask what is new. Data (c) OpenStreetMap contributors, ODbL.
+Output: data/buyer_geo.parquet (buyer, lat, lon, precision, display name)."""
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    src = ROOT / "data_raw" / "ted_buyer_address" / "addresses.jsonl"
+    cdir = ROOT / "data_raw" / "geocode"
+    cdir.mkdir(parents=True, exist_ok=True)
+    cache_f = cdir / "nominatim.jsonl"
+    cache = {}
+    if cache_f.exists():
+        for l in cache_f.open():
+            r = json.loads(l)
+            cache[r["q"]] = r["hit"]
+    ses = requests.Session()
+    ses.headers["User-Agent"] = "tender-foresight-dashboard/1.0 (research prototype; batch geocoding of public buyers)"
+    last = [0.0]
+
+    def ask(params):
+        q = json.dumps(params, sort_keys=True, ensure_ascii=False)
+        if q in cache:
+            return cache[q]
+        wait = 1.1 - (time.time() - last[0])
+        if wait > 0:
+            time.sleep(wait)
+        hit = None
+        for attempt in range(4):
+            try:
+                last[0] = time.time()
+                r = ses.get("https://nominatim.openstreetmap.org/search", params={**params, "format": "jsonv2", "limit": 1}, timeout=60)
+                if r.status_code == 200:
+                    js = r.json()
+                    hit = {"lat": float(js[0]["lat"]), "lon": float(js[0]["lon"]), "name": js[0].get("display_name")} if js else None
+                    break
+                time.sleep(10 * (attempt + 1))
+            except Exception:
+                time.sleep(10 * (attempt + 1))
+        else:
+            return None   # not cached: retried next run
+        cache[q] = hit
+        with cache_f.open("a") as fh:
+            fh.write(json.dumps({"q": q, "hit": hit}, ensure_ascii=False) + "\n")
+        return hit
+
+    cc_iso = {"EL": "gr", "UK": "gb"}
+    rows = [json.loads(l) for l in src.open()]
+    out = []
+    for k, r in enumerate(rows):
+        cc = cc_iso.get(r["buyer"][:2], r["buyer"][:2].lower())
+        street = (r.get("street") or "").strip()
+        pc = (r.get("postcode") or "").strip()
+        city = (r.get("city") or "").strip()
+        tries = []
+        if street and city:
+            tries.append(("address", {"street": street, "postalcode": pc, "city": city, "countrycodes": cc} if pc else {"street": street, "city": city, "countrycodes": cc}))
+        if pc and city:
+            tries.append(("postcode", {"postalcode": pc, "city": city, "countrycodes": cc}))
+        if city:
+            tries.append(("city", {"city": city, "countrycodes": cc}))
+        for prec, params in tries:
+            hit = ask(params)
+            if hit:
+                out.append({"buyer": r["buyer"], "lat": hit["lat"], "lon": hit["lon"], "precision": prec, "place": hit["name"]})
+                break
+        if k % 100 == 0:
+            print(f"{k}/{len(rows)} buyers, {len(out)} placed", flush=True)
+    pd.DataFrame(out).to_parquet(ROOT / "data" / "buyer_geo.parquet", index=False)
+    print(f"{len(out)}/{len(rows)} buyers geocoded:", pd.Series([o["precision"] for o in out]).value_counts().to_dict())

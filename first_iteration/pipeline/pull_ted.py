@@ -332,3 +332,87 @@ No contact details are kept. Usage: python 10_pull_ted_institution_activity.py [
     with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 3) as ex:
         for tag, n in ex.map(pull, list(month_ranges(y0, y1, 11 if y1 == 2026 else 12))):
             print(tag, n, flush=True)
+
+
+# ----------------------------------------------------------------------------------------------------
+# pull_buyer_addresses  (new: buyer addresses for the dashboard map)
+# ----------------------------------------------------------------------------------------------------
+def pull_buyer_addresses():
+    """Street, postcode and city of every buyer with a predicted 2027 tender, from its latest TED notices.
+
+Source: TED Search API v3 (public, no key): eForms organisation-street/post-code/city-buyer, and the legacy
+buyer-city for older notices. Up to 3 notices per buyer, latest first (the buyer's own medtech notices, else the
+evidence notices behind its signals). Only the buyer's postal address is kept: no contact persons, e-mails or
+phones. Output: data_raw/ted_buyer_address/addresses.jsonl (one line per buyer; reruns skip buyers done).
+About 5 minutes."""
+    import pandas as pd
+    from pipeline.panel import norm_name
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    OUT = ROOT / "data_raw" / "ted_buyer_address"
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / "addresses.jsonl"
+    done = set()
+    if out.exists():
+        done = {json.loads(l)["buyer"] for l in out.open()}
+    from pipeline.common import RESULTS
+    t = pd.read_csv(RESULTS / "step5" / "step5_tenders_2027.csv", usecols=["buyer", "buyer_name", "tender_id", "evidence_urls"])
+    n = pd.read_parquet(ROOT / "data" / "ted_buyer_notices.parquet", columns=["pubno", "pub", "buyer"])
+    n = n[n.buyer.isin(t.buyer)].sort_values("pub", ascending=False)
+    own = n.groupby("buyer").pubno.apply(lambda s: list(dict.fromkeys(s))[:3]).to_dict()
+    ev = {}
+    for r in t.itertuples():
+        urls = r.evidence_urls.split() if isinstance(r.evidence_urls, str) else []
+        ev.setdefault(r.buyer, []).extend(u.rsplit("/", 1)[-1] for u in urls if "ted.europa.eu" in u)
+    names = dict(zip(t.buyer, t.buyer_name))
+    todo = [b for b in names if b not in done]
+    cand = {b: (own.get(b) or list(dict.fromkeys(ev.get(b, [])))[:3]) for b in todo}
+    URL = "https://api.ted.europa.eu/v3/notices/search"
+    FIELDS = ["organisation-name-buyer", "organisation-street-buyer", "organisation-post-code-buyer",
+              "organisation-city-buyer", "organisation-country-buyer", "buyer-name", "buyer-city"]
+    pubs = sorted({p for ps in cand.values() for p in ps})
+    got = {}
+    for i in range(0, len(pubs), 50):
+        body = {"query": f"publication-number IN ({' '.join(pubs[i:i + 50])})", "fields": FIELDS, "limit": 250}
+        for attempt in range(6):
+            try:
+                r = requests.post(URL, json=body, timeout=120)
+                if r.status_code == 200:
+                    break
+            except Exception:
+                pass
+            time.sleep(5 * (attempt + 1))
+        else:
+            print("batch failed", i, flush=True)
+            continue
+        for x in r.json().get("notices", []):
+            got[x["publication-number"]] = x
+        print(f"{min(i + 50, len(pubs))}/{len(pubs)} notices", flush=True)
+
+    def first_lang(v):
+        if isinstance(v, dict):
+            for vals in v.values():
+                return vals
+        return v if isinstance(v, list) else []
+
+    def address(buyer, x):
+        orgs = [norm_name(s) for s in first_lang(x.get("organisation-name-buyer"))]
+        want = buyer.split("|", 1)[1]
+        k = orgs.index(want) if want in orgs else 0
+        pick = lambda f: (x.get(f) or [None] * (k + 1))[k] if len(x.get(f) or []) > k else None
+        city = pick("organisation-city-buyer") or next(iter(first_lang(x.get("buyer-city"))), None)
+        return {"street": pick("organisation-street-buyer"), "postcode": pick("organisation-post-code-buyer"), "city": city}
+
+    with out.open("a") as fh:
+        for b in todo:
+            rec = {"buyer": b, "name": names[b], "street": None, "postcode": None, "city": None, "pubno": None}
+            for p in cand[b]:
+                if p in got:
+                    a = address(b, got[p])
+                    if a["city"] or a["postcode"]:
+                        rec.update(a, pubno=p)
+                        if a["street"]:
+                            break
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    rows = [json.loads(l) for l in out.open()]
+    print(f"{len(rows)} buyers: {sum(bool(r['street']) for r in rows)} with a street, "
+          f"{sum(bool(r['city']) for r in rows)} with a city")
