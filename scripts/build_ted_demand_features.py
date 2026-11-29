@@ -14,7 +14,7 @@ from index_ted_demand_amendments import FILTERS
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "first_iteration/data_raw"
+RAW = ROOT / "final/first_iteration/data_raw"
 E_FORMS_MONTH = pd.Timestamp("2023-11-01")
 COUNT_FEATURES = (
     "new_calls_lag_1", "new_calls_mean_3", "new_calls_lag_12", "prior_notices_sum_3",

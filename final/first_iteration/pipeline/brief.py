@@ -501,7 +501,7 @@ def warranty_months(txt):
 def document_flags():
     """Per challenge tender in a medtech group: MDR/IVDR, warranty months, trade-in, training, installation."""
     import duckdb
-    ch = common.ROOT.parent / "data/win-before-the-tender-drops/data"
+    ch = common.REPO / "data/win-before-the-tender-drops/data"
     con = duckdb.connect()
     n = con.sql(f"""select tender_id::varchar tender_id, any_value(buyer_name) buyer_name, any_value(country) country,
                     flatten(list(cpv_codes)) cpvs, min(published_at) pub, any_value(url) url

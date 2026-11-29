@@ -18,13 +18,13 @@ __pycache__/
 *.log
 
 # raw TED call-content pull: committed gzipped (data_raw/ted_calls/*.jsonl.gz); plain .jsonl months exceed GitHub's 100 MB limit
-first_iteration/data_raw/ted_calls/*.jsonl
+final/first_iteration/data_raw/ted_calls/*.jsonl
 
 # React dashboard: dependencies, build output, and its data (regenerate with `python run.py dashboard_data`)
-first_iteration/dashboard/node_modules/
-first_iteration/dashboard/dist/
-first_iteration/dashboard/*.tsbuildinfo
-first_iteration/dashboard/public/data/
+final/first_iteration/dashboard/node_modules/
+final/first_iteration/dashboard/dist/
+final/first_iteration/dashboard/*.tsbuildinfo
+final/first_iteration/dashboard/public/data/
 
 # third iteration: regenerable panel and model artifacts
 third-iteration/data/

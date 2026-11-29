@@ -832,7 +832,7 @@ def elections(p):
 
 def fiscal(p):
     """HF_: Hannes's fiscal-quarter table (training-data/external/external_fiscal.csv), country constant."""
-    f = pd.read_csv(ROOT.parent / "training-data" / "external" / "external_fiscal.csv").replace({"country": {"GR": "EL"}})
+    f = pd.read_csv(__import__("pipeline.common", fromlist=["REPO"]).REPO / "training-data" / "external" / "external_fiscal.csv").replace({"country": {"GR": "EL"}})
     q = f.set_index("country").q_spike.str[1].astype(int)
     mult = f.set_index("country").q_spike_multiplier
     cc = p[["country", "cutoff"]].drop_duplicates()

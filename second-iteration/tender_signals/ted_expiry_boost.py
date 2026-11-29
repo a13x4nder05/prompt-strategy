@@ -81,7 +81,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--notices", type=Path,
                     default=ROOT / "data/generated/ted-buyer-notices-without-call-amendments.parquet")
-    ap.add_argument("--raw-awards", default=str(ROOT / "first_iteration/data_raw/ted_buyer/ted_med_202[3-6]*.jsonl"))
+    ap.add_argument("--raw-awards", default=str(ROOT / "final/first_iteration/data_raw/ted_buyer/ted_med_202[3-6]*.jsonl"))
     ap.add_argument("--start", type=date.fromisoformat, default=date(2024, 1, 1))
     ap.add_argument("--test-start", type=date.fromisoformat, default=date(2026, 1, 1))
     ap.add_argument("--output", type=Path, default=ROOT / "second-iteration/outputs/ted-expiry-boost")

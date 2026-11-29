@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "first_iteration/data_raw"
+RAW = ROOT / "final/first_iteration/data_raw"
 SOURCE = [str(RAW / "ted_buyer/ted_med_*.jsonl"), str(RAW / "ted_inst/ted_inst_*.jsonl")]
 URL = "https://api.ted.europa.eu/v3/notices/search"
 CPV = "(classification-cpv=331* OR classification-cpv=33000000 OR classification-cpv=45215* OR classification-cpv=50421* OR classification-cpv=48814*)"
@@ -191,7 +191,7 @@ def main():
                 WHERE n.kind IS DISTINCT FROM 'call'
                    OR NOT EXISTS (SELECT 1 FROM indexed i WHERE i.publication_number = n.pubno)
             ) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)
-        """, [str(ROOT / "first_iteration/data/ted_buyer_notices.parquet"), str(paths["buyer"])]).fetchone()
+        """, [str(ROOT / "final/first_iteration/data/ted_buyer_notices.parquet"), str(paths["buyer"])]).fetchone()
         write_monthly_counts(db, paths["monthly"])
         db.execute("""
             COPY (

@@ -9,7 +9,7 @@ score(cutoff) returns one row per buyer x medtech CPV-group pair active at the c
 evidence_text(rows) explains selected rows with the dated TED notices behind the forecast (evidence.py).
 
 The model is models/late/model.txt (trained on cutoffs to 2024-11, labels resolved by 2025-11). The panel for the
-cutoff is rebuilt from first_iteration/data/ted_buyer_notices.parquet when it is missing (about a minute).
+cutoff is rebuilt from final/first_iteration/data/ted_buyer_notices.parquet when it is missing (about a minute).
 """
 import json
 import pathlib

@@ -17,6 +17,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+# the repository root (challenge sample in data/, the third-iteration forecaster, training-data/); the pipeline
+# lives in final/first_iteration since 29 Nov 2026
+REPO = next((p for p in ROOT.parents if (p / ".git").exists()), ROOT.parents[1])
 DATA = ROOT / "data"
 SCHEMES = ("asis", "70_15_15")
 SCHEME = os.environ.get("SPLIT_SCHEME", "asis")

@@ -3,8 +3,8 @@
 Unit: one row per (pair = buyer x 4-digit medtech CPV group, cutoff month m). The cutoff is the first day of
 month m. Every feature uses notices published in months < m only. Targets look at months m, m+1, ...
 
-Input: first_iteration/data/ted_buyer_notices.parquet (TED medtech notices Nov 2016 - Nov 2026, built by
-first_iteration/code/07_build_buyer_panel.py). Buyer key = country | normalised name.
+Input: final/first_iteration/data/ted_buyer_notices.parquet (TED medtech notices Nov 2016 - Nov 2026, built by
+final/first_iteration/pipeline/panel.py). Buyer key = country | normalised name.
 
 Compared with the first iteration's quarterly panel, the timing signal is kept at monthly resolution:
 individual monthly call lags, same-calendar-month counts over the past five years ("seasonality"), award
@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SRC = ROOT / "first_iteration" / "data" / "ted_buyer_notices.parquet"
+SRC = ROOT / "final" / "first_iteration" / "data" / "ted_buyer_notices.parquet"
 OUT = ROOT / "third-iteration" / "data"
 PANEL = os.environ.get("PANEL", "panel")
 M0 = pd.Period("2016-11", "M")

@@ -90,7 +90,7 @@ def timing(pred):
 
 def first_iteration_rows(pred):
     """Score first_iteration's own test rows (pairs x 2025 quarterly cutoffs, label y12) for a like-for-like check."""
-    fi = pd.read_parquet(ROOT / "first_iteration" / "data" / "panel_buyer_cpv_quarter.parquet",
+    fi = pd.read_parquet(ROOT / "final" / "first_iteration" / "data" / "panel_buyer_cpv_quarter.parquet",
                          columns=["pair", "cutoff", "y12", "A_calls_1y"])
     fi = fi[(fi.cutoff >= "2025-01-01") & (fi.cutoff <= "2025-10-01")]
     pairs = pd.read_parquet(DATA / "pairs.parquet")
@@ -104,7 +104,7 @@ def first_iteration_rows(pred):
     j["quiet"] = j.A_calls_1y == 0
     out = {"rows": len(j), "matched_share": cov, "all": block(j, "p12", "y12", 1000),
            "quiet": block(j[j.quiet], "p12", "y12", 1000)}
-    fi_res = json.load(open(ROOT / "first_iteration" / "results" / "buyer_level" / "model_summary.json"))["main"]["y12"]["A"]
+    fi_res = json.load(open(ROOT / "final" / "first_iteration" / "results" / "buyer_level" / "model_summary.json"))["main"]["y12"]["A"]
     out["first_iteration_A"] = {k: fi_res[k] for k in ("auc", "avg_precision", "precision_at_k", "quiet_auc",
                                                        "quiet_avg_precision", "quiet_precision_at_k")}
     return out

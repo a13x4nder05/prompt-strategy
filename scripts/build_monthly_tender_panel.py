@@ -10,7 +10,7 @@ import duckdb
 from cpv_values import create_ted_value_awards
 
 
-DEFAULT_INPUT = Path(__file__).resolve().parents[1] / "first_iteration/data/ted_buyer_notices.parquet"
+DEFAULT_INPUT = Path(__file__).resolve().parents[1] / "final/first_iteration/data/ted_buyer_notices.parquet"
 
 
 def main(*, award_values=False):

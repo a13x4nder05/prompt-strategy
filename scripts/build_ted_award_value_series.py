@@ -10,7 +10,7 @@ import duckdb
 from cpv_values import create_ted_value_awards, register_value_groups
 
 
-RAW = Path(__file__).resolve().parents[1] / "first_iteration/data_raw"
+RAW = Path(__file__).resolve().parents[1] / "final/first_iteration/data_raw"
 DEFAULT_INPUTS = [str(RAW / "ted_buyer/ted_med_*.jsonl"), str(RAW / "ted_inst/ted_inst_*.jsonl")]
 
 

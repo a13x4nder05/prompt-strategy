@@ -6,7 +6,7 @@ import json, pathlib, shutil
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FI, TI, OUT = ROOT / "first_iteration", ROOT / "third-iteration", ROOT / "final" / "results"
+FI, TI, OUT = ROOT / "final" / "first_iteration", ROOT / "third-iteration", ROOT / "final" / "results"
 OUT.mkdir(parents=True, exist_ok=True)
 J = lambda p: json.loads(p.read_text())
 

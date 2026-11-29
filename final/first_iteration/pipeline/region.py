@@ -265,7 +265,7 @@ def region_outlook():
     Former code/05_challenge_check_and_2027_outlook.py."""
     warnings.filterwarnings("ignore")
     ROOT = pathlib.Path(__file__).resolve().parents[1]; RES = ROOT / "results"
-    CH = ROOT.parent / "data/win-before-the-tender-drops/data/notices.parquet"
+    CH = __import__("pipeline.common", fromlist=["REPO"]).REPO / "data/win-before-the-tender-drops/data/notices.parquet"
     n = pd.read_parquet(CH, columns=["tender_id", "notice_type", "published_at", "cpv_codes", "nuts_codes", "lots"])
     cpv = n.cpv_codes.apply(lambda x: list(x) if x is not None else [])
     n["med"] = cpv.apply(lambda c: any(x.startswith("331") or x == "33000000" for x in c))

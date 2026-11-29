@@ -10,7 +10,7 @@ final/results/metrics.json still match the files they were taken from.
 import importlib, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FI = ROOT / "first_iteration"
+FI = ROOT / "final" / "first_iteration"
 PY = sys.executable
 fails = []
 

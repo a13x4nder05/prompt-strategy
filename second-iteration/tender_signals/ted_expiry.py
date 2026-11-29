@@ -199,7 +199,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--notices", type=Path,
                         default=ROOT / "data/generated/ted-buyer-notices-without-call-amendments.parquet")
-    parser.add_argument("--raw-awards", default=str(ROOT / "first_iteration/data_raw/ted_buyer/ted_med_202[3-6]*.jsonl"))
+    parser.add_argument("--raw-awards", default=str(ROOT / "final/first_iteration/data_raw/ted_buyer/ted_med_202[3-6]*.jsonl"))
     parser.add_argument("--start", type=date.fromisoformat, default=date(2024, 1, 1))
     parser.add_argument("--test-start", type=date.fromisoformat, default=date(2026, 1, 1))
     parser.add_argument("--coverage-end", type=date.fromisoformat)

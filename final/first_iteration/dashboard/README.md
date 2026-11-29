@@ -4,13 +4,13 @@ A React app (Vite, TypeScript, light theme in viran.ai's design system: Public S
 
 ## Run it
 
-From `first_iteration/`, write the data (a few seconds; it reads `results/step5/`, `results/step6/` and `results/deals/`):
+From `final/first_iteration/`, write the data (a few seconds; it reads `results/step5/`, `results/step6/` and `results/deals/`):
 
 ```bash
 python run.py dashboard_data
 ```
 
-Then, from `first_iteration/dashboard/`:
+Then, from `final/first_iteration/dashboard/`:
 
 ```bash
 npm install

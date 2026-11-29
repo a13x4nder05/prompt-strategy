@@ -49,7 +49,7 @@ From the out-of-sample alert backtest (cutoffs Dec 2025 – Oct 2026; the model 
 
 ## 3. The pipeline (whiteboard steps 1–6)
 
-All code runs through one entry point, `first_iteration/run.py` (`--list` shows 33 stages).
+All code, data and results of the pipeline are in [`first_iteration/`](first_iteration/) inside this folder, run through one entry point, `final/first_iteration/run.py` (`--list` shows the stages).
 
 | Whiteboard step | Module | What it produces |
 |---|---|---|
@@ -97,10 +97,10 @@ python3 -m http.server 8790 --bind 127.0.0.1 --directory final/dashboard
 To rebuild it after a pipeline run (from the repository root):
 
 ```bash
-cd first_iteration && ../.venv/bin/python run.py dashboard_data && cd dashboard && npm install && npx vite build --outDir ../../final/dashboard --emptyOutDir
+cd final/first_iteration && ../../.venv/bin/python run.py dashboard_data && cd dashboard && npm install && npx vite build --outDir ../../dashboard --emptyOutDir
 ```
 
-For development, `npm run dev` in `first_iteration/dashboard/` serves it at http://127.0.0.1:5178. Details in [`first_iteration/dashboard/README.md`](../first_iteration/dashboard/README.md).
+For development, `npm run dev` in `final/first_iteration/dashboard/` serves it at http://127.0.0.1:5178. Details in [`first_iteration/dashboard/README.md`](first_iteration/dashboard/README.md).
 
 | View | What it shows |
 |---|---|
@@ -136,7 +136,7 @@ Extra packages beyond pandas/scikit-learn: `xgboost`, `lightgbm`, `statsmodels`,
 | `results/full/knowledge_graph_neo4j.zip` | The step 5 knowledge graph as Neo4j bulk-import CSVs (command in `IMPORT.txt`) |
 | `smoke_test.py`, `build_final.py` | Checks and rebuild |
 
-Deeper write-ups: `first_iteration/README.md`, `SPEC.md`, `REVIEW.md`, `QUIET_PAIRS.md`, `STEPS_5_6.md`, `HANNES_SIGNALS.md`.
+Deeper write-ups in [`first_iteration/`](first_iteration/): `README.md`, `SPEC.md`, `REVIEW.md`, `QUIET_PAIRS.md`, `STEPS_5_6.md`, `HANNES_SIGNALS.md`.
 
 ## 7. Limits
 

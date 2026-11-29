@@ -16,7 +16,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 warnings.filterwarnings("ignore")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RES = common.RESULTS / "buyer_level"
-CH = ROOT.parent / "data/win-before-the-tender-drops/data/notices.parquet"
+CH = common.REPO / "data/win-before-the-tender-drops/data/notices.parquet"
 THRESH_CALL, THRESH_KEEP = 0.5, 0.5
 CPV_LABEL = {"3300": "medical equipment, pharma and personal care (general)", "3310": "medical equipment",
              "3311": "imaging (X-ray, MRI, CT, ultrasound)", "3312": "recording and exploration",
@@ -218,7 +218,7 @@ def third_iteration_call_model(te, cutoff):
     te["call_model"] = "iteration 1"
     if CALL_MODEL != "third":
         return te
-    sys.path.insert(0, str(common.ROOT.parent / "third-iteration" / "forecast"))
+    sys.path.insert(0, str(common.REPO / "third-iteration" / "forecast"))
     try:
         import live
         s = live.score(f"{cutoff:%Y-%m}")
