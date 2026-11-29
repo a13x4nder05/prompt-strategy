@@ -1,0 +1,21 @@
+{
+ "split": "fi",
+ "best_iteration": 153,
+ "neg_rate": 0.3,
+ "params": {
+  "objective": "multiclass",
+  "num_class": 13,
+  "learning_rate": 0.05,
+  "num_leaves": 63,
+  "min_data_in_leaf": 200,
+  "feature_fraction": 0.7,
+  "bagging_fraction": 0.8,
+  "bagging_freq": 1,
+  "lambda_l2": 1.0,
+  "max_bin": 127,
+  "verbose": -1,
+  "num_threads": 20,
+  "seed": 7
+ },
+ "dropped": []
+}
