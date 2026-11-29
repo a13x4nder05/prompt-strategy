@@ -57,7 +57,7 @@ All code runs through one entry point, `first_iteration/run.py` (`--list` shows 
 | 2 Signal A + B | `call_model.py`, `feed.py` + `third-iteration/forecast/` | Probability of a call in 1, 3, 6, 12 months and the likely month, per buyer × CPV group. Uses the third-iteration LightGBM forecaster where it scores the pair, iteration 1's XGBoost otherwise |
 | 3 Filter, match, incumbents | `incumbents.py`, `deals.py` | Board filters as flags (each backtested; none earned the right to drop rows), buyer–supplier link model on 1.2 M awards, deal types 1–3 |
 | 4 Match outstanding tenders | `match.py` | Top suppliers per tender (features + XGBoost in place of LLM agents) |
-| 5 TenderKG output | `graph.py` | Graph of 9,838 predicted 2027 tenders, buyers, companies, signals and the notices behind them (Neo4j export); feed per company with competitors |
+| 5 TenderKG output | `graph.py` | Graph of 9,423 predicted 2027 tenders, buyers, companies, signals and the notices behind them (Neo4j export); feed per company with competitors |
 | 6 Predict the call | `brief.py` | Sourced call brief per tender (template, no LLM key available) |
 | Output | `dashboard/` | React dashboard: Opportunities · Map · Graph · Company · Method |
 
@@ -105,7 +105,7 @@ For development, `npm run dev` in `first_iteration/dashboard/` serves it at http
 | View | What it shows |
 |---|---|
 | **Opportunities** | Every predicted 2027 call by deal type, with filters, charts and a sortable table. The detail panel shows why the call is expected (signals with their TED notices), the drafted call brief, and the competition |
-| **Map** | One pin per buyer at its postal address: 2,696 of 2,837 buyers at a street address or postcode, from TED and geocoded with OpenStreetMap |
+| **Map** | One pin per buyer at its postal address: 2,473 of 2,786 buyers at a street address or postcode, from TED and geocoded with OpenStreetMap |
 | **Graph** | An overview of countries → buyers → deals. For any call, buyer or company: evidence → signals → call → buyer → suppliers |
 | **Company view** | A supplier's own renewals to defend, the calls it fits, and the competitors it meets |
 | **Method & accuracy** | Deal-type definitions, model scores, and the call-brief backtest |

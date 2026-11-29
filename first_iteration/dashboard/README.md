@@ -1,6 +1,6 @@
 # Tender Foresight 2027: the dashboard
 
-A React app (Vite, TypeScript, light theme in viran.ai's design system: Public Sans, navy, teal and amber) for browsing the pipeline's 2027 output: 9,838 predicted medtech calls, the knowledge graph behind them (step 5), the drafted call briefs (step 6) and the feed per company. It replaces the four self-contained HTML pages the pipeline used to write.
+A React app (Vite, TypeScript, light theme in viran.ai's design system: Public Sans, navy, teal and amber) for browsing the pipeline's 2027 output: 9,423 predicted medtech calls, the knowledge graph behind them (step 5), the drafted call briefs (step 6) and the feed per company. It replaces the four self-contained HTML pages the pipeline used to write.
 
 ## Run it
 
@@ -53,9 +53,8 @@ Every call matching the filters, on OpenStreetMap. The world is shown once: it d
 - **Popups** list the buyer's calls; click one for its details.
 - **Placement:** each buyer sits at its postal address from its latest TED notices (eForms buyer street, postcode and city, `python run.py pull_buyer_addresses`), geocoded with OpenStreetMap Nominatim (`python run.py geocode_buyers`, about an hour, cached in `data_raw/geocode/`). Where the street can't be found it falls back to the postcode, then the city, then the buyer's NUTS 3 region centre (Eurostat GISCO, `python run.py pull_nuts_points`). The popup says which.
 - **Coverage (29 Nov 2026):**
-  - 1,497 of 2,837 buyers at their street address, 1,199 at their postcode and 43 at their city.
-  - The other 98 sit at their NUTS 3, NUTS 2 or country centre (mostly pre-medtech buyers with no TED address).
-  - By call: 49% at an address, 47% at a postcode, 3% at a region or country centre.
+  - 1,379 of 2,786 buyers at their street address, 1,094 at their postcode and 42 at their city (feed of 29 Nov 2026, 14:46).
+  - The other 271 sit at their NUTS 3, NUTS 2 or country centre: mostly buyers new to the third-iteration feed, whose addresses aren't pulled yet (rerun `pull_buyer_addresses` and `geocode_buyers`), and pre-medtech buyers with no TED address.
 - The map shows one copy of the world. It opens on mainland Europe; overseas territories (Réunion, Guadeloupe, …) are a zoom-out away.
 
 **Graph**
