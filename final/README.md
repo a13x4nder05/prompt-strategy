@@ -127,6 +127,13 @@ Extra packages beyond pandas/scikit-learn: `xgboost`, `lightgbm`, `statsmodels`,
 | `results/call_briefs_2027_sample.jsonl` | 50 predicted call briefs with sources |
 | `results/dated_cases_backtest.jsonl` | 110 backtest alerts with the dated notices and the call that followed (or not) |
 | `dashboard/` | The dashboard, built with its data (open with the command in section 5) |
+| `results/full/call_briefs_2027.jsonl.gz`, `.csv.gz` | **Every predicted call brief** (procedure, lots, CPV, award and selection criteria, value, contract, timeline, regulation), each line with its source notices |
+| `results/full/predicted_tenders_2027.csv.gz` | Every predicted 2027 tender: deal type, window, chances, incumbent, signals, evidence URLs, likely bidders and winners |
+| `results/full/deals_2027.csv` | All deals of types 1–3 (open renewal, new category, new buyer) |
+| `results/full/company_feed_2027.csv.gz` | The feed per company: opportunities and own renewals, competitors, brief summary |
+| `results/full/supplier_matches_2027.csv.gz` | Step 4: best-fitting suppliers per tender, with reasons |
+| `results/full/call_brief_backtest.csv` | Call brief against the country baseline, per field and subset |
+| `results/full/knowledge_graph_neo4j.zip` | The step 5 knowledge graph as Neo4j bulk-import CSVs (command in `IMPORT.txt`) |
 | `smoke_test.py`, `build_final.py` | Checks and rebuild |
 
 Deeper write-ups: `first_iteration/README.md`, `SPEC.md`, `REVIEW.md`, `QUIET_PAIRS.md`, `STEPS_5_6.md`, `HANNES_SIGNALS.md`.

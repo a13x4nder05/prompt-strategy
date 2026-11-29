@@ -61,3 +61,25 @@ with open(FI / "results/step6/step6_briefs_2027.jsonl") as f, open(OUT / "call_b
 shutil.copy(TI / "models/late-rescored/case-cards-quiet-H3-k25.jsonl", OUT / "dated_cases_backtest.jsonl")
 print(json.dumps(metrics, indent=2)[:3000])
 print("wrote", sorted(p.name for p in OUT.iterdir()))
+
+# full 2027 outputs, gzipped where large (each well under GitHub's 100 MB file limit)
+import gzip
+FULL = OUT / "full"
+FULL.mkdir(exist_ok=True)
+for src, name in [
+    ("results/step6/step6_briefs_2027.jsonl", "call_briefs_2027.jsonl.gz"),          # every call brief, each line with its sources
+    ("results/step6/step6_briefs_2027.csv", "call_briefs_2027.csv.gz"),              # the same, one column per brief line
+    ("results/step5/step5_tenders_2027.csv", "predicted_tenders_2027.csv.gz"),      # every predicted tender: signals, evidence URLs, bidders
+    ("results/step5/step5_company_feed_2027.csv", "company_feed_2027.csv.gz"),      # the feed per company, with competitors and brief summary
+    ("results/deals/deals_2027.csv", "deals_2027.csv"),                             # all deals of types 1-3
+    ("results/step4/step4_supplier_feed_2027.csv", "supplier_matches_2027.csv.gz"),  # step 4 matches per supplier
+    ("results/step6/step6_backtest.csv", "call_brief_backtest.csv"),               # brief vs baseline, per field
+]:
+    s, d = FI / src, FULL / name
+    if name.endswith(".gz"):
+        with open(s, "rb") as fi, gzip.open(d, "wb", compresslevel=6) as fo:
+            shutil.copyfileobj(fi, fo)
+    else:
+        shutil.copy(s, d)
+shutil.make_archive(str(FULL / "knowledge_graph_neo4j"), "zip", FI / "results/step5/neo4j")  # Neo4j bulk-import CSVs + IMPORT.txt
+print("full outputs:", {p.name: f"{p.stat().st_size / 1e6:.1f} MB" for p in sorted(FULL.iterdir())})

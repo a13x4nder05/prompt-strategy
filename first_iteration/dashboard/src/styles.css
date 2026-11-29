@@ -2081,3 +2081,80 @@ a.flow-title {
   flex-wrap: wrap;
   align-items: center;
 }
+
+/* ---------- laptops (e.g. Windows 1920x1080 at 125-150% scaling: 1280-1536 x 650-860 CSS px) ---------- */
+@media (max-width: 1536px) {
+  body {
+    font-size: 14px;
+  }
+  .explore,
+  .explore.has-detail {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+  /* the detail panel floats over the table instead of squeezing it */
+  .detail {
+    position: fixed;
+    right: 0;
+    top: 64px;
+    bottom: 0;
+    width: min(480px, 92vw);
+    z-index: var(--z-drawer);
+    box-shadow: var(--shadow-2);
+  }
+  .lens-card {
+    padding: 10px 12px 10px 16px;
+  }
+  .lens-card .short {
+    display: none;
+  }
+  .lens-card .n {
+    font-size: 22px;
+  }
+  .lens-card .title {
+    font-size: 14px;
+  }
+  .charts {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .charts > :nth-child(3) {
+    display: none;
+  }
+  .tab {
+    padding: 6px 10px;
+  }
+  .flow {
+    gap: 0 44px;
+    padding: 18px 20px 40px;
+  }
+  .flow-col + .flow-col::before {
+    left: -22px;
+  }
+}
+@media (max-width: 1280px) {
+  .tab .tab-label {
+    display: none;
+  }
+  .explore,
+  .explore.has-detail {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+/* short screens: let the middle column scroll so the table keeps a usable height */
+@media (max-height: 860px) and (min-width: 901px) {
+  .content {
+    overflow: auto;
+    grid-template-rows: auto auto minmax(420px, 1fr);
+  }
+  .map-content {
+    grid-template-rows: auto minmax(460px, 1fr);
+  }
+  .topbar {
+    height: 56px;
+  }
+  .detail {
+    top: 56px;
+  }
+  .lens-card .n small {
+    display: none;
+  }
+}
