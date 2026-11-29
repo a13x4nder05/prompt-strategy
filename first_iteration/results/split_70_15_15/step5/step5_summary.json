@@ -1,0 +1,73 @@
+{
+  "cutoff": "2026-12-01",
+  "nodes": {
+    "Notice": 37453,
+    "Signal": 35163,
+    "Company": 10925,
+    "PredictedTender": 9749,
+    "Buyer": 2830,
+    "Region": 283,
+    "Context": 124,
+    "CPV": 12
+  },
+  "edges": {
+    "RELEVANT_TO": 133729,
+    "BOUGHT_FROM": 124121,
+    "LIKELY_WINS": 90368,
+    "EVIDENCED_BY": 52204,
+    "TRIGGERED_BY": 35163,
+    "HAS_CONTEXT": 11140,
+    "ISSUES": 9749,
+    "IN_CPV": 9749,
+    "INCUMBENT_OF": 8371,
+    "LOCATED_IN": 3087,
+    "FUNDED_BY": 27,
+    "SUBCLASS_OF": 11
+  },
+  "tenders": 9749,
+  "tenders_by_deal_type": {
+    "1 open renewal": 3723,
+    "watch (below threshold)": 3368,
+    "outstanding, incumbent strong (watch)": 1453,
+    "3 new buyer (no medtech notice yet)": 496,
+    "3 new buyer": 339,
+    "incumbent renewal (watch)": 159,
+    "1 open renewal + 3 new buyer": 120,
+    "2 new category, known buyer": 91
+  },
+  "traceability": {
+    "tenders_with_a_signal": 0.9998974253769617,
+    "tenders_with_an_evidence_url": 0.9994871268848087,
+    "actionable_tenders_with_an_evidence_url": 0.9998392799742848,
+    "signal_kinds": {
+      "buying_cycle": 9061,
+      "last_award": 8294,
+      "contract_end": 5837,
+      "season": 3657,
+      "modifications": 3239,
+      "central_framework": 1348,
+      "eu_funds": 857,
+      "pin": 551,
+      "pre_medtech": 496,
+      "new_buyer": 459,
+      "imaging_cycle": 445,
+      "recent_call_national": 408,
+      "direct_award": 350,
+      "new_category": 91,
+      "pin_national": 70
+    },
+    "median_signals_per_tender": 4.0
+  },
+  "company_feed": {
+    "rows": 109421,
+    "companies": 10091,
+    "rows_by_role": {
+      "opportunity": 101050,
+      "own renewal (incumbent)": 8371
+    },
+    "rows_with_competitors": 0.9997349686074886,
+    "rows_with_evidence_url": 0.9996070224180001
+  },
+  "rrf_project_pages_naming_a_buyer": 27,
+  "note": "TenderKG gives no benchmark protocol or numbers, so step 5 adds no model; its accuracy is that of steps 2-4 (see their summaries). These checks cover traceability: every tender's reasons and the notices behind them."
+}

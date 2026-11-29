@@ -23,13 +23,14 @@ The iteration answers three questions:
 | 2027 quiet-pair list with institution signals | `results/buyer_level/quiet_pairs_2027.csv`, `quiet_pairs_2027.html` |
 | Evidence on which signal families help | `results/**/model_summary.json`, ablation and importance files |
 | 2027 region-level outlook (first version) | `results/outlook_2027_by_region.csv` |
+| 2027 supplier matches (whiteboard step 4) | `results/step4/` (see REVIEW.md) |
+| Knowledge graph and feed per company (whiteboard step 5) | `results/step5/`, `foresight_2027.html` (see STEPS_5_6.md) |
+| Predicted call briefs and their backtest (whiteboard step 6) | `results/step6/`, `foresight_2027.html` (see STEPS_5_6.md) |
 
-### Not in scope (whiteboard steps not built)
+### Not in scope
 
-- Step 4: matching calls to suppliers.
-- Step 5: TenderKG knowledge graph.
-- Step 6: call brief generation.
-- Text models on PINs, plans or tender documents.
+- An LLM drafting step: step 6 writes briefs from a template with sources (no LLM key was available).
+- Text models on PINs, plans or tender documents (step 6 reads documents only for a few requirement keywords).
 - National portals beyond the challenge sample (TED only for training).
 
 ---

@@ -13,3 +13,6 @@ data/win-before-the-tender-drops/.cache/
 *.done
 *.next
 *.log
+
+# raw TED call-content pull: committed gzipped (data_raw/ted_calls/*.jsonl.gz); plain .jsonl months exceed GitHub's 100 MB limit
+first_iteration/data_raw/ted_calls/*.jsonl

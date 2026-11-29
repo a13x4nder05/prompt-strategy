@@ -1,0 +1,13 @@
+id:ID,label,name,level,:LABEL
+CPV|33,CPV,"33 medical equipment, pharmaceuticals and personal care",2,CPV
+CPV|3300,CPV,"3300 medical equipment, pharma and personal care (general)",4,CPV
+CPV|3310,CPV,3310 medical equipment,4,CPV
+CPV|3311,CPV,"3311 imaging (X-ray, MRI, CT, ultrasound)",4,CPV
+CPV|3312,CPV,3312 recording and exploration,4,CPV
+CPV|3313,CPV,3313 dental,4,CPV
+CPV|3314,CPV,3314 medical consumables,4,CPV
+CPV|3315,CPV,3315 radiotherapy and therapy devices,4,CPV
+CPV|3316,CPV,3316 operating techniques,4,CPV
+CPV|3317,CPV,3317 anaesthesia and resuscitation,4,CPV
+CPV|3318,CPV,3318 functional support,4,CPV
+CPV|3319,CPV,3319 miscellaneous medical devices,4,CPV

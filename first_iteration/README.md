@@ -4,6 +4,8 @@
 
 > **Reviewed and rerun 29 Nov 2026: see [REVIEW.md](REVIEW.md).** The review found that eForms corrigenda were counted as new calls (about a third of 2024–26 "calls"), fixed the incumbent probability (horizon, stale national data, newcomer model, supplier names), added the two deal types the panel could not see (new category at a known buyer, new buyer), built whiteboard step 4 (matching tenders to suppliers), and added a purged 70/15/15 time split next to the original one. Numbers in the sections below are from before the review unless REVIEW.md repeats them.
 
+> **Whiteboard steps 5 and 6 built 29 Nov 2026: see [STEPS_5_6.md](STEPS_5_6.md) and [`foresight_2027.html`](foresight_2027.html).** Step 5 writes every predicted tender into a TenderKG-style graph with its signals and the notices behind them (99.98% of deals linked to evidence) and builds a feed per company with competitors. Step 6 drafts each call before it is published: procedure, lots, award and selection criteria, value and timeline, every line sourced. Backtested on 12,000 calls, it beats the country baseline on 10 of 12 fields where the buyer has called in the group before (price-only award 81% against 72%, price weight 76% against 59%).
+
 ## Code layout
 
 All code is in `pipeline/`, run through one entry point (the old numbered scripts in `code/` were merged into it):
@@ -253,7 +255,7 @@ To rerun: `python -m venv .venv && .venv/bin/pip install pyarrow duckdb scikit-l
 - **Expected windows are rules, not a model.** A contract end within 15 months sets the window, assuming a re-tender 3–9 months before expiry (industry guidance). Otherwise the buyer's usual interval sets it, ±3 months. About 1% of probable pairs get a window beyond 12 months.
 - **Supplier names are only lightly normalised** (legal forms removed). One company can appear under several spellings, which makes "incumbent keeps" a little too low.
 - **The 0.5 call threshold, the 0.5 incumbent threshold and the 0.3 early-warning cut are placeholders.** The first two come from the whiteboard's open questions, which nobody has answered yet.
-- **Not built yet:** whiteboard steps 4 (supplier matching), 5 (TenderKG graph) and 6 (call brief), and a text model on PINs and documents.
+- **Not built yet (at the time):** whiteboard steps 4 (supplier matching), 5 (TenderKG graph) and 6 (call brief), and a text model on PINs and documents. Step 4 is now in REVIEW.md, steps 5 and 6 in STEPS_5_6.md.
 
 ---
 

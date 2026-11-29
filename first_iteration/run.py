@@ -20,6 +20,7 @@ STAGES = [  # (group, stage, module, what it does, former script)
     ("pulls", "pull_ted_history", "pull_ted", "TED notices with any CPV 33 code, Nov 2016 on (region model)", "01"),
     ("pulls", "pull_ted_buyers", "pull_ted", "TED medtech notices with buyer and eForms fields", "06"),
     ("pulls", "pull_ted_institutions", "pull_ted", "TED health building, maintenance and medical IT notices", "10"),
+    ("pulls", "pull_ted_calls", "pull_ted", "TED medtech call and PIN content: lots, criteria, values (step 6)", "new"),
     ("pulls", "pull_b_sources", "pull_sources", "Eurostat, cohesion and World Bank B data", "02"),
     ("pulls", "pull_opentender", "pull_sources", "OpenTender medtech records, 30 countries", "16"),
     ("pulls", "pull_eudamed", "pull_sources", "EUDAMED actors (official API)", "17"),
@@ -40,9 +41,12 @@ STAGES = [  # (group, stage, module, what it does, former script)
     ("models", "build_step3", "incumbents", "Whiteboard step 3: filters, link model, incumbents, newcomers", "23"),
     ("models", "build_deals", "deals", "Deal types 1-3: open renewals, new categories, new buyers", "25"),
     ("models", "match_suppliers", "match", "Whiteboard step 4: match tenders to suppliers", "new"),
+    ("models", "build_graph", "graph", "Whiteboard step 5: TenderKG-style graph and the feed per company", "new"),
+    ("models", "build_briefs", "brief", "Whiteboard step 6: predicted call briefs, with a backtest", "new"),
     ("pages", "feed_page", "pages", "feed_2027.html", "14"),
     ("pages", "quiet_pairs_page", "pages", "quiet_pairs_2027.html", "15"),
     ("pages", "step3_page", "pages", "step3_2027.html", "24"),
+    ("pages", "foresight_page", "pages", "foresight_2027.html: steps 5 and 6 (feed per company, call briefs)", "new"),
 ]
 BY_NAME = {s[1]: s for s in STAGES}
 GROUPS = {g: [s[1] for s in STAGES if s[0] == g] for g in ("pulls", "region", "data", "models", "pages")}

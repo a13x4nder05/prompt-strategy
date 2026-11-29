@@ -159,6 +159,96 @@ Usage: python 06_pull_ted_buyer_history.py [first_year] [last_year] [threads]
 
 
 # ----------------------------------------------------------------------------------------------------
+# pull_ted_calls  (new, for whiteboard step 6)
+# ----------------------------------------------------------------------------------------------------
+CALL_FIELDS = ["publication-number", "publication-date", "notice-type", "notice-subtype", "notice-version",
+               "procedure-identifier", "procedure-type", "buyer-name", "buyer-country", "classification-cpv",
+               "title-proc", "description-proc", "identifier-lot", "title-lot", "description-lot",
+               "main-classification-lot", "estimated-value-lot", "estimated-value-cur-lot", "estimated-value-proc",
+               "estimated-value-cur-proc", "award-criterion-type-lot", "award-criterion-name-lot",
+               "award-criterion-number-weight-lot", "award-criterion-number-lot", "selection-criterion-lot",
+               "selection-criterion-description-lot", "selection-criterion-used-lot",
+               "deadline-receipt-tender-date-lot", "framework-agreement-lot", "renewal-maximum-lot",
+               "duration-period-value-lot", "duration-period-unit-lot", "sme-lot", "green-procurement-criteria-lot",
+               "eu-funds-programme-lot", "option-description-lot"]
+CALL_TEXT_CAP = 1500   # characters kept per text value (descriptions can be pages long)
+
+
+def pull_ted_calls():
+    """Whiteboard step 6 input: the CONTENT of eForms medtech calls and PINs (Nov 2023 on), which the buyer pull
+does not keep: lots (identifier, title, description, CPV, estimated value), award criteria (type, name, weight),
+selection criteria (type and description), tender deadline, framework, renewals, duration, SME suitability, green
+criteria, EU funds, options, and the procedure identifier and notice version (exact grouping of re-versions).
+
+Source: TED Search API v3 (public, no key). Query: CPV 331* or 33000000, notice types cn-* and pin-*.
+Output: data_raw/ted_calls/ted_calls_YYYYMM.jsonl (gzipped before committing: `gzip data_raw/ted_calls/*.jsonl`,
+since raw months reach 107 MB, over GitHub's file limit; the loader reads both). Multilingual text keeps the first language TED returns, cut
+to CALL_TEXT_CAP characters. No contact details are requested. Usage: [first YYYYMM] [last YYYYMM] [threads]."""
+    OUT = pathlib.Path(__file__).resolve().parents[1] / "data_raw" / "ted_calls"
+    OUT.mkdir(parents=True, exist_ok=True)
+    URL = "https://api.ted.europa.eu/v3/notices/search"
+    TYPES = "(cn-standard cn-social cn-desg pin-only pin-rtl pin-cfc-standard pin-cfc-social pin-buyer pin-tran)"
+
+    def first_lang(v):
+        if isinstance(v, dict) and v:
+            x = next(iter(v.values()))
+            x = x if isinstance(x, list) else [x]
+            return [s[:CALL_TEXT_CAP] if isinstance(s, str) else s for s in x]
+        return v
+
+    def months(a, b):
+        y, m = int(a[:4]), int(a[4:])
+        while (y, m) <= (int(b[:4]), int(b[4:])):
+            s = datetime.date(y, m, 1)
+            e = datetime.date(y + (m == 12), m % 12 + 1, 1)
+            yield s.strftime("%Y%m%d"), e.strftime("%Y%m%d"), s.strftime("%Y%m")
+            y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+
+    def pull(rng):
+        a, b, tag = rng
+        f, done = OUT / f"ted_calls_{tag}.jsonl", OUT / f"{tag}.done"
+        if done.exists() or f.with_suffix(".jsonl.gz").exists():   # the months in git are gzipped
+            return tag, "skip"
+        body = {"query": f"(classification-cpv=331* OR classification-cpv=33000000) AND notice-type IN {TYPES} "
+                         f"AND publication-date>={a} AND publication-date<{b}",
+                "fields": CALL_FIELDS, "limit": 100, "paginationMode": "ITERATION"}
+        n = 0
+        with open(f, "w") as fh:
+            while True:
+                for attempt in range(60):
+                    try:
+                        r = requests.post(URL, json=body, timeout=180)
+                        if r.status_code == 200:
+                            break
+                        time.sleep(2 if r.status_code == 429 else 5 * min(attempt + 1, 6))
+                    except requests.RequestException:
+                        time.sleep(5 * min(attempt + 1, 6))
+                else:
+                    return tag, "FAILED"
+                d = r.json()
+                ns = d.get("notices", [])
+                for x in ns:
+                    x.pop("links", None)
+                    for k, v in list(x.items()):
+                        if isinstance(v, dict):
+                            x[k] = first_lang(v)
+                    fh.write(json.dumps(x, ensure_ascii=False) + "\n")
+                n += len(ns)
+                tok = d.get("iterationNextToken")
+                if not ns or not tok:
+                    break
+                body["iterationNextToken"] = tok
+        done.write_text(str(n))
+        return tag, n
+
+    a = sys.argv[1] if len(sys.argv) > 1 else "202311"
+    b = sys.argv[2] if len(sys.argv) > 2 else "202611"
+    with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 3) as ex:
+        for tag, n in ex.map(pull, list(months(a, b))):
+            print(tag, n, flush=True)
+
+
+# ----------------------------------------------------------------------------------------------------
 # pull_ted_institutions  (was code/10_pull_ted_institution_activity.py)
 # ----------------------------------------------------------------------------------------------------
 def pull_ted_institutions():

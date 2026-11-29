@@ -1,6 +1,6 @@
 """Self-contained HTML pages: the 2027 feed, the quiet pairs and whiteboard step 3.
 
-Stages (run with `python run.py <stage>`): feed_page, quiet_pairs_page, step3_page.
+Stages (run with `python run.py <stage>`): feed_page, quiet_pairs_page, step3_page, foresight_page.
 """
 import json, pathlib
 import numpy as np
@@ -1241,3 +1241,384 @@ render();
             .replace("__SUMMARY__", dump(summary())))
     OUT.write_text(html, encoding="utf-8")
     print(OUT, f"{len(rows)} rows, {len(html) / 1e6:.2f} MB")
+
+
+# ----------------------------------------------------------------------------------------------------
+# foresight_page  (new: whiteboard steps 5 and 6)
+# ----------------------------------------------------------------------------------------------------
+def foresight_page():
+    """Build foresight_2027.html: the feed per company (step 5, TenderKG-style graph) with each tender's predicted
+call brief (step 6). Reads results/step5 and results/step6. Self-contained, works offline, same look as the
+step-3 page. Holds the actionable deals (types 1-3); the watch lists stay in the CSVs."""
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    R5, R6 = ROOT / "results" / "step5", ROOT / "results" / "step6"
+    OUT = ROOT / "foresight_2027.html"
+    r3 = lambda x: None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), 3)
+
+    t = pd.read_csv(R5 / "step5_tenders_2027.csv")
+    t = t[t.deal_type.str.match(r"^[123]")].reset_index(drop=True)
+    briefs = {}
+    with open(R6 / "step6_briefs_2027.jsonl") as fh:
+        for line in fh:
+            b = json.loads(line)
+            briefs[b["tender_id"]] = b
+    nodes = pd.read_parquet(R5 / "graph_nodes.parquet")
+    edges = pd.read_parquet(R5 / "graph_edges.parquet")
+    nn = nodes.set_index("id")
+    url = nn["attrs"].map(lambda a: json.loads(a).get("url"))
+    want = set(t.tender_id)
+    trig = edges[(edges.type == "TRIGGERED_BY") & edges.src.isin(want)]
+    evid = edges[edges.type == "EVIDENCED_BY"]
+    TEDP = "https://ted.europa.eu/en/notice/-/detail/"
+    short_url = lambda u: u[len(TEDP):] if u.startswith(TEDP) else u   # the page rebuilds TED links from the number
+    ev = evid.assign(u=evid.dst.map(url)).groupby("src").u.agg(lambda s: [short_url(x) for x in s if isinstance(x, str)][:3])
+    sigs = {k: [[nn.name[s], ev.get(s, [])] for s in g.dst] for k, g in trig.groupby("src")}
+    rel = edges[(edges.type == "RELEVANT_TO") & edges.dst.isin(want)].copy()
+    rel["relevance"] = rel["attrs"].map(lambda a: json.loads(a).get("relevance"))
+    rel = rel.sort_values("relevance", ascending=False)
+    bidders = {k: [[nn.name[s], r3(v)] for s, v in zip(g.src[:6], g.relevance[:6])] for k, g in rel.groupby("dst")}
+    LV = {"buyer": "the buyer's own calls", "peers": "similar buyers' calls", "country": "calls in this group in the country",
+          "europe": "calls in this group in Europe", "pin": "the PIN", "step 2 signals": "step 2 signals",
+          "buyer documents": "the buyer's 2026 documents", "group documents": "this group's 2026 documents"}
+    short = {"1 open renewal": "1", "2 new category, known buyer": "2", "3 new buyer": "3", "1 open renewal + 3 new buyer": "1+3"}
+    idx, T, REGS = {}, [], {}
+    for x in t.itertuples():
+        b = briefs.get(x.tender_id, {})
+        for l in b.get("lines", []):
+            if l["field"] == "regulation":        # the same text for every tender in the group: stored once
+                REGS[x.cpv_group] = l["text"]
+        lines = [[l["field"], "" if l["field"] == "regulation" else l["text"], LV.get(l.get("level") or "", l.get("level") or ""),
+                  [short_url(s["url"]) for s in l.get("sources", [])[:3]], (l.get("example") or "")[:150]]
+                 for l in b.get("lines", [])]
+        idx[x.tender_id] = len(T)
+        T.append([x.buyer_name, x.country, x.cpv_group, short.get(x.deal_type, x.deal_type),
+                  x.expected_window if isinstance(x.expected_window, str) else "within 12 months", r3(x.p_call_12m),
+                  r3(x.rank_score), x.incumbent_step3 if isinstance(x.incumbent_step3, str) else "",
+                  r3(x.p_incumbent_keeps_step3), r3(x.single_bid_rate), sigs.get(x.tender_id, []),
+                  bidders.get(x.tender_id, []), x.context if isinstance(x.context, str) else "",
+                  b.get("confidence", ""), lines])
+    tkeys = ["b", "c", "g", "dt", "w", "p", "s", "inc", "pk", "sb", "sig", "bid", "ctx", "conf", "br"]
+    f = pd.read_csv(R5 / "step5_company_feed_2027.csv")
+    f = f[f.tender_id.isin(want)]
+    C = []
+    for name, g in f.groupby("supplier_name"):
+        C.append([name, [[idx[tid], r3(rv), int(role != "opportunity")] for tid, rv, role in zip(g.tender_id, g.relevance, g.role)]])
+    C.sort(key=lambda c: -len(c[1]))
+    s5 = json.loads((R5 / "step5_summary.json").read_text())
+    s6 = json.loads((R6 / "step6_summary.json").read_text())
+    S = {"s5": {k: s5[k] for k in ("nodes", "edges", "traceability", "company_feed", "tenders_by_deal_type")},
+         "s6": {k: s6[k] for k in ("test", "test_n", "chosen", "blocks", "briefs_2027", "fields", "documents")},
+         "n_tenders": len(T), "n_companies": len(C), "regs": REGS}
+    TEMPLATE = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tender Foresight 2027 · Steps 5 and 6: the feed per company and the predicted call</title>
+<style>
+:root{
+  --bg:#f6f7f8;--panel:#ffffff;--fg:#17202a;--muted:#5d6b78;--line:#dde3e8;
+  --accent:#0b6e75;--accent-soft:#d7eeef;--warm:#b4561f;--warm-soft:#f7e3d6;--grey:#9aa6b0;
+  --font:"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:"Space Grotesk","Inter","Segoe UI",sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11171c;--panel:#182129;--fg:#e3e9ee;--muted:#98a6b2;--line:#2a3640;
+  --accent:#4fc0c7;--accent-soft:#173539;--warm:#ee9a62;--warm-soft:#3b2717;--grey:#5f6d78;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font);
+  padding:32px max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(26px,4vw,36px);font-weight:700}
+h2{font-size:19px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0;max-width:78ch}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted);font-size:13px}
+header,section{display:flex;flex-direction:column;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .v{font-family:var(--display);font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mini{border-collapse:collapse;width:100%;font-size:13px}
+.mini th,.mini td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.mini th{font-size:12px;font-weight:600;color:var(--muted)}
+.mini td.num,.mini th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini td.win{font-weight:600}
+.verdict{font-size:12.5px;color:var(--muted)}
+.schema{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip b{color:var(--fg);font-weight:600}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--fg);font:inherit;font-size:13px;padding:7px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--panel)}
+select,input[type=search]{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+input[type=search]{flex:1 1 220px}
+button:focus-visible,select:focus-visible,input:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks button{font:inherit;font-size:12.5px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.picks button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table.main{border-collapse:collapse;width:100%;font-size:13px}
+.main th,.main td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.main th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;background:var(--panel)}
+.main td.num,.main th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.buyer{min-width:200px}td.sup{min-width:220px;color:var(--muted)}
+tbody tr.r{cursor:pointer}
+tbody tr.r:hover,tbody tr.open{background:var(--accent-soft)}
+tr.detail td{background:var(--bg);padding:12px 14px 16px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;position:sticky;left:14px;width:min(1120px,calc(100vw - 72px))}
+@media (max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.brief{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.brief .h{background:var(--accent-soft);padding:7px 12px;font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brief ol{margin:0;padding:10px 12px 12px 30px;display:flex;flex-direction:column;gap:7px;font-size:13px}
+.src{font-size:11.5px;color:var(--muted)}
+.src a{margin-right:6px}
+.ex{font-size:12px;color:var(--muted);font-style:italic;display:block;margin-top:2px}
+.side{display:flex;flex-direction:column;gap:12px;font-size:13px}
+.side ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--line)}
+.pill.t1{background:var(--accent-soft);border-color:transparent}
+.pill.t2{background:var(--warm-soft);border-color:transparent}
+.pill.own{color:var(--muted)}
+.meter{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-left:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:13px;color:var(--muted)}
+.pager button{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+details{border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--muted)}
+summary{cursor:pointer;color:var(--fg);font-weight:600}
+details dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 18px;margin:12px 0 0}
+details dt{color:var(--fg)}details dd{margin:0}
+.empty{padding:18px;color:var(--muted);font-size:13px}
+@media (max-width:560px){details dl{grid-template-columns:minmax(0,1fr)}.count{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">PromptHack 05 · Tender Foresight Pipeline · steps 5 and 6 of 6 · cutoff 1 Dec 2026 · <a href="step3_2027.html">step 3</a> · <a href="feed_2027.html">2027 feed</a></span>
+  <h1>Each company's 2027 tenders, and what each call will ask for</h1>
+  <p>Step 5 writes every predicted tender into a knowledge graph (after TenderKG) with its reasons, the notices behind them, its incumbent and the suppliers likely to bid. Step 6 drafts each call before it is published: procedure, lots, award and selection criteria, value and timeline, every line traced to the earlier calls it came from.</p>
+</header>
+
+<section class="kpis" aria-label="Headline figures">
+  <div class="kpi"><span class="v" id="k-t"></span><span class="l">Deals on this page (types 1–3)</span></div>
+  <div class="kpi"><span class="v" id="k-c"></span><span class="l">Companies with a feed</span></div>
+  <div class="kpi"><span class="v" id="k-ev"></span><span class="l">Tenders with a linked notice behind their prediction</span></div>
+  <div class="kpi"><span class="v" id="k-b"></span><span class="l">Briefs from the buyer's own calls (high or medium confidence)</span></div>
+  <div class="kpi"><span class="v" id="k-bt"></span><span class="l">Backtest: brief fields that beat the country baseline</span></div>
+</section>
+
+<section aria-labelledby="h-ev">
+  <h2 id="h-ev">How it is built, and how well the brief predicts the call</h2>
+  <div class="ev">
+    <div class="card">
+      <h3>The graph (step 5)</h3>
+      <p class="muted">TenderKG's node types where the data has them (Company, Tender, CPV, Region, Amount), plus what a prediction needs: the signals and the notices that evidence them.</p>
+      <div class="schema" id="nodes"></div>
+      <div class="schema" id="edges"></div>
+      <p class="verdict">Step 5 adds no model of its own: its accuracy is that of steps 2–4. What it adds is traceability: every tender links to the notices behind it.</p>
+    </div>
+    <div class="card">
+      <h3>Backtest of the brief (step 6)</h3>
+      <p class="muted" id="bt-note"></p>
+      <select id="bt-sub" aria-label="Which calls"><option value="all">All test calls</option><option value="buyer has calls in group">Buyer has earlier calls in the group</option><option value="no own calls in group">No earlier calls in the group (peers and country)</option><option value="PIN 1-12 months before">A PIN 1–12 months before</option></select>
+      <table class="mini" id="t-bt"><thead><tr><th>Field (right when…)</th><th class="num">Brief</th><th class="num">Country baseline</th><th class="num">Calls</th></tr></thead><tbody></tbody></table>
+      <p class="verdict" id="bt-verdict"></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-x">
+  <h2 id="h-x">Explore</h2>
+  <div class="filters" role="search">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="company" aria-pressed="true">By company</button>
+      <button type="button" data-view="tender" aria-pressed="false">By tender</button>
+    </div>
+    <input type="search" id="q" placeholder="Company name, e.g. Siemens, Medtronic, B. Braun" aria-label="Search">
+    <select id="f-type" aria-label="Deal type"><option value="">All deal types</option><option value="1">1 · open renewal</option><option value="2">2 · new category, known buyer</option><option value="3">3 · new buyer</option></select>
+    <select id="f-country" aria-label="Country"><option value="">All countries</option></select>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+  <div class="picks" id="picks" aria-label="Matching companies"></div>
+  <div class="tablewrap"><table class="main" id="tbl"><thead></thead><tbody></tbody></table></div>
+  <div class="pager"><button type="button" id="prev">Previous</button><span id="page"></span><button type="button" id="next">Next</button></div>
+</section>
+
+<details>
+  <summary>How to read this page</summary>
+  <dl>
+    <dt>Deal types</dt><dd>1: a call is likely and the current supplier is unlikely to keep the business. 2: a known medtech buyer is likely to call in a group it has never bought in. 3: a buyer new to medtech. Watch lists (below threshold, strong incumbents) are in results/step5/step5_tenders_2027.csv.</dd>
+    <dt>Company feed</dt><dd>Step 4's top 25 tenders for the company where it is not the incumbent, ranked by chance of a call × relevance, plus its own renewals. Competitors are the other suppliers step 4 ranks highest for the same tender.</dd>
+    <dt>Signals</dt><dd>Why step 2 expects the call: contract end, buying cycle, PIN or consultation, modifications, direct award, imaging cycle, EU funds, season, central framework, a recent national call; for types 2 and 3 the new-category or new-buyer evidence. Each links to the notices it was read from.</dd>
+    <dt>Call brief</dt><dd>Each line comes from the nearest level with enough calls: the buyer's own calls in the group, then its graph peers (buyers in the same country whose suppliers overlap most), then the country, then Europe. A PIN in the last 12 months overrides history for what it states. Requirements come from the buyer's 2026 documents where the challenge data has them. Confidence is high when four or more lines come from the buyer itself.</dd>
+    <dt>Limits</dt><dd>Call content exists only for eForms notices (from Nov 2023). Values in other currencies use fixed 2025 rates. The template stands in for the board's LLM; nothing in a brief is generated without a source. Supplier history uses OpenTender (CC BY-NC-SA). No contact details are shown; e-mails and phone numbers are removed from quoted text.</dd>
+    <dt>Source</dt><dd>first_iteration/results/step5 (pipeline/graph.py) and results/step6 (pipeline/brief.py); page by pipeline/pages.py (foresight_page).</dd>
+  </dl>
+</details>
+</div>
+
+<script>
+const TK = __TKEYS__;
+const T = __T__.map((r, i) => { const o = {i}; TK.forEach((k, j) => o[k] = r[j]); return o; });
+const C = __C__;
+const S = __S__;
+const fmt = {int: (v) => v.toLocaleString('en-US'), pct: (v) => Math.round(v * 100) + '%', dec: (v) => v == null ? '—' : v.toFixed(2)};
+function setText(id, t) { const e = document.getElementById(id); if (e) e.textContent = t; }
+function td(tr, text, cls) { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.append(c); return c; }
+function link(u, label) { const a = document.createElement('a'); const full = /^\d+-\d{4}$/.test(u) ? 'https://ted.europa.eu/en/notice/-/detail/' + u : u;
+  if (/^https:\/\//.test(full)) a.href = full; a.target = '_blank'; a.rel = 'noopener'; a.textContent = label || (/^\d+-\d{4}$/.test(u) ? 'TED ' + u : 'link'); return a; }
+
+/* headline */
+const tr5 = S.s5.traceability, b6 = S.s6.briefs_2027;
+setText('k-t', fmt.int(S.n_tenders));
+setText('k-c', fmt.int(S.n_companies));
+setText('k-ev', fmt.pct(tr5.actionable_tenders_with_an_evidence_url));
+setText('k-b', fmt.pct(((b6.confidence.high || 0) + (b6.confidence.medium || 0)) / b6.n));
+const chosen = S.s6.chosen, base = 'country x group baseline';
+function btRows(sub) {
+  return Object.entries(S.s6.test).filter(([k]) => k.split(' | ')[0] === sub).map(([k, v]) => {
+    const f = k.split(' | ')[1]; return {f, b: sub.startsWith('PIN') ? v['brief + PIN'] : v[chosen], b0: sub.startsWith('PIN') ? v['brief (min_own=1)'] : v[base],
+      n: (S.s6.test_n[k] || {})[sub.startsWith('PIN') ? 'brief + PIN' : chosen]}; }).filter((r) => r.b != null);
+}
+const allRows = btRows('all');
+setText('k-bt', `${allRows.filter((r) => r.b > r.b0 + 0.005).length} of ${allRows.length}`);
+setText('bt-note', `Each call published ${S.s6.blocks.test[0]} to ${S.s6.blocks.test[1]} is drafted from what was published at least 6 months before it, then compared with what it asked. Validation (${S.s6.blocks.val[0]} to ${S.s6.blocks.val[1]}) chose ${chosen}.`);
+function drawBt() {
+  const sub = document.getElementById('bt-sub').value, rows = btRows(sub);
+  const head = document.querySelectorAll('#t-bt th');
+  head[1].textContent = sub.startsWith('PIN') ? 'Brief + PIN' : 'Brief'; head[2].textContent = sub.startsWith('PIN') ? 'Brief, no PIN' : 'Country baseline';
+  document.querySelector('#t-bt tbody').replaceChildren(...rows.map((r) => { const tr = document.createElement('tr');
+    td(tr, S.s6.fields[r.f] || r.f); td(tr, fmt.pct(r.b), 'num' + (r.b > r.b0 + 0.005 ? ' win' : '')); td(tr, r.b0 == null ? '—' : fmt.pct(r.b0), 'num'); td(tr, r.n == null ? '' : fmt.int(r.n), 'num'); return tr; }));
+  const w = rows.filter((r) => r.b0 != null && r.b > r.b0 + 0.005).length;
+  setText('bt-verdict', `${w} of ${rows.length} fields better than the comparison (bold). The scores are shares of test calls, except the selection criteria (average overlap) and title text (average similarity).`);
+}
+document.getElementById('bt-sub').addEventListener('change', drawBt); drawBt();
+document.getElementById('nodes').replaceChildren(...Object.entries(S.s5.nodes).map(([k, v]) => { const c = document.createElement('span'); c.className = 'chip'; c.innerHTML = '<b></b> '; c.firstChild.textContent = k; c.append(fmt.int(v)); return c; }));
+document.getElementById('edges').replaceChildren(...Object.entries(S.s5.edges).map(([k, v]) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = `${k} ${fmt.int(v)}`; return c; }));
+
+/* explorer */
+const state = {view: 'company', q: '', type: '', country: '', company: null, page: 0, open: null};
+const PAGE = 40;
+[...new Set(T.map((t) => t.c))].sort().forEach((c) => document.getElementById('f-country').append(new Option(c, c)));
+function typeOk(t) { return !state.type || t.dt.split('+').includes(state.type); }
+function pill(t, own) { const p = document.createElement('span'); p.className = 'pill ' + (own ? 'own' : t.dt.startsWith('1') ? 't1' : 't2');
+  p.textContent = own ? 'own renewal' : ({'1': 'open renewal', '2': 'new category', '3': 'new buyer', '1+3': 'open renewal, new buyer'})[t.dt] || t.dt; return p; }
+function meter(cell, v) { const m = document.createElement('span'); m.className = 'meter'; const f = document.createElement('i'); f.style.width = Math.round((v || 0) * 100) + '%'; m.append(f); cell.append(m); }
+
+function detail(t, self) {
+  const tr = document.createElement('tr'); tr.className = 'detail'; const cell = document.createElement('td'); cell.colSpan = 9; tr.append(cell);
+  const g = document.createElement('div'); g.className = 'dgrid'; cell.append(g);
+  const b = document.createElement('div'); b.className = 'brief';
+  const h = document.createElement('div'); h.className = 'h'; const h1 = document.createElement('b'); h1.textContent = 'Predicted call brief';
+  const h2 = document.createElement('span'); h2.textContent = 'confidence: ' + (t.conf || 'n/a'); h.append(h1, h2); b.append(h);
+  const ol = document.createElement('ol');
+  if (!t.br.length) { const li = document.createElement('li'); li.textContent = 'No brief: no group or no calls to learn from.'; ol.append(li); }
+  t.br.forEach(([f, text, lvl, srcs, ex]) => { const li = document.createElement('li'); li.append(f === 'regulation' ? (S.regs[t.g] || '') : text);
+    const s = document.createElement('div'); s.className = 'src'; s.append((lvl ? 'from ' + lvl : 'source') + ': ');
+    srcs.forEach((u) => { s.append(link(u), ' '); }); li.append(s);
+    if (ex) { const e = document.createElement('span'); e.className = 'ex'; e.textContent = '“' + ex + '”'; li.append(e); }
+    ol.append(li); });
+  b.append(ol);
+  const side = document.createElement('div'); side.className = 'side';
+  const add = (title, items) => { const w = document.createElement('div'); const hh = document.createElement('h3'); hh.textContent = title; const ul = document.createElement('ul'); items.forEach((x) => ul.append(x)); w.append(hh, ul); side.append(w); };
+  add('Why it is predicted', t.sig.map(([s, us]) => { const li = document.createElement('li'); li.append(s + ' '); us.forEach((u, i) => li.append(link(u, `[${i + 1}]`))); return li; }));
+  add('Likely bidders (step 4 relevance)', t.bid.filter(([n]) => n !== self).map(([n, v]) => { const li = document.createElement('li'); li.textContent = `${n} (${fmt.dec(v)})`; return li; }));
+  const facts = [`Incumbent: ${t.inc || 'none on record'}${t.pk != null ? ` (keeps it: ${fmt.dec(t.pk)})` : ''}`,
+                 `Single-bid share of past awards: ${t.sb == null ? '—' : fmt.pct(t.sb)}`];
+  if (t.ctx) facts.push(t.ctx);
+  add('Context', facts.map((x) => { const li = document.createElement('li'); li.textContent = x; return li; }));
+  g.append(b, side); return tr;
+}
+
+function companyMatches() {
+  const q = state.q.trim().toLowerCase(); if (q.length < 2) return [];
+  return C.filter((c) => c[0].toLowerCase().includes(q)).slice(0, 24);
+}
+function rowsNow() {
+  if (state.view === 'company') {
+    if (state.company == null) return [];
+    return C[state.company][1].map(([ti, rel, own]) => ({t: T[ti], rel, own}))
+      .filter((r) => typeOk(r.t) && (!state.country || r.t.c === state.country))
+      .sort((a, b) => a.own - b.own || (b.t.p * (b.rel || 0)) - (a.t.p * (a.rel || 0)));
+  }
+  const q = state.q.trim().toLowerCase();
+  return T.filter((t) => typeOk(t) && (!state.country || t.c === state.country) &&
+      (!q || t.b.toLowerCase().includes(q) || t.bid.some(([n]) => n.toLowerCase().includes(q)) || t.inc.toLowerCase().includes(q)))
+    .map((t) => ({t}));
+}
+function drawPicks() {
+  const box = document.getElementById('picks');
+  if (state.view !== 'company') { box.replaceChildren(); return; }
+  const m = companyMatches();
+  box.replaceChildren(...m.map((c) => { const b = document.createElement('button'); b.type = 'button'; const k = C.indexOf(c);
+    b.setAttribute('aria-pressed', String(state.company === k)); b.textContent = `${c[0]} (${c[1].length})`;
+    b.addEventListener('click', () => { state.company = k; state.page = 0; state.open = null; render(); }); return b; }));
+}
+function render() {
+  drawPicks();
+  const head = document.querySelector('#tbl thead');
+  const cols = state.view === 'company'
+    ? ['Buyer', 'Country', 'CPV group', 'Deal', 'Window', 'Call chance', 'Fit', 'Competitors', 'Brief']
+    : ['Buyer', 'Country', 'CPV group', 'Deal', 'Window', 'Call chance', 'Incumbent', 'Likely bidders', 'Brief'];
+  const hr = document.createElement('tr'); cols.forEach((c, i) => { const th = document.createElement('th'); th.textContent = c; if (i === 5 || i === 6 && state.view === 'company') th.className = 'num'; hr.append(th); });
+  head.replaceChildren(hr);
+  const list = rowsNow();
+  const body = document.querySelector('#tbl tbody');
+  if (state.view === 'company' && state.company == null) {
+    const tr = document.createElement('tr'); const c = td(tr, 'Type at least two letters of a company name, then pick it above.', 'empty'); c.colSpan = 9; body.replaceChildren(tr);
+    setText('count', ''); setText('page', ''); return;
+  }
+  setText('count', state.view === 'company' ? `${C[state.company][0]}: ${fmt.int(list.length)} tenders` : `${fmt.int(list.length)} tenders`);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE)); state.page = Math.min(state.page, pages - 1);
+  const out = [];
+  list.slice(state.page * PAGE, state.page * PAGE + PAGE).forEach((r) => {
+    const t = r.t, self = state.view === 'company' ? C[state.company][0] : null, key = t.i;
+    const tr = document.createElement('tr'); tr.className = 'r' + (state.open === key ? ' open' : ''); tr.tabIndex = 0;
+    tr.setAttribute('aria-expanded', String(state.open === key));
+    td(tr, t.b, 'buyer'); td(tr, t.c); td(tr, t.g); td(tr, '').append(pill(t, r.own)); td(tr, t.w);
+    meter(td(tr, fmt.dec(t.p), 'num'), t.p);
+    if (state.view === 'company') { td(tr, r.own ? '—' : fmt.dec(r.rel), 'num');
+      td(tr, t.bid.filter(([n]) => n !== self).slice(0, 3).map(([n]) => n).join('; ') || '—', 'sup'); }
+    else { td(tr, t.inc || '—'); td(tr, t.bid.slice(0, 3).map(([n]) => n).join('; ') || '—', 'sup'); }
+    const firstLines = t.br.filter(([f]) => ['procedure', 'award', 'value'].includes(f)).map((l) => l[1]);
+    td(tr, firstLines.join(' · ') || '—', 'sup');
+    const toggle = () => { state.open = state.open === key ? null : key; render(); };
+    tr.addEventListener('click', toggle);
+    tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    out.push(tr); if (state.open === key) out.push(detail(t, self));
+  });
+  body.replaceChildren(...out);
+  setText('page', `Page ${state.page + 1} of ${pages}`);
+  document.getElementById('prev').disabled = state.page === 0;
+  document.getElementById('next').disabled = state.page >= pages - 1;
+}
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  state.view = b.dataset.view; state.page = 0; state.open = null;
+  document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.getElementById('q').placeholder = state.view === 'company' ? 'Company name, e.g. Siemens, Medtronic, B. Braun' : 'Search buyer, incumbent or bidder';
+  render(); }));
+document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; state.page = 0; state.open = null;
+  if (state.view === 'company') { const m = companyMatches(); if (m.length === 1) state.company = C.indexOf(m[0]); } render(); });
+document.getElementById('f-type').addEventListener('change', (e) => { state.type = e.target.value; state.page = 0; render(); });
+document.getElementById('f-country').addEventListener('change', (e) => { state.country = e.target.value; state.page = 0; render(); });
+document.getElementById('prev').addEventListener('click', () => { state.page--; state.open = null; render(); });
+document.getElementById('next').addEventListener('click', () => { state.page++; state.open = null; render(); });
+render();
+</script>
+</body>
+</html>
+"""
+    dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=str).replace("</", "<\\/")
+    html = (TEMPLATE.replace("__TKEYS__", dump(tkeys)).replace("__T__", dump(T)).replace("__C__", dump(C))
+            .replace("__S__", dump(S)))
+    OUT.write_text(html, encoding="utf-8")
+    print(OUT, f"{len(T)} tenders, {len(C)} companies, {len(html) / 1e6:.2f} MB")
