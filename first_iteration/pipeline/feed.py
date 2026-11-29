@@ -219,8 +219,12 @@ def third_iteration_call_model(te, cutoff):
     if CALL_MODEL != "third":
         return te
     sys.path.insert(0, str(common.ROOT.parent / "third-iteration" / "forecast"))
-    import live
-    s = live.score(f"{cutoff:%Y-%m}")
+    try:
+        import live
+        s = live.score(f"{cutoff:%Y-%m}")
+    except Exception as e:  # missing lightgbm, model files or panel: keep iteration 1 rather than lose the feed
+        print(f"third-iteration call model unavailable ({type(e).__name__}: {e}); keeping iteration 1", flush=True)
+        return te
     m = te[["pair"]].merge(s.drop(columns=[c for c in s if c.startswith("p_month_")]), on="pair", how="left")
     have = m.p_call_12m.notna().to_numpy()
     print(f"third-iteration call model scores {have.sum()} of {len(te)} pairs; the rest keep iteration 1", flush=True)

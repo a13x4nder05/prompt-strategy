@@ -1,5 +1,7 @@
 # prompt-strategy
 
+> **Submission (PromptHack 05, Viran): start at [final/README.md](final/README.md)** — the finished medtech tender-foresight pipeline, its value verdict, dated proof cases and a smoke test.
+
 Build a daily buyer panel from the Viran notice data. Install DuckDB
 (`python -m pip install duckdb`) and make sure the notice file
 contains the Parquet data. If the checkout contains a Git LFS pointer,

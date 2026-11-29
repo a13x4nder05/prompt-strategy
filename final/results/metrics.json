@@ -1,0 +1,79 @@
+{
+  "call_model_12m_test_2025": {
+    "model_auc": 0.883,
+    "model_ap": 0.724,
+    "frequency_baseline_auc": 0.814,
+    "frequency_baseline_ap": 0.602,
+    "base_rate": 0.213
+  },
+  "quiet_pairs_12m_test_2025": {
+    "model_auc": 0.813,
+    "model_ap": 0.351,
+    "frequency_baseline_auc": 0.651,
+    "frequency_baseline_ap": 0.158,
+    "base_rate": 0.094,
+    "b_signals_all_ap": 0.354
+  },
+  "early_warning_alerts": {
+    "horizon_months": 3,
+    "budget_per_cutoff": 25,
+    "cutoffs": 10,
+    "alerts": 250,
+    "hits": 118,
+    "precision": 0.472,
+    "base_rate_in_pool": 0.03081235937096556,
+    "lift": 15.318528332003192,
+    "alerts_with_cited_notice": 0.884,
+    "median_alert_lead_days": 30.5,
+    "median_evidence_lead_days": 108.0
+  },
+  "deal_type_2_new_category": {
+    "base_rate": 0.019,
+    "auc": 0.852,
+    "avg_precision": 0.142,
+    "precision_top500_per_quarter": 0.297
+  },
+  "deal_type_2_baseline": {
+    "base_rate": 0.019,
+    "auc": 0.701,
+    "avg_precision": 0.038,
+    "precision_top500_per_quarter": 0.026
+  },
+  "deals_2027": {
+    "1 open renewal": 3901,
+    "3 new buyer (no medtech notice yet)": 496,
+    "3 new buyer": 474,
+    "2 new category, known buyer": 165
+  },
+  "supplier_match_precision_at_10": 0.162,
+  "supplier_match_base_rate": 0.042,
+  "graph_2027": {
+    "nodes": {
+      "Notice": 37484,
+      "Signal": 35269,
+      "Company": 11129,
+      "PredictedTender": 9838,
+      "Buyer": 2837,
+      "Region": 283,
+      "Context": 124,
+      "CPV": 12
+    },
+    "tenders_by_deal_type": {
+      "1 open renewal": 3782,
+      "watch (below threshold)": 3368,
+      "outstanding, incumbent strong (watch)": 1390,
+      "3 new buyer (no medtech notice yet)": 496,
+      "3 new buyer": 355,
+      "2 new category, known buyer": 165,
+      "incumbent renewal (watch)": 163,
+      "1 open renewal + 3 new buyer": 119
+    }
+  },
+  "challenge_sample_check": {
+    "auc_on_challenge_buyers": 0.6389818402410865,
+    "auc_freq_baseline": 0.643546852373684,
+    "auc_ceiling_ted_truth": 0.7719891100152636,
+    "auc_national_only_calls": 0.5817157186291427,
+    "share_of_challenge_calls_from_known_pairs": 0.6874473462510531
+  }
+}
