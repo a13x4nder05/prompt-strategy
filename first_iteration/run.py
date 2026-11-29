@@ -26,6 +26,7 @@ STAGES = [  # (group, stage, module, what it does, former script)
     ("pulls", "pull_eudamed", "pull_sources", "EUDAMED actors (official API)", "17"),
     ("pulls", "pull_rrf", "pull_sources", "RRF health projects (slow on purpose, about 3 hours)", "18"),
     ("pulls", "extract_cocir", "pull_sources", "COCIR equipment age from the PDFs", "19"),
+    ("pulls", "pull_nuts_points", "pull_sources", "GISCO NUTS label points for the dashboard map", "new"),
     ("region", "build_region_panel", "region", "Iteration 1: NUTS2 x year panel", "03"),
     ("region", "region_relevance", "region", "Iteration 1: which B data helps (both splits)", "04"),
     ("region", "region_outlook", "region", "Iteration 1: challenge check and 2027 region outlook", "05"),

@@ -59,14 +59,14 @@
     "median_signals_per_tender": 4.0
   },
   "company_feed": {
-    "rows": 111833,
+    "rows": 108590,
     "companies": 10191,
     "rows_by_role": {
-      "opportunity": 103462,
+      "opportunity": 100219,
       "own renewal (incumbent)": 8371
     },
-    "rows_with_competitors": 0.9997406847710425,
-    "rows_with_evidence_url": 0.9995439628732128
+    "rows_with_competitors": 0.9997513583202873,
+    "rows_with_evidence_url": 0.999530343493876
   },
   "rrf_project_pages_naming_a_buyer": 27,
   "note": "TenderKG gives no benchmark protocol or numbers, so step 5 adds no model; its accuracy is that of steps 2-4 (see their summaries). These checks cover traceability: every tender's reasons and the notices behind them."
