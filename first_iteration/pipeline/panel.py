@@ -1,6 +1,7 @@
 """Build the buyer panel and its feature families: TED notices (A, Bd, Br), institution notices (I), national-only tenders, national history, COCIR and RRF (N, C, R).
 
-Stages (run with `python run.py <stage>`): build_panel, build_institution_features, build_national_tenders, build_new_signal_features.
+Stages (run with `python run.py <stage>`): build_panel, build_institution_features, build_national_tenders, build_new_signal_features,
+build_hannes_signal_features.
 """
 import bisect, glob, gzip, json, pathlib, re, unicodedata
 import numpy as np
@@ -779,3 +780,157 @@ Output: data/panel_new_signals.parquet (pair, cutoff + N_, C_, R_ columns).
     m = out.merge(p[["pair", "cutoff", "country"]], on=["pair", "cutoff"])
     print("N_covered share by country (2024 cutoffs):")
     print(m[m.cutoff.dt.year == 2024].groupby("country").N_covered.mean().loc[lambda s: s > 0].round(2).to_string())
+
+
+# ----------------------------------------------------------------------------------------------------
+# build_hannes_signal_features  (new: Hannes's Predikt signals, training-data/, on this panel)
+# ----------------------------------------------------------------------------------------------------
+# National elections after ParlGov's last update (its development CSV ends in 2022-23 for most countries).
+# Parliamentary elections, first round; FR and CY also their presidential elections (the national executive).
+ELECTIONS_EXTRA = {
+    "FR": ["2017-04-23", "2022-04-10", "2024-06-30"], "CY": ["2018-01-28", "2023-02-05"],
+    "ES": ["2023-07-23"], "LU": ["2023-10-08"], "CH": ["2023-10-22"], "PL": ["2023-10-15"], "SK": ["2023-09-30"],
+    "NL": ["2023-11-22", "2025-10-29"], "MT": ["2022-03-26"], "PT": ["2024-03-10", "2025-05-18"],
+    "HR": ["2024-04-17"], "BE": ["2024-06-09"], "BG": ["2024-06-09", "2024-10-27"], "AT": ["2024-09-29"],
+    "LT": ["2024-10-13"], "IE": ["2024-11-29"], "IS": ["2024-11-30"], "RO": ["2024-12-01"], "DE": ["2025-02-23"],
+    "NO": ["2025-09-08"], "CZ": ["2025-10-03"],
+}
+# MDR milestones as they were known at each date: date of application 26 May 2020, moved to 26 May 2021
+# (Reg. 2020/561, adopted 24 Apr 2020); legacy-device transition to 26 May 2024; extended by Reg. 2023/607
+# (20 Mar 2023) to end-2027 (class III and IIb implantable) and end-2028 (the rest).
+MDR_KNOWN = [("2020-04-24", "2020-05-26"), ("2021-05-26", "2021-05-26"), ("2023-03-20", "2024-05-26")]
+# Hannes's MDR_DEADLINES (training-data/pipeline/extract_signal_features.py), by his 5-digit CPV, on our groups.
+MDR_HANNES = {"3315": "2026-05-26", "3311": "2027-12-31", "3317": "2027-12-31", "3314": "2027-12-31",
+              "3310": "2027-12-31", "3316": "2028-05-26", "3319": "2028-05-26", "3318": "2028-05-26"}
+
+
+def months_between_ts(a, b):
+    return (b - a).dt.days / 30.44
+
+
+def elections(p):
+    """HE_: national elections before the cutoff (ParlGov, plus ELECTIONS_EXTRA)."""
+    e = pd.read_csv(ROOT / "data_raw" / "parlgov" / "view_election.csv", usecols=["country_name_short", "election_type",
+                                                                                   "election_date"])
+    e = e[e.election_type == "parliament"].assign(country=e.country_name_short.map(ISO3))
+    e = e.dropna(subset=["country"])[["country", "election_date"]].drop_duplicates()
+    extra = pd.DataFrame([(c, d) for c, ds in ELECTIONS_EXTRA.items() for d in ds], columns=["country", "election_date"])
+    e = pd.concat([e, extra]).assign(date=lambda x: pd.to_datetime(x.election_date)).drop_duplicates(["country", "date"])
+    e = e[e.date >= "2010-01-01"].sort_values("date")
+    cc = p[["country", "cutoff"]].drop_duplicates()
+    rows = []
+    for (c, t), _ in cc.groupby(["country", "cutoff"]):
+        d = e[(e.country == c) & (e.date < t)].date
+        if d.empty:
+            rows.append((c, t, np.nan, np.nan, np.nan, np.nan))
+            continue
+        m = (t - d.max()).days / 30.44
+        rows.append((c, t, m, float(m <= 6), float(m <= 12), float(((t - d).dt.days <= 3 * 365).sum())))
+    return pd.DataFrame(rows, columns=["country", "cutoff", "HE_months_since_election", "HE_post_election_6m",
+                                       "HE_post_election_12m", "HE_elections_3y"])
+
+
+def fiscal(p):
+    """HF_: Hannes's fiscal-quarter table (training-data/external/external_fiscal.csv), country constant."""
+    f = pd.read_csv(ROOT.parent / "training-data" / "external" / "external_fiscal.csv").replace({"country": {"GR": "EL"}})
+    q = f.set_index("country").q_spike.str[1].astype(int)
+    mult = f.set_index("country").q_spike_multiplier
+    cc = p[["country", "cutoff"]].drop_duplicates()
+    sq = cc.country.map(q)
+    cq = cc.cutoff.dt.quarter
+    return cc.assign(HF_spike_next3m=(sq == cq).astype(float).where(sq.notna()),
+                     HF_quarters_to_spike=((sq - cq) % 4).where(sq.notna()),
+                     HF_spike_multiplier=cc.country.map(mult),
+                     HF_q_pressure=((cc.country.isin(["CZ", "HR", "ES", "SE", "SK"]) & (cq == 4)) |
+                                    ((cc.country == "FI") & (cq == 2))).astype(float))
+
+
+def mdr(p):
+    """HM_: months to the next MDR milestone as known at the cutoff; HMh_: Hannes's fixed deadlines."""
+    g = p[["cpv4", "cutoff"]].drop_duplicates()
+    def known(r):
+        for until, ms in MDR_KNOWN:
+            if r.cutoff < pd.Timestamp(until):
+                return pd.Timestamp(ms)
+        return pd.Timestamp("2027-12-31" if r.cpv4 == "3318" else "2028-12-31")
+    nxt = g.apply(known, axis=1)
+    m = months_between_ts(g.cutoff, nxt)
+    h = months_between_ts(g.cutoff, pd.to_datetime(g.cpv4.map(MDR_HANNES)))
+    return g.assign(HM_months_to_milestone=m, HM_within_12m=(m <= 12).astype(float),
+                    HMh_months_to_deadline=h, HMh_within_12m=((h > 0) & (h <= 12)).astype(float).where(h.notna()),
+                    HMh_past_deadline=(h <= 0).astype(float).where(h.notna()))
+
+
+def health_spend(p):
+    """HH_: health spending level and growth (Eurostat SHA and government accounts, World Bank), from iteration
+    1's region-year table, already taken as of t-2. add_regional_B leaves this family out; Hannes's
+    B_health_growth is the same idea (YoY growth of health spending as % of GDP)."""
+    rp = pd.read_parquet(DATA / "panel_region_year.parquet")
+    cols = ["B_health_exp_tot_hf_pc_gdp", "B_health_exp_tot_hf_pc_gdp_chg3y", "B_health_exp_tot_hf_eur_hab_chg3y",
+            "B_gov_spend_health_pc_gdp_chg3y", "B_gov_capex_health_pc_gdp_chg3y", "B_wb_health_exp_per_cap_usd_chg3y"]
+    r = rp[["nuts2", "year"] + cols].rename(columns={"nuts2": "buyer_nuts2", **{c: "HH_" + c[2:] for c in cols}})
+    k = p[["buyer_nuts2", "cutoff"]].drop_duplicates().assign(year=lambda x: x.cutoff.dt.year)
+    return k.merge(r, on=["buyer_nuts2", "year"], how="left").drop(columns="year")
+
+
+def cascade(p):
+    """HK_: calls in the same CPV group by any buyer (this one included) in the country (Hannes's
+    B_region_cascade) and in the buyer's NUTS2, in the 3, 6 and 12 months before the cutoff, log1p. eForms re-versions are not calls."""
+    d = pd.read_parquet(DATA / "ted_buyer_notices.parquet", columns=["pub", "kind", "country", "buyer_nuts2", "groups"])
+    c = d[d.kind == "call"].explode("groups").rename(columns={"groups": "cpv4"}).dropna(subset=["cpv4"])
+    out = []
+    for t in sorted(p.cutoff.unique()):
+        t = pd.Timestamp(t)
+        f = {}
+        for m in (3, 6, 12):
+            w = c[(c.pub < t) & (c.pub >= t - pd.DateOffset(months=m))]
+            f[f"HK_country_{m}m"] = w.groupby(["country", "cpv4"]).size()
+            f[f"HK_nuts2_{m}m"] = w.groupby(["buyer_nuts2", "cpv4"]).size()
+        out.append((t, f))
+    k = p[["pair", "cutoff", "country", "buyer_nuts2", "cpv4"]]
+    res = []
+    for t, f in out:
+        x = k[k.cutoff == t].copy()
+        for name, s in f.items():
+            key = ["country", "cpv4"] if "country" in name else ["buyer_nuts2", "cpv4"]
+            x[name] = np.log1p(x.set_index(key).index.map(s).fillna(0).astype(float))
+        res.append(x)
+    r = pd.concat(res)
+    r["HK_country_3m_vs_12m"] = r.HK_country_3m - r.HK_country_12m   # the "cascade": a recent burst against the year
+    return r[["pair", "cutoff"] + [c for c in r if c.startswith("HK_")]]
+
+
+def build_hannes_signal_features():
+    """Step 26: Hannes's Predikt signals (training-data/, RESEARCH.md) rebuilt on this panel, so they can be
+tested against the same base model and placebos as steps 13 and 22. Every value is dated so a cutoff only
+sees what was known before it. His other signals are already in the panel under another name and are not
+rebuilt: A_pin (Bd_months_since_pin, Bd_pins_12m), A_cycle (A_dueness, A_due_in_months), A_expiry and
+A_contract_end (A_months_to_contract_end), B_single_bid (Bd_single_bid_rate), B_mod_count (Bd_changes_12m),
+B_rrf_pressure (R_), A_equip_age (C_, A_imaging_7_10y), B_maintenance (I_), B_recent_award
+(A_months_since_award). B_hhi is left out: TED has winner names only from Nov 2023, so no training cutoff
+before 2024 could see it.
+
+HE_  national elections (ParlGov, plus later elections listed in ELECTIONS_EXTRA): months since the last one,
+     within 6 / 12 months after it (Hannes's post-election freeze), elections in 3 years. Hannes's own
+     election table is a 2026 snapshot (last and next election only), so it cannot date past cutoffs.
+HF_  fiscal quarter, Hannes's table: the spike quarter is the next 3 months, quarters to it, his multiplier,
+     and his amp_q_pressure flag (Q4 in CZ/HR/ES/SE/SK, Q2 in FI).
+HM_  MDR: months to the next milestone as known at the cutoff (date of application, its postponement, the
+     2024 transition end, the 2023 extension to end-2027 / end-2028).
+HMh_ MDR as Hannes coded it: fixed deadlines per CPV (his 2026-2028 dates) at every cutoff.
+HH_  health spending level and 3-year growth (his B_health_growth), from iteration 1's region-year table.
+HK_  regional cascade (his B_region_cascade): same-group calls in the country and NUTS2 in 3, 6, 12 months.
+
+Output: data/panel_hannes_signals.parquet (pair, cutoff + HE_, HF_, HM_, HMh_, HH_, HK_)."""
+    p = pd.read_parquet(DATA / "panel_buyer_cpv_quarter.parquet",
+                        columns=["pair", "cpv4", "cutoff", "country", "buyer_nuts2"])
+    out = (p.merge(elections(p), on=["country", "cutoff"], how="left")
+            .merge(fiscal(p), on=["country", "cutoff"], how="left")
+            .merge(mdr(p), on=["cpv4", "cutoff"], how="left")
+            .merge(health_spend(p), on=["buyer_nuts2", "cutoff"], how="left")
+            .merge(cascade(p), on=["pair", "cutoff"], how="left")
+            .drop(columns=["cpv4", "country", "buyer_nuts2"]))
+    out.to_parquet(DATA / "panel_hannes_signals.parquet", index=False)
+    d = out.drop(columns=["pair", "cutoff"])
+    print(len(out), "rows")
+    print(pd.DataFrame({"filled": d.notna().mean(), "mean": d.mean(), "nonzero": (d.fillna(0) != 0).mean()}).round(3).to_string())

@@ -1,6 +1,7 @@
 """The call model (buyer x CPV group x quarter): evaluation, quiet-pair profile, signal tests.
 
-Stages (run with `python run.py <stage>`): profile_quiet_pairs, evaluate_call_model, test_institution_signals, test_new_signals.
+Stages (run with `python run.py <stage>`): profile_quiet_pairs, evaluate_call_model, test_institution_signals, test_new_signals,
+test_hannes_signals.
 """
 import json, matplotlib, os, pathlib, re, warnings
 import matplotlib.pyplot as plt
@@ -480,4 +481,80 @@ Output: results/new_signals/new_signal_test.csv
 
     out = run(load())
     out.round(4).to_csv(RES / "new_signal_test.csv", index=False)
+    print(out.round(4).to_string())
+
+
+# ----------------------------------------------------------------------------------------------------
+# test_hannes_signals  (new: Hannes's Predikt signals, built by panel.build_hannes_signal_features)
+# ----------------------------------------------------------------------------------------------------
+def test_hannes_signals():
+    """Step 27: do Hannes's Predikt signals (training-data/RESEARCH.md) improve the call model?
+
+Base model = step 8's full model (A + Bd + Br), as in steps 13 and 22. Each test adds one family of step 26's
+features, or all of them, or a placebo with the family's grain (5 random columns, constant within it):
+  + placebo (country x year)        control for HE_ elections, HF_ fiscal quarter, HH_ health spending
+  + placebo (group x year)          control for HM_ / HMh_ MDR (same value for every buyer in a CPV group)
+  + placebo (country x group x yr)  control for HK_ regional cascade
+A family helps only if its gain is above its placebo's in both splits. Splits as step 8 (12-month window):
+train 2019..2024-01 / test 2025, and train 2019..2021-01 / test 2022 (under 70_15_15, the one test block).
+Scores are averaged over 3 seeds. Segments: all pairs, quiet pairs (no call in 12 months), quiet buyers
+(no medtech call in any group in 12 months).
+Output: results/hannes_signals/hannes_signal_test.csv"""
+    warnings.filterwarnings("ignore")
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    RES = common.RESULTS / "hannes_signals"
+    RES.mkdir(parents=True, exist_ok=True)
+    SPLITS = {("2025" if k == "main" else "2022") if common.SCHEME == "asis" else "70_15_15_test": (t0, t1, s0, s1)
+              for k, ((t0, t1), (s0, s1)) in test_ranges(12).items()}
+    p = pd.read_parquet(ROOT / "data" / "panel_buyer_cpv_quarter.parquet")
+    p = p.merge(pd.read_parquet(ROOT / "data" / "panel_hannes_signals.parquet"), on=["pair", "cutoff"], how="left")
+    p["A_country"] = p.A_country.astype("category")
+    p["A_cpv4"] = p.cpv4.astype("category")
+    rng = np.random.default_rng(1)
+    yr = p.cutoff.dt.year.astype(str)
+    grains = {"c": p.country.astype(str) + "|" + yr, "g": p.cpv4.astype(str) + "|" + yr,
+              "k": p.country.astype(str) + "|" + p.cpv4.astype(str) + "|" + yr}
+    for g, key in grains.items():
+        u = key.unique()
+        for k in range(5):
+            p[f"placebo_{g}{k}"] = key.map(dict(zip(u, rng.normal(size=len(u)))))
+    base = [c for c in p if c.startswith(("A_", "Bd_"))] + [c for c in p if c.startswith("Br_") and p[c].notna().mean() > 0.3]
+    fam = lambda pre: [c for c in p if c.startswith(pre)]
+    PL = lambda g: [f"placebo_{g}{k}" for k in range(5)]
+    sets = {"base (A + all B)": base,
+            "+ placebo (country x year)": base + PL("c"),
+            "+ placebo (group x year)": base + PL("g"),
+            "+ placebo (country x group x year)": base + PL("k"),
+            "+ elections (HE)": base + fam("HE_"),
+            "+ fiscal quarter (HF)": base + fam("HF_"),
+            "+ MDR, as known then (HM)": base + fam("HM_"),
+            "+ MDR, Hannes's fixed dates (HMh)": base + fam("HMh_"),
+            "+ health spending (HH)": base + fam("HH_"),
+            "+ regional cascade (HK)": base + fam("HK_"),
+            "+ all Hannes (HE + HF + HM + HH + HK)": base + fam(("HE_", "HF_", "HM_", "HH_", "HK_"))}
+    rows, imps = [], []
+    for split, (t0, t1, s0, s1) in SPLITS.items():
+        tr = p[(p.cutoff >= t0) & (p.cutoff <= t1)]
+        te = p[(p.cutoff >= s0) & (p.cutoff <= s1)]
+        segs = {"all": np.ones(len(te), bool), "quiet": (te.A_calls_1y == 0).values,
+                "quiet buyers": (te.A_buyer_calls_12m == 0).values}
+        for name, cols in sets.items():
+            cols = [c for c in cols if tr[c].notna().any()]
+            s = np.mean([HistGradientBoostingClassifier(max_iter=250, learning_rate=0.06, max_leaf_nodes=31,
+                         min_samples_leaf=100, l2_regularization=1.0, categorical_features="from_dtype",
+                         random_state=k).fit(tr[cols], tr.y12).predict_proba(te[cols])[:, 1] for k in range(3)], axis=0)
+            for seg, m in segs.items():
+                y, sc = te.y12.values[m], s[m]
+                top = (pd.DataFrame({"y": y, "s": sc, "c": te.cutoff.values[m]})
+                       .sort_values("s", ascending=False).groupby("c").head(500))
+                rows.append(dict(test=split, segment=seg, model=name, rows=int(m.sum()), base_rate=y.mean(),
+                                 auc=roc_auc_score(y, sc), avg_precision=average_precision_score(y, sc),
+                                 precision_top500=top.y.mean()))
+            print(split, name, [(r["segment"], round(r["avg_precision"], 4), round(r["auc"], 4)) for r in rows[-len(segs):]],
+                  flush=True)
+    out = pd.DataFrame(rows)
+    b = out[out.model == "base (A + all B)"].set_index(["test", "segment"])
+    out["gain_ap"] = out.apply(lambda r: r.avg_precision - b.loc[(r.test, r.segment), "avg_precision"], axis=1)
+    out["gain_auc"] = out.apply(lambda r: r.auc - b.loc[(r.test, r.segment), "auc"], axis=1)
+    out.round(4).to_csv(RES / "hannes_signal_test.csv", index=False)
     print(out.round(4).to_string())

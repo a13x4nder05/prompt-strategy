@@ -6,6 +6,8 @@
 
 > **Whiteboard steps 5 and 6 built 29 Nov 2026: see [STEPS_5_6.md](STEPS_5_6.md); browse the output in the [React dashboard](dashboard/README.md).** Step 5 writes every predicted tender into a TenderKG-style graph with its signals and the notices behind them (99.98% of deals linked to evidence) and builds a feed per company with competitors. Step 6 drafts each call before it is published: procedure, lots, award and selection criteria, value and timeline, every line sourced. Backtested on 12,000 calls, it beats the country baseline on 10 of 12 fields where the buyer has called in the group before (price-only award 81% against 72%, price weight 76% against 59%).
 
+> **Hannes's Predikt signals tested 29 Nov 2026: see [HANNES_SIGNALS.md](HANNES_SIGNALS.md).** His models in `training-data/` aren't connected to this pipeline and can't be used as they are: the classifier's negatives leak the label, and the survival model predicts 0 everywhere. Of the five signals he adds that we lacked, only the regional cascade (same-group calls in the country and region in the last 3–12 months) beats its placebo, on quiet pairs in all three tests (+0.002 to +0.004 average precision). Elections, the fiscal quarter, MDR deadlines and health-spending growth don't.
+
 ## Code layout
 
 All code is in `pipeline/`, run through one entry point (the old numbered scripts in `code/` were merged into it):
