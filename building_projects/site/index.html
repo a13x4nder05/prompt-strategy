@@ -402,7 +402,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
     // bands: calibrated 80/90% (EU model) or the curve's own central 50/80% (Italian model)
     let [l80, l50, m50, u50, u80] = [.1, .25, .5, .75, .9].map(c.q);
     let bandNames = ["50%", "80%"];
-    if (g.b80) { [l50, u50] = g.b80.map(clip); [l80, u80] = g.b90.map(clip); m50 = clip(g.tq[1]); bandNames = ["80%", "90%"]; }
+    if (g.b80) { [l50, u50] = g.b80.map(clip); [l80, u80] = g.b90.map(clip); if (g.tq) m50 = clip(g.tq[1]); bandNames = g.bn || ["80%", "90%"]; }
     let s = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Probability of the first tender over months after the cutoff, with actual notices">
       <rect x="${x(l80)}" y="${T}" width="${x(u80) - x(l80)}" height="${ph}" fill="rgba(61,139,255,.09)"/>
       <rect x="${x(l50)}" y="${T}" width="${x(u50) - x(l50)}" height="${ph}" fill="rgba(61,139,255,.16)"/>`;

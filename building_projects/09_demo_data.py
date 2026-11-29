@@ -139,11 +139,31 @@ def tdist(med, q=None, t=None):
     return norm.cdf((np.log(np.maximum(t, 0.05)) - mu) / SIGMA) / fh
 
 
+MARGIN = {50: 0.0, 80: 0.0}   # conformal widening in log-months, set in main() on the calibration half
+
+
+def bands(pred):
+    """Central 50% / 80% bands of the truncated curve, widened by the conformal margins, clipped to (0, H]."""
+    l50, u50, l80, u80 = (tdist(pred, q=q) for q in (.25, .75, .1, .9))
+    w = lambda lo, hi, m: (np.maximum(lo * np.exp(-m), 0), np.minimum(hi * np.exp(m), H))
+    return (*w(l50, u50, MARGIN[50]), *w(l80, u80, MARGIN[80]))
+
+
+def conformal(pred, true):
+    t = np.log(np.maximum(np.asarray(true, float), .05))
+    out = {}
+    for lev, (a, b) in ((50, (.25, .75)), (80, (.1, .9))):
+        lo, hi = np.log(tdist(pred, q=a)), np.log(tdist(pred, q=b))
+        sc = np.maximum(lo - t, t - hi)
+        out[lev] = float(max(0.0, np.quantile(sc, lev / 100)))
+    return out
+
+
 def timing_eval(pred, true, base):
-    """Held-out timing accuracy: point = truncated median; bands = central 50% / 80% of the truncated curve."""
+    """Held-out timing accuracy: point = truncated median; bands = conformal-widened central 50% / 80%."""
     pred, true = np.asarray(pred, float), np.asarray(true, float)
     point = tdist(pred, q=0.5)
-    l50, u50, l80, u80 = (tdist(pred, q=q) for q in (.25, .75, .1, .9))
+    l50, u50, l80, u80 = bands(pred)
     pit = tdist(pred, t=true)
     err, berr = np.abs(point - true), np.abs(base - true)
     return {"n": int(len(true)), "coverage50": round(float(((true >= l50) & (true <= u50)).mean()), 3),
@@ -355,10 +375,12 @@ def main():
     grid = np.arange(0.4, 3.01, 0.05)
     SIGMA = float(grid[np.argmin([nll(g) for g in grid])])
     it_med = float(np.median(cal_t))
+    global MARGIN
+    MARGIN = conformal(cal_p, cal_t)
     ie, ip = ie.iloc[half:], ip[half:]
     fe_ = fr[(fr.y_might == 1) & fr.observable & fr.next_m.notna()]
     fpred = mt.predict(xgb.DMatrix(to_x(fe_, cols, cats), enable_categorical=True))
-    out["timeline"] = {"sigma": SIGMA, "horizon": H,
+    out["timeline"] = {"sigma": SIGMA, "horizon": H, "conformal_margin_log": MARGIN,
                        "italy_test": dict(timing_eval(ip, ie.next_m, it_med), baseline_note="median lag of the calibration half", eval="later half of the Italian test events; sigma fitted on the earlier half"),
                        "finland_italy_model": dict(timing_eval(fpred, fe_.next_m, it_med), baseline_note="median lag of the Italian calibration half")}
     ev_ = fw[(fw.y == 1) & fw.scored & fw.next_m.notna()]
@@ -368,6 +390,14 @@ def main():
     print("timeline", json.dumps(out["timeline"]))
     out["path_check"] = {"will": [ex_w.matched, ex_w.checked], "might": [ex_m.matched, ex_m.checked]}
     out["path_check"]["eu"] = [ex_e.matched, ex_e.checked]
+    # Italian projects: store the widened bands per group (EU-model groups already carry theirs)
+    for pr in out["projects"]:
+        if pr.get("model") == "eu":
+            continue
+        for g in pr["groups"]:
+            l50, u50, l80, u80 = (float(np.ravel(v)[0]) for v in bands(np.array([g["months"]])))
+            g["b80"], g["b90"], g["bn"] = [round(l50, 1), round(u50, 1)], [round(l80, 1), round(u80, 1)], ["50%", "80%"]
+            g["tq"] = None
     print("decision paths ending at xgboost's own leaf:", out["path_check"])
     (RES / "demo_data.json").write_text(json.dumps(out, ensure_ascii=False, default=str, separators=(",", ":")))
     print("projects", len(out["projects"]), "size MB", round((RES / "demo_data.json").stat().st_size / 1e6, 1))
