@@ -172,7 +172,9 @@ def build(d):
     calls.loc[calls.gap <= 1, "gap"] = np.nan  # lots or re-posts of one procedure days apart are not a cycle
     ends = d[d.kind.isin(["award", "call"])][["buyer", "groups", "pub", "ends"]].explode("groups").explode("ends")
     ends = ends.dropna(subset=["ends"]).rename(columns={"groups": "cpv4", "ends": "end"})
-    ends["end"] = pd.to_datetime(ends.end)
+    ends["end"] = pd.to_datetime(ends.end, errors="coerce")
+    ends = ends.dropna(subset=["end"])
+    ends = ends[ends.end <= pd.Timestamp("2100-01-01")]  # drop far-future garbage dates
     ends["pair"] = ends.buyer + "#" + ends.cpv4
     img = d[d.kind.isin(["award", "call"]) & d.groups.apply(lambda g: "3311" in g)][["buyer", "pub"]]
     out = []
