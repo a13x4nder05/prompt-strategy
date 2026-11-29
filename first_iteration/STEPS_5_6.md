@@ -7,7 +7,7 @@ The whiteboard ("Tender Foresight Pipeline") ends with two steps:
 - **Step 5, build the output with TenderKG.** Write everything into a knowledge graph, so each company sees its predicted tenders, why they were predicted, and who else is likely to bid. Output: a feed per company with tender, window, probability, competitors and evidence links.
 - **Step 6, predict the call.** Draft what the coming call will most likely ask for: lots, technical requirements, award criteria weights, selection criteria, value range, timeline, with a source for each line.
 
-Both are built, evaluated and browsable in [`foresight_2027.html`](foresight_2027.html):
+Both are built, evaluated and browsable in the [React dashboard](dashboard/README.md):
 
 ```bash
 python run.py pull_ted_calls 202311 202611 3
@@ -22,10 +22,10 @@ python run.py build_briefs
 ```
 
 ```bash
-python run.py foresight_page
+python run.py dashboard_data
 ```
 
-`build_graph` and `build_briefs` are part of the `models` group (after `match_suppliers`), and `foresight_page` of `pages`. The pull takes about an hour and is not part of `all`. Its raw files are committed gzipped (`data_raw/ted_calls/*.jsonl.gz`, 169 MB instead of 2.7 GB, because two plain months exceed GitHub's 100 MB limit). `build_briefs` reads them directly, or the parsed copy `data/ted_calls.parquet` when it is newer.
+`build_graph` and `build_briefs` are part of the `models` group (after `match_suppliers`), and `dashboard_data` (the dashboard's JSON) of `pages`. The pull takes about an hour and is not part of `all`. Its raw files are committed gzipped (`data_raw/ted_calls/*.jsonl.gz`, 169 MB instead of 2.7 GB, because two plain months exceed GitHub's 100 MB limit). `build_briefs` reads them directly, or the parsed copy `data/ted_calls.parquet` when it is newer.
 
 ## The short answer
 
@@ -167,6 +167,10 @@ The brief has no fitted model; validation only picks the fallback settings.
 
 ## Caveats
 
+- **Two step-5 output quirks, found while building the dashboard (29 Nov 2026), worked around in `pipeline/dashboard.py` and not yet fixed in `graph.py`:**
+  - **`step5_company_feed_2027.csv` repeats rows.** The 119 tenders of type "1 open renewal + 3 new buyer" are listed once per deal type, so 3,243 of the 111,833 rows are company × tender pairs already in the feed (the same relevance in all but 25 pairs). The dashboard keeps one row per company, tender and role (108,590 rows). Anyone summing the CSV per company, such as expected wins, should drop the repeats first.
+  - **The `signals` column cannot be split back into signals.** It joins the signal texts with "; ", and 1,090 texts contain "; " themselves: 925 "central purchasing body active in this group" lists and 165 new-category texts ("buyer active in 6 other groups, never this one; basket score 0.69; …"). Splitting on "; " therefore misaligns texts and `signal_kinds` for 1,090 tenders. The dashboard reads one text per kind from the graph's Signal nodes (`S|<tender_id>|<kind>`) instead.
+  - **`expected_value` means two things in the company feed.** It is `p_call_12m × relevance` for opportunities, but `graph.py` fills it with `p_call_12m` for the company's own renewals (which have no relevance). Summed over all rows it overstates expected wins (220 instead of a few for a large supplier); the dashboard sums opportunities only.
 - **Call content exists only in eForms (from Nov 2023).** A buyer whose last call in the group predates it gets a country template. History is 2–3 years at most.
 - **The country baseline is a strong prior.** Procedure type (97%) and SME lots (93–95%) are almost always the country's habit, so those lines tell a supplier little.
 - **Values stay hard.** Within a factor of 2 only about 4 times in 10. Estimated values are often framework ceilings or missing (46% of calls state one).

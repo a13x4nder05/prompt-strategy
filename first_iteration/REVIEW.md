@@ -179,7 +179,7 @@ The 25 numbered scripts in `code/` are now one package, `pipeline/`, with one en
 | `incumbents.py` | `build_step3` | 23 |
 | `deals.py` | `build_deals` | 25 (new) |
 | `match.py` | `match_suppliers` | new (whiteboard step 4) |
-| `pages.py` | `feed_page`, `quiet_pairs_page`, `step3_page` | 14, 15, 24 |
+| `dashboard.py` | `dashboard_data` (replaces the HTML pages `feed_page`, `quiet_pairs_page`, `step3_page`, `foresight_page`; the quiet-pairs CSV moved to `feed.build_quiet_pairs`) | 14, 15, 24 |
 | `common.py` | paths, `SPLIT_SCHEME`, the purged 70/15/15 split | new |
 
 Groups: `python run.py data | models | pages | all | heavy`, and `pulls` and `region` on their own. `python run.py --list` shows everything.

@@ -38,15 +38,13 @@ STAGES = [  # (group, stage, module, what it does, former script)
     ("models", "test_institution_signals", "call_model", "Do institution features help?", "13"),
     ("models", "test_new_signals", "call_model", "Do national history, COCIR and RRF help?", "22"),
     ("models", "build_feed", "feed", "Incumbent model (TED), challenge check, 2027 call feed", "09"),
+    ("models", "build_quiet_pairs", "feed", "Quiet pairs list with institution signals (quiet_pairs_2027.csv)", "15"),
     ("models", "build_step3", "incumbents", "Whiteboard step 3: filters, link model, incumbents, newcomers", "23"),
     ("models", "build_deals", "deals", "Deal types 1-3: open renewals, new categories, new buyers", "25"),
     ("models", "match_suppliers", "match", "Whiteboard step 4: match tenders to suppliers", "new"),
     ("models", "build_graph", "graph", "Whiteboard step 5: TenderKG-style graph and the feed per company", "new"),
     ("models", "build_briefs", "brief", "Whiteboard step 6: predicted call briefs, with a backtest", "new"),
-    ("pages", "feed_page", "pages", "feed_2027.html", "14"),
-    ("pages", "quiet_pairs_page", "pages", "quiet_pairs_2027.html", "15"),
-    ("pages", "step3_page", "pages", "step3_2027.html", "24"),
-    ("pages", "foresight_page", "pages", "foresight_2027.html: steps 5 and 6 (feed per company, call briefs)", "new"),
+    ("pages", "dashboard_data", "dashboard", "JSON for the React dashboard (dashboard/public/data/)", "new"),
 ]
 BY_NAME = {s[1]: s for s in STAGES}
 GROUPS = {g: [s[1] for s in STAGES if s[0] == g] for g in ("pulls", "region", "data", "models", "pages")}

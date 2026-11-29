@@ -4,7 +4,7 @@
 
 > **Reviewed and rerun 29 Nov 2026: see [REVIEW.md](REVIEW.md).** The review found that eForms corrigenda were counted as new calls (about a third of 2024–26 "calls"), fixed the incumbent probability (horizon, stale national data, newcomer model, supplier names), added the two deal types the panel could not see (new category at a known buyer, new buyer), built whiteboard step 4 (matching tenders to suppliers), and added a purged 70/15/15 time split next to the original one. Numbers in the sections below are from before the review unless REVIEW.md repeats them.
 
-> **Whiteboard steps 5 and 6 built 29 Nov 2026: see [STEPS_5_6.md](STEPS_5_6.md) and [`foresight_2027.html`](foresight_2027.html).** Step 5 writes every predicted tender into a TenderKG-style graph with its signals and the notices behind them (99.98% of deals linked to evidence) and builds a feed per company with competitors. Step 6 drafts each call before it is published: procedure, lots, award and selection criteria, value and timeline, every line sourced. Backtested on 12,000 calls, it beats the country baseline on 10 of 12 fields where the buyer has called in the group before (price-only award 81% against 72%, price weight 76% against 59%).
+> **Whiteboard steps 5 and 6 built 29 Nov 2026: see [STEPS_5_6.md](STEPS_5_6.md); browse the output in the [React dashboard](dashboard/README.md).** Step 5 writes every predicted tender into a TenderKG-style graph with its signals and the notices behind them (99.98% of deals linked to evidence) and builds a feed per company with competitors. Step 6 drafts each call before it is published: procedure, lots, award and selection criteria, value and timeline, every line sourced. Backtested on 12,000 calls, it beats the country baseline on 10 of 12 fields where the buyer has called in the group before (price-only award 81% against 72%, price weight 76% against 59%).
 
 ## Code layout
 
@@ -18,7 +18,7 @@ python run.py --list
 python run.py heavy
 ```
 
-`heavy` reruns everything after the data pulls, under both evaluation schemes (`asis` and `70_15_15`, see `pipeline/common.py`), logging each stage to `results/logs/<scheme>/`. Groups: `data`, `models`, `pages`, `all`; `pulls` and `region` run on their own. REVIEW.md has the module-to-old-step table; the step numbers used below are the old script numbers.
+`heavy` reruns everything after the data pulls, under both evaluation schemes (`asis` and `70_15_15`, see `pipeline/common.py`), logging each stage to `results/logs/<scheme>/`. Groups: `data`, `models`, `pages`, `all`; `pulls` and `region` run on their own. The `pages` group is `dashboard_data`, which writes the JSON for the [React dashboard](dashboard/README.md) (the self-contained HTML pages it replaces were removed on 29 Nov 2026). REVIEW.md has the module-to-old-step table; the step numbers used below are the old script numbers.
 
 ## Refinement: from regions to buyers (steps 6–9)
 
@@ -102,7 +102,7 @@ Step 9 built only part of the board's step 3: the 0.5 probability cut, and a TED
 | Step | Script | What it does |
 |---|---|---|
 | 23 | `pipeline/incumbents.py` (`build_step3`) | <ul><li>**Filters:** flags each pair at the cutoff and backtests the flags on the 2025 probable pairs.</li><li>**Graph:** joins TED eForms winners (from Nov 2023) with OpenTender's suppliers (TED rows before Nov 2023, national rows all years). OpenTender buyers are linked to TED buyers with step 21's matcher; suppliers are normalised as in step 9.</li><li>**Link model:** one row per award × candidate supplier, with features from awards before the award's quarter: pair wins, share, recency and rank; buyer wins and groups won; buyer and supplier degree and their product (preferential attachment); 5-year market share and rank in country × group; supplier activity; Adamic-Adar on the country graph (all groups, and the group alone). XGBoost, as on the board (leaf-wise trees with 31 leaves, 300 rounds, row and column subsampling 0.8), seeds 0–2. sklearn's HistGradientBoosting with the same setup gave the same test scores to within 0.008. Training uses 90,000 sampled awards from 2019 to Aug 2025.</li><li>**Labels:** p12 < 0.5 → below threshold; main earlier supplier's p(win) ≥ 0.5 → incumbent renewal; else outstanding, with the top 10 likely suppliers.</li></ul> About 10 minutes; `python incumbents.build_step3 3000 1500` runs a quick trial on fewer awards. |
-| 24 | `pipeline/pages.py` (`step3_page`) | Builds [`step3_2027.html`](step3_2027.html), one self-contained page (works offline, same look as the feed page): the step drawn with its 2027 counts, the filter backtest, the top-5 test against the baselines, and a filterable table of every probable call and early warning. Click a row for its top 5 likely suppliers and the reasons behind them. Rerun after step 23; a few seconds. |
+| 24 | `pipeline/dashboard.py` (`dashboard_data`) | Formerly `step3_page`, a self-contained HTML page. Step 3's calls, incumbents and likely suppliers are now browsed in the [React dashboard](dashboard/README.md), which `dashboard_data` feeds; a few seconds. |
 
 Reads steps 6, 7, 9, 11, 16 and 21 and the challenge notices. Needs `rapidfuzz` (step 21) and `xgboost` (`.venv/bin/pip install xgboost`; on macOS also `brew install libomp`).
 

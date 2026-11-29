@@ -18,14 +18,14 @@ The iteration answers three questions:
 
 | Output | Where |
 |---|---|
-| 2027 call feed: probability, window, evidence, incumbent, stage | `results/buyer_level/feed_2027_*.csv`, `feed_2027.html` |
-| 2027 step-3 labels: filters, likely suppliers, incumbent, stage (whiteboard step 3) | `results/step3/step3_*.csv`, `step3_2027.html` |
-| 2027 quiet-pair list with institution signals | `results/buyer_level/quiet_pairs_2027.csv`, `quiet_pairs_2027.html` |
+| 2027 call feed: probability, window, evidence, incumbent, stage | `results/buyer_level/feed_2027_*.csv`, the dashboard |
+| 2027 step-3 labels: filters, likely suppliers, incumbent, stage (whiteboard step 3) | `results/step3/step3_*.csv`, the dashboard |
+| 2027 quiet-pair list with institution signals | `results/buyer_level/quiet_pairs_2027.csv` |
 | Evidence on which signal families help | `results/**/model_summary.json`, ablation and importance files |
 | 2027 region-level outlook (first version) | `results/outlook_2027_by_region.csv` |
 | 2027 supplier matches (whiteboard step 4) | `results/step4/` (see REVIEW.md) |
-| Knowledge graph and feed per company (whiteboard step 5) | `results/step5/`, `foresight_2027.html` (see STEPS_5_6.md) |
-| Predicted call briefs and their backtest (whiteboard step 6) | `results/step6/`, `foresight_2027.html` (see STEPS_5_6.md) |
+| Knowledge graph and feed per company (whiteboard step 5) | `results/step5/`, the dashboard (see STEPS_5_6.md) |
+| Predicted call briefs and their backtest (whiteboard step 6) | `results/step6/`, the dashboard (see STEPS_5_6.md) |
 
 ### Not in scope
 
@@ -253,9 +253,8 @@ Each writes one self-contained HTML file (data, CSS and JS inline, no library, w
 
 | Step | Script | Reads | Writes |
 |---|---|---|---|
-| 14 | `pages.feed_page` | `feed_2027_probable.csv`, `feed_2027_early_warnings.csv`, `model_summary.json` | `feed_2027.html`: headline numbers, charts, a filterable and sortable table, definitions |
-| 15 | `pages.quiet_pairs_page` | `feed_2027_all_pairs.csv`, panel and institution panel at 2026-12-01, `profile_buyer_state.csv` | `results/buyer_level/quiet_pairs_2027.csv`, `quiet_pairs_2027.html` |
-| 24 | `pages.step3_page` | `results/step3/step3_tenders_2027.csv`, `step3_likely_suppliers_2027.csv`, `step3_summary.json` | `step3_2027.html`: the step with its 2027 counts, filter backtest, top-5 test against baselines, a filterable table of probable calls and early warnings (7,639 rows) with each pair's top 5 likely suppliers |
+| 14 | `dashboard.dashboard_data` | `results/step5/`, `results/step6/`, `results/deals/` | `dashboard/public/data/*.json` for the React dashboard (`dashboard/`), which replaces the former `feed_2027.html`, `quiet_pairs_2027.html`, `step3_2027.html` and `foresight_2027.html` |
+| 15 | `feed.build_quiet_pairs` | `feed_2027_all_pairs.csv`, panel and institution panel at 2026-12-01, `profile_buyer_state.csv` | `results/buyer_level/quiet_pairs_2027.csv` |
 
 Step 15 keeps quiet pairs outside GB and adds the buyer state (silent in all medtech, or active in other groups), buyer type, months since the pair's last call and last notice, call history, and an `institution_signals` text.
 

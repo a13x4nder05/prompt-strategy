@@ -1,6 +1,6 @@
 """Incumbent model (TED only), challenge check and the 2027 call feed.
 
-Stages (run with `python run.py <stage>`): build_feed.
+Stages (run with `python run.py <stage>`): build_feed, build_quiet_pairs.
 """
 import json, pathlib, re, unicodedata, warnings
 import numpy as np
@@ -279,3 +279,57 @@ against the challenge sample.
                    feed_probable_challenge_buyers=int(probable.buyer_in_challenge_data.sum()),
                    feed_early_warnings=int(len(early)))
     (RES / "model_summary.json").write_text(json.dumps(summary, indent=2, default=float))
+
+
+# ----------------------------------------------------------------------------------------------------
+# build_quiet_pairs  (was the data half of code/15_build_quiet_pairs_page.py)
+# ----------------------------------------------------------------------------------------------------
+def build_quiet_pairs():
+    """List every quiet pair for 2027: results/buyer_level/quiet_pairs_2027.csv.
+
+A quiet pair is a buyer x CPV group with no medtech call in the 12 months before the 1 Dec 2026 cutoff.
+For each one: the 2027 chance of a call (step 9's model), whether the whole buyer is silent in medtech or
+still buys in other groups, the buyer type, how long the pair has been silent, its call history, and the
+institution signals from steps 10-12 (health building works, equipment maintenance, hospital IT, EU funds)."""
+    ROOT = pathlib.Path(__file__).resolve().parents[1]
+    RES = ROOT / "results" / "buyer_level"
+    f = pd.read_csv(RES / "feed_2027_all_pairs.csv")
+    f = f[f.quiet_pair].copy()
+    f["cpv4"] = f.cpv_group.str[:4]
+    p = pd.read_parquet(ROOT / "data" / "panel_buyer_cpv_quarter.parquet")
+    p = p[p.cutoff == "2026-12-01"][["pair", "buyer_name", "country", "cpv4", "A_months_since_call", "A_calls_all",
+                                     "A_months_since_any", "A_buyer_calls_12m", "Bd_months_since_pin"]]
+    i = pd.read_parquet(ROOT / "data" / "panel_institution.parquet")
+    i = i[i.cutoff == "2026-12-01"].drop(columns=["buyer", "cutoff"])
+    q = f.merge(p, on=["buyer_name", "country", "cpv4"], how="left").merge(i, on="pair", how="left")
+    q["buyer_state"] = np.where(q.A_buyer_calls_12m > 0, "Active in other groups", "Silent in all medtech")
+    TYPE = {"other": "Other or unknown", "hospital": "Hospital", "university hospital": "University hospital",
+            "central purchasing": "Central purchasing", "regional health authority": "Regional health authority",
+            "municipality": "Municipality", "university or research": "University or research",
+            "defence or ministry": "Defence or ministry"}
+    q["buyer_type"] = q.I_type.map(TYPE).fillna("Other or unknown")
+
+    def inst(r):
+        out = []
+        if r.I_build_calls + r.I_build_awards > 0:
+            out.append(f"health building works in 3 y ({int(r.I_build_calls)} calls, {int(r.I_build_awards)} awards)")
+        if r.I_maint_ends_next12 > 0:
+            out.append("equipment maintenance contract ends within 12 months")
+        if r.I_maint_calls + r.I_maint_awards > 0:
+            out.append(f"equipment maintenance tendered in 2 y ({int(r.I_maint_calls + r.I_maint_awards)})")
+        if r.I_it_calls + r.I_it_awards > 0:
+            out.append(f"hospital IT tendered in 2 y ({int(r.I_it_calls + r.I_it_awards)})")
+        if r.I_eu_funds > 0:
+            out.append("EU-funded building, maintenance or IT notice")
+        return "; ".join(out)
+    q["institution_signals"] = q.apply(inst, axis=1)
+    q = q.sort_values("p_call_12m", ascending=False).reset_index(drop=True)
+    cols = ["buyer_name", "country", "nuts2", "cpv_group", "buyer_type", "buyer_state", "p_call_12m", "p_call_6m",
+            "A_months_since_call", "A_calls_all", "A_months_since_any", "A_buyer_calls_12m", "institution_signals",
+            "expected_window", "evidence", "stage", "incumbent", "p_incumbent_keeps", "single_bid_rate",
+            "buyer_in_challenge_data"]
+    out = q[cols].rename(columns={"A_months_since_call": "months_since_pair_call", "A_calls_all": "pair_calls_history",
+                                  "A_months_since_any": "months_since_pair_notice",
+                                  "A_buyer_calls_12m": "buyer_calls_other_groups_12m"})
+    out.to_csv(RES / "quiet_pairs_2027.csv", index=False)
+    return out
