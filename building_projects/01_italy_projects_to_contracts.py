@@ -141,15 +141,18 @@ def main():
     med = pd.DataFrame([(x["publication-number"][3:], x["publication-date"], x["notice-type"],
                          (x.get("classification-cpv") or [""])[0][:4], (x.get("buyer-identifier") or [""])[0],
                          (x.get("tender-value") or [None])[0]) for x in read_jsonl(NAT / "it_cig_*.jsonl")],
-                       columns=["CIG", "date", "kind", "cpv4", "buyer", "value"]).drop_duplicates("CIG")
+                       columns=["CIG", "date", "notice_kind", "cpv4", "buyer", "value"]).drop_duplicates("CIG")
     med["date"] = pd.to_datetime(med.date, errors="coerce")
+    log("medtech contracts", len(med))
     inst = pd.DataFrame([(x["cig"], x["publication-date"], x["family"], x.get("buyer-identifier"))
                          for x in read_jsonl(NAT / "it_inst_*.jsonl")], columns=["CIG", "date", "family", "buyer"]).drop_duplicates("CIG")
     inst["date"] = pd.to_datetime(inst.date, errors="coerce")
+    log("institutional contracts", len(inst))
 
     # A. direct: medtech contracts that carry a health project's CUP
     direct = link.merge(med, on="CIG").merge(proj[["CUP", "kind", "CATEGORIA_INTERVENTO", "ANNO_DECISIONE", "COSTO_PROGETTO"]], on="CUP")
     direct.to_csv(RES / "direct_cup_medtech_contracts.csv", index=False)
+    log("direct CUP-linked medtech contracts", len(direct))
     summ["direct"] = {"medtech_contracts": int(len(direct)), "projects": int(direct.CUP.nunique()),
                       "health_building_projects": int(direct[direct.kind == "health_building"].CUP.nunique()),
                       "by_cpv4": direct.cpv4.value_counts().head(12).to_dict(),
@@ -161,14 +164,39 @@ def main():
     hb["start"] = hb.works_date.fillna(pd.to_datetime(hb.ANNO_DECISIONE.astype("Int64").astype(str) + "-07-01", errors="coerce"))
     hb = hb.dropna(subset=["start"])
     # same-owner medtech contracts 0-48 months after start
-    m = hb[["CUP", "owner_id", "start", "CATEGORIA_INTERVENTO", "COSTO_PROGETTO"]].merge(
-        med.assign(owner_id=med.buyer.str.replace(r"\D", "", regex=True).str[-11:]), on="owner_id")
-    m["lag_m"] = (m.date - m.start).dt.days / 30.44
-    m = m[(m.lag_m >= 0) & (m.lag_m <= 48)]
+    # one owner at a time (a full merge is projects x contracts per ASL and does not fit in memory);
+    # keep one row per (project, CPV group): contract count and first / median lag
+    log("same-owner follow-ups, health building projects", len(hb))
+    medo = med[["date", "cpv4", "value"]].assign(owner_id=med.buyer.str.replace(r"\D", "", regex=True).str[-11:])
+    medo = medo.dropna(subset=["date"])
+    by_owner = dict(tuple(medo.groupby("owner_id")))
+    hbo = hb[["CUP", "owner_id", "start", "CATEGORIA_INTERVENTO", "COSTO_PROGETTO"]]
+    parts, lags, n_pairs = [], [], 0
+    for owner, g in hbo.groupby("owner_id"):
+        c = by_owner.get(owner)
+        if c is None:
+            continue
+        p = g.merge(c, on="owner_id")
+        p["lag_m"] = ((p.date - p.start).dt.days / 30.44).astype("float32")
+        p = p[(p.lag_m >= 0) & (p.lag_m <= 48)]
+        if p.empty:
+            continue
+        n_pairs += len(p)
+        lags.append(p.lag_m.to_numpy())
+        parts.append(p.groupby(["CUP", "owner_id", "CATEGORIA_INTERVENTO", "COSTO_PROGETTO", "start", "cpv4"],
+                               dropna=False).lag_m.agg(n_contracts="size", first_lag_m="min", median_lag_m="median")
+                     .reset_index())
+    m = pd.concat(parts, ignore_index=True)
     m.to_csv(RES / "same_owner_followups.csv", index=False)
-    summ["same_owner_0_48m"] = {"projects_with_followups": int(m.CUP.nunique()), "pairs": int(len(m)),
+    import numpy as np
+    alllags = pd.Series(np.concatenate(lags))
+    summ["same_owner_0_48m"] = {"projects_with_followups": int(m.CUP.nunique()), "pairs": int(n_pairs),
+                                "project_cpv4_rows": int(len(m)),
+                                "health_building_projects_with_start": int(len(hb)),
                                 "projects_with_works_cig": int(hb.works_date.notna().sum()),
-                                "lag_months_quartiles": m.lag_m.quantile([.25, .5, .75]).round(1).to_dict()}
+                                "lag_months_quartiles_all_pairs": alllags.quantile([.25, .5, .75]).round(1).to_dict(),
+                                "first_lag_months_quartiles_per_project_cpv4":
+                                    m.first_lag_m.quantile([.25, .5, .75]).round(1).to_dict()}
     tab = m.groupby(["CATEGORIA_INTERVENTO", "cpv4"]).CUP.nunique().rename("projects").reset_index() \
         .sort_values("projects", ascending=False)
     tab.to_csv(RES / "category_to_cpv4.csv", index=False)

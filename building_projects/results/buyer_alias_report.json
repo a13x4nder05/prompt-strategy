@@ -1,0 +1,263 @@
+{
+ "keys": 31790,
+ "clusters": 25875,
+ "edges": {
+  "ot_id_rejected": 827,
+  "ot_id": 114,
+  "ted_link": 1480,
+  "ted_link_rejected": 3222,
+  "canon": 3081,
+  "fuzzy": 1180,
+  "reform": 100
+ },
+ "match_before": 0.561,
+ "match_after": 0.63,
+ "by_country": [
+  {
+   "country": "DEU",
+   "before": 0.499,
+   "after": 0.635,
+   "projects": 2278
+  },
+  {
+   "country": "FRA",
+   "before": 0.484,
+   "after": 0.504,
+   "projects": 804
+  },
+  {
+   "country": "POL",
+   "before": 0.899,
+   "after": 0.911,
+   "projects": 562
+  },
+  {
+   "country": "NOR",
+   "before": 0.612,
+   "after": 0.665,
+   "projects": 361
+  },
+  {
+   "country": "IRL",
+   "before": 0.579,
+   "after": 0.583,
+   "projects": 302
+  },
+  {
+   "country": "ESP",
+   "before": 0.695,
+   "after": 0.732,
+   "projects": 298
+  },
+  {
+   "country": "SWE",
+   "before": 0.498,
+   "after": 0.53,
+   "projects": 285
+  },
+  {
+   "country": "ITA",
+   "before": 0.34,
+   "after": 0.471,
+   "projects": 259
+  },
+  {
+   "country": "CHE",
+   "before": 0.185,
+   "after": 0.249,
+   "projects": 249
+  },
+  {
+   "country": "CZE",
+   "before": 0.789,
+   "after": 0.794,
+   "projects": 228
+  },
+  {
+   "country": "ROU",
+   "before": 0.889,
+   "after": 0.913,
+   "projects": 207
+  },
+  {
+   "country": "BEL",
+   "before": 0.556,
+   "after": 0.577,
+   "projects": 196
+  },
+  {
+   "country": "GBR",
+   "before": 0.354,
+   "after": 0.392,
+   "projects": 189
+  },
+  {
+   "country": "AUT",
+   "before": 0.699,
+   "after": 0.761,
+   "projects": 163
+  },
+  {
+   "country": "PRT",
+   "before": 0.473,
+   "after": 0.473,
+   "projects": 110
+  },
+  {
+   "country": "SVK",
+   "before": 0.786,
+   "after": 0.786,
+   "projects": 103
+  },
+  {
+   "country": "DNK",
+   "before": 0.419,
+   "after": 0.535,
+   "projects": 86
+  },
+  {
+   "country": "FIN",
+   "before": 0.368,
+   "after": 0.754,
+   "projects": 57
+  },
+  {
+   "country": "HUN",
+   "before": 0.667,
+   "after": 0.667,
+   "projects": 51
+  },
+  {
+   "country": "HRV",
+   "before": 0.755,
+   "after": 0.755,
+   "projects": 49
+  },
+  {
+   "country": "NLD",
+   "before": 0.723,
+   "after": 0.766,
+   "projects": 47
+  },
+  {
+   "country": "SVN",
+   "before": 0.686,
+   "after": 0.686,
+   "projects": 35
+  },
+  {
+   "country": "MLT",
+   "before": 0.324,
+   "after": 0.324,
+   "projects": 34
+  },
+  {
+   "country": "EST",
+   "before": 0.727,
+   "after": 0.727,
+   "projects": 33
+  },
+  {
+   "country": "LVA",
+   "before": 0.81,
+   "after": 0.81,
+   "projects": 21
+  },
+  {
+   "country": "LTU",
+   "before": 0.857,
+   "after": 0.857,
+   "projects": 21
+  },
+  {
+   "country": "LUX",
+   "before": 0.778,
+   "after": 0.778,
+   "projects": 18
+  },
+  {
+   "country": "TUR",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 10
+  },
+  {
+   "country": "ISL",
+   "before": 0.429,
+   "after": 0.429,
+   "projects": 7
+  },
+  {
+   "country": "MNE",
+   "before": 0.5,
+   "after": 0.5,
+   "projects": 4
+  },
+  {
+   "country": "COD",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 2
+  },
+  {
+   "country": "JAM",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 2
+  },
+  {
+   "country": "SRB",
+   "before": 0.5,
+   "after": 0.5,
+   "projects": 2
+  },
+  {
+   "country": "LIE",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 1
+  },
+  {
+   "country": "GIN",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 1
+  },
+  {
+   "country": "GRC",
+   "before": 1.0,
+   "after": 1.0,
+   "projects": 1
+  },
+  {
+   "country": "GLP",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 1
+  },
+  {
+   "country": "MTQ",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 1
+  },
+  {
+   "country": "MDA",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 1
+  },
+  {
+   "country": "MKD",
+   "before": 1.0,
+   "after": 1.0,
+   "projects": 1
+  },
+  {
+   "country": "REU",
+   "before": 0.0,
+   "after": 0.0,
+   "projects": 1
+  }
+ ]
+}

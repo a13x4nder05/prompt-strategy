@@ -1,0 +1,71 @@
+{
+ "health_projects": 68673,
+ "by_kind": {
+  "health_building": 58074,
+  "medtech_equipment": 10599
+ },
+ "health_buildings_by_category": {
+  "STRUTTURE OSPEDALIERE": 33290,
+  "ALTRE STRUTTURE SANITARIE": 10571,
+  "ALTRI PRESIDI SANITARI TERRITORIALI": 7424,
+  "RESIDENZE SANITARIE ASSISTENZIALI": 4750,
+  "ALTRE STRUTTURE PER L'IGIENE LA PROFILASSI E LA TUTELA DELLA SALUTE": 2039
+ },
+ "health_buildings_by_type": {
+  "MANUTENZIONE STRAORDINARIA": 17715,
+  "NUOVA FORNITURA": 12062,
+  "NUOVA REALIZZAZIONE": 5792,
+  "RISTRUTTURAZIONE (PER CAMBIO DI DESTINAZIONE D'USO)": 5219,
+  "ALTRO": 4730,
+  "MANUTENZIONE ORDINARIA": 2529,
+  "MANUTENZIONE STRAORDINARIA DI ADEGUAMENTO IMPIANTISTICA E O ANTINCENDIO": 2400,
+  "AMPLIAMENTO (COMPRESA SOPRAELEVAZIONE) O POTENZIAMENTO": 1646,
+  "MANUTENZIONE STRAORDINARIA CON EFFICIENTAMENTO ENERGETICO": 874,
+  "RISTRUTTURAZIONE CON EFFICIENTAMENTO ENERGETICO": 665
+ },
+ "direct": {
+  "medtech_contracts": 28757,
+  "projects": 7326,
+  "health_building_projects": 6085,
+  "by_cpv4": {
+   "3319": 9730,
+   "3311": 6981,
+   "3312": 3599,
+   "3310": 2488,
+   "3316": 1802,
+   "3318": 1339,
+   "3315": 1324,
+   "3317": 809,
+   "3314": 368,
+   "3300": 238,
+   "3313": 79
+  },
+  "by_category": {
+   "STRUTTURE OSPEDALIERE": 14240,
+   "ALTRI PRESIDI SANITARI TERRITORIALI": 6063,
+   "ALTRE STRUTTURE SANITARIE": 4263,
+   "SERVIZI SANITARI": 2575,
+   "ALTRI SERVIZI PER LA COLLETTIVITA'": 671,
+   "PROTEZIONE E PROMOZIONE DELLA SALUTE UMANA": 194,
+   "SERVIZI PER L'ACCESSO E LA PRESA IN CARICO DA PARTE DELLA RETE ASSISTENZIALE": 158,
+   "ALTRE INFRASTRUTTURE PER ATTREZZATURE DI AREE PRODUTTIVE": 110
+  }
+ },
+ "same_owner_0_48m": {
+  "projects_with_followups": 32107,
+  "pairs": 41435303,
+  "project_cpv4_rows": 278051,
+  "health_building_projects_with_start": 58074,
+  "projects_with_works_cig": 1672,
+  "lag_months_quartiles_all_pairs": {
+   "0.25": 12.0,
+   "0.5": 24.4,
+   "0.75": 36.2
+  },
+  "first_lag_months_quartiles_per_project_cpv4": {
+   "0.25": 0.5,
+   "0.5": 2.8,
+   "0.75": 12.5
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "classifier": {
+  "train_rows": 89199,
+  "test_rows": 149644,
+  "test_pos_rate": 0.03676726096602603,
+  "auc": 0.8567,
+  "aucpr": 0.2225,
+  "best_iter": 65,
+  "auc_by_group": {
+   "3300": 0.873,
+   "3310": 0.69,
+   "3311": 0.831,
+   "3312": 0.687,
+   "3313": 0.783,
+   "3314": 0.733,
+   "3315": 0.702,
+   "3316": 0.737,
+   "3317": 0.885,
+   "3318": 0.667,
+   "3319": 0.683
+  },
+  "precision_top1pct": 0.373
+ },
+ "aft": {
+  "train_rows": 9303,
+  "test_rows": 3296,
+  "test_events": 3296,
+  "median_abs_err_months_events": 2.75,
+  "spearman_pred_vs_true_events": 0.264,
+  "baseline_median_abs_err_months": 17.97,
+  "best_iter": 11
+ },
+ "aft_building_works": {
+  "train_events": 1266,
+  "test_events": 4249,
+  "median_abs_err_months": 19.72,
+  "baseline_train_median_abs_err_months": 26.48,
+  "spearman": 0.238,
+  "train_lag_quartiles": {
+   "0.25": 4.5,
+   "0.5": 21.2,
+   "0.75": 50.4
+  }
+ },
+ "clf_top_features_gain": {
+  "CODICE_NATURA_INTERVENTO": 557.6,
+  "group": 332.3,
+  "year": 243.8,
+  "COPERTURA_FINANZIARIA": 119.1,
+  "log_cost": 109.9,
+  "kw_casa_comunita": 108.3,
+  "CODICE_TIPO_INTERVENTO": 88.5,
+  "kw_cot": 87.7,
+  "kw_radiology": 86.1,
+  "kw_oncology": 83.4,
+  "CODICE_CATEGORIA_INTERVENTO": 71.6,
+  "kw_osp_comunita": 58.8,
+  "kw_icu": 58.3,
+  "kw_equipment": 50.4,
+  "owner_health_auth": 46.6
+ },
+ "base_rate_by_group_48m": {
+  "3300": 0.0008,
+  "3310": 0.0087,
+  "3311": 0.152,
+  "3312": 0.0236,
+  "3313": 0.0007,
+  "3314": 0.0025,
+  "3315": 0.0188,
+  "3316": 0.0154,
+  "3317": 0.0105,
+  "3318": 0.0191,
+  "3319": 0.0575
+ }
+}
