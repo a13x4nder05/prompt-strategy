@@ -397,20 +397,20 @@
     }
   },
   "feed_2027": {
-    "pairs_p12_ge_0_3": 9116,
+    "pairs_p12_ge_0_3": 8701,
     "stages": {
-      "outstanding": 5339,
-      "below threshold": 3610,
+      "outstanding": 4996,
+      "below threshold": 3538,
       "incumbent renewal": 167
     },
-    "early_warnings": 1820,
-    "probable_with_incumbent": 5300,
-    "probable_p_incumbent_keeps_raw_mean": 0.2021055519580841,
-    "probable_p_incumbent_keeps_calibrated_mean": 0.20210556342983663,
-    "probable_p_new_supplier_wins_median": 0.7999666333198547,
-    "probable_flag_central_framework": 712,
-    "probable_flag_direct_award_route": 122,
-    "probable_flag_national_call_last_3m": 227
+    "early_warnings": 1844,
+    "probable_with_incumbent": 4972,
+    "probable_p_incumbent_keeps_raw_mean": 0.20219941437244415,
+    "probable_p_incumbent_keeps_calibrated_mean": 0.20219942902158677,
+    "probable_p_new_supplier_wins_median": 0.7880958318710327,
+    "probable_flag_central_framework": 659,
+    "probable_flag_direct_award_route": 121,
+    "probable_flag_national_call_last_3m": 231
   },
   "thresholds": {
     "call": 0.5,

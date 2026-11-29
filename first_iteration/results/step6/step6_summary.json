@@ -14,24 +14,24 @@
   "chosen": "brief without peers (min_own=1)",
   "test": {
     "PIN 1-12 months before | cpvs": {
-      "brief (min_own=1)": 0.807,
-      "brief + PIN": 0.807
+      "brief (min_own=1)": 0.809,
+      "brief + PIN": 0.809
     },
     "PIN 1-12 months before | deadline_d": {
-      "brief (min_own=1)": 0.606,
-      "brief + PIN": 0.606
+      "brief (min_own=1)": 0.605,
+      "brief + PIN": 0.605
     },
     "PIN 1-12 months before | duration_m": {
-      "brief (min_own=1)": 0.505,
-      "brief + PIN": 0.505
+      "brief (min_own=1)": 0.506,
+      "brief + PIN": 0.506
     },
     "PIN 1-12 months before | framework": {
       "brief (min_own=1)": 0.812,
       "brief + PIN": 0.812
     },
     "PIN 1-12 months before | n_lots": {
-      "brief (min_own=1)": 0.547,
-      "brief + PIN": 0.573
+      "brief (min_own=1)": 0.548,
+      "brief + PIN": 0.574
     },
     "PIN 1-12 months before | price_only": {
       "brief (min_own=1)": 0.746,
@@ -62,12 +62,12 @@
       "brief + PIN": 0.174
     },
     "PIN 1-12 months before | value": {
-      "brief (min_own=1)": 0.363,
+      "brief (min_own=1)": 0.362,
       "brief + PIN": 0.385
     },
     "PIN 1-12 months before | value_in_range": {
-      "brief (min_own=1)": 0.465,
-      "brief + PIN": 0.575
+      "brief (min_own=1)": 0.47,
+      "brief + PIN": 0.58
     },
     "all | cpvs": {
       "brief (min_own=1)": 0.697,
@@ -91,16 +91,16 @@
       "country x group baseline": 0.444
     },
     "all | framework": {
-      "brief (min_own=1)": 0.897,
+      "brief (min_own=1)": 0.896,
       "brief (min_own=2)": 0.891,
       "brief (min_own=3)": 0.89,
       "brief without peers (min_own=1)": 0.898,
       "country x group baseline": 0.875
     },
     "all | n_lots": {
-      "brief (min_own=1)": 0.464,
+      "brief (min_own=1)": 0.463,
       "brief (min_own=2)": 0.458,
-      "brief (min_own=3)": 0.455,
+      "brief (min_own=3)": 0.456,
       "brief without peers (min_own=1)": 0.464,
       "country x group baseline": 0.423
     },
@@ -113,7 +113,7 @@
     },
     "all | price_weight": {
       "brief (min_own=1)": 0.697,
-      "brief (min_own=2)": 0.678,
+      "brief (min_own=2)": 0.677,
       "brief (min_own=3)": 0.672,
       "brief without peers (min_own=1)": 0.696,
       "country x group baseline": 0.566
@@ -121,20 +121,20 @@
     "all | proc_type": {
       "brief (min_own=1)": 0.97,
       "brief (min_own=2)": 0.97,
-      "brief (min_own=3)": 0.971,
+      "brief (min_own=3)": 0.97,
       "brief without peers (min_own=1)": 0.971,
       "country x group baseline": 0.969
     },
     "all | quality_names": {
       "brief (min_own=1)": 0.466,
       "brief (min_own=2)": 0.435,
-      "brief (min_own=3)": 0.413,
+      "brief (min_own=3)": 0.414,
       "brief without peers (min_own=1)": 0.476,
       "country x group baseline": 0.317
     },
     "all | sel_types": {
       "brief (min_own=1)": 0.726,
-      "brief (min_own=2)": 0.723,
+      "brief (min_own=2)": 0.722,
       "brief (min_own=3)": 0.717,
       "brief without peers (min_own=1)": 0.734,
       "country x group baseline": 0.716
@@ -154,7 +154,7 @@
       "country x group baseline": 0.056
     },
     "all | value": {
-      "brief (min_own=1)": 0.412,
+      "brief (min_own=1)": 0.411,
       "brief (min_own=2)": 0.405,
       "brief (min_own=3)": 0.4,
       "brief without peers (min_own=1)": 0.415,
@@ -163,14 +163,14 @@
     "all | value_in_range": {
       "brief (min_own=1)": 0.437,
       "brief (min_own=2)": 0.499,
-      "brief (min_own=3)": 0.514,
+      "brief (min_own=3)": 0.515,
       "brief without peers (min_own=1)": 0.444,
       "country x group baseline": 0.435
     },
     "buyer has calls in group | cpvs": {
       "brief (min_own=1)": 0.712,
-      "brief (min_own=2)": 0.717,
-      "brief (min_own=3)": 0.716,
+      "brief (min_own=2)": 0.718,
+      "brief (min_own=3)": 0.717,
       "brief without peers (min_own=1)": 0.712,
       "country x group baseline": 0.728
     },
@@ -183,7 +183,7 @@
     },
     "buyer has calls in group | duration_m": {
       "brief (min_own=1)": 0.572,
-      "brief (min_own=2)": 0.548,
+      "brief (min_own=2)": 0.549,
       "brief (min_own=3)": 0.54,
       "brief without peers (min_own=1)": 0.572,
       "country x group baseline": 0.454
@@ -197,14 +197,14 @@
     },
     "buyer has calls in group | n_lots": {
       "brief (min_own=1)": 0.472,
-      "brief (min_own=2)": 0.464,
-      "brief (min_own=3)": 0.459,
+      "brief (min_own=2)": 0.465,
+      "brief (min_own=3)": 0.461,
       "brief without peers (min_own=1)": 0.472,
       "country x group baseline": 0.418
     },
     "buyer has calls in group | price_only": {
       "brief (min_own=1)": 0.812,
-      "brief (min_own=2)": 0.801,
+      "brief (min_own=2)": 0.8,
       "brief (min_own=3)": 0.794,
       "brief without peers (min_own=1)": 0.812,
       "country x group baseline": 0.716
@@ -212,14 +212,14 @@
     "buyer has calls in group | price_weight": {
       "brief (min_own=1)": 0.758,
       "brief (min_own=2)": 0.733,
-      "brief (min_own=3)": 0.724,
+      "brief (min_own=3)": 0.725,
       "brief without peers (min_own=1)": 0.758,
       "country x group baseline": 0.587
     },
     "buyer has calls in group | proc_type": {
       "brief (min_own=1)": 0.978,
       "brief (min_own=2)": 0.977,
-      "brief (min_own=3)": 0.978,
+      "brief (min_own=3)": 0.977,
       "brief without peers (min_own=1)": 0.978,
       "country x group baseline": 0.976
     },
@@ -233,7 +233,7 @@
     "buyer has calls in group | sel_types": {
       "brief (min_own=1)": 0.741,
       "brief (min_own=2)": 0.733,
-      "brief (min_own=3)": 0.724,
+      "brief (min_own=3)": 0.723,
       "brief without peers (min_own=1)": 0.742,
       "country x group baseline": 0.716
     },
@@ -261,62 +261,62 @@
     "buyer has calls in group | value_in_range": {
       "brief (min_own=1)": 0.444,
       "brief (min_own=2)": 0.521,
-      "brief (min_own=3)": 0.542,
+      "brief (min_own=3)": 0.541,
       "brief without peers (min_own=1)": 0.447,
       "country x group baseline": 0.434
     },
     "no own calls in group | cpvs": {
-      "brief (min_own=1)": 0.65,
-      "brief (min_own=2)": 0.659,
-      "brief (min_own=3)": 0.666,
+      "brief (min_own=1)": 0.651,
+      "brief (min_own=2)": 0.66,
+      "brief (min_own=3)": 0.667,
       "brief without peers (min_own=1)": 0.672,
       "country x group baseline": 0.672
     },
     "no own calls in group | deadline_d": {
-      "brief (min_own=1)": 0.598,
-      "brief (min_own=2)": 0.601,
-      "brief (min_own=3)": 0.604,
+      "brief (min_own=1)": 0.597,
+      "brief (min_own=2)": 0.6,
+      "brief (min_own=3)": 0.602,
       "brief without peers (min_own=1)": 0.605,
       "country x group baseline": 0.605
     },
     "no own calls in group | duration_m": {
       "brief (min_own=1)": 0.42,
-      "brief (min_own=2)": 0.419,
-      "brief (min_own=3)": 0.418,
+      "brief (min_own=2)": 0.418,
+      "brief (min_own=3)": 0.417,
       "brief without peers (min_own=1)": 0.411,
       "country x group baseline": 0.411
     },
     "no own calls in group | framework": {
-      "brief (min_own=1)": 0.852,
+      "brief (min_own=1)": 0.851,
       "brief (min_own=2)": 0.852,
       "brief (min_own=3)": 0.853,
       "brief without peers (min_own=1)": 0.856,
       "country x group baseline": 0.856
     },
     "no own calls in group | n_lots": {
-      "brief (min_own=1)": 0.438,
-      "brief (min_own=2)": 0.44,
+      "brief (min_own=1)": 0.437,
+      "brief (min_own=2)": 0.439,
       "brief (min_own=3)": 0.441,
       "brief without peers (min_own=1)": 0.438,
       "country x group baseline": 0.438
     },
     "no own calls in group | price_only": {
-      "brief (min_own=1)": 0.747,
-      "brief (min_own=2)": 0.754,
-      "brief (min_own=3)": 0.759,
+      "brief (min_own=1)": 0.745,
+      "brief (min_own=2)": 0.752,
+      "brief (min_own=3)": 0.758,
       "brief without peers (min_own=1)": 0.761,
       "country x group baseline": 0.761
     },
     "no own calls in group | price_weight": {
-      "brief (min_own=1)": 0.505,
+      "brief (min_own=1)": 0.503,
       "brief (min_own=2)": 0.503,
       "brief (min_own=3)": 0.505,
       "brief without peers (min_own=1)": 0.501,
       "country x group baseline": 0.501
     },
     "no own calls in group | proc_type": {
-      "brief (min_own=1)": 0.948,
-      "brief (min_own=2)": 0.95,
+      "brief (min_own=1)": 0.949,
+      "brief (min_own=2)": 0.949,
       "brief (min_own=3)": 0.95,
       "brief without peers (min_own=1)": 0.95,
       "country x group baseline": 0.95
@@ -324,19 +324,19 @@
     "no own calls in group | quality_names": {
       "brief (min_own=1)": 0.337,
       "brief (min_own=2)": 0.343,
-      "brief (min_own=3)": 0.345,
+      "brief (min_own=3)": 0.348,
       "brief without peers (min_own=1)": 0.346,
       "country x group baseline": 0.346
     },
     "no own calls in group | sel_types": {
       "brief (min_own=1)": 0.686,
       "brief (min_own=2)": 0.694,
-      "brief (min_own=3)": 0.701,
+      "brief (min_own=3)": 0.7,
       "brief without peers (min_own=1)": 0.713,
       "country x group baseline": 0.713
     },
     "no own calls in group | sme": {
-      "brief (min_own=1)": 0.898,
+      "brief (min_own=1)": 0.897,
       "brief (min_own=2)": 0.898,
       "brief (min_own=3)": 0.899,
       "brief without peers (min_own=1)": 0.902,
@@ -350,16 +350,16 @@
       "country x group baseline": 0.059
     },
     "no own calls in group | value": {
-      "brief (min_own=1)": 0.403,
+      "brief (min_own=1)": 0.399,
       "brief (min_own=2)": 0.405,
-      "brief (min_own=3)": 0.405,
+      "brief (min_own=3)": 0.406,
       "brief without peers (min_own=1)": 0.414,
       "country x group baseline": 0.414
     },
     "no own calls in group | value_in_range": {
-      "brief (min_own=1)": 0.418,
-      "brief (min_own=2)": 0.441,
-      "brief (min_own=3)": 0.443,
+      "brief (min_own=1)": 0.42,
+      "brief (min_own=2)": 0.443,
+      "brief (min_own=3)": 0.445,
       "brief without peers (min_own=1)": 0.436,
       "country x group baseline": 0.436
     }
@@ -786,15 +786,15 @@
     "no own calls in group | value_in_range | europe": 0.055
   },
   "briefs_2027": {
-    "n": 9342,
+    "n": 8927,
     "confidence": {
-      "high": 7846,
-      "medium": 907,
-      "low": 589
+      "high": 7542,
+      "medium": 779,
+      "low": 606
     },
     "with_value": 1.0,
-    "with_pin": 0.05898094626418326,
-    "with_buyer_documents": 0.06979233568828945
+    "with_pin": 0.06049064635375826,
+    "with_buyer_documents": 0.07180463761622045
   },
   "documents": {
     "tender_group_rows": 2123,

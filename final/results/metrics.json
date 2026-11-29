@@ -40,33 +40,33 @@
     "precision_top500_per_quarter": 0.026
   },
   "deals_2027": {
-    "1 open renewal": 3901,
+    "1 open renewal": 3675,
     "3 new buyer (no medtech notice yet)": 496,
-    "3 new buyer": 474,
+    "3 new buyer": 430,
     "2 new category, known buyer": 165
   },
   "supplier_match_precision_at_10": 0.162,
   "supplier_match_base_rate": 0.042,
   "graph_2027": {
     "nodes": {
-      "Notice": 37484,
-      "Signal": 35269,
-      "Company": 11129,
-      "PredictedTender": 9838,
-      "Buyer": 2837,
-      "Region": 283,
+      "Notice": 36232,
+      "Signal": 33599,
+      "Company": 10818,
+      "PredictedTender": 9423,
+      "Buyer": 2786,
+      "Region": 282,
       "Context": 124,
       "CPV": 12
     },
     "tenders_by_deal_type": {
-      "1 open renewal": 3782,
-      "watch (below threshold)": 3368,
-      "outstanding, incumbent strong (watch)": 1390,
+      "1 open renewal": 3562,
+      "watch (below threshold)": 3330,
+      "outstanding, incumbent strong (watch)": 1278,
       "3 new buyer (no medtech notice yet)": 496,
-      "3 new buyer": 355,
+      "3 new buyer": 317,
       "2 new category, known buyer": 165,
-      "incumbent renewal (watch)": 163,
-      "1 open renewal + 3 new buyer": 119
+      "incumbent renewal (watch)": 162,
+      "1 open renewal + 3 new buyer": 113
     }
   },
   "challenge_sample_check": {

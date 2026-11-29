@@ -1,9 +1,9 @@
 id:ID,label,name,attrs,:LABEL
-A|high (500k-1M),Amount,high (500k-1M),{},Amount
 A|medium (100k-300k),Amount,medium (100k-300k),{},Amount
 A|very high (1M-5M),Amount,very high (1M-5M),{},Amount
-A|major (>5M),Amount,major (>5M),{},Amount
 A|medium high (300k-500k),Amount,medium high (300k-500k),{},Amount
-A|medium low (50k-100k),Amount,medium low (50k-100k),{},Amount
+A|high (500k-1M),Amount,high (500k-1M),{},Amount
+A|major (>5M),Amount,major (>5M),{},Amount
 A|low (10k-50k),Amount,low (10k-50k),{},Amount
+A|medium low (50k-100k),Amount,medium low (50k-100k),{},Amount
 A|very low (<10k),Amount,very low (<10k),{},Amount

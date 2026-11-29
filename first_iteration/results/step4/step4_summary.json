@@ -95,12 +95,12 @@
     "avg_precision_rows": 0.06557842133223742
   },
   "feed_2027": {
-    "tenders": 4540,
-    "match_rows": 44841,
-    "suppliers_in_feed": 9863,
+    "tenders": 4270,
+    "match_rows": 42250,
+    "suppliers_in_feed": 9650,
     "by_deal_type": {
-      "1 open renewal": 3901,
-      "3 new buyer": 474,
+      "1 open renewal": 3675,
+      "3 new buyer": 430,
       "2 new category, known buyer": 165
     }
   }
