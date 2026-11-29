@@ -88,11 +88,27 @@ The first checks packages, the 33 stages, every key output and its columns, and 
 .venv/bin/python final/build_final.py
 ```
 
-Dashboard:
+Dashboard: a ready-built copy with its data is in [`dashboard/`](dashboard/). Serve it (no install needed) and open http://127.0.0.1:8790:
 
 ```bash
-cd first_iteration && ../.venv/bin/python run.py dashboard_data && cd dashboard && npm install && npm run dev
+python3 -m http.server 8790 --bind 127.0.0.1 --directory final/dashboard
 ```
+
+To rebuild it after a pipeline run (from the repository root):
+
+```bash
+cd first_iteration && ../.venv/bin/python run.py dashboard_data && cd dashboard && npm install && npx vite build --outDir ../../final/dashboard --emptyOutDir
+```
+
+For development, `npm run dev` in `first_iteration/dashboard/` serves it at http://127.0.0.1:5178. Details in [`first_iteration/dashboard/README.md`](../first_iteration/dashboard/README.md).
+
+| View | What it shows |
+|---|---|
+| **Opportunities** | Every predicted 2027 call by deal type, with filters, charts and a sortable table. The detail panel shows why the call is expected (signals with their TED notices), the drafted call brief, and the competition |
+| **Map** | One pin per buyer at its postal address: 2,696 of 2,837 buyers at a street address or postcode, from TED and geocoded with OpenStreetMap |
+| **Graph** | An overview of countries → buyers → deals. For any call, buyer or company: evidence → signals → call → buyer → suppliers |
+| **Company view** | A supplier's own renewals to defend, the calls it fits, and the competitors it meets |
+| **Method & accuracy** | Deal-type definitions, model scores, and the call-brief backtest |
 
 The committed 2027 feeds were scored with the third-iteration forecaster, whose monthly training panel (`third-iteration/data/`) is not in git. Without it, `build_feed` still runs and falls back to the iteration-1 model (12-month AUC 0.883 against the forecaster's 0.885 on the same rows), and it prints that it did.
 
@@ -110,6 +126,7 @@ Extra packages beyond pandas/scikit-learn: `xgboost`, `lightgbm`, `statsmodels`,
 | `results/deals_2027_top100_per_type.csv` | Deal types 1 (open renewal), 2 (new category at a known buyer), 3 (new buyer) |
 | `results/call_briefs_2027_sample.jsonl` | 50 predicted call briefs with sources |
 | `results/dated_cases_backtest.jsonl` | 110 backtest alerts with the dated notices and the call that followed (or not) |
+| `dashboard/` | The dashboard, built with its data (open with the command in section 5) |
 | `smoke_test.py`, `build_final.py` | Checks and rebuild |
 
 Deeper write-ups: `first_iteration/README.md`, `SPEC.md`, `REVIEW.md`, `QUIET_PAIRS.md`, `STEPS_5_6.md`, `HANNES_SIGNALS.md`.

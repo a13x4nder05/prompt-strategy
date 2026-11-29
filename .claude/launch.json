@@ -4,8 +4,27 @@
     {
       "name": "dashboard",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "first_iteration/dashboard", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "first_iteration/dashboard",
+        "run",
+        "dev"
+      ],
       "port": 5178
+    },
+    {
+      "name": "final-dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8790",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "final/dashboard"
+      ],
+      "port": 8790
     }
   ]
 }
