@@ -1,0 +1,40 @@
+{
+ "horizon_months": 3,
+ "budget_per_cutoff": 25,
+ "quiet_only": true,
+ "cutoffs": 10,
+ "alerts": 250,
+ "hits": 118,
+ "precision": 0.472,
+ "base_rate_in_pool": 0.03081235937096556,
+ "lift": 15.318528332003192,
+ "alerts_with_cited_notice": 0.884,
+ "median_alert_lead_days": 30.5,
+ "median_evidence_lead_days": 108.0,
+ "by_top_family": {
+  "buyer": {
+   "alerts": 119,
+   "precision": 0.412
+  },
+  "call_cycle": {
+   "alerts": 37,
+   "precision": 0.514
+  },
+  "contract_end": {
+   "alerts": 3,
+   "precision": 0.333
+  },
+  "market": {
+   "alerts": 3,
+   "precision": 0.0
+  },
+  "other": {
+   "alerts": 3,
+   "precision": 0.333
+  },
+  "pin": {
+   "alerts": 85,
+   "precision": 0.565
+  }
+ }
+}

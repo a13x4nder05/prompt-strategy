@@ -25,3 +25,7 @@ first_iteration/dashboard/node_modules/
 first_iteration/dashboard/dist/
 first_iteration/dashboard/*.tsbuildinfo
 first_iteration/dashboard/public/data/
+
+# third iteration: regenerable panel and model artifacts
+third-iteration/data/
+third-iteration/models/

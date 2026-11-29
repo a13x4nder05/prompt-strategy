@@ -189,3 +189,114 @@ purchase before it can enter the queue. A candidate needs
 manual checks of the passage and the later buyer/project match before it
 counts as a verified cross-procedure opportunity. The training script does
 not run this command or score held-out results.
+
+## Forecast tenders after a device award
+
+From this directory, run:
+
+```sh
+python -m tender_signals.device_follow_on --audit-horizons
+```
+
+The command reads the provided Viran notices Parquet. It needs no document
+download or text encoder. Pass `--notices PATH` to use another copy of the
+snapshot. The default target is a new competition within 60 days of the public
+award date, for the same buyer and a candidate follow-on category. Named
+winning lots identify imaging equipment, endoscopes, infusion pumps, dialysis
+machines, and clinical analysers. Candidates include reagents, dialysis and
+infusion supplies, imaging support, and equipment service. The CPV rules
+live in `tender_signals/device_follow_on.py`.
+
+Training compares two regularized logistic regressions. Both learn from
+recent calls, award activity, season, and candidate category. The second
+also uses the awarded device family and whether it commonly pairs with that
+category under the explicit rules. Training outcomes must resolve before
+the held-out award period. The same procedure and categories already
+listed in the original purchase scope are excluded. Portal and country
+activity is a coverage proxy. A zero means no matching call was observed.
+
+The output directory `outputs/device-follow-on/` contains `summary.json`,
+`observed-category-matches.jsonl`, `heldout-predictions.jsonl`, and a
+`model.joblib` when fitting is possible. The optional horizon audit counts
+examples at 30, 60, 90, 120 and 180 days. Category matches identify leads for
+review. They require a model, platform, facility or other source link to
+establish that a later procurement actually follows from the earlier award.
+
+### TED backtest
+
+From the repository root, run:
+
+```sh
+PYTHONPATH=second-iteration python -m tender_signals.ted_device_follow_on --fetch
+```
+
+The TED version uses the same models and 60-day forecast horizon. It fetches
+the selected device and follow-on CPVs from the public TED Search API for
+January 2024 through November 26, 2026, including reagent and service codes
+outside the repo's original CPV 331 collection. It caches each completed month
+and its hash under `outputs/device-follow-on-ted/`. Omit `--fetch` to train again
+from the cache. The default holdout starts January 2026. The script excludes
+marked amendments and deduplicates competition notices by procedure identifier
+where present. Buyer matching uses country and normalized buyer name.
+
+TED Search returns flattened CPVs. The script retains awards with an observed
+winner, one device family, and at most one reported result lot. It reports
+results both across all categories and for the device-specific subset with
+generic equipment service removed. The outcome is a later same-buyer
+competition in that category. Confirm compatibility or shared facility
+separately before calling any match a verified follow-on purchase.
+
+### Forecast tender timing around contract expiry
+
+From the repository root, run:
+
+```sh
+PYTHONPATH=second-iteration python -m tender_signals.ted_expiry
+```
+
+The script reads the repo's TED medtech history with known amendments removed
+and joins explicit end dates from the raw TED award files. It requires a named
+winner and a single four-digit CPV group, and uses only awards published before
+the forecast starts. Forecasts cover buyer and category pairs with a known
+end date between 90 days before and 365 days after the forecast starts.
+
+The two models predict the first new call in six consecutive 30-day bins,
+plus the probability of no call within 180 days. They use the same cohort and
+past tender features. The second model also sees proximity to scheduled
+end dates. A category match can come from a purchase unrelated to the
+expiring contract, so this is a buyer and category forecast rather than a
+contract renewal label.
+
+The 2026 backtest excludes training windows with outcomes still unresolved
+at the test start. The deployment model is then refit on all resolved windows.
+Under `outputs/ted-expiry/`, see `summary.json`, `model.joblib`,
+`heldout-predictions.parquet` and `latest-forecast.parquet`. Days 1–30 start
+on the row's forecast date. Use `--help` for configurable paths and dates.
+
+### Forecast a tender using its announced publication date
+
+From the repository root, train on public TED data:
+
+```sh
+PYTHONPATH=second-iteration python -m tender_signals.ted_planned_dates --fetch
+```
+
+The script retrieves PIN-only notices with a stated date (BT-127) and joins
+them to later competition notices that explicitly reference them (BT-125).
+It excludes marked amendments and keeps one earliest linked competition per
+procedure. The model estimates the historical delay distribution by buyer
+country and announced lead time, with small groups drawn toward a common
+lead-time distribution. A chronological validation split picks the point
+forecast from the stated date, a global median correction, and the
+country/lead-time correction. The output includes a central 80% window.
+
+The later 2026 holdout measures timing for observed linked calls within
+120 days after the stated date. It does not estimate the chance of a call
+occurring. Results for the medtech subset are reported separately. The
+checkpoint, dated predictions, source hashes and cached notices are saved
+under `outputs/ted-planned-dates/`. Omit `--fetch` to reuse the cache.
+
+```sh
+PYTHONPATH=second-iteration python -m tender_signals.ted_planned_dates \
+  --predict 2026-12-01 2027-02-15 FIN
+```
