@@ -253,6 +253,13 @@ def main():
     dq = lambda d: xgb.DMatrix(to_x(d, cols, cats), d.next_m.to_numpy(), enable_categorical=True)
     qm = xgb.train(qprm, dq(etr), 3000, evals=[(dq(eva), "val")], early_stopping_rounds=150, verbose_eval=False)
     qm.save_model(MOD / "eu_timing_quantiles.json")
+    qv0 = qm.predict(dq(eva), iteration_range=(0, qm.best_iteration + 1)); tv0 = eva.next_m.to_numpy()
+    sc0 = np.maximum(qv0[:, 0] - tv0, tv0 - qv0[:, 2])
+    (MOD / "eu_model_meta.json").write_text(json.dumps({
+        "cols": cols, "cats": cats, "horizon": H, "quantiles": [0.1, 0.5, 0.9],
+        "calibration_widen_months": {"80": float(np.quantile(sc0, 0.8)), "90": float(np.quantile(sc0, 0.9))},
+        "might_best_iteration": int(m.best_iteration), "timing_best_iteration": int(qm.best_iteration),
+        "group_rate_train": tr.groupby("group").y_might.mean().round(4).to_dict()}, ensure_ascii=False))
     for name, d in (("test", ete), ("finland_holdout", efi)):
         if len(d) < 20:
             continue

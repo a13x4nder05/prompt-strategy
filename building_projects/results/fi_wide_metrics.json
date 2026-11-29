@@ -1,0 +1,177 @@
+{
+ "projects": 297,
+ "projects_scored": 279,
+ "projects_both_sources": 118,
+ "medtech_calls": 2743,
+ "regions": 20,
+ "scored_to_2023_11": {
+  "model": {
+   "rows": 3069,
+   "base_rate": 0.6233,
+   "auc": 0.8366,
+   "avg_precision": 0.9082,
+   "precision_top5pct": 0.9935,
+   "precision_at_p80": 0.9723,
+   "share_at_p80": 0.3532,
+   "precision_at_p90": 0.9803,
+   "share_at_p90": 0.1984,
+   "quiet_rows": 1515,
+   "quiet_base_rate": 0.3782,
+   "quiet_auc": 0.6343,
+   "quiet_avg_precision": 0.4985
+  },
+  "baseline_frequency": {
+   "rows": 3069,
+   "base_rate": 0.6233,
+   "auc": 0.8457,
+   "avg_precision": 0.9057,
+   "precision_top5pct": 1.0,
+   "precision_at_p80": 0.7907,
+   "share_at_p80": 0.6399,
+   "precision_at_p90": 0.7907,
+   "share_at_p90": 0.6399,
+   "quiet_rows": 1515,
+   "quiet_base_rate": 0.3782,
+   "quiet_auc": 0.6691,
+   "quiet_avg_precision": 0.5005
+  },
+  "baseline_group_rate": {
+   "rows": 3069,
+   "base_rate": 0.6233,
+   "auc": 0.6096,
+   "avg_precision": 0.7455,
+   "precision_top5pct": 0.9216,
+   "quiet_rows": 1515,
+   "quiet_base_rate": 0.3782,
+   "quiet_auc": 0.5496,
+   "quiet_avg_precision": 0.4936
+  },
+  "calibration": [
+   {
+    "b": "(0.0, 0.2]",
+    "size": "243",
+    "mean": "0.202"
+   },
+   {
+    "b": "(0.2, 0.4]",
+    "size": "741",
+    "mean": "0.348"
+   },
+   {
+    "b": "(0.4, 0.6]",
+    "size": "462",
+    "mean": "0.47"
+   },
+   {
+    "b": "(0.6, 0.8]",
+    "size": "539",
+    "mean": "0.622"
+   },
+   {
+    "b": "(0.8, 0.9]",
+    "size": "475",
+    "mean": "0.962"
+   },
+   {
+    "b": "(0.9, 1.0]",
+    "size": "609",
+    "mean": "0.98"
+   }
+  ],
+  "timing": {
+   "events": 1913,
+   "median_abs_err_months": 4.46,
+   "within_6m": 0.582,
+   "within_12m": 0.844,
+   "baseline_median_abs_err_months": 2.33,
+   "calibrated80_coverage": 0.756,
+   "calibrated90_coverage": 0.893,
+   "calibrated80_median_width_months": 21.9
+  }
+ },
+ "both_sources_to_2020_08": {
+  "model": {
+   "rows": 1298,
+   "base_rate": 0.6641,
+   "auc": 0.8323,
+   "avg_precision": 0.9181,
+   "precision_top5pct": 1.0,
+   "precision_at_p80": 0.9882,
+   "share_at_p80": 0.3259,
+   "precision_at_p90": 1.0,
+   "share_at_p90": 0.1764,
+   "quiet_rows": 624,
+   "quiet_base_rate": 0.4167,
+   "quiet_auc": 0.6385,
+   "quiet_avg_precision": 0.526
+  },
+  "baseline_frequency": {
+   "rows": 1298,
+   "base_rate": 0.6641,
+   "auc": 0.8285,
+   "avg_precision": 0.9054,
+   "precision_top5pct": 1.0,
+   "precision_at_p80": 0.8389,
+   "share_at_p80": 0.6502,
+   "precision_at_p90": 0.8389,
+   "share_at_p90": 0.6502,
+   "quiet_rows": 624,
+   "quiet_base_rate": 0.4167,
+   "quiet_auc": 0.6118,
+   "quiet_avg_precision": 0.4837
+  },
+  "baseline_group_rate": {
+   "rows": 1298,
+   "base_rate": 0.6641,
+   "auc": 0.6366,
+   "avg_precision": 0.7909,
+   "precision_top5pct": 0.9062,
+   "quiet_rows": 624,
+   "quiet_base_rate": 0.4167,
+   "quiet_auc": 0.6076,
+   "quiet_avg_precision": 0.5695
+  },
+  "calibration": [
+   {
+    "b": "(0.0, 0.2]",
+    "size": "112",
+    "mean": "0.223"
+   },
+   {
+    "b": "(0.2, 0.4]",
+    "size": "255",
+    "mean": "0.369"
+   },
+   {
+    "b": "(0.4, 0.6]",
+    "size": "235",
+    "mean": "0.57"
+   },
+   {
+    "b": "(0.6, 0.8]",
+    "size": "273",
+    "mean": "0.7"
+   },
+   {
+    "b": "(0.8, 0.9]",
+    "size": "194",
+    "mean": "0.974"
+   },
+   {
+    "b": "(0.9, 1.0]",
+    "size": "229",
+    "mean": "1.0"
+   }
+  ],
+  "timing": {
+   "events": 862,
+   "median_abs_err_months": 5.03,
+   "within_6m": 0.552,
+   "within_12m": 0.829,
+   "baseline_median_abs_err_months": 2.4,
+   "calibrated80_coverage": 0.781,
+   "calibrated90_coverage": 0.908,
+   "calibrated80_median_width_months": 23.7
+  }
+ }
+}
