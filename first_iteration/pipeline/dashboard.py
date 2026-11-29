@@ -8,7 +8,7 @@ dashboard/public/data/:
 - meta.json         headline numbers, lens counts, lookups (CPV groups, countries, signal kinds), backtest table
 - tenders.json      one record per predicted tender (columnar), with its lens, scores, window, signals, bidders, value
 - feed.json         the feed per company: company list plus (company, tender, role, relevance, expected value) rows
-- (map) each tender's lat/lon: its buyer's most common NUTS 3 region in TED, else NUTS 2, else the country
+- (map) each tender's lat/lon: its buyer's geocoded TED address, else its most common NUTS 3 region, NUTS 2, country
 - graph/b<i>.json   the knowledge graph around buyer i's tenders (nodes, edges, call briefs), loaded on demand
 
 The lens is the deal type in the user's words:
@@ -133,20 +133,29 @@ def nuts_points():
 
 
 def locate(t):
-    """lat, lon, precision (3 NUTS 3, 2 NUTS 2, 0 country) and region name per tender."""
+    """lat, lon, precision and place name per tender. Precision: address, postcode or city when the buyer's TED
+    address was geocoded (pull_buyer_addresses, geocode_buyers), else nuts3, nuts2 or country centre."""
     pts = nuts_points()
     if not pts:
         print("no GISCO points: run `python run.py pull_nuts_points` for the map")
+    geo_f = ROOT / "data" / "buyer_geo.parquet"
+    geo = pd.read_parquet(geo_f).set_index("buyer") if geo_f.exists() else None
+    if geo is None:
+        print("no geocoded addresses: run pull_buyer_addresses and geocode_buyers to place buyers at their address")
     n3 = buyer_nuts3()
     out = []
     for b, n2, c in zip(t.buyer, t.nuts2, t.country):
-        for code, prec in ((n3.get(b), 3), (n2 if isinstance(n2, str) else None, 2), (c, 0)):
+        if geo is not None and b in geo.index:
+            g = geo.loc[b]
+            out.append((round(float(g.lat), 5), round(float(g.lon), 5), g.precision, str(g.place or "").split(",")[0]))
+            continue
+        for code, prec in ((n3.get(b), "nuts3"), (n2 if isinstance(n2, str) else None, "nuts2"), (c, "country")):
             if code and code in pts:
                 out.append((pts[code][0], pts[code][1], prec, pts[code][2]))
                 break
         else:
             ll = OTHER_POINTS.get(c)
-            out.append((ll[0], ll[1], 0, c) if ll else (None, None, None, None))
+            out.append((ll[0], ll[1], "country", c) if ll else (None, None, None, None))
     return out
 
 

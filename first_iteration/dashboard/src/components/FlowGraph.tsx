@@ -1,10 +1,12 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowSquareOut, Buildings, CaretDown, CaretUp, Factory, FileText, Info, Lightning, Target } from "@phosphor-icons/react";
+import { ArrowSquareOut, Buildings, CaretDown, CaretUp, Factory, FileText, Flag, Graph, Info, Lightning, Target } from "@phosphor-icons/react";
+import { LENS_META } from "../model";
+import { LENSES } from "../data";
 import type { Focus } from "../store";
 import type { FCard, FModel, FRow } from "../flowModel";
 
-const KIND_ICON = { tender: Target, buyer: Buildings, company: Factory, signal: Lightning, notice: FileText, context: Info, list: Factory };
-const KIND_LABEL = { tender: "Predicted call", buyer: "Buyer", company: "Company", signal: "Signal", notice: "Notice", context: "Context", list: "" };
+const KIND_ICON = { tender: Target, buyer: Buildings, company: Factory, signal: Lightning, notice: FileText, context: Info, list: Factory, country: Flag };
+const KIND_LABEL = { tender: "Predicted call", buyer: "Buyer", company: "Company", signal: "Signal", notice: "Notice", context: "Context", list: "", country: "Country" };
 
 interface Path {
   key: string;
@@ -141,7 +143,11 @@ export default function FlowGraph({ model, onFocus }: { model: FModel; onFocus: 
 function Card({ c, open, dim, toggle, onHover, onFocus }: { c: FCard; open: boolean; dim: boolean; toggle: () => void; onHover: (id: string | null) => void; onFocus: (f: Focus) => void; firstCol: boolean }) {
   const Icon = KIND_ICON[c.kind];
   const hasRows = !!c.rows?.length;
-  const titleEl = c.focus ? (
+  const titleEl = c.onClick ? (
+    <button className="flow-title link" onClick={c.onClick} aria-pressed={!!c.selected}>
+      {c.title}
+    </button>
+  ) : c.focus ? (
     <button className="flow-title link" onClick={() => onFocus(c.focus!)} title={`Put ${c.title} at the centre`}>
       {c.title}
     </button>
@@ -154,7 +160,10 @@ function Card({ c, open, dim, toggle, onHover, onFocus }: { c: FCard; open: bool
   );
   return (
     <article
-      className={`flow-card k-${c.kind}${c.main ? " main" : ""}${dim ? " dim" : ""}`}
+      className={`flow-card k-${c.kind}${c.main ? " main" : ""}${dim ? " dim" : ""}${c.selected ? " selected" : ""}${c.onClick ? " clickable" : ""}`}
+      onClick={(e) => {
+        if (c.onClick && !(e.target as HTMLElement).closest("button, a")) c.onClick();
+      }}
       data-anchor={c.id}
       onMouseEnter={() => onHover(c.id)}
       onMouseLeave={() => onHover(null)}
@@ -172,6 +181,11 @@ function Card({ c, open, dim, toggle, onHover, onFocus }: { c: FCard; open: bool
           {titleEl}
           {c.subtitle && <div className="flow-sub">{c.subtitle}</div>}
         </div>
+        {c.onClick && c.focus && (
+          <button className="flow-chev" aria-label={`Open the graph of ${c.title}`} title="Open its graph" onClick={() => onFocus(c.focus!)}>
+            <Graph size={15} weight="bold" />
+          </button>
+        )}
         {(c.count != null || hasRows) && (
           <span className="flow-count num">{c.count ?? c.rows?.length}</span>
         )}
@@ -181,6 +195,13 @@ function Card({ c, open, dim, toggle, onHover, onFocus }: { c: FCard; open: bool
           </button>
         )}
       </div>
+      {c.bar && (
+        <div className="flow-bar" aria-label={LENSES.filter((l) => c.bar![l]).map((l) => `${c.bar![l]} ${LENS_META[l].label}`).join(", ")}>
+          {LENSES.filter((l) => c.bar![l]).map((l) => (
+            <span key={l} style={{ flex: c.bar![l], background: LENS_META[l].color }} title={`${c.bar![l]} ${LENS_META[l].label}`} />
+          ))}
+        </div>
+      )}
       {c.badges && c.badges.length > 0 && (
         <div className="flow-badges">
           {c.badges.map((b) => (

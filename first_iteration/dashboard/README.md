@@ -47,13 +47,22 @@ The data and `node_modules/` are not committed. `python run.py --scheme 70_15_15
 
 **Map**
 
-Every call matching the filters, pinned on OpenStreetMap. Pins are coloured by deal type, and nearby pins merge into rings split by the deal types inside them. Click a ring to zoom in, or a pin for a summary and *Open details*.
-
-Pins sit at the centre of the buyer's most common NUTS 3 region in its TED notices, not at its street address; 94% of calls have one. The rest sit at their NUTS 2 region (0.3%) or country centre (5%), mostly pre-medtech buyers with no medtech notice. The region centres are Eurostat GISCO label points (`python run.py pull_nuts_points`).
+Every call matching the filters, on OpenStreetMap, limited to Europe: no wrapping world, and panning stops at Europe's edges.
+- **One pin per buyer.** The number is its calls, and the ring shows their deal types. Nearby buyers merge into rings; click to zoom in.
+- **Zoomed in:** clustering stops at zoom 13, buyer names show from zoom 11, and buyers sharing a point are laid out on a small spiral rather than stacked.
+- **Popups** list the buyer's calls; click one for its details.
+- **Placement:** each buyer sits at its postal address from its latest TED notices (eForms buyer street, postcode and city, `python run.py pull_buyer_addresses`), geocoded with OpenStreetMap Nominatim (`python run.py geocode_buyers`, about an hour, cached in `data_raw/geocode/`). Where the street can't be found it falls back to the postcode, then the city, then the buyer's NUTS 3 region centre (Eurostat GISCO, `python run.py pull_nuts_points`). The popup says which.
+- Calls in overseas regions (Réunion, Guadeloupe, …) are outside the map and listed in the Opportunities table.
 
 **Graph**
 
-The knowledge graph around a call, a buyer or a company, laid out in columns from evidence to suppliers:
+Opens on an **overview of all countries, buyers/institutions and deals**:
+- Click countries (several allowed) to list their buyers, most promising first.
+- Click buyers to list their predicted calls.
+- Each card's bar shows its deal-type mix, and the chips at the top switch deal types (shared with the other views' filters).
+- Click a deal, or a buyer's graph icon, to open its own graph.
+
+The focused graphs are laid out in columns from evidence to suppliers:
 
 | Focus | Columns |
 |---|---|
@@ -63,7 +72,7 @@ The knowledge graph around a call, a buyer or a company, laid out in columns fro
 
 - Solid links are facts from published notices; dashed links are model predictions.
 - Hover a card to trace its links; cards with a chevron expand to their rows.
-- Click a buyer, call or company name to put it at the centre; *Back* returns.
+- Click a buyer, call or company name to put it at the centre; *Back* and *All countries* return.
 
 **Company view**
 
@@ -74,7 +83,7 @@ Pick a supplier to see its feed as it would:
 - The competitors it meets most often, and where its feed is.
 - Exports its feed as CSV.
 
-**How good is it**
+**Method & accuracy**
 
 - The deal-type definitions and thresholds.
 - The new-category and new-buyer model scores.

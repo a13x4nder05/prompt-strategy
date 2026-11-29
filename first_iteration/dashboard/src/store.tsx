@@ -3,7 +3,7 @@ import type { Dataset, Lens } from "./data";
 import { DEFAULT_WEIGHTS, EMPTY_FILTERS, type Filters, type Weights } from "./model";
 
 export type View = "explore" | "map" | "graph" | "company" | "method";
-export type Focus = { kind: "t" | "b" | "c"; i: number };
+export type Focus = { kind: "o" | "t" | "b" | "c"; i: number }; // o = overview of all countries
 
 interface Store {
   ds: Dataset;
@@ -64,7 +64,7 @@ function parseHash() {
   const num = (k: string) => (p.get(k) != null && p.get(k) !== "" ? Number(p.get(k)) : null);
   const f = p.get("f");
   let focus: Focus | null = null;
-  if (f && /^[tbc]:\d+$/.test(f)) focus = { kind: f[0] as Focus["kind"], i: Number(f.slice(2)) };
+  if (f && /^[otbc]:\d+$/.test(f)) focus = { kind: f[0] as Focus["kind"], i: Number(f.slice(2)) };
   return {
     view,
     selected: num("t"),

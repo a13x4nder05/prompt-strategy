@@ -12,9 +12,9 @@ export interface Tender {
   bn: string; // buyer name
   c: string; // country
   n2: string | null;
-  lat: number | null; // buyer's NUTS 3 region centre (else NUTS 2, else country)
+  lat: number | null; // the buyer: geocoded TED address, else region or country centre
   lon: number | null;
-  geoP: number | null; // 3, 2 or 0 (country)
+  geoP: string | null; // address, postcode, city, nuts3, nuts2 or country
   region: string | null;
   g: string; // 4-digit CPV group or "any"
   dt: string; // deal type as the pipeline names it

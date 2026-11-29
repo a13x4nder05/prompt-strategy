@@ -18,10 +18,11 @@ export interface FRow {
   focus?: Focus;
   href?: string;
   title?: string;
+  onClick?: () => void;
 }
 export interface FCard {
   id: string;
-  kind: "tender" | "buyer" | "company" | "signal" | "notice" | "context" | "list";
+  kind: "tender" | "buyer" | "company" | "signal" | "notice" | "context" | "list" | "country";
   title: string;
   subtitle?: string;
   count?: number;
@@ -30,6 +31,9 @@ export interface FCard {
   open?: boolean;
   main?: boolean;
   focus?: Focus;
+  onClick?: () => void; // e.g. select a country in the overview; `focus` then becomes a secondary "open" button
+  selected?: boolean;
+  bar?: Record<string, number>; // deal-type mix bar (counts by lens)
   href?: string;
   more?: string;
 }
@@ -405,7 +409,100 @@ export function buildCompany(ds: Dataset, ci: number): FModel {
 }
 
 export function buildFlow(ds: Dataset, f: Focus): Promise<FModel> {
+  if (f.kind === "o") throw new Error("the overview is built by buildOverview");
   if (f.kind === "t") return buildTender(ds, f.i);
   if (f.kind === "b") return buildBuyer(ds, f.i);
   return Promise.resolve(buildCompany(ds, f.i));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Overview: every country -> its buyers (institutions) -> their predicted calls (deals), for the filtered calls
+export const COUNTRY_NAME: Record<string, string> = {
+  AL: "Albania", AT: "Austria", BE: "Belgium", BG: "Bulgaria", CH: "Switzerland", CY: "Cyprus", CZ: "Czechia", DE: "Germany",
+  DK: "Denmark", EE: "Estonia", EL: "Greece", ES: "Spain", FI: "Finland", FR: "France", GE: "Georgia", HR: "Croatia",
+  HU: "Hungary", IE: "Ireland", IS: "Iceland", IT: "Italy", LI: "Liechtenstein", LT: "Lithuania", LU: "Luxembourg",
+  LV: "Latvia", MD: "Moldova", MK: "North Macedonia", MT: "Malta", NL: "Netherlands", NO: "Norway", PL: "Poland",
+  PT: "Portugal", RO: "Romania", SE: "Sweden", SI: "Slovenia", SK: "Slovakia", TR: "Türkiye",
+};
+
+export interface OverviewSel {
+  countries: Set<string>;
+  buyers: Set<number>;
+  toggleCountry: (c: string) => void;
+  toggleBuyer: (bi: number) => void;
+}
+
+const lensMix = (ts: Tender[]) => {
+  const m: Record<string, number> = {};
+  for (const t of ts) m[t.lens[0]] = (m[t.lens[0]] ?? 0) + 1;
+  return m;
+};
+
+export function buildOverview(ds: Dataset, rows: Tender[], sel: OverviewSel, maxBuyers = 30, maxDeals = 40): FModel {
+  const links: FLink[] = [];
+  const byCountry = new Map<string, Tender[]>();
+  for (const t of rows) byCountry.set(t.c, [...(byCountry.get(t.c) ?? []), t]);
+  const countries = [...byCountry.entries()].sort((a, b) => Number(sel.countries.has(b[0])) - Number(sel.countries.has(a[0])) || b[1].length - a[1].length);
+  const countryCards: FCard[] = countries.map(([c, ts]) => ({
+    id: `oc:${c}`,
+    kind: "country",
+    title: COUNTRY_NAME[c] ?? c,
+    subtitle: `${new Set(ts.map((t) => t.bi)).size} buyers · ${ts.length} calls`,
+    count: ts.length,
+    bar: lensMix(ts),
+    onClick: () => sel.toggleCountry(c),
+    selected: sel.countries.has(c),
+  }));
+
+  // buyers of the selected countries (all countries when none is selected), most promising first
+  const inScope = sel.countries.size ? rows.filter((t) => sel.countries.has(t.c)) : rows;
+  const byBuyer = new Map<number, Tender[]>();
+  for (const t of inScope) byBuyer.set(t.bi, [...(byBuyer.get(t.bi) ?? []), t]);
+  const score = (ts: Tender[]) => ts.reduce((s, t) => s + (t.p12 ?? 0) * (t.keep == null ? 0.7 : 1 - t.keep), 0);
+  const buyers = [...byBuyer.entries()].sort((a, b) => score(b[1]) - score(a[1]));
+  const shownBuyers = [...buyers.filter(([bi]) => sel.buyers.has(bi)), ...buyers.filter(([bi]) => !sel.buyers.has(bi))].slice(0, maxBuyers);
+  const buyerCards: FCard[] = shownBuyers.map(([bi, ts]) => {
+    links.push({ from: `oc:${ts[0].c}`, to: `ob:${bi}`, kind: "fact" });
+    return {
+      id: `ob:${bi}`,
+      kind: "buyer",
+      title: ts[0].bn,
+      subtitle: `${ts[0].region ?? COUNTRY_NAME[ts[0].c] ?? ts[0].c} · ${ts.length} call${ts.length > 1 ? "s" : ""}`,
+      count: ts.length,
+      bar: lensMix(ts),
+      onClick: () => sel.toggleBuyer(bi),
+      focus: { kind: "b", i: bi },
+      selected: sel.buyers.has(bi),
+    };
+  });
+
+  // deals of the selected buyers (else of the buyers shown), most likely first
+  const dealSource = sel.buyers.size ? shownBuyers.filter(([bi]) => sel.buyers.has(bi)) : shownBuyers;
+  const deals = dealSource.flatMap(([, ts]) => ts).sort((a, b) => (b.p12 ?? 0) - (a.p12 ?? 0)).slice(0, maxDeals);
+  const dealCards: FCard[] = deals.map((t) => {
+    const card = callCard(ds, t, `od:${t.id}`);
+    links.push({ from: `ob:${t.bi}`, to: card.id, kind: "fact" });
+    return card;
+  });
+  const shownCalls = shownBuyers.reduce((s, [, ts]) => s + ts.length, 0);
+  return {
+    kind: "o",
+    title: "All countries, buyers and deals",
+    subtitle: `${rows.length.toLocaleString("en")} calls · ${byBuyer.size.toLocaleString("en")} buyers${sel.countries.size ? ` in ${[...sel.countries].map((c) => COUNTRY_NAME[c] ?? c).join(", ")}` : ""}`,
+    links,
+    columns: [
+      { title: "Countries", hint: "Click to show a country's buyers (several allowed)", cards: countryCards },
+      {
+        title: "Buyers / institutions",
+        hint: `${buyers.length > maxBuyers ? `Top ${maxBuyers} of ${buyers.length.toLocaleString("en")}` : `${buyers.length}`} by likely, open calls · click to show their deals`,
+        cards: buyerCards,
+      },
+      {
+        title: "Deals (predicted calls)",
+        hint: deals.length < (sel.buyers.size ? dealSource.reduce((s, [, ts]) => s + ts.length, 0) : shownCalls) ? `The ${deals.length} most likely · click to open` : "Most likely first · click to open",
+        cards: dealCards,
+        wide: true,
+      },
+    ],
+  };
 }
