@@ -107,6 +107,10 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
 .act .lk { color: var(--hit); font: 500 10.5px var(--mono); margin-left: .3rem; }
 .none { color: var(--muted); font-size: 13px; }
 .note { color: var(--muted); font-size: 13px; max-width: 90ch; }
+.hc { display: inline-flex; gap: .6rem; align-items: center; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--muted); }
+.hc .on { font: 500 12px/1 var(--mono); color: var(--cyan); background: var(--blue-soft); border: 1px solid rgba(90,209,255,.35); border-radius: 999px; padding: .4rem .65rem; }
+.hc button { background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: .4rem .7rem; cursor: pointer; font: 500 12.5px var(--body); }
+.hc button:hover { border-color: var(--blue); }
 
 /* modal */
 .modal { position: fixed; inset: 0; z-index: 20; background: rgba(2,4,9,.78); backdrop-filter: blur(4px); display: grid; place-items: center;
@@ -158,6 +162,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
       <input id="q1" type="search" autocomplete="off" placeholder="e.g. Kantasairaalahanke, Tays, ospedale di comunità…" aria-label="Search a building project">
       <div class="dropdown" id="d1" hidden></div>
     </div>
+    <div class="hc" id="hc1"></div>
     <div class="chips" id="chips"></div>
     <div class="stats" id="stats"></div>
     <div class="how" id="how"></div>
@@ -171,6 +176,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
         <input id="q2" type="search" autocomplete="off" placeholder="Search another project" aria-label="Search another project">
         <div class="dropdown" id="d2" hidden></div>
       </div>
+      <div class="hc" id="hc2"></div>
     </div>
     <div class="proj" id="proj"></div>
     <div class="ledger" id="ledger"></div>
@@ -218,6 +224,20 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
   const pct = v => (v * 100).toFixed(0) + "%";
   const eur = v => v == null ? "–" : "€ " + (v >= 1e6 ? (v / 1e6).toFixed(1) + " M" : Math.round(v / 1e3) + " k");
   let D = null, P = [], byId = {};
+  /* High-confidence mode (default): only forecasts with p(buyer tenders in group) >= 80%, and only projects that have one.
+     On held-out EU test projects 93-94% of these came true (eu_chain_metrics*.json). ?all=1 or the toggle shows everything. */
+  const CUT = .8;
+  let HI = !/[?&]all=1\b/.test(location.search);
+  const strong = p => p.groups.some(g => g.p_might >= CUT);
+  const shown = () => HI ? P.filter(strong) : P;
+  const groupsOf = p => HI ? p.groups.filter(g => g.p_might >= CUT) : p.groups;
+  function hcBar() {
+    const n = P.filter(strong).length;
+    const html = HI
+      ? `<span class="on">Forecasts ≥ 80% only</span><span>${n} of ${P.length} projects</span><button type="button" data-hc="0">Show all forecasts</button>`
+      : `<span>Showing every forecast</span><button type="button" data-hc="1">Only ≥ 80%</button>`;
+    for (const id of ["hc1", "hc2"]) { $(id).innerHTML = html; $(id).onclick = e => { const b = e.target.closest("[data-hc]"); if (b) { HI = b.dataset.hc === "1"; home(); route(); } }; }
+  }
   const tier = (p, kind) => { const [a, b] = kind === "will" ? [.5, .2] : [.6, .35]; return p >= a ? "likely" : p >= b ? "possible" : "unlikely"; };
   const addMonths = (iso, m) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + Math.round(m * 30.44)); return d.toISOString().slice(0, 7); };
 
@@ -233,9 +253,14 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
     if (tw) s.push([tw.auc.toFixed(2), `Italy test AUC, tender tied to the project (baseline ${it.y_will_transfer.baseline_frequency.auc.toFixed(2)})`]);
     if (tm) s.push([tm.auc.toFixed(2), `Italy test AUC, buyer tenders in the group (baseline ${it.y_might_transfer.baseline_frequency.auc.toFixed(2)})`]);
     if (fmm) s.push([fmm.auc.toFixed(2), `Finland AUC, EU model never trained on Finland (${fm.projects} projects; baseline ${fmb ? fmb.auc.toFixed(2) : "–"})`]);
-    s.push([P.length, "projects you can look up"]);
+    // hit rate of the >= 80% forecasts on projects whose 36-month outcome window is complete
+    const top = P.filter(p => p.fully_observed).flatMap(p => p.groups.filter(g => g.p_might >= CUT));
+    if (top.length) s.push([pct(top.filter(g => g.actual?.length).length / top.length), `of ${top.length} forecasts at ≥ 80% came true (projects with complete outcomes)`]);
+    s.push([shown().length, HI ? "projects with a forecast ≥ 80%" : "projects you can look up"]);
     $("stats").innerHTML = s.map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><small>${esc(t)}</small></div>`).join("");
-    const ex = [P.find(p => /kantasairaala/i.test(p.name)), P.find(p => /tays/i.test(p.name) && p.country === "FI"), P.find(p => p.country === "IT" && p.groups.some(g => g.y_will))].filter(Boolean);
+    hcBar();
+    const SP = shown();
+    const ex = [SP.find(p => /kantasairaala/i.test(p.name)), SP.find(p => /tays/i.test(p.name) && p.country === "FI"), SP.find(p => p.country === "IT" && p.groups.some(g => g.y_will))].filter(Boolean);
     $("chips").innerHTML = ex.map(p => `<button class="chip" data-id="${esc(p.id)}" type="button">${p.country === "FI" ? "Finland" : "Italy"} · ${esc(p.name.slice(0, 48))}</button>`).join("");
     $("chips").onclick = e => { const b = e.target.closest("[data-id]"); if (b) open(b.dataset.id); };
     $("how").innerHTML = `<h2>How it works</h2><div class="row">
@@ -253,7 +278,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
   function search(q) {
     q = q.trim().toLowerCase(); if (q.length < 2) return [];
     const t = q.split(/\s+/);
-    return P.map(p => { const h = (p.name + " " + (p.buyer || "") + " " + p.id).toLowerCase(); const ok = t.every(w => h.includes(w)); return ok ? [p, h.indexOf(t[0])] : null; })
+    return shown().map(p => { const h = (p.name + " " + (p.buyer || "") + " " + p.id).toLowerCase(); const ok = t.every(w => h.includes(w)); return ok ? [p, h.indexOf(t[0])] : null; })
       .filter(Boolean).sort((a, b) => (a[0].country === "FI" ? 0 : 1) - (b[0].country === "FI" ? 0 : 1) || a[1] - b[1]).slice(0, 30).map(x => x[0]);
   }
   function wire(inp, dd) {
@@ -296,9 +321,12 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
     return ["quiet", p.fully_observed ? "Correctly quiet" : "Nothing yet"];
   }
   function render(p) {
-    const gs = p.groups;
+    const gs = groupsOf(p);
     const hits = gs.filter(g => outcome(g, p)[0] === "hit").length, happened = gs.filter(g => g.actual?.length).length;
     const flagged = gs.filter(g => tier(g.p_might, "might") !== "unlikely").length;
+    const scoreLine = HI
+      ? `<span>Forecasts ≥ 80% <b>${gs.length}</b> of ${p.groups.length} groups</span><span>Came true <b>${happened}</b></span>`
+      : `<span>Groups flagged <b>${flagged}</b> of ${gs.length}</span><span>Groups that got tenders <b>${happened}</b></span><span>Flagged and happened <b>${hits}</b></span>`;
     $("proj").innerHTML = `
       <div class="eyebrow">${p.country === "FI" ? "Finland · verification (model trained on Italy only)" : "Italy · test split (never seen in training)"}</div>
       <h2>${esc(p.name)}</h2>
@@ -307,8 +335,9 @@ h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
       ${p.units.length ? `<div class="tags">${p.units.map(u => `<span class="tag">${esc(u.replace("_", " "))}</span>`).join("")}</div>` : ""}
       ${p.law ? `<div class="src">Law: ${esc(p.law)}</div>` : ""}
       <div class="src">${p.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : `<span>${esc(s.label)}</span>`).join("")}</div>
-      <div class="score"><span>Groups flagged <b>${flagged}</b> of ${gs.length}</span><span>Groups that got tenders <b>${happened}</b></span><span>Flagged and happened <b>${hits}</b></span></div>`;
+      <div class="score">${scoreLine}</div>`;
     $("ledger").innerHTML = `<div class="lhead"><div>Forecast as of ${p.cutoff}</div><div>What actually happened (36 months)</div></div>` +
+      (gs.length ? "" : `<div class="lrow"><div class="none">No group reaches 80% for this project. Use “Show all forecasts” to see every group.</div><div></div></div>`) +
       gs.map((g, i) => {
         const [oc, ol] = outcome(g, p), t = tier(g.p_might, "might"), tw = tier(g.p_will, "will");
         const acts = (g.actual || []).map(a => `<div class="act"><span class="d">${a.date}</span>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" title="${esc(a.title)}">${esc(a.title)}</a>` : `<span class="t">${esc(a.title)}</span>`}<span class="m">+${a.months} m${a.linked ? '<span class="lk">linked</span>' : ""}</span></div>`).join("");
