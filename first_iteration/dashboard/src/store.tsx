@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Dataset, Lens } from "./data";
 import { DEFAULT_WEIGHTS, EMPTY_FILTERS, type Filters, type Weights } from "./model";
 
-export type View = "explore" | "graph" | "company" | "method";
+export type View = "explore" | "map" | "graph" | "company" | "method";
 export type Focus = { kind: "t" | "b" | "c"; i: number };
 
 interface Store {
@@ -59,7 +59,7 @@ function parseHash() {
   const h = location.hash.replace(/^#\/?/, "");
   const [path, qs] = h.split("?");
   const p = new URLSearchParams(qs ?? "");
-  const view = (["explore", "graph", "company", "method"].includes(path) ? path : "explore") as View;
+  const view = (["explore", "map", "graph", "company", "method"].includes(path) ? path : "explore") as View;
   const list = (k: string) => (p.get(k) ? p.get(k)!.split(",").filter(Boolean) : []);
   const num = (k: string) => (p.get(k) != null && p.get(k) !== "" ? Number(p.get(k)) : null);
   const f = p.get("f");
@@ -91,7 +91,7 @@ function parseHash() {
 
 function buildHash(view: View, f: Filters, selected: number | null, company: number | null, focus: Focus | null) {
   const p = new URLSearchParams();
-  if (view === "explore") {
+  if (view === "explore" || view === "map") {
     if (f.lenses.length) p.set("lens", f.lenses.join(","));
     if (f.countries.length) p.set("c", f.countries.join(","));
     if (f.groups.length) p.set("g", f.groups.join(","));
@@ -122,9 +122,8 @@ export function StoreProvider({ ds, children }: { ds: Dataset; children: ReactNo
   const [company, setCompany] = useState<number | null>(init.company);
   const [focus, setFocus] = useState<Focus | null>(init.focus);
   const [shortlist, setShortlist] = useState<Set<string>>(() => new Set(LS.get<string[]>("tf.shortlist", [])));
-  const [theme, setThemeRaw] = useState<"light" | "dark">(() =>
-    LS.get("tf.theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
-  );
+  const theme = "light" as const; // light only (viran.ai design system)
+  const setThemeRaw = (_: "light" | "dark") => {};
   const [toastMsg, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number>(0);
 
@@ -200,10 +199,7 @@ export function StoreProvider({ ds, children }: { ds: Dataset; children: ReactNo
           return n;
         }),
       theme,
-      setTheme: (t) => {
-        setThemeRaw(t);
-        LS.set("tf.theme", t);
-      },
+      setTheme: (t) => setThemeRaw(t),
       toast,
       toastMsg,
     }),

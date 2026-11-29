@@ -1,6 +1,6 @@
 # Tender Foresight 2027: the dashboard
 
-A React app (Vite, TypeScript) for browsing the pipeline's 2027 output: 9,838 predicted medtech calls, the knowledge graph behind them (step 5), the drafted call briefs (step 6) and the feed per company. It replaces the four self-contained HTML pages the pipeline used to write.
+A React app (Vite, TypeScript, light theme in viran.ai's design system: Public Sans, navy, teal and amber) for browsing the pipeline's 2027 output: 9,838 predicted medtech calls, the knowledge graph behind them (step 5), the drafted call briefs (step 6) and the feed per company. It replaces the four self-contained HTML pages the pipeline used to write.
 
 ## Run it
 
@@ -38,21 +38,32 @@ The data and `node_modules/` are not committed. `python run.py --scheme 70_15_15
 - **Top countries.** Click a bar to filter.
 - **Filters.** Call chance, incumbent strength, how often the buyer calls (buying cycle), country, CPV group, required signals, brief confidence, value, early warnings, PIN-announced, and your shortlist. Each option shows how many calls it would add.
 - **Table.** Sortable and virtualized. Star a row to shortlist it (saved in the browser). *Ranking weights* sets your own priority score from call chance, openness, value and evidence. *Export CSV* downloads the current view, and *Copy link* copies it: every filter and the open call are in the URL.
-- **Detail panel.** Four tabs:
+- **Detail panel.** Three tabs:
   - **Why:** each signal with links to the TED notices behind it.
   - **Call brief:** the drafted call, each line with its source level and notice numbers.
   - **Competition:** the incumbent, the likely winners, the best-fitting suppliers and the buyer's past suppliers.
-  - **Graph:** a mini knowledge graph of the call.
+
+  The header's graph button (or `g`) opens the call in the graph.
+
+**Map**
+
+Every call matching the filters, pinned on OpenStreetMap. Pins are coloured by deal type, and nearby pins merge into rings split by the deal types inside them. Click a ring to zoom in, or a pin for a summary and *Open details*.
+
+Pins sit at the centre of the buyer's most common NUTS 3 region in its TED notices, not at its street address; 94% of calls have one. The rest sit at their NUTS 2 region (0.3%) or country centre (5%), mostly pre-medtech buyers with no medtech notice. The region centres are Eurostat GISCO label points (`python run.py pull_nuts_points`).
 
 **Graph**
 
-The knowledge graph around a call, buyer or company. Buyers and companies are reached from the search bar.
+The knowledge graph around a call, a buyer or a company, laid out in columns from evidence to suppliers:
 
-- Double-click a tender, buyer or company to grow the graph from it.
-- Drag nodes, zoom and pan.
-- Hide node types from the legend.
-- Dashed links are predictions (likely wins, fits); solid ones are facts (incumbent, bought from, evidence).
-- The side panel lists the selected node's links, and the whole graph as text.
+| Focus | Columns |
+|---|---|
+| A call | Evidence (notices, linked to TED) → Signals → the predicted call → Buyer & context → Suppliers (incumbent, likely winners, best fits, past suppliers) |
+| A buyer | Past suppliers → the buyer → its predicted calls → their incumbents |
+| A company | The company → renewals to defend → calls to win → competitors |
+
+- Solid links are facts from published notices; dashed links are model predictions.
+- Hover a card to trace its links; cards with a chevron expand to their rows.
+- Click a buyer, call or company name to put it at the centre; *Back* returns.
 
 **Company view**
 
@@ -75,14 +86,13 @@ Pick a supplier to see its feed as it would:
 | Key | Action |
 |---|---|
 | `/` | Search |
-| `1`–`4` | Switch view |
+| `1`–`5` | Switch view |
 | `j` / `k` | Next or previous call |
 | `s` | Shortlist the open call |
 | `g` | Open the call in the graph |
 | `Esc` | Close the panel |
 | `?` | List the shortcuts |
 
-There is a light and a dark theme.
 
 ## Data files
 
@@ -91,7 +101,7 @@ There is a light and a dark theme.
 | File | What |
 |---|---|
 | `meta.json` | Counts, deal-type counts, CPV groups, signal kinds, the brief backtest, model scores |
-| `tenders.json` | One record per predicted call (columnar): deal type, window, chances, incumbent, signals, likely winners and bidders, buying cycle, brief value and confidence |
+| `tenders.json` | One record per predicted call (columnar): deal type, window, chances, incumbent, signals, likely winners and bidders, buying cycle, brief value and confidence, map position |
 | `feed.json` | The feed per company: companies, then (company, call, own renewal, relevance, expected value) rows |
 | `graph/b<i>.json` | The graph around buyer *i*: its calls, signals, evidence notices, incumbents, likely winners, fitting suppliers (top 10), past suppliers (top 25), context, and the call briefs. Loaded when needed (largest 0.2 MB) |
 

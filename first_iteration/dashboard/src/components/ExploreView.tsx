@@ -26,19 +26,16 @@ function countBy(ts: Tender[], key: (t: Tender) => string | string[]) {
   return m;
 }
 
-export default function ExploreView() {
-  const { ds, filters, shortlist, weights, selected } = useStore();
+/** The filtered calls and the facet counts, shared by the Opportunities and Map views. */
+export function useFiltered() {
+  const { ds, filters, shortlist, weights } = useStore();
   const f = useDeferredValue(filters);
-  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "priority", dir: -1 });
-
   const pr = useMemo(() => {
     const a = new Float64Array(ds.tenders.length);
     for (const t of ds.tenders) a[t.i] = priority(t, weights);
     return a;
   }, [ds, weights]);
-
   const rows = useMemo(() => ds.tenders.filter(makePredicate(f, shortlist)), [ds, f, shortlist]);
-
   const facets = useMemo<Facets>(() => {
     const by = (skip: keyof Filters) => ds.tenders.filter(makePredicate(f, shortlist, skip));
     return {
@@ -49,11 +46,17 @@ export default function ExploreView() {
       conf: countBy(by("conf"), (t) => t.conf ?? "none"),
     };
   }, [ds, f, shortlist]);
+  const noLens = useMemo(() => ds.tenders.filter(makePredicate(f, shortlist, "lenses")), [ds, f, shortlist]);
+  return { f, pr, rows, facets, noLens, stale: f !== filters };
+}
 
+export default function ExploreView() {
+  const { ds, shortlist, selected } = useStore();
+  const { f, pr, rows, facets, noLens, stale } = useFiltered();
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "priority", dir: -1 });
   const noBrush = useMemo(() => ds.tenders.filter(makePredicate(f, shortlist, "brush")), [ds, f, shortlist]);
   const noMonths = useMemo(() => ds.tenders.filter(makePredicate(f, shortlist, "months")), [ds, f, shortlist]);
   const noCountry = useMemo(() => ds.tenders.filter(makePredicate(f, shortlist, "countries")), [ds, f, shortlist]);
-  const noLens = useMemo(() => ds.tenders.filter(makePredicate(f, shortlist, "lenses")), [ds, f, shortlist]);
 
   const sorted = useMemo(() => {
     const key = sort.key;
@@ -86,7 +89,6 @@ export default function ExploreView() {
     });
   }, [rows, sort, pr]);
 
-  const stale = f !== filters;
   return (
     <div className={`explore${selected != null ? " has-detail" : ""}`}>
       <FilterRail facets={facets} total={rows.length} />
@@ -104,7 +106,7 @@ export default function ExploreView() {
   );
 }
 
-function LensCards({ counts, rows }: { counts: Map<string, number>; rows: Tender[] }) {
+export function LensCards({ counts, rows }: { counts: Map<string, number>; rows: Tender[] }) {
   const { filters, patch } = useStore();
   const med = useMemo(() => {
     const out: Record<string, number> = {};
@@ -139,7 +141,7 @@ function LensCards({ counts, rows }: { counts: Map<string, number>; rows: Tender
             </span>
             <span className="n">
               {(counts.get(l) ?? 0).toLocaleString("en")}
-              <small>{isNaN(med[l]) ? "–" : `median p ${Math.round(med[l] * 100)}%`}</small>
+              <small>{isNaN(med[l]) ? "–" : `typical chance ${Math.round(med[l] * 100)}%`}</small>
             </span>
             <span className="short">{m.short}</span>
           </button>

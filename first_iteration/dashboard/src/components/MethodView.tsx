@@ -24,7 +24,7 @@ export default function MethodView() {
     <div className="page">
       <div className="page-inner">
         <div>
-          <h2 className="h">How good is it</h2>
+          <h2 className="h">Method &amp; accuracy</h2>
           <p className="lede">
             What each deal type means, how the predictions were checked, and how often the drafted call brief matched the call that was
             later published. Cutoff {m.cutoff}; nothing after it was used.
@@ -152,7 +152,7 @@ export default function MethodView() {
               <div key={r.field} className="bt-row">
                 <div>
                   <div style={{ fontWeight: 500 }}>{r.label}</div>
-                  <div className="muted" style={{ fontSize: 11.5 }}>
+                  <div className="muted" style={{ fontSize: 13 }}>
                     n = {r.n?.toLocaleString("en")}
                     {r.field === "text" || r.field === "sel_types" ? " · similarity score" : ""}
                   </div>
@@ -160,13 +160,13 @@ export default function MethodView() {
                 <div className="bt-bars" aria-label={`${r.label}: brief ${r.brief!.toFixed(2)}, baseline ${r.baseline!.toFixed(2)}`}>
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <div className="bt-bar" style={{ width: `${(r.brief! / scale) * 80}%`, background: "var(--primary)" }} />
-                    <span className="num" style={{ fontSize: 11.5 }}>
+                    <span className="num" style={{ fontSize: 13 }}>
                       {r.field === "text" || r.field === "sel_types" ? r.brief!.toFixed(2) : pct(r.brief)}
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <div className="bt-bar" style={{ width: `${(r.baseline! / scale) * 80}%`, background: "var(--border-strong)" }} />
-                    <span className="num muted" style={{ fontSize: 11.5 }}>
+                    <span className="num muted" style={{ fontSize: 13 }}>
                       {r.field === "text" || r.field === "sel_types" ? r.baseline!.toFixed(2) : pct(r.baseline)}
                     </span>
                   </div>

@@ -4,6 +4,7 @@ import { StoreProvider, useStore } from "./store";
 import TopBar from "./components/TopBar";
 import ExploreView from "./components/ExploreView";
 import GraphPage from "./components/GraphPage";
+import MapView from "./components/MapView";
 import CompanyView from "./components/CompanyView";
 import MethodView from "./components/MethodView";
 
@@ -53,6 +54,7 @@ function Shell() {
       <TopBar />
       <main id="main" style={{ minHeight: 0, display: "grid" }} tabIndex={-1}>
         {view === "explore" && <ExploreView />}
+        {view === "map" && <MapView />}
         {view === "graph" && <GraphPage />}
         {view === "company" && <CompanyView />}
         {view === "method" && <MethodView />}

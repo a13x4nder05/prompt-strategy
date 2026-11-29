@@ -1,235 +1,108 @@
-import { useCallback, useMemo, useState } from "react";
-import { ArrowSquareOut, Crosshair, Factory, ListBullets, Plus, Target } from "@phosphor-icons/react";
-import type { NodeLabel } from "../data";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowSquareOut, Factory, Graph } from "@phosphor-icons/react";
 import { useStore, type Focus } from "../store";
-import { pct } from "../model";
-import ForceGraph, { EDGE_LABEL, focusOf, NODE_META, NODE_ORDER, shapePath, type SNode } from "./ForceGraph";
-import { LensBadge } from "./ui";
+import { buildFlow, type FModel } from "../flowModel";
+import FlowGraph from "./FlowGraph";
 
 export default function GraphPage() {
   const { ds, focus, openGraph, select, setView, openCompany } = useStore();
   const f: Focus = focus ?? { kind: "t", i: 0 };
-  const [hidden, setHidden] = useState<Set<NodeLabel>>(new Set());
-  const [sel, setSel] = useState<SNode | null>(null);
-  const [graph, setGraph] = useState<{ nodes: SNode[]; links: { s: string; d: string; type: string }[] }>({ nodes: [], links: [] });
-  const [expandReq, setExpandReq] = useState<{ id: string; n: number } | null>(null);
-  const [showList, setShowList] = useState(false);
-  const onGraph = useCallback((nodes: SNode[], links: { s: string; d: string; type: string }[]) => setGraph({ nodes, links }), []);
+  const [model, setModel] = useState<FModel | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const history = useRef<Focus[]>([]);
+  const prev = useRef<Focus | null>(null);
 
-  const counts = useMemo(() => {
-    const m = new Map<NodeLabel, number>();
-    for (const n of graph.nodes) m.set(n.label, (m.get(n.label) ?? 0) + 1);
-    return m;
-  }, [graph]);
+  useEffect(() => {
+    let live = true;
+    setErr(null);
+    setModel(null);
+    buildFlow(ds, f).then(
+      (m) => live && setModel(m),
+      (e: Error) => live && setErr(e.message),
+    );
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ds, f.kind, f.i]);
 
-  const title = useMemo(() => {
-    if (f.kind === "t") {
-      const t = ds.tenders[f.i];
-      return { kind: "Predicted tender", name: t.bn, sub: `${t.c} · ${t.g} ${ds.groupLabel.get(t.g) ?? ""}` };
+  const go = (n: Focus) => {
+    if (prev.current) history.current.push(prev.current);
+    openGraph(n);
+  };
+  useEffect(() => {
+    prev.current = f;
+  }, [f]);
+  const back = () => {
+    const p = history.current.pop();
+    if (p) {
+      prev.current = null;
+      openGraph(p);
     }
-    if (f.kind === "b") {
-      const t = ds.tenders.find((x) => x.bi === f.i)!;
-      return { kind: "Buyer", name: t.bn, sub: `${t.c} · ${t.bN} predicted call${t.bN > 1 ? "s" : ""}` };
-    }
-    const c = ds.feed.companies[f.i];
-    return { kind: "Company", name: c.name, sub: `${ds.feed.byCompany.get(f.i)?.length ?? 0} tenders in its feed${c.eudamed ? " · EUDAMED-registered" : ""}` };
-  }, [ds, f]);
+  };
 
-  const selNeighbors = useMemo(() => {
-    if (!sel) return [];
-    const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-    return graph.links
-      .filter((l) => l.s === sel.id || l.d === sel.id)
-      .map((l) => ({ dir: l.s === sel.id ? "out" : "in", type: l.type, n: byId.get(l.s === sel.id ? l.d : l.s)! }))
-      .filter((x) => x.n);
-  }, [sel, graph]);
-
-  const selFocus = sel ? focusOf(ds, sel) : null;
-  const selTender = sel?.ti != null ? ds.tenders[sel.ti] : null;
-
+  const kindLabel = f.kind === "t" ? "Predicted call" : f.kind === "b" ? "Buyer" : "Company";
   return (
     <div className="graph-page">
-      <section className="panel graph-main" style={{ minHeight: 0, position: "relative" }} aria-label="Knowledge graph">
-        <ForceGraph focus={f} hidden={hidden} selectedId={sel?.id} onSelectNode={setSel} onGraph={onGraph} expandRequest={expandReq} />
-        <div className="graph-legend" role="group" aria-label="Show or hide node types">
-          {NODE_ORDER.filter((l) => counts.get(l)).map((l) => {
-            const on = !hidden.has(l);
-            return (
-              <button
-                key={l}
-                className="legend-btn"
-                aria-pressed={on}
-                onClick={() =>
-                  setHidden((h) => {
-                    const n = new Set(h);
-                    if (n.has(l)) n.delete(l);
-                    else n.add(l);
-                    return n;
-                  })
-                }
-              >
-                <svg width={12} height={12} viewBox="-7 -7 14 14" aria-hidden>
-                  {NODE_META[l].shape === "circle" ? <circle r={5} fill={NODE_META[l].color} /> : <path d={shapePath(NODE_META[l].shape, 4.5)} fill={NODE_META[l].color} />}
-                </svg>
-                {NODE_META[l].label} <span className="num muted">{counts.get(l)}</span>
-              </button>
-            );
-          })}
-          <span className="legend-btn" style={{ cursor: "default" }} aria-hidden>
-            <svg width={22} height={8}>
-              <line x1={0} x2={22} y1={4} y2={4} stroke="var(--edge)" strokeDasharray="4 3" strokeWidth={1.5} />
-            </svg>
-            predicted link
-          </span>
+      <div className="graph-bar">
+        <button className="btn" onClick={back} disabled={!history.current.length} aria-label="Back to the previous focus">
+          <ArrowLeft size={16} aria-hidden /> Back
+        </button>
+        <div style={{ minWidth: 0 }}>
+          <div className="graph-kicker">
+            <Graph size={14} aria-hidden /> Knowledge graph · {kindLabel}
+          </div>
+          <h2 className="graph-title">
+            {model?.title ?? "…"} <span className="muted">{model?.subtitle}</span>
+          </h2>
         </div>
-      </section>
-
-      <div className="graph-side">
-        <section className="panel">
-          <div className="section-title" style={{ marginTop: 0 }}>
-            <Crosshair size={12} style={{ verticalAlign: -1 }} aria-hidden /> Focus · {title.kind}
-          </div>
-          <div style={{ fontWeight: 600, fontSize: 15 }}>{title.name}</div>
-          <div className="muted" style={{ fontSize: 12.5 }}>
-            {title.sub}
-          </div>
-          <p className="helper">
-            Drag to pan, scroll to zoom, drag a node to move it. Double-click a tender, buyer or company (dashed ring) to grow the graph from it. Use the search bar to focus on another buyer or company.
-          </p>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
-            {f.kind === "t" && (
-              <>
-                <button className="btn" onClick={() => openGraph({ kind: "b", i: ds.tenders[f.i].bi })}>
-                  <Target size={14} aria-hidden /> Focus the buyer
-                </button>
-                <button
-                  className="btn"
-                  onClick={() => {
-                    select(f.i);
-                    setView("explore");
-                  }}
-                >
-                  <ArrowSquareOut size={14} aria-hidden /> Open call details
-                </button>
-              </>
-            )}
-            {f.kind === "c" && (
-              <button className="btn" onClick={() => openCompany(f.i)}>
-                <Factory size={14} aria-hidden /> Company view
-              </button>
-            )}
-          </div>
-        </section>
-
-        <section className="panel" aria-live="polite">
-          <div className="section-title" style={{ marginTop: 0 }}>
-            Selected node
-          </div>
-          {!sel ? (
-            <p className="helper" style={{ margin: 0 }}>
-              Click a node to see its links here.
-            </p>
-          ) : (
-            <>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <svg width={14} height={14} viewBox="-7 -7 14 14" aria-hidden>
-                  {NODE_META[sel.label].shape === "circle" ? <circle r={6} fill={NODE_META[sel.label].color} /> : <path d={shapePath(NODE_META[sel.label].shape, 5)} fill={NODE_META[sel.label].color} />}
-                </svg>
-                <span className="muted" style={{ fontSize: 12 }}>
-                  {NODE_META[sel.label].label}
-                </span>
-              </div>
-              <div style={{ fontWeight: 600, marginTop: 2 }}>{sel.name}</div>
-              {selTender && (
-                <div style={{ marginTop: 6, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                  {selTender.lens.map((l) => (
-                    <LensBadge key={l} lens={l} pre={selTender.pre} />
-                  ))}
-                  <span className="num" style={{ fontSize: 12 }}>
-                    call {pct(selTender.p12)}
-                  </span>
-                </div>
-              )}
-              {sel.label === "Notice" && typeof sel.a.url === "string" && (
-                <a href={sel.a.url} target="_blank" rel="noreferrer" style={{ fontSize: 13 }}>
-                  {String(sel.a.notice_kind ?? "notice")} of {String(sel.a.date ?? "")} <ArrowSquareOut size={11} aria-hidden />
-                </a>
-              )}
-              {sel.label === "Context" && typeof sel.a.text === "string" && <p style={{ fontSize: 13, margin: "6px 0 0" }}>{sel.a.text}</p>}
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
-                {selFocus && (
-                  <button className="btn" onClick={() => setExpandReq({ id: sel.id, n: Date.now() })}>
-                    <Plus size={14} aria-hidden /> Expand here
-                  </button>
-                )}
-                {selFocus && sel.id !== graph.nodes.find((n) => n.ring === 0)?.id && (
-                  <button className="btn" onClick={() => (setSel(null), openGraph(selFocus))}>
-                    <Target size={14} aria-hidden /> Make focus
-                  </button>
-                )}
-                {selTender && (
-                  <button
-                    className="btn"
-                    onClick={() => {
-                      select(selTender.i);
-                      setView("explore");
-                    }}
-                  >
-                    <ArrowSquareOut size={14} aria-hidden /> Call details
-                  </button>
-                )}
-                {sel.label === "Company" && selFocus && (
-                  <button className="btn" onClick={() => openCompany(selFocus.i)}>
-                    <Factory size={14} aria-hidden /> Company view
-                  </button>
-                )}
-              </div>
-              {selNeighbors.length > 0 && (
-                <>
-                  <div className="section-title">Links in view ({selNeighbors.length})</div>
-                  <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 4, fontSize: 12.5 }}>
-                    {selNeighbors.slice(0, 30).map((x, k) => (
-                      <li key={k} style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
-                        <span className="muted" style={{ whiteSpace: "nowrap", fontSize: 11.5 }}>
-                          {x.dir === "out" ? EDGE_LABEL[x.type] : `← ${EDGE_LABEL[x.type]}`}
-                        </span>
-                        <button className="link-btn" style={{ textAlign: "left", padding: 0, color: "var(--text)" }} onClick={() => setSel(x.n)}>
-                          {x.n.name}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </>
+        <div className="graph-legend-line" aria-label="How to read the graph">
+          <span>
+            <svg width="34" height="10" aria-hidden>
+              <path d="M1,5 H33" stroke="var(--edge)" strokeWidth="2" />
+            </svg>
+            Fact from published notices
+          </span>
+          <span>
+            <svg width="34" height="10" aria-hidden>
+              <path d="M1,5 H33" stroke="var(--edge)" strokeWidth="2" strokeDasharray="5 4" />
+            </svg>
+            Model prediction
+          </span>
+          <span className="muted">Hover a card to trace its links · click a name to put it at the centre</span>
+        </div>
+        <div style={{ display: "flex", gap: 8, marginLeft: "auto" }}>
+          {f.kind === "t" && (
+            <button
+              className="btn primary"
+              onClick={() => {
+                select(f.i);
+                setView("explore");
+              }}
+            >
+              <ArrowSquareOut size={16} aria-hidden /> Call details
+            </button>
           )}
-        </section>
-
-        <section className="panel">
-          <button className="btn" aria-expanded={showList} onClick={() => setShowList((s) => !s)} style={{ alignSelf: "flex-start" }}>
-            <ListBullets size={14} aria-hidden /> {showList ? "Hide" : "Show"} all {graph.nodes.length} nodes as a list
-          </button>
-          {showList && (
-            <div style={{ marginTop: 8 }}>
-              {NODE_ORDER.filter((l) => counts.get(l)).map((l) => (
-                <div key={l}>
-                  <div className="section-title">{NODE_META[l].label}</div>
-                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12.5 }}>
-                    {graph.nodes
-                      .filter((n) => n.label === l)
-                      .map((n) => (
-                        <li key={n.id}>
-                          <button className="link-btn" style={{ padding: 0, textAlign: "left", color: "var(--text)" }} onClick={() => setSel(n)}>
-                            {n.name}
-                          </button>
-                        </li>
-                      ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+          {f.kind === "c" && (
+            <button className="btn primary" onClick={() => openCompany(f.i)}>
+              <Factory size={16} aria-hidden /> Company view
+            </button>
           )}
-        </section>
+        </div>
+      </div>
+      <div className="graph-canvas">
+        {err ? (
+          <div className="empty" role="alert">
+            <b style={{ color: "var(--text)" }}>The graph could not be loaded</b>
+            <span>{err}. Rerun <code>python run.py dashboard_data</code> and reload.</span>
+          </div>
+        ) : !model ? (
+          <div className="loading" role="status">
+            <div className="spinner" />
+          </div>
+        ) : (
+          <FlowGraph key={`${f.kind}${f.i}`} model={model} onFocus={go} />
+        )}
       </div>
     </div>
   );

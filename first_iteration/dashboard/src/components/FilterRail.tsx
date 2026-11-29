@@ -71,7 +71,7 @@ export default function FilterRail({ facets, total }: { facets: Facets; total: n
 
       <div className="facet">
         <h3>
-          Incumbent keeps the contract
+          Current supplier keeps the contract
           {f.keepMax < 1 && <button className="link-btn clear" onClick={() => patch({ keepMax: 1 })}>Clear</button>}
         </h3>
         <div className="range">
@@ -104,7 +104,7 @@ export default function FilterRail({ facets, total }: { facets: Facets; total: n
             <label key={c} className={`check${k === 0 && !f.countries.includes(c) ? " zero" : ""}`}>
               <input type="checkbox" checked={f.countries.includes(c)} onChange={() => toggle("countries", c)} />
               <span className="label">
-                <span className="mono" style={{ fontSize: 11.5, color: "var(--muted)", marginRight: 6 }}>{c}</span>
+                <span className="mono" style={{ fontSize: 13, color: "var(--muted)", marginRight: 6 }}>{c}</span>
                 {countryName(c)}
               </span>
               <span className="count">{k}</span>
@@ -115,7 +115,7 @@ export default function FilterRail({ facets, total }: { facets: Facets; total: n
 
       <div className="facet">
         <h3>
-          CPV group
+          Product group (CPV)
           {f.groups.length > 0 && <button className="link-btn clear" onClick={() => patch({ groups: [] })}>Clear {f.groups.length}</button>}
         </h3>
         <div className="checklist" style={{ maxHeight: 280 }}>
@@ -125,7 +125,7 @@ export default function FilterRail({ facets, total }: { facets: Facets; total: n
               <label key={g} className={`check${k === 0 && !f.groups.includes(g) ? " zero" : ""}`} title={`${g} ${label}`}>
                 <input type="checkbox" checked={f.groups.includes(g)} onChange={() => toggle("groups", g)} />
                 <span className="label">
-                  <span className="mono" style={{ fontSize: 11.5, color: "var(--muted)", marginRight: 6 }}>{g === "any" ? "—" : g}</span>
+                  <span className="mono" style={{ fontSize: 13, color: "var(--muted)", marginRight: 6 }}>{g === "any" ? "—" : g}</span>
                   {label}
                 </span>
                 <span className="count">{k}</span>
@@ -137,7 +137,7 @@ export default function FilterRail({ facets, total }: { facets: Facets; total: n
 
       <div className="facet">
         <h3>
-          Must have signals
+          Must show these signals
           {f.signals.length > 0 && <button className="link-btn clear" onClick={() => patch({ signals: [] })}>Clear</button>}
         </h3>
         <div className="chips">
@@ -150,7 +150,7 @@ export default function FilterRail({ facets, total }: { facets: Facets; total: n
       </div>
 
       <div className="facet">
-        <h3>Call-brief confidence</h3>
+        <h3>Quality of the drafted call brief</h3>
         <div className="chips">
           {["high", "medium", "low", "none"].map((c) => (
             <button key={c} className="chip" aria-pressed={f.conf.includes(c)} onClick={() => toggle("conf", c)}>

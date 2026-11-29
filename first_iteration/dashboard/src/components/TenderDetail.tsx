@@ -8,7 +8,6 @@ import { loadShard } from "../data";
 import { eur, LENS_META, pct, SIGNAL_LABEL, tedUrl, windowLabel } from "../model";
 import { useStore } from "../store";
 import { Conf, EarlyWarning, LensBadge, Meter, StarButton } from "./ui";
-import ForceGraph from "./ForceGraph";
 import { countryName } from "./FilterRail";
 
 const SIG_ICON: Record<string, typeof Bell> = {
@@ -29,10 +28,25 @@ const SIG_ICON: Record<string, typeof Bell> = {
   pin_national: Megaphone,
 };
 
-type Tab = "why" | "brief" | "competition" | "graph";
+type Tab = "why" | "brief" | "competition";
 
 export default function TenderDetail({ t }: { t: Tender }) {
-  const { ds, select, shortlist, toggleShort, openGraph } = useStore();
+  const { ds, select, shortlist, toggleShort, openGraph, toast } = useStore();
+  // shortcuts while a call is open: s shortlist, g graph, Esc close
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") select(null);
+      else if (e.key === "g") openGraph({ kind: "t", i: t.i });
+      else if (e.key === "s") {
+        toggleShort(t.id);
+        toast(shortlist.has(t.id) ? "Removed from shortlist" : "Added to shortlist");
+      }
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  }, [t, select, openGraph, toggleShort, toast, shortlist]);
   const [tab, setTab] = useState<Tab>("why");
   const [shard, setShard] = useState<Shard | null>(null);
   const [err, setErr] = useState(false);
@@ -49,8 +63,11 @@ export default function TenderDetail({ t }: { t: Tender }) {
       <div className="detail-head">
         <div className="row1">
           <h2>{t.bn}</h2>
+          <button className="icon-btn" aria-label="Show this call in the graph" title="Show in the graph (g)" onClick={() => openGraph({ kind: "t", i: t.i })}>
+            <Graph size={18} />
+          </button>
           <StarButton on={shortlist.has(t.id)} onClick={() => toggleShort(t.id)} label={t.bn} />
-          <button className="icon-btn" style={{ width: 30, height: 30 }} aria-label="Close details" onClick={() => select(null)}>
+          <button className="icon-btn" aria-label="Close details" onClick={() => select(null)}>
             <X size={15} />
           </button>
         </div>
@@ -63,17 +80,17 @@ export default function TenderDetail({ t }: { t: Tender }) {
             <LensBadge key={l} lens={l} pre={t.pre} />
           ))}
           {t.ew && <EarlyWarning />}
-          <span className="muted" style={{ fontSize: 12 }}>
+          <span className="muted" style={{ fontSize: 13.5 }}>
             {t.dt}
           </span>
         </div>
         <div className="kpis">
           <div className="kpi">
-            <div className="k">Call in 12 m</div>
+            <div className="k">Chance of a call</div>
             <div className="v">{pct(t.p12)}</div>
           </div>
           <div className="kpi">
-            <div className="k">Inc. keeps</div>
+            <div className="k">Incumbent keeps</div>
             <div className="v">{t.keep == null ? "–" : pct(t.keep)}</div>
           </div>
           <div className="kpi">
@@ -82,7 +99,7 @@ export default function TenderDetail({ t }: { t: Tender }) {
           </div>
           <div className="kpi">
             <div className="k">Window</div>
-            <div className="v" style={{ fontSize: 12.5, paddingTop: 2 }} title={windowLabel(t)}>
+            <div className="v" style={{ fontSize: 14, paddingTop: 2 }} title={windowLabel(t)}>
               {windowLabel(t)}
             </div>
           </div>
@@ -94,7 +111,6 @@ export default function TenderDetail({ t }: { t: Tender }) {
             ["why", "Why"],
             ["brief", "Call brief"],
             ["competition", "Competition"],
-            ["graph", "Graph"],
           ] as [Tab, string][]
         ).map(([k, l]) => (
           <button key={k} role="tab" className="subtab" aria-selected={tab === k} onClick={() => setTab(k)}>
@@ -106,16 +122,6 @@ export default function TenderDetail({ t }: { t: Tender }) {
         {tab === "why" && <Why t={t} shard={shard} />}
         {tab === "brief" && <Brief t={t} lines={shard?.briefs[t.id]} loading={!shard && !err} />}
         {tab === "competition" && <Competition t={t} shard={shard} />}
-        {tab === "graph" && (
-          <>
-            <div style={{ height: 400, display: "flex", flexDirection: "column" }}>
-              <ForceGraph focus={{ kind: "t", i: t.i }} compact />
-            </div>
-            <button className="btn" style={{ marginTop: 10 }} onClick={() => openGraph({ kind: "t", i: t.i })}>
-              <Graph size={14} aria-hidden /> Open in the graph explorer
-            </button>
-          </>
-        )}
         {err && (
           <p className="callout" role="alert">
             The graph shard for this buyer could not be loaded. Rerun <code>python run.py dashboard_data</code>.
@@ -167,7 +173,7 @@ function Why({ t, shard }: { t: Tender; shard: Shard | null }) {
                         {n.kind ?? "notice"} {n.date?.slice(0, 7)} <ArrowSquareOut size={10} style={{ verticalAlign: -1 }} aria-hidden />
                       </a>
                     ))}
-                    {ev.length > 4 && <span className="muted" style={{ fontSize: 11 }}>+{ev.length - 4}</span>}
+                    {ev.length > 4 && <span className="muted" style={{ fontSize: 12.5 }}>+{ev.length - 4}</span>}
                   </div>
                 )}
               </div>
@@ -355,7 +361,7 @@ function Competition({ t, shard }: { t: Tender; shard: Shard | null }) {
             {boughtFrom.map((b) => (
               <div className="rank-row" key={b.name} style={{ gridTemplateColumns: "1fr auto" }}>
                 {nameBtn(b.name)}
-                <span className="muted" style={{ fontSize: 12 }}>
+                <span className="muted" style={{ fontSize: 13.5 }}>
                   <Storefront size={12} style={{ verticalAlign: -1 }} aria-hidden /> {b.wins} wins · last {b.last.slice(0, 7)} · {b.groups}
                 </span>
               </div>

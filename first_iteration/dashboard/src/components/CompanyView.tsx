@@ -185,8 +185,8 @@ function Company({ ci }: { ci: number }) {
           <div className="list" style={{ marginTop: 6 }}>
             <div className="list-row head">
               <span>Buyer and group</span>
-              <span>Call in 12 m</span>
-              <span>It keeps</span>
+              <span>Chance of call</span>
+              <span>It keeps the contract</span>
               <span>Window</span>
             </div>
             {data.own.length === 0 && <p className="helper" style={{ padding: "8px 12px" }}>It is not the incumbent of any predicted call.</p>}
@@ -194,13 +194,13 @@ function Company({ ci }: { ci: number }) {
               <button key={t.i} className="list-row" onClick={() => open(t.i)}>
                 <span style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.bn}</div>
-                  <div className="muted" style={{ fontSize: 11.5 }}>
+                  <div className="muted" style={{ fontSize: 13 }}>
                     {t.c} · {t.g} {ds.groupLabel.get(t.g)}
                   </div>
                 </span>
                 <Meter v={t.p12} />
                 <Meter v={t.keep} color={(t.keep ?? 1) < 0.5 ? "var(--danger)" : "var(--ok)"} />
-                <span style={{ fontSize: 12 }}>{windowLabel(t)}</span>
+                <span style={{ fontSize: 13.5 }}>{windowLabel(t)}</span>
               </button>
             ))}
           </div>
@@ -225,7 +225,7 @@ function Company({ ci }: { ci: number }) {
           <div className="list" style={{ marginTop: 6 }}>
             <div className="list-row head">
               <span>Buyer and group</span>
-              <span>Call in 12 m</span>
+              <span>Chance of call</span>
               <span>Fit</span>
               <span>Value</span>
             </div>
@@ -233,7 +233,7 @@ function Company({ ci }: { ci: number }) {
               <button key={o.t.i} className="list-row" onClick={() => open(o.t.i)}>
                 <span style={{ minWidth: 0 }}>
                   <div style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o.t.bn}</div>
-                  <div className="muted" style={{ fontSize: 11.5, display: "flex", gap: 6, alignItems: "center", overflow: "hidden" }}>
+                  <div className="muted" style={{ fontSize: 13, display: "flex", gap: 6, alignItems: "center", overflow: "hidden" }}>
                     <LensBadge lens={o.t.lens[0]} pre={o.t.pre} />
                     <span style={{ whiteSpace: "nowrap" }}>
                       {o.t.c} · {o.t.g}
@@ -243,7 +243,7 @@ function Company({ ci }: { ci: number }) {
                 </span>
                 <Meter v={o.t.p12} />
                 <Meter v={o.rel / maxRel} color="var(--node-company)" label="Fit" text={pct(o.rel, 1)} />
-                <span className="num" style={{ fontSize: 12 }}>
+                <span className="num" style={{ fontSize: 13.5 }}>
                   {eur(o.t.v)}
                 </span>
               </button>
@@ -264,7 +264,7 @@ function Company({ ci }: { ci: number }) {
             {data.comp.map(([n, k]) => {
               const ci2 = ds.feed.companyByName.get(n);
               return (
-                <div key={n} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 1fr 36px", gap: 10, alignItems: "center", fontSize: 13 }}>
+                <div key={n} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 1fr 36px", gap: 10, alignItems: "center", fontSize: 14.5 }}>
                   {ci2 != null ? (
                     <button className="link-btn" style={{ textAlign: "left", color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", padding: 0 }} onClick={() => openCompany(ci2)}>
                       {n}
@@ -273,7 +273,7 @@ function Company({ ci }: { ci: number }) {
                     <span>{n}</span>
                   )}
                   <span style={{ height: 8, borderRadius: 3, background: "var(--node-company)", width: `${(k / maxComp) * 100}%`, opacity: 0.8 }} />
-                  <span className="num muted" style={{ fontSize: 12, textAlign: "right" }}>
+                  <span className="num muted" style={{ fontSize: 13.5, textAlign: "right" }}>
                     {k}
                   </span>
                 </div>
@@ -287,10 +287,10 @@ function Company({ ci }: { ci: number }) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 3, padding: "8px 12px 0" }}>
             {data.countries.map(([cc, k]) => (
-              <div key={cc} style={{ display: "grid", gridTemplateColumns: "140px 1fr 40px", gap: 10, alignItems: "center", fontSize: 13 }}>
+              <div key={cc} style={{ display: "grid", gridTemplateColumns: "140px 1fr 40px", gap: 10, alignItems: "center", fontSize: 14.5 }}>
                 <span>{countryName(cc)}</span>
                 <span style={{ height: 8, borderRadius: 3, background: "var(--primary)", width: `${(k / maxC) * 100}%`, opacity: 0.8 }} />
-                <span className="num muted" style={{ fontSize: 12, textAlign: "right" }}>
+                <span className="num muted" style={{ fontSize: 13.5, textAlign: "right" }}>
                   {k}
                 </span>
               </div>
