@@ -2,7 +2,7 @@
 
 Stages (run with `python run.py <stage>`): build_feed, build_quiet_pairs.
 """
-import json, pathlib, re, unicodedata, warnings
+import json, os, pathlib, re, sys, unicodedata, warnings
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
@@ -200,6 +200,44 @@ def window_and_evidence(r):
     return win, "; ".join(ev)
 
 
+CALL_MODEL = os.environ.get("CALL_MODEL", "third")   # "third" (default) or "iter1" (this module's own model)
+
+
+def third_iteration_call_model(te, cutoff):
+    """Whiteboard step 2 with the third-iteration call forecaster (third-iteration/forecast/live.py).
+
+    For every pair the forecaster scores at the cutoff, p_call_6m / p_call_12m become its probabilities, the
+    expected window becomes the central 80% of its month-by-month timing distribution, and the evidence starts with
+    the dated TED notices behind its forecast. This module's own probabilities stay in p_call_*_iter1. Pairs the
+    forecaster does not score (not active in its 6-year universe) keep this module's values. On the same 2025 rows
+    the forecaster scores AUC 0.885 / AP 0.727 against 0.883 / 0.724 for this module's model (12 months), and adds
+    1- and 3-month probabilities and the month. Set CALL_MODEL=iter1 to switch it off."""
+    te = te.copy()
+    te["p_call_6m_iter1"], te["p_call_12m_iter1"] = te.p_call_6m, te.p_call_12m
+    te["p_call_1m"], te["p_call_3m"], te["most_likely_month"] = np.nan, np.nan, None
+    te["call_model"] = "iteration 1"
+    if CALL_MODEL != "third":
+        return te
+    sys.path.insert(0, str(common.ROOT.parent / "third-iteration" / "forecast"))
+    import live
+    s = live.score(f"{cutoff:%Y-%m}")
+    m = te[["pair"]].merge(s.drop(columns=[c for c in s if c.startswith("p_month_")]), on="pair", how="left")
+    have = m.p_call_12m.notna().to_numpy()
+    print(f"third-iteration call model scores {have.sum()} of {len(te)} pairs; the rest keep iteration 1", flush=True)
+    for col in ("p_call_1m", "p_call_3m", "p_call_6m", "p_call_12m", "most_likely_month"):
+        te.loc[have, col] = m.loc[have, col].to_numpy()
+    te.loc[have, "expected_window"] = (m.window_start + " to " + m.window_end)[have].to_numpy()
+    te.loc[have, "call_model"] = "third iteration"
+    # dated evidence for the pairs the later steps keep (p12 >= 0.3, the early-warning cut)
+    need = s.pair.isin(set(te.pair[have & (te.p_call_12m >= 0.3).to_numpy()]))
+    if need.any():
+        why = live.evidence_text(s, need).rename("why3")
+        w = te[["pair"]].merge(pd.DataFrame({"pair": s.pair[need], "why3": why}), on="pair", how="left").why3
+        old = te.evidence.fillna("")
+        te["evidence"] = np.where(w.notna(), w.fillna("") + np.where(old != "", "; " + old, ""), te.evidence)
+    return te
+
+
 def feed(p, cols, inc):
     c = pd.Timestamp("2026-12-01")
     te = p[p.cutoff == c].copy()
@@ -210,6 +248,7 @@ def feed(p, cols, inc):
                   on="pair", how="left")
     we = te.apply(window_and_evidence, axis=1, result_type="expand")
     te["expected_window"], te["evidence"] = we[0], we[1]
+    te = third_iteration_call_model(te, c)
     te["stage"] = np.where(te.p_call_12m < THRESH_CALL, "below threshold",
                            np.where(te.p_incumbent_keeps >= THRESH_KEEP, "incumbent renewal", "outstanding"))
     keep_rate = inc.p_incumbent_keeps.mean()
@@ -220,7 +259,8 @@ def feed(p, cols, inc):
     te["quiet_pair"] = te.A_calls_1y == 0  # no call in the last 12 months: the early warnings
     out = te[["buyer_name", "country", "buyer_nuts2", "cpv_group", "p_call_6m", "p_call_12m", "expected_window",
               "evidence", "stage", "incumbent", "incumbent_last_win", "p_incumbent_keeps", "f_single_bid_rate",
-              "opportunity_score", "quiet_pair", "buyer_in_challenge_data"]].rename(columns={"f_single_bid_rate": "single_bid_rate",
+              "opportunity_score", "quiet_pair", "buyer_in_challenge_data",
+              "call_model", "p_call_1m", "p_call_3m", "most_likely_month", "p_call_6m_iter1", "p_call_12m_iter1"]].rename(columns={"f_single_bid_rate": "single_bid_rate",
                                                                                 "buyer_nuts2": "nuts2"})
     return out.sort_values("opportunity_score", ascending=False)
 

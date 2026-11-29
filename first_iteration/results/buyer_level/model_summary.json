@@ -376,10 +376,10 @@
     "auc_national_only_calls": 0.5817157186291427
   },
   "feed_stages": {
-    "below threshold": 30011,
-    "outstanding": 5223,
-    "incumbent renewal": 283
+    "below threshold": 30354,
+    "outstanding": 4881,
+    "incumbent renewal": 282
   },
-  "feed_probable_challenge_buyers": 1859,
-  "feed_early_warnings": 1795
+  "feed_probable_challenge_buyers": 1864,
+  "feed_early_warnings": 1819
 }
