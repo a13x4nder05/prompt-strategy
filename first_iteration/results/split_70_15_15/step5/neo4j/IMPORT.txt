@@ -1,0 +1,21 @@
+neo4j-admin database import full tenderkg \
+  --nodes=nodes_Buyer.csv \
+  --nodes=nodes_CPV.csv \
+  --nodes=nodes_Company.csv \
+  --nodes=nodes_Context.csv \
+  --nodes=nodes_Notice.csv \
+  --nodes=nodes_PredictedTender.csv \
+  --nodes=nodes_Region.csv \
+  --nodes=nodes_Signal.csv \
+  --relationships=rels_BOUGHT_FROM.csv \
+  --relationships=rels_EVIDENCED_BY.csv \
+  --relationships=rels_FUNDED_BY.csv \
+  --relationships=rels_HAS_CONTEXT.csv \
+  --relationships=rels_INCUMBENT_OF.csv \
+  --relationships=rels_IN_CPV.csv \
+  --relationships=rels_ISSUES.csv \
+  --relationships=rels_LIKELY_WINS.csv \
+  --relationships=rels_LOCATED_IN.csv \
+  --relationships=rels_RELEVANT_TO.csv \
+  --relationships=rels_SUBCLASS_OF.csv \
+  --relationships=rels_TRIGGERED_BY.csv

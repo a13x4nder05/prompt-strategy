@@ -1,29 +1,29 @@
 test,segment,model,rows,base_rate,auc,avg_precision,precision_top500,gain_ap,gain_auc
-2025,quiet,base (A + all B),96443,0.0933,0.8183,0.352,0.558,0.0,0.0
-2025,quiet buyers,base (A + all B),72610,0.0418,0.7336,0.1322,0.196,0.0,0.0
-2025,quiet,+ placebo,96443,0.0933,0.8159,0.352,0.5615,0.0,-0.0023
-2025,quiet buyers,+ placebo,72610,0.0418,0.7276,0.1284,0.1995,-0.0038,-0.006
-2025,quiet,+ buyer type,96443,0.0933,0.8211,0.3528,0.556,0.0008,0.0028
-2025,quiet buyers,+ buyer type,72610,0.0418,0.7447,0.1341,0.2085,0.0019,0.0111
-2025,quiet,+ health building works,96443,0.0933,0.82,0.3531,0.556,0.0011,0.0017
-2025,quiet buyers,+ health building works,72610,0.0418,0.7373,0.1358,0.206,0.0035,0.0037
-2025,quiet,+ equipment maintenance,96443,0.0933,0.8199,0.3545,0.5555,0.0024,0.0016
-2025,quiet buyers,+ equipment maintenance,72610,0.0418,0.7358,0.135,0.2085,0.0028,0.0022
-2025,quiet,+ hospital IT systems,96443,0.0933,0.8184,0.3495,0.5515,-0.0025,0.0002
-2025,quiet buyers,+ hospital IT systems,72610,0.0418,0.7353,0.1317,0.1955,-0.0005,0.0017
-2025,quiet,+ all institution features,96443,0.0933,0.8251,0.3557,0.567,0.0037,0.0068
-2025,quiet buyers,+ all institution features,72610,0.0418,0.756,0.1409,0.2145,0.0087,0.0224
-2022,quiet,base (A + all B),80933,0.1102,0.7833,0.3257,0.5055,0.0,0.0
-2022,quiet buyers,base (A + all B),56450,0.0525,0.7038,0.1336,0.201,0.0,0.0
-2022,quiet,+ placebo,80933,0.1102,0.7833,0.3258,0.5115,0.0001,-0.0001
-2022,quiet buyers,+ placebo,56450,0.0525,0.7046,0.1303,0.2045,-0.0033,0.0008
-2022,quiet,+ buyer type,80933,0.1102,0.7919,0.3302,0.511,0.0045,0.0085
-2022,quiet buyers,+ buyer type,56450,0.0525,0.7311,0.1445,0.213,0.0109,0.0274
-2022,quiet,+ health building works,80933,0.1102,0.7831,0.3245,0.504,-0.0012,-0.0003
-2022,quiet buyers,+ health building works,56450,0.0525,0.7053,0.1347,0.206,0.001,0.0015
-2022,quiet,+ equipment maintenance,80933,0.1102,0.7829,0.3253,0.508,-0.0004,-0.0004
-2022,quiet buyers,+ equipment maintenance,56450,0.0525,0.7043,0.1332,0.197,-0.0005,0.0005
-2022,quiet,+ hospital IT systems,80933,0.1102,0.7838,0.3256,0.502,-0.0001,0.0004
-2022,quiet buyers,+ hospital IT systems,56450,0.0525,0.7066,0.1353,0.2055,0.0017,0.0028
-2022,quiet,+ all institution features,80933,0.1102,0.7915,0.3322,0.5115,0.0065,0.0081
-2022,quiet buyers,+ all institution features,56450,0.0525,0.7352,0.1482,0.2265,0.0146,0.0314
+2025,quiet,base (A + all B),97081,0.0943,0.8196,0.3571,0.5625,0.0,0.0
+2025,quiet buyers,base (A + all B),73051,0.0423,0.7385,0.1379,0.2075,0.0,0.0
+2025,quiet,+ placebo,97081,0.0943,0.818,0.3567,0.572,-0.0005,-0.0016
+2025,quiet buyers,+ placebo,73051,0.0423,0.7354,0.1328,0.1995,-0.0051,-0.0031
+2025,quiet,+ buyer type,97081,0.0943,0.8213,0.3582,0.568,0.0011,0.0017
+2025,quiet buyers,+ buyer type,73051,0.0423,0.7468,0.1388,0.217,0.0009,0.0083
+2025,quiet,+ health building works,97081,0.0943,0.8207,0.3577,0.568,0.0006,0.001
+2025,quiet buyers,+ health building works,73051,0.0423,0.7418,0.139,0.209,0.0011,0.0033
+2025,quiet,+ equipment maintenance,97081,0.0943,0.8213,0.3599,0.5645,0.0028,0.0016
+2025,quiet buyers,+ equipment maintenance,73051,0.0423,0.7418,0.1409,0.213,0.003,0.0033
+2025,quiet,+ hospital IT systems,97081,0.0943,0.8195,0.3552,0.564,-0.0019,-0.0001
+2025,quiet buyers,+ hospital IT systems,73051,0.0423,0.7398,0.1362,0.204,-0.0017,0.0013
+2025,quiet,+ all institution features,97081,0.0943,0.8256,0.361,0.5815,0.0039,0.006
+2025,quiet buyers,+ all institution features,73051,0.0423,0.7591,0.1468,0.2135,0.0089,0.0206
+2022,quiet,base (A + all B),80933,0.1102,0.7836,0.325,0.5025,0.0,0.0
+2022,quiet buyers,base (A + all B),56450,0.0525,0.7029,0.1331,0.202,0.0,0.0
+2022,quiet,+ placebo,80933,0.1102,0.7831,0.3257,0.5155,0.0006,-0.0005
+2022,quiet buyers,+ placebo,56450,0.0525,0.7049,0.1316,0.203,-0.0015,0.002
+2022,quiet,+ buyer type,80933,0.1102,0.7908,0.33,0.506,0.005,0.0072
+2022,quiet buyers,+ buyer type,56450,0.0525,0.7298,0.1433,0.2085,0.0102,0.0269
+2022,quiet,+ health building works,80933,0.1102,0.7834,0.3251,0.499,0.0,-0.0002
+2022,quiet buyers,+ health building works,56450,0.0525,0.704,0.1344,0.206,0.0013,0.001
+2022,quiet,+ equipment maintenance,80933,0.1102,0.7837,0.325,0.5035,-0.0,0.0001
+2022,quiet buyers,+ equipment maintenance,56450,0.0525,0.7069,0.1348,0.197,0.0017,0.004
+2022,quiet,+ hospital IT systems,80933,0.1102,0.7845,0.3265,0.512,0.0014,0.0009
+2022,quiet buyers,+ hospital IT systems,56450,0.0525,0.7083,0.1366,0.211,0.0035,0.0054
+2022,quiet,+ all institution features,80933,0.1102,0.7901,0.3294,0.5055,0.0044,0.0065
+2022,quiet buyers,+ all institution features,56450,0.0525,0.732,0.1452,0.2145,0.0121,0.0291

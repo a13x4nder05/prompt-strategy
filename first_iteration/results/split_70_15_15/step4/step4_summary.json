@@ -1,0 +1,129 @@
+{
+  "split": {
+    "rows": 227029,
+    "kept_rows": 176856,
+    "train_rows": 123282,
+    "val_rows": 27441,
+    "test_rows": 26133,
+    "shares_of_kept": [
+      0.697,
+      0.155,
+      0.148
+    ],
+    "purged_rows": 50173,
+    "train_range": [
+      "2019-01-01",
+      "2023-06-01"
+    ],
+    "val_range": [
+      "2024-06-01",
+      "2025-01-31"
+    ],
+    "test_range": [
+      "2026-02-02",
+      "2026-11-27"
+    ],
+    "purge": "<DateOffset: months=12>",
+    "scheme": "70_15_15"
+  },
+  "candidate_recall_test": 0.7871797437950361,
+  "link features (step 3)": {
+    "supplier_all": {
+      "suppliers": 4444,
+      "precision_at_10": 0.16365966953838243,
+      "recall_at_10": 0.3640269159667713,
+      "base_rate": 0.04173799163958203
+    },
+    "supplier_newcomer": {
+      "suppliers": 2183,
+      "precision_at_10": 0.08747627773051501,
+      "recall_at_10": 0.2994428971178711,
+      "base_rate": 0.023538725762480287
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8271,
+      "hit_at_10": 0.5638979567162374,
+      "mrr": 0.28319111488504617
+    },
+    "auc_rows": 0.8173778574774249,
+    "avg_precision_rows": 0.18291271345479906
+  },
+  "link + fit features": {
+    "supplier_all": {
+      "suppliers": 4444,
+      "precision_at_10": 0.16298460203163173,
+      "recall_at_10": 0.3653825542596457,
+      "base_rate": 0.04173799163958203
+    },
+    "supplier_newcomer": {
+      "suppliers": 2183,
+      "precision_at_10": 0.0886672992605196,
+      "recall_at_10": 0.2981310036245979,
+      "base_rate": 0.023538725762480287
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8271,
+      "hit_at_10": 0.5678878007496071,
+      "mrr": 0.28825085860970573
+    },
+    "auc_rows": 0.8181895541266608,
+    "avg_precision_rows": 0.18351704137310573
+  },
+  "cascade (fit features + title blend)": {
+    "supplier_all": {
+      "suppliers": 4444,
+      "precision_at_10": 0.16280458402983156,
+      "recall_at_10": 0.36267063599023713,
+      "base_rate": 0.04173799163958203
+    },
+    "supplier_newcomer": {
+      "suppliers": 2183,
+      "precision_at_10": 0.08912538446436752,
+      "recall_at_10": 0.29504670987012127,
+      "base_rate": 0.023538725762480287
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8271,
+      "hit_at_10": 0.5683714182081974,
+      "mrr": 0.28816333186206466
+    },
+    "auc_rows": 0.8179743659737367,
+    "avg_precision_rows": 0.18208455101608018
+  },
+  "blend_coefficients": {
+    "logit_model": 1.0182,
+    "title_sim": 0.0221,
+    "has_title": -0.1547
+  },
+  "baseline market share": {
+    "supplier_all": {
+      "suppliers": 4444,
+      "precision_at_10": 0.10607641121254983,
+      "recall_at_10": 0.26971071012001824,
+      "base_rate": 0.04173799163958203
+    },
+    "supplier_newcomer": {
+      "suppliers": 2183,
+      "precision_at_10": 0.07020646554544858,
+      "recall_at_10": 0.23291620719577086,
+      "base_rate": 0.023538725762480287
+    },
+    "tender_newcomer": {
+      "awards_with_newcomer_winner_in_candidates": 8271,
+      "hit_at_10": 0.531616491355338,
+      "mrr": 0.2675110508593313
+    },
+    "auc_rows": 0.6656123935589828,
+    "avg_precision_rows": 0.06506443911541679
+  },
+  "feed_2027": {
+    "tenders": 4393,
+    "match_rows": 43379,
+    "suppliers_in_feed": 9758,
+    "by_deal_type": {
+      "1 open renewal": 3843,
+      "3 new buyer": 459,
+      "2 new category, known buyer": 91
+    }
+  }
+}

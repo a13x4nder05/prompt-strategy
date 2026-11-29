@@ -1,0 +1,125 @@
+id:ID,label,name,source,year,share_over_10y,text,projects,url,:LABEL
+X|COCIR|CT|BE,Context,"COCIR CT age, BE",COCIR,2022.0,0.32,"32% of CT units over 10 years old (2022, COCIR)",,,Context
+X|COCIR|CT|IT,Context,"COCIR CT age, IT",COCIR,2022.0,0.29,"29% of CT units over 10 years old (2022, COCIR)",,,Context
+X|COCIR|MRI|BE,Context,"COCIR MRI age, BE",COCIR,2022.0,0.13,"13% of MRI units over 10 years old (2022, COCIR)",,,Context
+X|COCIR|MRI|IT,Context,"COCIR MRI age, IT",COCIR,2022.0,0.31,"31% of MRI units over 10 years old (2022, COCIR)",,,Context
+X|COCIR|CT|AT,Context,"COCIR CT age, AT",COCIR,2025.0,0.19,"19% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|BE+LU,Context,"COCIR CT age, BE+LU",COCIR,2025.0,0.24,"24% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|BG,Context,"COCIR CT age, BG",COCIR,2025.0,0.26,"26% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|CH,Context,"COCIR CT age, CH",COCIR,2025.0,0.17,"17% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|CY,Context,"COCIR CT age, CY",COCIR,2025.0,0.22,"22% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|CZ,Context,"COCIR CT age, CZ",COCIR,2025.0,0.27,"27% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|DE,Context,"COCIR CT age, DE",COCIR,2025.0,0.3,"30% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|DK,Context,"COCIR CT age, DK",COCIR,2025.0,0.24,"24% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|EE+LV+LT,Context,"COCIR CT age, EE+LV+LT",COCIR,2025.0,0.27,"27% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|ES,Context,"COCIR CT age, ES",COCIR,2025.0,0.18,"18% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|EU27,Context,"COCIR CT age, EU27",COCIR,2025.0,0.2,"20% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|FI,Context,"COCIR CT age, FI",COCIR,2025.0,0.22,"22% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|FR,Context,"COCIR CT age, FR",COCIR,2025.0,0.05,"5% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|GB,Context,"COCIR CT age, GB",COCIR,2025.0,0.15,"15% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|EL,Context,"COCIR CT age, EL",COCIR,2025.0,0.27,"27% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|HR,Context,"COCIR CT age, HR",COCIR,2025.0,0.14,"14% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|HU,Context,"COCIR CT age, HU",COCIR,2025.0,0.3,"30% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|IE,Context,"COCIR CT age, IE",COCIR,2025.0,0.24,"24% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|IT+MT,Context,"COCIR CT age, IT+MT",COCIR,2025.0,0.17,"17% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|NL,Context,"COCIR CT age, NL",COCIR,2025.0,0.22,"22% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|NO,Context,"COCIR CT age, NO",COCIR,2025.0,0.22,"22% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|PL,Context,"COCIR CT age, PL",COCIR,2025.0,0.26,"26% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|PT,Context,"COCIR CT age, PT",COCIR,2025.0,0.23,"23% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|RO,Context,"COCIR CT age, RO",COCIR,2025.0,0.14,"14% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|SE,Context,"COCIR CT age, SE",COCIR,2025.0,0.11,"11% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|SI,Context,"COCIR CT age, SI",COCIR,2025.0,0.34,"34% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|CT|SK,Context,"COCIR CT age, SK",COCIR,2025.0,0.33,"33% of CT units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|AT,Context,"COCIR MRI age, AT",COCIR,2025.0,0.17,"17% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|BE+LU,Context,"COCIR MRI age, BE+LU",COCIR,2025.0,0.15,"15% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|BG,Context,"COCIR MRI age, BG",COCIR,2025.0,0.15,"15% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|CH,Context,"COCIR MRI age, CH",COCIR,2025.0,0.24,"24% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|CY,Context,"COCIR MRI age, CY",COCIR,2025.0,0.3,"30% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|CZ,Context,"COCIR MRI age, CZ",COCIR,2025.0,0.16,"16% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|DE,Context,"COCIR MRI age, DE",COCIR,2025.0,0.34,"34% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|DK,Context,"COCIR MRI age, DK",COCIR,2025.0,0.17,"17% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|EE+LV+LT,Context,"COCIR MRI age, EE+LV+LT",COCIR,2025.0,0.15,"15% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|ES,Context,"COCIR MRI age, ES",COCIR,2025.0,0.22,"22% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|EU27,Context,"COCIR MRI age, EU27",COCIR,2025.0,0.2,"20% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|FI,Context,"COCIR MRI age, FI",COCIR,2025.0,0.12,"12% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|FR,Context,"COCIR MRI age, FR",COCIR,2025.0,0.02,"2% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|GB,Context,"COCIR MRI age, GB",COCIR,2025.0,0.19,"19% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|EL,Context,"COCIR MRI age, EL",COCIR,2025.0,0.26,"26% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|HR,Context,"COCIR MRI age, HR",COCIR,2025.0,0.2,"20% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|HU,Context,"COCIR MRI age, HU",COCIR,2025.0,0.19,"19% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|IE,Context,"COCIR MRI age, IE",COCIR,2025.0,0.18,"18% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|IT+MT,Context,"COCIR MRI age, IT+MT",COCIR,2025.0,0.15,"15% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|NL,Context,"COCIR MRI age, NL",COCIR,2025.0,0.19,"19% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|NO,Context,"COCIR MRI age, NO",COCIR,2025.0,0.18,"18% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|PL,Context,"COCIR MRI age, PL",COCIR,2025.0,0.23,"23% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|PT,Context,"COCIR MRI age, PT",COCIR,2025.0,0.2,"20% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|RO,Context,"COCIR MRI age, RO",COCIR,2025.0,0.09,"9% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|SE,Context,"COCIR MRI age, SE",COCIR,2025.0,0.21,"21% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|SI,Context,"COCIR MRI age, SI",COCIR,2025.0,0.19,"19% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|MRI|SK,Context,"COCIR MRI age, SK",COCIR,2025.0,0.27,"27% of MRI units over 10 years old (2025, COCIR)",,,Context
+X|COCIR|LINAC|PT,Context,"COCIR linac age, PT",COCIR,2024.0,0.45,"45% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|RO,Context,"COCIR linac age, RO",COCIR,2024.0,0.15,"15% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|HR,Context,"COCIR linac age, HR",COCIR,2024.0,,"nan% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|FI,Context,"COCIR linac age, FI",COCIR,2024.0,,"nan% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|ES,Context,"COCIR linac age, ES",COCIR,2024.0,0.15,"15% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|PL,Context,"COCIR linac age, PL",COCIR,2024.0,0.11,"11% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|BE,Context,"COCIR linac age, BE",COCIR,2024.0,0.22,"22% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|IT,Context,"COCIR linac age, IT",COCIR,2024.0,0.27,"27% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|SE,Context,"COCIR linac age, SE",COCIR,2024.0,0.22,"22% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|FR,Context,"COCIR linac age, FR",COCIR,2024.0,0.24,"24% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|GB,Context,"COCIR linac age, GB",COCIR,2024.0,0.19,"19% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|AT,Context,"COCIR linac age, AT",COCIR,2024.0,0.3,"30% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|CZ,Context,"COCIR linac age, CZ",COCIR,2024.0,0.09,"9% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|CH,Context,"COCIR linac age, CH",COCIR,2024.0,,"nan% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|NL,Context,"COCIR linac age, NL",COCIR,2024.0,0.32,"32% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|DE,Context,"COCIR linac age, DE",COCIR,2024.0,0.36,"36% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|HU,Context,"COCIR linac age, HU",COCIR,2024.0,0.17,"17% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|IE,Context,"COCIR linac age, IE",COCIR,2024.0,0.44,"44% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|EL,Context,"COCIR linac age, EL",COCIR,2024.0,0.3,"30% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|BG,Context,"COCIR linac age, BG",COCIR,2024.0,0.17,"17% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|SK,Context,"COCIR linac age, SK",COCIR,2024.0,0.07,"7% of linacs over 10 years old (2024, COCIR)",,,Context
+X|COCIR|LINAC|EE+LV+LT,Context,"COCIR linac age, EE+LV+LT",COCIR,2024.0,,"nan% of linacs over 10 years old (2024, COCIR)",,,Context
+X|RRF|AT,Context,"RRF health care projects, AT",RRF showcase,,,4 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),4.0,https://reforms-investments.ec.europa.eu/projects/new-primary-health-care-centre_en,Context
+X|RRF|BE,Context,"RRF health care projects, BE",RRF showcase,,,2 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),2.0,https://reforms-investments.ec.europa.eu/projects/rd-minimization-waste-during-dismantling-nuclear-power-plants-federal-state_en,Context
+X|RRF|BG,Context,"RRF health care projects, BG",RRF showcase,,,5 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),5.0,https://reforms-investments.ec.europa.eu/projects/development-e-health-and-national-health-information-system_en,Context
+X|RRF|CY,Context,"RRF health care projects, CY",RRF showcase,,,15 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),15.0,https://reforms-investments.ec.europa.eu/projects/enhancement-modernisation-and-upgrade-cyprus-state-hospitals-health-center-akaki_en,Context
+X|RRF|CZ,Context,"RRF health care projects, CZ",RRF showcase,,,23 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),23.0,https://reforms-investments.ec.europa.eu/projects/ehealth-services_en,Context
+X|RRF|DE,Context,"RRF health care projects, DE",RRF showcase,,,10 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),10.0,https://reforms-investments.ec.europa.eu/projects/programme-future-proof-hospitals-die-filderklinik-ggmbh_en,Context
+X|RRF|DK,Context,"RRF health care projects, DK",RRF showcase,,,1 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),1.0,https://reforms-investments.ec.europa.eu/projects/digital-solutions-healthcare-sector_en,Context
+X|RRF|EE,Context,"RRF health care projects, EE",RRF showcase,,,4 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),4.0,https://reforms-investments.ec.europa.eu/projects/comprehensive-change-organisation-health-care_en,Context
+X|RRF|EL,Context,"RRF health care projects, EL",RRF showcase,,,16 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),16.0,https://reforms-investments.ec.europa.eu/projects/prescribing-culture-mental-health-issues_en,Context
+X|RRF|ES,Context,"RRF health care projects, ES",RRF showcase,,,11 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),11.0,https://reforms-investments.ec.europa.eu/projects/national-health-data-space-ends-secure-data-sharing-and-medical-innovation_en,Context
+X|RRF|FI,Context,"RRF health care projects, FI",RRF showcase,,,3 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),3.0,https://reforms-investments.ec.europa.eu/projects/employment-and-labour-market-development-work-ability-productivity-and-well-being-work-mental-health_en,Context
+X|RRF|FR,Context,"RRF health care projects, FR",RRF showcase,,,1 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),1.0,https://reforms-investments.ec.europa.eu/projects/digital-upgrade-companies-francenum_en,Context
+X|RRF|HR,Context,"RRF health care projects, HR",RRF showcase,,,35 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),35.0,https://reforms-investments.ec.europa.eu/projects/introducing-new-care-model-key-health-challenges_en,Context
+X|RRF|HU,Context,"RRF health care projects, HU",RRF showcase,,,5 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),5.0,https://reforms-investments.ec.europa.eu/projects/national-laboratory-pharmaceutical-research-and-development-pharmalab_en,Context
+X|RRF|IE,Context,"RRF health care projects, IE",RRF showcase,,,13 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),13.0,https://reforms-investments.ec.europa.eu/projects/53-seaihse-pilot-energy-decarbonisation-pathfinder-6_en,Context
+X|RRF|IT,Context,"RRF health care projects, IT",RRF showcase,,,55 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),55.0,https://reforms-investments.ec.europa.eu/projects/management-training-course_en,Context
+X|RRF|LT,Context,"RRF health care projects, LT",RRF showcase,,,11 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),11.0,https://reforms-investments.ec.europa.eu/projects/development-artisee-thermographic-device-detecting-signs-inflammation-patients-arthritis_en,Context
+X|RRF|LU,Context,"RRF health care projects, LU",RRF showcase,,,1 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),1.0,https://reforms-investments.ec.europa.eu/projects/gesondheetsdesch_en,Context
+X|RRF|LV,Context,"RRF health care projects, LV",RRF showcase,,,14 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),14.0,https://reforms-investments.ec.europa.eu/projects/provision-methodological-management-field-oncology-0_en,Context
+X|RRF|MT,Context,"RRF health care projects, MT",RRF showcase,,,1 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),1.0,https://reforms-investments.ec.europa.eu/projects/cutting-edge-cancer-treatment-and-diagnosis-facility-sir-anthony-mamo-oncology-center_en,Context
+X|RRF|NL,Context,"RRF health care projects, NL",RRF showcase,,,2 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),2.0,https://reforms-investments.ec.europa.eu/projects/health-research-infrastructure_en,Context
+X|RRF|PL,Context,"RRF health care projects, PL",RRF showcase,,,5 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),5.0,https://reforms-investments.ec.europa.eu/projects/modernization-and-upgrading-infrastructure-maria-sklodowska-curie-national-research-institute_en,Context
+X|RRF|PT,Context,"RRF health care projects, PT",RRF showcase,,,53 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),53.0,https://reforms-investments.ec.europa.eu/projects/reform-governance-model-public-hospitals_en,Context
+X|RRF|RO,Context,"RRF health care projects, RO",RRF showcase,,,26 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),26.0,https://reforms-investments.ec.europa.eu/projects/modernisation-emergency-healthcare_en,Context
+X|RRF|SI,Context,"RRF health care projects, SI",RRF showcase,,,21 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),21.0,https://reforms-investments.ec.europa.eu/projects/accessibility-health-system_en,Context
+X|RRF|SK,Context,"RRF health care projects, SK",RRF showcase,,,35 RRF health care projects on the Commission's showcase (RRF ended Aug 2026),35.0,https://reforms-investments.ec.europa.eu/projects/day-care-center-stary-tekov_en,Context
+X|RRFP|intensive-medicine-simulation-centre_en,Context,Intensive Medicine Simulation Centre,RRF project,,,RRF project: Intensive Medicine Simulation Centre,,https://reforms-investments.ec.europa.eu/projects/intensive-medicine-simulation-centre_en,Context
+X|RRFP|national-cancer-research-institute_en,Context,National Cancer Research Institute,RRF project,,,RRF project: National Cancer Research Institute,,https://reforms-investments.ec.europa.eu/projects/national-cancer-research-institute_en,Context
+X|RRFP|national-cancer-research-institute-charles-university_en,Context,National Cancer Research Institute - Charles University,RRF project,,,RRF project: National Cancer Research Institute - Charles University,,https://reforms-investments.ec.europa.eu/projects/national-cancer-research-institute-charles-university_en,Context
+X|RRFP|national-institute-research-cardiovascular-diseases-related-metabolic-diseases-diabetes-and-obesity_en,Context,The National Institute for Research on Cardiovascular Diseases Related to Metabolic Diseases of Diabetes and Obesity,RRF project,,,RRF project: The National Institute for Research on Cardiovascular Diseases Related to Metabolic Diseases of Diabetes and Obesity,,https://reforms-investments.ec.europa.eu/projects/national-institute-research-cardiovascular-diseases-related-metabolic-diseases-diabetes-and-obesity_en,Context
+X|RRFP|national-institute-cancer-research_en,Context,The National Institute for Cancer Research,RRF project,,,RRF project: The National Institute for Cancer Research,,https://reforms-investments.ec.europa.eu/projects/national-institute-cancer-research_en,Context
+X|RRFP|building-centre-cardiovascular-and-transplant-surgery-cktch-brno_en,Context,Building of the Centre of Cardiovascular and Transplant Surgery (CKTCH) Brno,RRF project,,,RRF project: Building of the Centre of Cardiovascular and Transplant Surgery (CKTCH) Brno,,https://reforms-investments.ec.europa.eu/projects/building-centre-cardiovascular-and-transplant-surgery-cktch-brno_en,Context
+X|RRFP|establishment-and-development-cancer-prevention-centre-and-infrastructure-innovative-and-supportive_en,Context,Establishment and development of Cancer Prevention Centre and Infrastructure for Innovative and Supportive Care at Masaryk Memorial Cancer Institute,RRF project,,,RRF project: Establishment and development of Cancer Prevention Centre and Infrastructure for Innovative and Supportive Care at Masaryk Memorial Cancer Institute,,https://reforms-investments.ec.europa.eu/projects/establishment-and-development-cancer-prevention-centre-and-infrastructure-innovative-and-supportive_en,Context
+X|RRFP|czech-oncology-institute_en,Context,Czech Oncology Institute,RRF project,,,RRF project: Czech Oncology Institute,,https://reforms-investments.ec.europa.eu/projects/czech-oncology-institute_en,Context
+X|RRFP|national-institute-virology-and-bacteriology_en,Context,The National Institute of Virology and Bacteriology,RRF project,,,RRF project: The National Institute of Virology and Bacteriology,,https://reforms-investments.ec.europa.eu/projects/national-institute-virology-and-bacteriology_en,Context
+X|RRFP|programme-future-proof-hospitals-friedrich-ebert-krankenhaus-neumunster-gmbh_en,Context,Programme to future-proof hospitals - Friedrich-Ebert-Krankenhaus Neumünster GmbH,RRF project,,,RRF project: Programme to future-proof hospitals - Friedrich-Ebert-Krankenhaus Neumünster GmbH,,https://reforms-investments.ec.europa.eu/projects/programme-future-proof-hospitals-friedrich-ebert-krankenhaus-neumunster-gmbh_en,Context
+X|RRFP|post-eartquake-renovation-zagrebs-infectious-diseases-hospital_en,Context,Post-eartquake renovation of Zagreb's Infectious Diseases Hospital,RRF project,,,RRF project: Post-eartquake renovation of Zagreb's Infectious Diseases Hospital,,https://reforms-investments.ec.europa.eu/projects/post-eartquake-renovation-zagrebs-infectious-diseases-hospital_en,Context
+X|RRFP|post-earthquake-reconstruction-yellow-building-within-university-hospital-center-rebro_en,Context,Post-earthquake reconstruction of the Yellow Building within University hospital center Rebro,RRF project,,,RRF project: Post-earthquake reconstruction of the Yellow Building within University hospital center Rebro,,https://reforms-investments.ec.europa.eu/projects/post-earthquake-reconstruction-yellow-building-within-university-hospital-center-rebro_en,Context
+X|RRFP|digitalisation-and-equipping-clinical-hospital-merkur-diagnostic-units_en,Context,Digitalisation and equipping of Clinical Hospital Merkur diagnostic units,RRF project,,,RRF project: Digitalisation and equipping of Clinical Hospital Merkur diagnostic units,,https://reforms-investments.ec.europa.eu/projects/digitalisation-and-equipping-clinical-hospital-merkur-diagnostic-units_en,Context
+X|RRFP|pre-operational-treatment-and-treatment-patients-pharmacoresistant-epilepsy-general-hospital-dubrava_en,Context,Pre-operational treatment and treatment of patients with pharmacoresistant epilepsy in General Hospital Dubrava,RRF project,,,RRF project: Pre-operational treatment and treatment of patients with pharmacoresistant epilepsy in General Hospital Dubrava,,https://reforms-investments.ec.europa.eu/projects/pre-operational-treatment-and-treatment-patients-pharmacoresistant-epilepsy-general-hospital-dubrava_en,Context
+X|RRFP|digital-image-diagnostics-clinical-hospital-dubrava_en,Context,Digital image diagnostics Clinical Hospital Dubrava,RRF project,,,RRF project: Digital image diagnostics Clinical Hospital Dubrava,,https://reforms-investments.ec.europa.eu/projects/digital-image-diagnostics-clinical-hospital-dubrava_en,Context
+X|RRFP|entry-operation-slaintecare-consultant-contract_en,Context,Entry into operation of Sláintecare Consultant Contract,RRF project,,,RRF project: Entry into operation of Sláintecare Consultant Contract,,https://reforms-investments.ec.europa.eu/projects/entry-operation-slaintecare-consultant-contract_en,Context
+X|RRFP|university-hospital-martin_en,Context,University Hospital Martin,RRF project,,,RRF project: University Hospital Martin,,https://reforms-investments.ec.europa.eu/projects/university-hospital-martin_en,Context
+X|RRFP|new-building-fd-roosevelt-general-hospital-banska-bystrica_en,Context,New building of F.D. Roosevelt General Hospital of Banská Bystrica,RRF project,,,RRF project: New building of F.D. Roosevelt General Hospital of Banská Bystrica,,https://reforms-investments.ec.europa.eu/projects/new-building-fd-roosevelt-general-hospital-banska-bystrica_en,Context

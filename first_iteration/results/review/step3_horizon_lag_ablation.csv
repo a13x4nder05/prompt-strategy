@@ -1,0 +1,5 @@
+horizon_quarters,national_lag_months,top5_hit,candidate_recall,incumbent_auc,incumbent_keep_rate,mean_p_incumbent,incumbent_ece,newcomer_auc_pairs_with_history,feed_incumbent_renewals,feed_outstanding
+0,0,0.606,0.776,0.749,0.257,0.258,0.021,0.775,509,5741
+0,24,0.602,0.776,0.747,0.258,0.263,0.019,0.775,479,5771
+3,0,0.595,0.734,0.732,0.237,0.222,0.02,0.723,349,5901
+3,24,0.59,0.733,0.723,0.235,0.211,0.028,0.726,326,5924

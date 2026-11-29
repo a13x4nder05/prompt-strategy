@@ -1,0 +1,69 @@
+model,variant,metric,70_15_15,asis
+call model y12,A,auc,0.8805202211848875,0.8826975957194383
+call model y12,A,avg_precision,0.7225074282497939,0.7244503299669754
+call model y12,A,precision_at_k,0.964,0.96025
+call model y12,A,quiet_auc,0.811923266837949,0.8130672948084225
+call model y12,A,quiet_avg_precision,0.3536902494091328,0.35117806677533525
+call model y12,A_plus_Bd_Br,auc,0.880332933115725,0.8825644181980645
+call model y12,A_plus_Bd_Br,avg_precision,0.7222613653341009,0.7208414739146854
+call model y12,A_plus_Bd_Br,precision_at_k,0.9665,0.9575
+call model y12,A_plus_Bd_Br,quiet_auc,0.8130254040405734,0.8196413990781818
+call model y12,A_plus_Bd_Br,quiet_avg_precision,0.3549497974790449,0.3571483406391091
+call model y12,freq_baseline,auc,0.8183392375097841,0.8135730012412239
+call model y12,freq_baseline,avg_precision,0.6173547430091273,0.6016816692589257
+call model y12,freq_baseline,precision_at_k,0.877,0.8575
+call model y12,freq_baseline,quiet_auc,0.6640716322335918,0.6508998815905348
+call model y12,freq_baseline,quiet_avg_precision,0.1724854479772176,0.15781136126687767
+call model y12,test cutoffs,range,"['2025-07-01', '2025-10-01']","['2025-01-01', '2025-10-01']"
+call model y12,train cutoffs,range,"['2019-01-01', '2022-10-01']","['2019-01-01', '2024-01-01']"
+call model y6,A,auc,0.8849862261344584,0.8879870317178802
+call model y6,A,avg_precision,0.6491101589557489,0.6542423358123698
+call model y6,A,precision_at_k,0.9156666666666666,0.909
+call model y6,A,quiet_auc,0.82672660225457,0.8215840051342814
+call model y6,A,quiet_avg_precision,0.24752509640720444,0.23590623095658803
+call model y6,A_plus_Bd_Br,auc,0.8853314699718612,0.8885164988762261
+call model y6,A_plus_Bd_Br,avg_precision,0.6475428915164666,0.6534982032782453
+call model y6,A_plus_Bd_Br,precision_at_k,0.9093333333333333,0.9116666666666666
+call model y6,A_plus_Bd_Br,quiet_auc,0.8292310203440196,0.8248112946612922
+call model y6,A_plus_Bd_Br,quiet_avg_precision,0.25355776519550033,0.2428356260654121
+call model y6,freq_baseline,auc,0.8334260665075232,0.8313570557574089
+call model y6,freq_baseline,avg_precision,0.5644886529927419,0.5521917139617468
+call model y6,freq_baseline,precision_at_k,0.8353333333333334,0.8196666666666667
+call model y6,freq_baseline,quiet_auc,0.6747490804975826,0.6570199043869882
+call model y6,freq_baseline,quiet_avg_precision,0.11572029692786187,0.09912924666773122
+call model y6,test cutoffs,range,"['2025-10-01', '2026-04-01']","['2025-01-01', '2026-04-01']"
+call model y6,train cutoffs,range,"['2019-01-01', '2023-10-01']","['2019-01-01', '2024-07-01']"
+deals 2027,counts,by type,"{'1 open renewal': 3843, '3 new buyer (no medtech notice yet)': 496, '3 new buyer': 459, '2 new category, known buyer': 91}","{'1 open renewal': 3901, '3 new buyer (no medtech notice yet)': 496, '3 new buyer': 474, '2 new category, known buyer': 165}"
+incumbent,calibration,used,False,False
+incumbent,model,auc_link_model,0.700305657543276,0.7053962048856088
+incumbent,model,auc_pair_share_baseline,0.6195628320269637,0.6160658219188533
+incumbent,model,ece,0.014154618055118098,0.013331015740233612
+incumbent,model,incumbent_keeps_rate,0.20180995475113123,0.20067071223251357
+incumbent,model,mean_p_incumbent,0.198843315243721,0.2051132768392563
+link model (step 3),model,auc_rows,0.8176453019845874,0.8197806778563046
+link model (step 3),model,candidate_recall,0.7289251138407378,0.7269744431057906
+link model (step 3),model,hit5_in_candidates,0.566696414509948,0.568688293370945
+newcomer model,model,auc,0.8031774729060881,0.8041120715714009
+newcomer model,model,newcomer_rate_test,0.7697227328431373,0.7779944075318745
+newcomer model,pairs with history,auc,0.7359540800920747,0.7377871996180206
+step 3 feed,stages,counts,"{'outstanding': 5346, 'below threshold': 3610, 'incumbent renewal': 160}","{'outstanding': 5339, 'below threshold': 3610, 'incumbent renewal': 167}"
+step 4 match,baseline market share,newcomer precision@10,0.07020646554544858,0.06881835397250947
+step 4 match,baseline market share,newcomer winner in top 10,0.531616491355338,0.542790426152948
+step 4 match,baseline market share,supplier precision@10,0.10607641121254983,0.102463755217713
+step 4 match,baseline market share,supplier recall@10,0.26971071012001824,0.2673941059919697
+step 4 match,cascade (fit features + title blend),newcomer precision@10,0.08912538446436752,0.09133846121111536
+step 4 match,cascade (fit features + title blend),newcomer winner in top 10,0.5683714182081974,0.5685931115002919
+step 4 match,cascade (fit features + title blend),supplier precision@10,0.16280458402983156,0.16066516242967432
+step 4 match,cascade (fit features + title blend),supplier recall@10,0.36267063599023713,0.3755392514013582
+step 4 match,link features (step 3),newcomer precision@10,0.08747627773051501,0.08959583386527087
+step 4 match,link features (step 3),newcomer winner in top 10,0.5638979567162374,0.5709281961471103
+step 4 match,link features (step 3),supplier precision@10,0.16365966953838243,0.16183050983512723
+step 4 match,link features (step 3),supplier recall@10,0.3640269159667713,0.3778450160944209
+type 2 new-category model,baseline country popularity,auc,0.6993064659642079,0.7009753312309479
+type 2 new-category model,baseline country popularity,avg_precision,0.03676143183964474,0.037525584261254186
+type 2 new-category model,baseline country popularity,base_rate,0.01819378047551082,0.018557058619493583
+type 2 new-category model,baseline country popularity,precision_top500_per_quarter,0.023,0.025500000000000002
+type 2 new-category model,model,auc,0.8518417479765433,0.8517680892167752
+type 2 new-category model,model,avg_precision,0.14357894987751157,0.14225627190759854
+type 2 new-category model,model,base_rate,0.01819378047551082,0.018557058619493583
+type 2 new-category model,model,precision_top500_per_quarter,0.29100000000000004,0.297

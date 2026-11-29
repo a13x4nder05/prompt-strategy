@@ -1,0 +1,477 @@
+block,method,field,mean,size,subset
+test,brief (min_own=1),cpvs,0.6941466552315609,9328,all
+test,brief (min_own=1),deadline_d,0.6367448713589482,8823,all
+test,brief (min_own=1),duration_m,0.5312756077574433,7322,all
+test,brief (min_own=1),framework,0.8907959665307874,9322,all
+test,brief (min_own=1),n_lots,0.471483704974271,9328,all
+test,brief (min_own=1),price_only,0.8048845589216602,7493,all
+test,brief (min_own=1),price_weight,0.7073395907062625,6499,all
+test,brief (min_own=1),proc_type,0.96933633537043,9327,all
+test,brief (min_own=1),quality_names,0.4597902097902098,2288,all
+test,brief (min_own=1),sel_types,0.7748143387603542,2334,all
+test,brief (min_own=1),sme,0.946843853820598,2709,all
+test,brief (min_own=1),text,0.16693304566702127,9328,all
+test,brief (min_own=1),value,0.3856647899523603,4618,all
+test,brief (min_own=1),value_in_range,0.4382849718492854,4618,all
+test,brief (min_own=2),cpvs,0.7005789022298456,9328,all
+test,brief (min_own=2),deadline_d,0.6405984359061544,8823,all
+test,brief (min_own=2),duration_m,0.5139306200491669,7322,all
+test,brief (min_own=2),framework,0.8848959450761639,9322,all
+test,brief (min_own=2),n_lots,0.47041166380789023,9328,all
+test,brief (min_own=2),price_only,0.7958094221273189,7493,all
+test,brief (min_own=2),price_weight,0.6907216494845361,6499,all
+test,brief (min_own=2),proc_type,0.9684786104856867,9327,all
+test,brief (min_own=2),quality_names,0.42395104895104896,2288,all
+test,brief (min_own=2),sel_types,0.7693599085583656,2333,all
+test,brief (min_own=2),sme,0.9501661129568106,2709,all
+test,brief (min_own=2),text,0.15449656482691485,9328,all
+test,brief (min_own=2),value,0.380900822867042,4618,all
+test,brief (min_own=2),value_in_range,0.5045474231268947,4618,all
+test,brief (min_own=3),cpvs,0.7015437392795884,9328,all
+test,brief (min_own=3),deadline_d,0.64524538138955,8823,all
+test,brief (min_own=3),duration_m,0.5081944823818629,7322,all
+test,brief (min_own=3),framework,0.8807122934992491,9322,all
+test,brief (min_own=3),n_lots,0.466016295025729,9328,all
+test,brief (min_own=3),price_only,0.7919391432003203,7493,all
+test,brief (min_own=3),price_weight,0.6882597322665025,6499,all
+test,brief (min_own=3),proc_type,0.9685858260962796,9327,all
+test,brief (min_own=3),quality_names,0.3902972027972028,2288,all
+test,brief (min_own=3),sel_types,0.7627572898799314,2332,all
+test,brief (min_own=3),sme,0.9509043927648578,2709,all
+test,brief (min_own=3),text,0.14206746864225886,9328,all
+test,brief (min_own=3),value,0.38284971849285404,4618,all
+test,brief (min_own=3),value_in_range,0.529016890428757,4618,all
+test,brief without peers (min_own=1),cpvs,0.6978987993138936,9328,all
+test,brief without peers (min_own=1),deadline_d,0.6407117760398957,8823,all
+test,brief without peers (min_own=1),duration_m,0.5323682054083584,7322,all
+test,brief without peers (min_own=1),framework,0.89304870199528,9322,all
+test,brief without peers (min_own=1),n_lots,0.47234133790737565,9328,all
+test,brief without peers (min_own=1),price_only,0.8058187641799013,7493,all
+test,brief without peers (min_own=1),price_weight,0.7079550700107708,6499,all
+test,brief without peers (min_own=1),proc_type,0.970408491476359,9327,all
+test,brief without peers (min_own=1),quality_names,0.46416083916083917,2288,all
+test,brief without peers (min_own=1),sel_types,0.7819194515852613,2334,all
+test,brief without peers (min_own=1),sme,0.9479512735326688,2709,all
+test,brief without peers (min_own=1),text,0.1660722987374501,9328,all
+test,brief without peers (min_own=1),value,0.3910783889129493,4618,all
+test,brief without peers (min_own=1),value_in_range,0.451277609354699,4618,all
+test,country x group baseline,cpvs,0.7069039451114922,9328,all
+test,country x group baseline,deadline_d,0.6037628924402131,8823,all
+test,country x group baseline,duration_m,0.42952745151597926,7322,all
+test,country x group baseline,framework,0.8614031323750269,9322,all
+test,country x group baseline,n_lots,0.4206689536878216,9328,all
+test,country x group baseline,price_only,0.7070599225944214,7493,all
+test,country x group baseline,price_weight,0.574242191106324,6499,all
+test,country x group baseline,proc_type,0.9680497480433151,9327,all
+test,country x group baseline,quality_names,0.2757867132867133,2288,all
+test,country x group baseline,sel_types,0.7765151515151515,2332,all
+test,country x group baseline,sme,0.9339239571797712,2709,all
+test,country x group baseline,text,0.05658789758302164,9328,all
+test,country x group baseline,value,0.3791684711996535,4618,all
+test,country x group baseline,value_in_range,0.4473798181030749,4618,all
+val,brief (min_own=1),cpvs,0.6995959314476801,7177,all
+val,brief (min_own=1),deadline_d,0.5868370227306492,6731,all
+val,brief (min_own=1),duration_m,0.5146004546249344,5719,all
+val,brief (min_own=1),framework,0.9027351381523863,7166,all
+val,brief (min_own=1),n_lots,0.46356416329942873,7177,all
+val,brief (min_own=1),price_only,0.7874015748031497,5842,all
+val,brief (min_own=1),price_weight,0.6873245086241476,4986,all
+val,brief (min_own=1),proc_type,0.9683314732142857,7168,all
+val,brief (min_own=1),quality_names,0.4543311726576311,1697,all
+val,brief (min_own=1),sel_types,0.682832948421863,1732,all
+val,brief (min_own=1),sme,0.948880439374736,2367,all
+val,brief (min_own=1),text,0.1583876884875871,7177,all
+val,brief (min_own=1),value,0.41516016492229624,3153,all
+val,brief (min_own=1),value_in_range,0.4490960989533777,3153,all
+val,brief (min_own=2),cpvs,0.7044726208722307,7177,all
+val,brief (min_own=2),deadline_d,0.5825285990194622,6731,all
+val,brief (min_own=2),duration_m,0.495890890015737,5719,all
+val,brief (min_own=2),framework,0.89952553725928,7166,all
+val,brief (min_own=2),n_lots,0.45604012818726486,7177,all
+val,brief (min_own=2),price_only,0.780725778842862,5842,all
+val,brief (min_own=2),price_weight,0.6644604893702367,4986,all
+val,brief (min_own=2),proc_type,0.9690290178571429,7168,all
+val,brief (min_own=2),quality_names,0.4313494401885681,1697,all
+val,brief (min_own=2),sel_types,0.6798575004814172,1731,all
+val,brief (min_own=2),sme,0.9467680608365019,2367,all
+val,brief (min_own=2),text,0.14268802805780972,7177,all
+val,brief (min_own=2),value,0.4170631144941326,3153,all
+val,brief (min_own=2),value_in_range,0.5045987947986045,3153,all
+val,brief (min_own=3),cpvs,0.7051692907900237,7177,all
+val,brief (min_own=3),deadline_d,0.5866884563957807,6731,all
+val,brief (min_own=3),duration_m,0.4909949291834237,5719,all
+val,brief (min_own=3),framework,0.8954786491766676,7166,all
+val,brief (min_own=3),n_lots,0.4556221262365891,7177,all
+val,brief (min_own=3),price_only,0.7721670660732626,5842,all
+val,brief (min_own=3),price_weight,0.6534296028880866,4986,all
+val,brief (min_own=3),proc_type,0.9700055803571429,7168,all
+val,brief (min_own=3),quality_names,0.4168632075471698,1696,all
+val,brief (min_own=3),sel_types,0.6735990756787984,1731,all
+val,brief (min_own=3),sme,0.9484579636670891,2367,all
+val,brief (min_own=3),text,0.1312948538444302,7177,all
+val,brief (min_own=3),value,0.41198858230256896,3153,all
+val,brief (min_own=3),value_in_range,0.5220424992071043,3153,all
+val,brief without peers (min_own=1),cpvs,0.706423296642051,7177,all
+val,brief without peers (min_own=1),deadline_d,0.5877284207398603,6731,all
+val,brief without peers (min_own=1),duration_m,0.5118027627207554,5719,all
+val,brief without peers (min_own=1),framework,0.9035724253418923,7166,all
+val,brief without peers (min_own=1),n_lots,0.4653755050856904,7177,all
+val,brief without peers (min_own=1),price_only,0.7911674084217734,5842,all
+val,brief without peers (min_own=1),price_weight,0.688527878058564,4986,all
+val,brief without peers (min_own=1),proc_type,0.9695870535714286,7168,all
+val,brief without peers (min_own=1),quality_names,0.46049528301886794,1696,all
+val,brief without peers (min_own=1),sel_types,0.6840357967667436,1732,all
+val,brief without peers (min_own=1),sme,0.9497253907900296,2367,all
+val,brief without peers (min_own=1),text,0.1577609587313745,7177,all
+val,brief without peers (min_own=1),value,0.42721217887725976,3153,all
+val,brief without peers (min_own=1),value_in_range,0.4554392641928322,3153,all
+val,country x group baseline,cpvs,0.7195206910965585,7177,all
+val,country x group baseline,deadline_d,0.553261031050364,6731,all
+val,country x group baseline,duration_m,0.42927085154747335,5719,all
+val,country x group baseline,framework,0.8809656712252303,7166,all
+val,country x group baseline,n_lots,0.4241326459523478,7177,all
+val,country x group baseline,price_only,0.7209859637110578,5842,all
+val,country x group baseline,price_weight,0.5525471319695147,4986,all
+val,country x group baseline,proc_type,0.9683314732142857,7168,all
+val,country x group baseline,quality_names,0.3266509433962264,1696,all
+val,country x group baseline,sel_types,0.651830443159923,1730,all
+val,country x group baseline,sme,0.9408534009294466,2367,all
+val,country x group baseline,text,0.05716080926235038,7177,all
+val,country x group baseline,value,0.41135426577862355,3153,all
+val,country x group baseline,value_in_range,0.4262607040913416,3153,all
+test,brief (min_own=1),cpvs,0.8140068886337543,871,PIN 1-12 months before
+test,brief (min_own=1),deadline_d,0.6432964329643296,813,PIN 1-12 months before
+test,brief (min_own=1),duration_m,0.5410628019323671,621,PIN 1-12 months before
+test,brief (min_own=1),framework,0.8151549942594719,871,PIN 1-12 months before
+test,brief (min_own=1),n_lots,0.563719862227325,871,PIN 1-12 months before
+test,brief (min_own=1),price_only,0.7669565217391304,575,PIN 1-12 months before
+test,brief (min_own=1),price_weight,0.7467411545623837,537,PIN 1-12 months before
+test,brief (min_own=1),proc_type,0.9414466130884042,871,PIN 1-12 months before
+test,brief (min_own=1),quality_names,0.5470588235294118,170,PIN 1-12 months before
+test,brief (min_own=1),sel_types,0.7214912280701755,76,PIN 1-12 months before
+test,brief (min_own=1),sme,0.93717277486911,191,PIN 1-12 months before
+test,brief (min_own=1),text,0.14786594876702686,871,PIN 1-12 months before
+test,brief (min_own=1),value,0.3494736842105263,475,PIN 1-12 months before
+test,brief (min_own=1),value_in_range,0.45263157894736844,475,PIN 1-12 months before
+test,brief (min_own=1),cpvs,0.70801955344167,7569,buyer has calls in group
+test,brief (min_own=1),deadline_d,0.6424899263582048,7197,buyer has calls in group
+test,brief (min_own=1),duration_m,0.5605232654412983,6039,buyer has calls in group
+test,brief (min_own=1),framework,0.9089106292966684,7564,buyer has calls in group
+test,brief (min_own=1),n_lots,0.47324613555291317,7569,buyer has calls in group
+test,brief (min_own=1),price_only,0.8130068115471943,6166,buyer has calls in group
+test,brief (min_own=1),price_weight,0.7460791635548917,5356,buyer has calls in group
+test,brief (min_own=1),proc_type,0.976215644820296,7568,buyer has calls in group
+test,brief (min_own=1),quality_names,0.5281531531531531,1776,buyer has calls in group
+test,brief (min_own=1),sel_types,0.7905683305290708,1783,buyer has calls in group
+test,brief (min_own=1),sme,0.9603729603729604,2145,buyer has calls in group
+test,brief (min_own=1),text,0.19080057217570853,7569,buyer has calls in group
+test,brief (min_own=1),value,0.39499455930359084,3676,buyer has calls in group
+test,brief (min_own=1),value_in_range,0.44804134929270945,3676,buyer has calls in group
+test,brief (min_own=1),cpvs,0.6344513928368392,1759,no own calls in group
+test,brief (min_own=1),deadline_d,0.6113161131611317,1626,no own calls in group
+test,brief (min_own=1),duration_m,0.3936087295401403,1283,no own calls in group
+test,brief (min_own=1),framework,0.8128555176336746,1758,no own calls in group
+test,brief (min_own=1),n_lots,0.46389994314951677,1759,no own calls in group
+test,brief (min_own=1),price_only,0.7671439336850038,1327,no own calls in group
+test,brief (min_own=1),price_weight,0.5258092738407699,1143,no own calls in group
+test,brief (min_own=1),proc_type,0.9397384877771461,1759,no own calls in group
+test,brief (min_own=1),quality_names,0.22265625,512,no own calls in group
+test,brief (min_own=1),sel_types,0.7238354506957048,551,no own calls in group
+test,brief (min_own=1),sme,0.8953900709219859,564,no own calls in group
+test,brief (min_own=1),text,0.06423076701764453,1759,no own calls in group
+test,brief (min_own=1),value,0.3492569002123142,942,no own calls in group
+test,brief (min_own=1),value_in_range,0.4002123142250531,942,no own calls in group
+test,brief (min_own=2),cpvs,0.7151539172942265,7569,buyer has calls in group
+test,brief (min_own=2),deadline_d,0.6440183409754064,7197,buyer has calls in group
+test,brief (min_own=2),duration_m,0.539658883921179,6039,buyer has calls in group
+test,brief (min_own=2),framework,0.9013749338974087,7564,buyer has calls in group
+test,brief (min_own=2),n_lots,0.471924957061699,7569,buyer has calls in group
+test,brief (min_own=2),price_only,0.8016542328900421,6166,buyer has calls in group
+test,brief (min_own=2),price_weight,0.7255414488424197,5356,buyer has calls in group
+test,brief (min_own=2),proc_type,0.9748942917547568,7568,buyer has calls in group
+test,brief (min_own=2),quality_names,0.4814189189189189,1776,buyer has calls in group
+test,brief (min_own=2),sel_types,0.7796483352038908,1782,buyer has calls in group
+test,brief (min_own=2),sme,0.9641025641025641,2145,buyer has calls in group
+test,brief (min_own=2),text,0.17551452588451197,7569,buyer has calls in group
+test,brief (min_own=2),value,0.38900979325353646,3676,buyer has calls in group
+test,brief (min_own=2),value_in_range,0.5244831338411317,3676,buyer has calls in group
+test,brief (min_own=2),cpvs,0.6378624218305856,1759,no own calls in group
+test,brief (min_own=2),deadline_d,0.6254612546125461,1626,no own calls in group
+test,brief (min_own=2),duration_m,0.39282930631332813,1283,no own calls in group
+test,brief (min_own=2),framework,0.8139931740614335,1758,no own calls in group
+test,brief (min_own=2),n_lots,0.46389994314951677,1759,no own calls in group
+test,brief (min_own=2),price_only,0.7686510926902789,1327,no own calls in group
+test,brief (min_own=2),price_weight,0.5275590551181102,1143,no own calls in group
+test,brief (min_own=2),proc_type,0.9408754974417283,1759,no own calls in group
+test,brief (min_own=2),quality_names,0.224609375,512,no own calls in group
+test,brief (min_own=2),sel_types,0.7360859044162129,551,no own calls in group
+test,brief (min_own=2),sme,0.8971631205673759,564,no own calls in group
+test,brief (min_own=2),text,0.06405600357338871,1759,no own calls in group
+test,brief (min_own=2),value,0.3492569002123142,942,no own calls in group
+test,brief (min_own=2),value_in_range,0.4267515923566879,942,no own calls in group
+test,brief (min_own=3),cpvs,0.7148896815959837,7569,buyer has calls in group
+test,brief (min_own=3),deadline_d,0.6480477976934834,7197,buyer has calls in group
+test,brief (min_own=3),duration_m,0.5336976320582878,6039,buyer has calls in group
+test,brief (min_own=3),framework,0.8960867265996827,7564,buyer has calls in group
+test,brief (min_own=3),n_lots,0.4666402430968424,7569,buyer has calls in group
+test,brief (min_own=3),price_only,0.7966266623418748,6166,buyer has calls in group
+test,brief (min_own=3),price_weight,0.7216206123973115,5356,buyer has calls in group
+test,brief (min_own=3),proc_type,0.9744978858350951,7568,buyer has calls in group
+test,brief (min_own=3),quality_names,0.4380630630630631,1776,buyer has calls in group
+test,brief (min_own=3),sel_types,0.769371139809096,1781,buyer has calls in group
+test,brief (min_own=3),sme,0.9645687645687646,2145,buyer has calls in group
+test,brief (min_own=3),text,0.16053715533188023,7569,buyer has calls in group
+test,brief (min_own=3),value,0.39173014145810664,3676,buyer has calls in group
+test,brief (min_own=3),value_in_range,0.5519586507072906,3676,buyer has calls in group
+test,brief (min_own=3),cpvs,0.6441159749857874,1759,no own calls in group
+test,brief (min_own=3),deadline_d,0.6328413284132841,1626,no own calls in group
+test,brief (min_own=3),duration_m,0.3881527669524552,1283,no own calls in group
+test,brief (min_own=3),framework,0.8145620022753128,1758,no own calls in group
+test,brief (min_own=3),n_lots,0.4633314383172257,1759,no own calls in group
+test,brief (min_own=3),price_only,0.7701582516955539,1327,no own calls in group
+test,brief (min_own=3),price_weight,0.531933508311461,1143,no own calls in group
+test,brief (min_own=3),proc_type,0.9431495167708925,1759,no own calls in group
+test,brief (min_own=3),quality_names,0.224609375,512,no own calls in group
+test,brief (min_own=3),sel_types,0.7413793103448276,551,no own calls in group
+test,brief (min_own=3),sme,0.898936170212766,564,no own calls in group
+test,brief (min_own=3),text,0.06259216531437713,1759,no own calls in group
+test,brief (min_own=3),value,0.3481953290870488,942,no own calls in group
+test,brief (min_own=3),value_in_range,0.4394904458598726,942,no own calls in group
+test,brief + PIN,cpvs,0.8140068886337543,871,PIN 1-12 months before
+test,brief + PIN,deadline_d,0.6432964329643296,813,PIN 1-12 months before
+test,brief + PIN,duration_m,0.5410628019323671,621,PIN 1-12 months before
+test,brief + PIN,framework,0.8151549942594719,871,PIN 1-12 months before
+test,brief + PIN,n_lots,0.5797933409873708,871,PIN 1-12 months before
+test,brief + PIN,price_only,0.7669565217391304,575,PIN 1-12 months before
+test,brief + PIN,price_weight,0.7467411545623837,537,PIN 1-12 months before
+test,brief + PIN,proc_type,0.9414466130884042,871,PIN 1-12 months before
+test,brief + PIN,quality_names,0.5470588235294118,170,PIN 1-12 months before
+test,brief + PIN,sel_types,0.7214912280701755,76,PIN 1-12 months before
+test,brief + PIN,sme,0.93717277486911,191,PIN 1-12 months before
+test,brief + PIN,text,0.17354312364973415,871,PIN 1-12 months before
+test,brief + PIN,value,0.37684210526315787,475,PIN 1-12 months before
+test,brief + PIN,value_in_range,0.5284210526315789,475,PIN 1-12 months before
+test,brief without peers (min_own=1),cpvs,0.70801955344167,7569,buyer has calls in group
+test,brief without peers (min_own=1),deadline_d,0.6426288731415868,7197,buyer has calls in group
+test,brief without peers (min_own=1),duration_m,0.5611856267593972,6039,buyer has calls in group
+test,brief without peers (min_own=1),framework,0.909439450026441,7564,buyer has calls in group
+test,brief without peers (min_own=1),n_lots,0.4731140177037918,7569,buyer has calls in group
+test,brief without peers (min_own=1),price_only,0.8131689912422965,6166,buyer has calls in group
+test,brief without peers (min_own=1),price_weight,0.7453323375653472,5356,buyer has calls in group
+test,brief without peers (min_own=1),proc_type,0.976215644820296,7568,buyer has calls in group
+test,brief without peers (min_own=1),quality_names,0.5343468468468469,1776,buyer has calls in group
+test,brief without peers (min_own=1),sel_types,0.7906618059450364,1783,buyer has calls in group
+test,brief without peers (min_own=1),sme,0.9603729603729604,2145,buyer has calls in group
+test,brief without peers (min_own=1),text,0.1908023462401265,7569,buyer has calls in group
+test,brief without peers (min_own=1),value,0.4001632208922742,3676,buyer has calls in group
+test,brief without peers (min_own=1),value_in_range,0.45538628944504894,3676,buyer has calls in group
+test,brief without peers (min_own=1),cpvs,0.6543490619670267,1759,no own calls in group
+test,brief without peers (min_own=1),deadline_d,0.6322263222632226,1626,no own calls in group
+test,brief without peers (min_own=1),duration_m,0.3967264224473889,1283,no own calls in group
+test,brief without peers (min_own=1),framework,0.8225255972696246,1758,no own calls in group
+test,brief without peers (min_own=1),n_lots,0.46901648664013645,1759,no own calls in group
+test,brief without peers (min_own=1),price_only,0.771665410700829,1327,no own calls in group
+test,brief without peers (min_own=1),price_weight,0.5328083989501312,1143,no own calls in group
+test,brief without peers (min_own=1),proc_type,0.9454235361000568,1759,no own calls in group
+test,brief without peers (min_own=1),quality_names,0.220703125,512,no own calls in group
+test,brief without peers (min_own=1),sel_types,0.7536297640653358,551,no own calls in group
+test,brief without peers (min_own=1),sme,0.900709219858156,564,no own calls in group
+test,brief without peers (min_own=1),text,0.059658580972948884,1759,no own calls in group
+test,brief without peers (min_own=1),value,0.35562632696390656,942,no own calls in group
+test,brief without peers (min_own=1),value_in_range,0.43524416135881105,942,no own calls in group
+test,country x group baseline,cpvs,0.719117452767869,7569,buyer has calls in group
+test,country x group baseline,deadline_d,0.5973322217590663,7197,buyer has calls in group
+test,country x group baseline,duration_m,0.4364961086272562,6039,buyer has calls in group
+test,country x group baseline,framework,0.8704389212057113,7564,buyer has calls in group
+test,country x group baseline,n_lots,0.4094332144272691,7569,buyer has calls in group
+test,country x group baseline,price_only,0.6931560168666883,6166,buyer has calls in group
+test,country x group baseline,price_weight,0.5830843913368186,5356,buyer has calls in group
+test,country x group baseline,proc_type,0.9733086680761099,7568,buyer has calls in group
+test,country x group baseline,quality_names,0.2916666666666667,1776,buyer has calls in group
+test,country x group baseline,sel_types,0.7835953584128766,1781,buyer has calls in group
+test,country x group baseline,sme,0.9426573426573427,2145,buyer has calls in group
+test,country x group baseline,text,0.05587428520584078,7569,buyer has calls in group
+test,country x group baseline,value,0.3852013057671382,3676,buyer has calls in group
+test,country x group baseline,value_in_range,0.4504896626768226,3676,buyer has calls in group
+test,country x group baseline,cpvs,0.6543490619670267,1759,no own calls in group
+test,country x group baseline,deadline_d,0.6322263222632226,1626,no own calls in group
+test,country x group baseline,duration_m,0.3967264224473889,1283,no own calls in group
+test,country x group baseline,framework,0.8225255972696246,1758,no own calls in group
+test,country x group baseline,n_lots,0.46901648664013645,1759,no own calls in group
+test,country x group baseline,price_only,0.771665410700829,1327,no own calls in group
+test,country x group baseline,price_weight,0.5328083989501312,1143,no own calls in group
+test,country x group baseline,proc_type,0.9454235361000568,1759,no own calls in group
+test,country x group baseline,quality_names,0.220703125,512,no own calls in group
+test,country x group baseline,sel_types,0.7536297640653358,551,no own calls in group
+test,country x group baseline,sme,0.900709219858156,564,no own calls in group
+test,country x group baseline,text,0.059658580972948884,1759,no own calls in group
+test,country x group baseline,value,0.35562632696390656,942,no own calls in group
+test,country x group baseline,value_in_range,0.43524416135881105,942,no own calls in group
+val,brief (min_own=1),cpvs,0.8002610966057441,766,PIN 1-12 months before
+val,brief (min_own=1),deadline_d,0.5518731988472623,694,PIN 1-12 months before
+val,brief (min_own=1),duration_m,0.5330739299610895,514,PIN 1-12 months before
+val,brief (min_own=1),framework,0.8112712975098296,763,PIN 1-12 months before
+val,brief (min_own=1),n_lots,0.5039164490861618,766,PIN 1-12 months before
+val,brief (min_own=1),price_only,0.7171314741035857,502,PIN 1-12 months before
+val,brief (min_own=1),price_weight,0.6541019955654102,451,PIN 1-12 months before
+val,brief (min_own=1),proc_type,0.9357798165137615,763,PIN 1-12 months before
+val,brief (min_own=1),quality_names,0.41040462427745666,173,PIN 1-12 months before
+val,brief (min_own=1),sel_types,0.6150442477876106,113,PIN 1-12 months before
+val,brief (min_own=1),sme,0.9103139013452914,223,PIN 1-12 months before
+val,brief (min_own=1),text,0.14752120179607417,766,PIN 1-12 months before
+val,brief (min_own=1),value,0.40425531914893614,376,PIN 1-12 months before
+val,brief (min_own=1),value_in_range,0.5478723404255319,376,PIN 1-12 months before
+val,brief (min_own=1),cpvs,0.7171115805646245,5207,buyer has calls in group
+val,brief (min_own=1),deadline_d,0.5899368506824201,4909,buyer has calls in group
+val,brief (min_own=1),duration_m,0.5547187573546717,4249,buyer has calls in group
+val,brief (min_own=1),framework,0.9188617573543549,5201,buyer has calls in group
+val,brief (min_own=1),n_lots,0.46956020741309773,5207,buyer has calls in group
+val,brief (min_own=1),price_only,0.808634772462077,4285,buyer has calls in group
+val,brief (min_own=1),price_weight,0.7585452556740497,3657,buyer has calls in group
+val,brief (min_own=1),proc_type,0.9746202653335897,5201,buyer has calls in group
+val,brief (min_own=1),quality_names,0.5,1130,buyer has calls in group
+val,brief (min_own=1),sel_types,0.6909862570735651,1237,buyer has calls in group
+val,brief (min_own=1),sme,0.968789013732834,1602,buyer has calls in group
+val,brief (min_own=1),text,0.19354877569695408,5207,buyer has calls in group
+val,brief (min_own=1),value,0.41619850187265917,2136,buyer has calls in group
+val,brief (min_own=1),value_in_range,0.4658239700374532,2136,buyer has calls in group
+val,brief (min_own=1),cpvs,0.6532994923857868,1970,no own calls in group
+val,brief (min_own=1),deadline_d,0.5784851811196488,1822,no own calls in group
+val,brief (min_own=1),duration_m,0.3986394557823129,1470,no own calls in group
+val,brief (min_own=1),framework,0.8600508905852418,1965,no own calls in group
+val,brief (min_own=1),n_lots,0.44771573604060916,1970,no own calls in group
+val,brief (min_own=1),price_only,0.7289659601798331,1557,no own calls in group
+val,brief (min_own=1),price_weight,0.49134687735139204,1329,no own calls in group
+val,brief (min_own=1),proc_type,0.9517031011692934,1967,no own calls in group
+val,brief (min_own=1),quality_names,0.36331569664902996,567,no own calls in group
+val,brief (min_own=1),sel_types,0.6624579124579125,495,no own calls in group
+val,brief (min_own=1),sme,0.9071895424836601,765,no own calls in group
+val,brief (min_own=1),text,0.06545175899562057,1970,no own calls in group
+val,brief (min_own=1),value,0.41297935103244837,1017,no own calls in group
+val,brief (min_own=1),value_in_range,0.4139626352015733,1017,no own calls in group
+val,brief (min_own=2),cpvs,0.7190320722104859,5207,buyer has calls in group
+val,brief (min_own=2),deadline_d,0.5848441637808107,4909,buyer has calls in group
+val,brief (min_own=2),duration_m,0.5304777594728172,4249,buyer has calls in group
+val,brief (min_own=2),framework,0.9140549894251105,5201,buyer has calls in group
+val,brief (min_own=2),n_lots,0.4566929133858268,5207,buyer has calls in group
+val,brief (min_own=2),price_only,0.7955659276546091,4285,buyer has calls in group
+val,brief (min_own=2),price_weight,0.7273721629751162,3657,buyer has calls in group
+val,brief (min_own=2),proc_type,0.9750048067679292,5201,buyer has calls in group
+val,brief (min_own=2),quality_names,0.4646017699115044,1130,buyer has calls in group
+val,brief (min_own=2),sel_types,0.6845334412081985,1236,buyer has calls in group
+val,brief (min_own=2),sme,0.9656679151061174,1602,buyer has calls in group
+val,brief (min_own=2),text,0.17205012862617206,5207,buyer has calls in group
+val,brief (min_own=2),value,0.4143258426966292,2136,buyer has calls in group
+val,brief (min_own=2),value_in_range,0.5379213483146067,2136,buyer has calls in group
+val,brief (min_own=2),cpvs,0.665989847715736,1970,no own calls in group
+val,brief (min_own=2),deadline_d,0.5762897914379802,1822,no own calls in group
+val,brief (min_own=2),duration_m,0.39591836734693875,1470,no own calls in group
+val,brief (min_own=2),framework,0.8610687022900764,1965,no own calls in group
+val,brief (min_own=2),n_lots,0.4543147208121827,1970,no own calls in group
+val,brief (min_own=2),price_only,0.7398843930635838,1557,no own calls in group
+val,brief (min_own=2),price_weight,0.49134687735139204,1329,no own calls in group
+val,brief (min_own=2),proc_type,0.9532282663955262,1967,no own calls in group
+val,brief (min_own=2),quality_names,0.36507936507936506,567,no own calls in group
+val,brief (min_own=2),sel_types,0.6681818181818182,495,no own calls in group
+val,brief (min_own=2),sme,0.9071895424836601,765,no own calls in group
+val,brief (min_own=2),text,0.06507967391595053,1970,no own calls in group
+val,brief (min_own=2),value,0.42281219272369713,1017,no own calls in group
+val,brief (min_own=2),value_in_range,0.43461160275319566,1017,no own calls in group
+val,brief (min_own=3),cpvs,0.7171115805646245,5207,buyer has calls in group
+val,brief (min_own=3),deadline_d,0.5891220207781626,4909,buyer has calls in group
+val,brief (min_own=3),duration_m,0.5222405271828665,4249,buyer has calls in group
+val,brief (min_own=3),framework,0.9082868679100173,5201,buyer has calls in group
+val,brief (min_own=3),n_lots,0.45496447090455155,5207,buyer has calls in group
+val,brief (min_own=3),price_only,0.7838973162193699,4285,buyer has calls in group
+val,brief (min_own=3),price_weight,0.7117856166256494,3657,buyer has calls in group
+val,brief (min_own=3),proc_type,0.9761584310709479,5201,buyer has calls in group
+val,brief (min_own=3),quality_names,0.4415929203539823,1130,buyer has calls in group
+val,brief (min_own=3),sel_types,0.6760382955771305,1236,buyer has calls in group
+val,brief (min_own=3),sme,0.9681647940074907,1602,buyer has calls in group
+val,brief (min_own=3),text,0.15648330030481286,5207,buyer has calls in group
+val,brief (min_own=3),value,0.40402621722846443,2136,buyer has calls in group
+val,brief (min_own=3),value_in_range,0.5603932584269663,2136,buyer has calls in group
+val,brief (min_own=3),cpvs,0.6736040609137056,1970,no own calls in group
+val,brief (min_own=3),deadline_d,0.5801317233809001,1822,no own calls in group
+val,brief (min_own=3),duration_m,0.40068027210884355,1470,no own calls in group
+val,brief (min_own=3),framework,0.8615776081424936,1965,no own calls in group
+val,brief (min_own=3),n_lots,0.4573604060913706,1970,no own calls in group
+val,brief (min_own=3),price_only,0.7398843930635838,1557,no own calls in group
+val,brief (min_own=3),price_weight,0.4928517682468021,1329,no own calls in group
+val,brief (min_own=3),proc_type,0.9537366548042705,1967,no own calls in group
+val,brief (min_own=3),quality_names,0.3674911660777385,566,no own calls in group
+val,brief (min_own=3),sel_types,0.6675084175084175,495,no own calls in group
+val,brief (min_own=3),sme,0.9071895424836601,765,no own calls in group
+val,brief (min_own=3),text,0.06471808190574371,1970,no own calls in group
+val,brief (min_own=3),value,0.4287118977384464,1017,no own calls in group
+val,brief (min_own=3),value_in_range,0.4414945919370698,1017,no own calls in group
+val,brief + PIN,cpvs,0.8002610966057441,766,PIN 1-12 months before
+val,brief + PIN,deadline_d,0.5518731988472623,694,PIN 1-12 months before
+val,brief + PIN,duration_m,0.5330739299610895,514,PIN 1-12 months before
+val,brief + PIN,framework,0.8112712975098296,763,PIN 1-12 months before
+val,brief + PIN,n_lots,0.5378590078328982,766,PIN 1-12 months before
+val,brief + PIN,price_only,0.7171314741035857,502,PIN 1-12 months before
+val,brief + PIN,price_weight,0.6541019955654102,451,PIN 1-12 months before
+val,brief + PIN,proc_type,0.9357798165137615,763,PIN 1-12 months before
+val,brief + PIN,quality_names,0.41040462427745666,173,PIN 1-12 months before
+val,brief + PIN,sel_types,0.6150442477876106,113,PIN 1-12 months before
+val,brief + PIN,sme,0.9103139013452914,223,PIN 1-12 months before
+val,brief + PIN,text,0.1685634216800089,766,PIN 1-12 months before
+val,brief + PIN,value,0.42021276595744683,376,PIN 1-12 months before
+val,brief + PIN,value_in_range,0.6276595744680851,376,PIN 1-12 months before
+val,brief without peers (min_own=1),cpvs,0.7171115805646245,5207,buyer has calls in group
+val,brief without peers (min_own=1),deadline_d,0.590955388062742,4909,buyer has calls in group
+val,brief without peers (min_own=1),duration_m,0.5523652624146858,4249,buyer has calls in group
+val,brief without peers (min_own=1),framework,0.9190540280715247,5201,buyer has calls in group
+val,brief without peers (min_own=1),n_lots,0.46994430574227003,5207,buyer has calls in group
+val,brief without peers (min_own=1),price_only,0.8100350058343058,4285,buyer has calls in group
+val,brief without peers (min_own=1),price_weight,0.7599124965818977,3657,buyer has calls in group
+val,brief without peers (min_own=1),proc_type,0.9746202653335897,5201,buyer has calls in group
+val,brief without peers (min_own=1),quality_names,0.5070796460176992,1130,buyer has calls in group
+val,brief without peers (min_own=1),sel_types,0.6924683373753705,1237,buyer has calls in group
+val,brief without peers (min_own=1),sme,0.9681647940074907,1602,buyer has calls in group
+val,brief without peers (min_own=1),text,0.1935158395193648,5207,buyer has calls in group
+val,brief without peers (min_own=1),value,0.41947565543071164,2136,buyer has calls in group
+val,brief without peers (min_own=1),value_in_range,0.46722846441947563,2136,buyer has calls in group
+val,brief without peers (min_own=1),cpvs,0.6781725888324873,1970,no own calls in group
+val,brief without peers (min_own=1),deadline_d,0.5790340285400659,1822,no own calls in group
+val,brief without peers (min_own=1),duration_m,0.3945578231292517,1470,no own calls in group
+val,brief without peers (min_own=1),framework,0.8625954198473282,1965,no own calls in group
+val,brief without peers (min_own=1),n_lots,0.4532994923857868,1970,no own calls in group
+val,brief without peers (min_own=1),price_only,0.7392421323057161,1557,no own calls in group
+val,brief without peers (min_own=1),price_weight,0.49209932279909707,1329,no own calls in group
+val,brief without peers (min_own=1),proc_type,0.9562785968479919,1967,no own calls in group
+val,brief without peers (min_own=1),quality_names,0.3674911660777385,566,no own calls in group
+val,brief without peers (min_own=1),sel_types,0.662962962962963,495,no own calls in group
+val,brief without peers (min_own=1),sme,0.9111111111111111,765,no own calls in group
+val,brief without peers (min_own=1),text,0.0632555453998691,1970,no own calls in group
+val,brief without peers (min_own=1),value,0.44346116027531957,1017,no own calls in group
+val,brief without peers (min_own=1),value_in_range,0.4306784660766962,1017,no own calls in group
+val,country x group baseline,cpvs,0.7351642020357212,5207,buyer has calls in group
+val,country x group baseline,deadline_d,0.5436952536158077,4909,buyer has calls in group
+val,country x group baseline,duration_m,0.4412803012473523,4249,buyer has calls in group
+val,country x group baseline,framework,0.8879061718900212,5201,buyer has calls in group
+val,country x group baseline,n_lots,0.41309775302477436,5207,buyer has calls in group
+val,country x group baseline,price_only,0.7143523920653442,4285,buyer has calls in group
+val,country x group baseline,price_weight,0.5745146294777139,3657,buyer has calls in group
+val,country x group baseline,proc_type,0.9728898288790617,5201,buyer has calls in group
+val,country x group baseline,quality_names,0.30619469026548674,1130,buyer has calls in group
+val,country x group baseline,sel_types,0.6473684210526316,1235,buyer has calls in group
+val,country x group baseline,sme,0.9550561797752809,1602,buyer has calls in group
+val,country x group baseline,text,0.05485494596469109,5207,buyer has calls in group
+val,country x group baseline,value,0.3960674157303371,2136,buyer has calls in group
+val,country x group baseline,value_in_range,0.4241573033707865,2136,buyer has calls in group
+val,country x group baseline,cpvs,0.6781725888324873,1970,no own calls in group
+val,country x group baseline,deadline_d,0.5790340285400659,1822,no own calls in group
+val,country x group baseline,duration_m,0.3945578231292517,1470,no own calls in group
+val,country x group baseline,framework,0.8625954198473282,1965,no own calls in group
+val,country x group baseline,n_lots,0.4532994923857868,1970,no own calls in group
+val,country x group baseline,price_only,0.7392421323057161,1557,no own calls in group
+val,country x group baseline,price_weight,0.49209932279909707,1329,no own calls in group
+val,country x group baseline,proc_type,0.9562785968479919,1967,no own calls in group
+val,country x group baseline,quality_names,0.3674911660777385,566,no own calls in group
+val,country x group baseline,sel_types,0.662962962962963,495,no own calls in group
+val,country x group baseline,sme,0.9111111111111111,765,no own calls in group
+val,country x group baseline,text,0.0632555453998691,1970,no own calls in group
+val,country x group baseline,value,0.44346116027531957,1017,no own calls in group
+val,country x group baseline,value_in_range,0.4306784660766962,1017,no own calls in group

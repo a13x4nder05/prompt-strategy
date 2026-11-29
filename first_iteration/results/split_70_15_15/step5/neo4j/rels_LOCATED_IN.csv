@@ -1,0 +1,3088 @@
+:START_ID,:TYPE,:END_ID
+R|NO0A,LOCATED_IN,R|NO
+B|NO|sykehusinnkj p hf,LOCATED_IN,R|NO0A
+R|HU23,LOCATED_IN,R|HU
+B|HU|pecsi tudomanyegyetem,LOCATED_IN,R|HU23
+R|DK03,LOCATED_IN,R|DK
+B|DK|region syddanmark,LOCATED_IN,R|DK03
+R|PL41,LOCATED_IN,R|PL
+B|PL|wielospecjalistyczny szpital miejski im j strusia z zak adem opiekunczo leczniczym sp zoz,LOCATED_IN,R|PL41
+R|CZ01,LOCATED_IN,R|CZ
+B|CZ|vseobecna fakultni nemocnice v praze,LOCATED_IN,R|CZ01
+R|BE35,LOCATED_IN,R|BE
+B|BE|centrale de negociation pour les achats hospitaliers,LOCATED_IN,R|BE35
+R|SE11,LOCATED_IN,R|SE
+B|SE|karolinska universitetssjukhuset,LOCATED_IN,R|SE11
+R|PL21,LOCATED_IN,R|PL
+B|PL|szpital uniwersytecki w krakowie,LOCATED_IN,R|PL21
+R|CZ07,LOCATED_IN,R|CZ
+B|CZ|fakultni nemocnice olomouc,LOCATED_IN,R|CZ07
+R|PL91,LOCATED_IN,R|PL
+B|PL|narodowy instytut onkologii im marii sk odowskiej curie panstwowy instytut badawczy,LOCATED_IN,R|PL91
+R|SE31,LOCATED_IN,R|SE
+B|SE|region dalarna,LOCATED_IN,R|SE31
+R|DK04,LOCATED_IN,R|DK
+B|DK|region midtjylland,LOCATED_IN,R|DK04
+R|SE33,LOCATED_IN,R|SE
+B|SE|region vasterbotten,LOCATED_IN,R|SE33
+R|EL53,LOCATED_IN,R|EL
+B|EL|3,LOCATED_IN,R|EL53
+R|SE21,LOCATED_IN,R|SE
+B|SE|region jonkopings lan,LOCATED_IN,R|SE21
+R|DEA1,LOCATED_IN,R|DE
+B|DE|universitatsklinikum dusseldorf,LOCATED_IN,R|DEA1
+R|CZ06,LOCATED_IN,R|CZ
+B|CZ|fakultni nemocnice u sv anny v brne,LOCATED_IN,R|CZ06
+R|DE30,LOCATED_IN,R|DE
+B|DE|charite universitatsmedizin berlin,LOCATED_IN,R|DE30
+B|CZ|fakultni nemocnice bulovka,LOCATED_IN,R|CZ01
+R|SK03,LOCATED_IN,R|SK
+B|SK|ustredna vojenska nemocnica snp ruzomberok fn,LOCATED_IN,R|SK03
+R|EE00,LOCATED_IN,R|EE
+B|EE|aktsiaselts ida tallinna keskhaigla,LOCATED_IN,R|EE00
+R|PL84,LOCATED_IN,R|PL
+B|PL|szpital wojewodzki im kardyna a stefana wyszynskiego w omzy,LOCATED_IN,R|PL84
+R|ITH3,LOCATED_IN,R|IT
+B|IT|azienda ospedale universita padova,LOCATED_IN,R|ITH3
+B|CZ|fakultni nemocnice motol a homolka,LOCATED_IN,R|CZ01
+R|FI19,LOCATED_IN,R|FI
+B|FI|tuomi logistiikka oy,LOCATED_IN,R|FI19
+R|FI1B,LOCATED_IN,R|FI
+B|FI|hus group,LOCATED_IN,R|FI1B
+B|PL|instytut matki i dziecka,LOCATED_IN,R|PL91
+R|DK01,LOCATED_IN,R|DK
+B|DK|region hovedstaden,LOCATED_IN,R|DK01
+R|PL71,LOCATED_IN,R|PL
+B|PL|wojewodzkie wielospecjalistyczne centrum onkologii i traumatologii im m kopernika w odzi,LOCATED_IN,R|PL71
+R|PL42,LOCATED_IN,R|PL
+B|PL|uniwersytecki szpital kliniczny nr 2 pum w szczecinie,LOCATED_IN,R|PL42
+B|PL|uniwersytecki szpital kliniczny w poznaniu,LOCATED_IN,R|PL41
+B|SE|region varmland,LOCATED_IN,R|SE31
+R|NO08,LOCATED_IN,R|NO
+B|NO|oslo universitetssykehus hf hovedenhet,LOCATED_IN,R|NO08
+R|DEA2,LOCATED_IN,R|DE
+B|DE|bundesamt fur infrastruktur umweltschutz und dienstleistungen der bundeswehr,LOCATED_IN,R|DEA2
+R|CZ08,LOCATED_IN,R|CZ
+B|CZ|fakultni nemocnice ostrava,LOCATED_IN,R|CZ08
+R|SE22,LOCATED_IN,R|SE
+B|SE|region blekinge,LOCATED_IN,R|SE22
+R|SE12,LOCATED_IN,R|SE
+B|SE|region orebro lan,LOCATED_IN,R|SE12
+R|RO32,LOCATED_IN,R|RO
+B|RO|spitalulul clinic de ortopedie traumatologie si tbc osteoarticular foisor,LOCATED_IN,R|RO32
+R|DK05,LOCATED_IN,R|DK
+B|DK|region nordjylland,LOCATED_IN,R|DK05
+R|PL82,LOCATED_IN,R|PL
+B|PL|szpital specjalistyczny w brzozowie podkarpacki osrodek onkologiczny im ks b markiewicza,LOCATED_IN,R|PL82
+B|CZ|fakultni nemocnice brno,LOCATED_IN,R|CZ06
+B|SE|region skane koncernstab inkop och ekonomistyrning,LOCATED_IN,R|SE22
+B|SE|region ostergotland,LOCATED_IN,R|SE12
+R|ES53,LOCATED_IN,R|ES
+B|ES|servicio de salud de las illes balears,LOCATED_IN,R|ES53
+B|CZ|ustredni vojenska nemocnice vojenska fakultni nemocnice praha,LOCATED_IN,R|CZ01
+R|CZ05,LOCATED_IN,R|CZ
+B|CZ|nemocnice pardubickeho kraje a s,LOCATED_IN,R|CZ05
+R|PL61,LOCATED_IN,R|PL
+B|PL|10 wojskowy szpital kliniczny z poliklinika samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL61
+R|FRK2,LOCATED_IN,R|FR
+B|FR|gcs uniha,LOCATED_IN,R|FRK2
+R|PL62,LOCATED_IN,R|PL
+B|PL|szpital kliniczny ministerstwa spraw wewnetrznych i administracji z warminsko mazurskim centrum onkologii w olsztynie,LOCATED_IN,R|PL62
+R|PL81,LOCATED_IN,R|PL
+B|PL|centrum onkologii ziemi lubelskiej im sw jana z dukli,LOCATED_IN,R|PL81
+R|PL51,LOCATED_IN,R|PL
+B|PL|wojewodzki szpital specjalistyczny w legnicy,LOCATED_IN,R|PL51
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej uniwersytecki szpital kliniczny nr 2 uniwersytetu medycznego w odzi,LOCATED_IN,R|PL71
+B|PL|samodzielny zespo publicznych zak adow opieki zdrowotnej im dzieci warszawy w dziekanowie lesnym,LOCATED_IN,R|PL91
+R|PT17,LOCATED_IN,R|PT
+B|PT|unidade local de saude de sao jose epe,LOCATED_IN,R|PT17
+R|SE32,LOCATED_IN,R|SE
+B|SE|region vasternorrland,LOCATED_IN,R|SE32
+B|PL|uniwersytecki szpital dzieciecy w krakowie,LOCATED_IN,R|PL21
+B|PL|4 wojskowy szpital kliniczny z poliklinika samodzielny publiczny zak ad opieki zdrowotnej we wroc awiu,LOCATED_IN,R|PL51
+B|PL|wojewodzki szpital zespolony im l rydygiera w toruniu,LOCATED_IN,R|PL61
+R|ITF1,LOCATED_IN,R|IT
+B|IT|asl 3 pescara,LOCATED_IN,R|ITF1
+R|SE23,LOCATED_IN,R|SE
+B|SE|vastra gotalandsregionen,LOCATED_IN,R|SE23
+B|PL|samodzielny publiczny zoz wojewodzki szpital zespolony im jedrzeja sniadeckiego w bia ymstoku,LOCATED_IN,R|PL84
+R|FR10,LOCATED_IN,R|FR
+B|FR|gip resah,LOCATED_IN,R|FR10
+B|SE|region stockholm fastighets och servicenamnden inkopscentralen,LOCATED_IN,R|SE11
+R|BE21,LOCATED_IN,R|BE
+B|BE|emmaus vzw,LOCATED_IN,R|BE21
+B|SE|region sormland och region vastmanland,LOCATED_IN,R|SE12
+R|BE33,LOCATED_IN,R|BE
+B|BE|centre hospitalier universitaire de liege,LOCATED_IN,R|BE33
+B|PL|warszawski uniwersytet medyczny,LOCATED_IN,R|PL91
+B|PL|wielkopolskie centrum onkologii im marii sk odowskiej curie,LOCATED_IN,R|PL41
+B|PL|specjalistyczny szpital im e szczeklika w tarnowie,LOCATED_IN,R|PL21
+R|AT32,LOCATED_IN,R|AT
+B|AT|gemeinnutzige salzburger landeskliniken betriebsgesellschaft mbh,LOCATED_IN,R|AT32
+B|CZ|krajska nemocnice t bati a s,LOCATED_IN,R|CZ07
+R|ES22,LOCATED_IN,R|ES
+B|ES|servicio navarro de salud osasunbidea,LOCATED_IN,R|ES22
+R|PL22,LOCATED_IN,R|PL
+B|PL|samodzielny publiczny szpital kliniczny nr 1 im prof s szyszko sum w katowicach,LOCATED_IN,R|PL22
+R|ES51,LOCATED_IN,R|ES
+B|ES|mutua universal mugenat mutua colaboradora con la seguridad social no 10,LOCATED_IN,R|ES51
+B|PL|gornoslaskie centrum medyczne im prof leszka gieca slaskiego uniwersytetu medycznego w katowicach,LOCATED_IN,R|PL22
+B|CZ|institut klinicke a experimentalni mediciny,LOCATED_IN,R|CZ01
+R|ES12,LOCATED_IN,R|ES
+B|ES|servicio de salud servicios centrales,LOCATED_IN,R|ES12
+B|PL|wojewodzkie centrum szpitalne kotliny jeleniogorskiej,LOCATED_IN,R|PL51
+B|SE|region jamtland harjedalen,LOCATED_IN,R|SE32
+B|PL|uniwersytet medyczny w bia ymstoku,LOCATED_IN,R|PL84
+R|PL72,LOCATED_IN,R|PL
+B|PL|swietokrzyskie centrum onkologii samodzielny publiczny zak ad opieki zdrowotnej w kielcach,LOCATED_IN,R|PL72
+B|PL|samodzielny publiczny szpital kliniczny im a mieleckiego slaskiego uniwersytetu medycznego w katowicach,LOCATED_IN,R|PL22
+B|PL|uniwersytecki szpital kliniczny w bia ymstoku,LOCATED_IN,R|PL84
+B|PL|uniwersytet warszawski,LOCATED_IN,R|PL91
+B|PL|wojewodzki szpital specjalistyczny we wroc awiu,LOCATED_IN,R|PL51
+B|NO|helse s r st rhf,LOCATED_IN,R|NO08
+R|HU11,LOCATED_IN,R|HU
+B|HU|semmelweis egyetem,LOCATED_IN,R|HU11
+B|SE|region norrbotten,LOCATED_IN,R|SE33
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej uniwersytecki szpital kliniczny nr 1 im norberta barlickiego uniwersytetu medycznego w odzi,LOCATED_IN,R|PL71
+B|FI|etela pohjanmaan hyvinvointialue,LOCATED_IN,R|FI19
+B|CZ|mestska nemocnice ostrava prispevkova organizace,LOCATED_IN,R|CZ08
+R|PL43,LOCATED_IN,R|PL
+B|PL|wielospecjalistyczny szpital wojewodzki w gorzowie wlkp spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL43
+B|FI|hus yhtyma,LOCATED_IN,R|FI1B
+R|ES11,LOCATED_IN,R|ES
+B|ES|director gerente de fremap,LOCATED_IN,R|ES11
+B|PL|szpital wojewodzki w poznaniu,LOCATED_IN,R|PL41
+B|PL|specjalistyczny szpital im dra alfreda soko owskiego,LOCATED_IN,R|PL51
+R|PL63,LOCATED_IN,R|PL
+B|PL|uniwersyteckie centrum kliniczne,LOCATED_IN,R|PL63
+B|SE|stockholms lans sjukvardsomrade,LOCATED_IN,R|SE11
+R|PL92,LOCATED_IN,R|PL
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL92
+B|PL|specjalistyczny zespo opieki zdrowotnej nad matka i dzieckiem w poznaniu,LOCATED_IN,R|PL41
+B|PL|szpital wolski sp z o o,LOCATED_IN,R|PL91
+B|PL|uniwersytecki szpital kliniczny nr 1 w lublinie,LOCATED_IN,R|PL81
+B|SE|region halland,LOCATED_IN,R|SE23
+B|PL|uniwersytet medyczny im piastow slaskich we wroc awiu,LOCATED_IN,R|PL51
+B|PL|szpital grochowski im dr med rafa a masztaka spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL91
+R|CZ04,LOCATED_IN,R|CZ
+B|CZ|krajska zdravotni a s,LOCATED_IN,R|CZ04
+B|SE|region kalmar lan,LOCATED_IN,R|SE21
+R|HU32,LOCATED_IN,R|HU
+B|HU|debreceni egyetem,LOCATED_IN,R|HU32
+R|IE06,LOCATED_IN,R|IE
+B|IE|health service executive hse,LOCATED_IN,R|IE06
+B|SE|region uppsala,LOCATED_IN,R|SE12
+R|FI1D,LOCATED_IN,R|FI
+B|FI|pohjois pohjanmaan hyvinvointialue,LOCATED_IN,R|FI1D
+B|RO|spitalul universitar de urgenta bucuresti,LOCATED_IN,R|RO32
+R|RO22,LOCATED_IN,R|RO
+B|RO|spitalul clinic judetean de urgenta sf apostol andrei,LOCATED_IN,R|RO22
+R|RO11,LOCATED_IN,R|RO
+B|RO|spitalul clinic judetean de urgenta cluj,LOCATED_IN,R|RO11
+B|PL|wojewodzki szpital specjalistyczny w bia ej podlaskiej,LOCATED_IN,R|PL81
+B|PL|wojewodzki szpital specjalistyczny im b ogos awionego ksiedza jerzego popie uszki we w oc awku,LOCATED_IN,R|PL61
+R|SI04,LOCATED_IN,R|SI
+B|SI|onkoloski institut ljubljana,LOCATED_IN,R|SI04
+B|PL|szpital specjalistyczny im ludwika rydygiera w krakowie sp z o o,LOCATED_IN,R|PL21
+B|FI|sansia oy,LOCATED_IN,R|FI1D
+R|ITI4,LOCATED_IN,R|IT
+B|IT|a o san camillo forlanini,LOCATED_IN,R|ITI4
+R|FRL0,LOCATED_IN,R|FR
+B|FR|assistance publique hopitaux de marseille,LOCATED_IN,R|FRL0
+R|HR03,LOCATED_IN,R|HR
+B|HR|klinicki bolnicki centar split,LOCATED_IN,R|HR03
+B|PL|szpital czerniakowski sp z o o,LOCATED_IN,R|PL91
+B|PL|uniwersytecki szpital dzieciecy w lublinie,LOCATED_IN,R|PL81
+B|PL|wielospecjalistyczny szpital samodzielny publiczny zespo opieki zdrowotnej w zgorzelcu,LOCATED_IN,R|PL51
+B|PL|zespo opieki zdrowotnej w boles awcu,LOCATED_IN,R|PL51
+B|PL|szpital uniwersytecki im k marcinkowskiego w zielonej gorze sp z o o,LOCATED_IN,R|PL43
+R|AT13,LOCATED_IN,R|AT
+B|AT|stadt wien wiener gesundheitsverbund,LOCATED_IN,R|AT13
+B|PL|wojewodzki szpital im zofii z zamoyskich tarnowskiej w tarnobrzegu,LOCATED_IN,R|PL82
+B|PL|instytut fizjologii i patologii s uchu,LOCATED_IN,R|PL91
+B|PL|sp zoz mswia w kielcach,LOCATED_IN,R|PL72
+R|ES30,LOCATED_IN,R|ES
+B|ES|gerencia de fraternidad muprespa mutua colaboradora con la seguridad social no 275,LOCATED_IN,R|ES30
+B|PL|samodzielny publiczny wojewodzki szpital zespolony w szczecinie,LOCATED_IN,R|PL42
+B|RO|spitalul clinic de urgenta bucuresti,LOCATED_IN,R|RO32
+R|FI1C,LOCATED_IN,R|FI
+B|FI|varsinais suomen hyvinvointialue,LOCATED_IN,R|FI1C
+B|PL|szpital powiatowy w zawierciu,LOCATED_IN,R|PL22
+B|PL|slaskie centrum chorob serca w zabrzu,LOCATED_IN,R|PL22
+B|PL|wojewodzki szpital zespolony im dr romana ostrzyckiego w koninie,LOCATED_IN,R|PL41
+B|PL|dolnoslaskie centrum onkologii pulmonologii i hematologii,LOCATED_IN,R|PL51
+R|CZ03,LOCATED_IN,R|CZ
+B|CZ|fakultni nemocnice plzen,LOCATED_IN,R|CZ03
+B|PL|regionalny szpital specjalistyczny im dr w adys awa bieganskiego,LOCATED_IN,R|PL61
+B|PL|mazowiecki szpital brodnowski spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL91
+B|PL|szpital kliniczny im karola jonschera uniwersytetu medycznego im karola marcinkowskiego w poznaniu,LOCATED_IN,R|PL41
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej wojewodzki szpital specjalistyczny nr 3 w rybniku,LOCATED_IN,R|PL22
+B|ES|consorci hospital clinic de barcelona hcb,LOCATED_IN,R|ES51
+B|PL|ginekologiczno po ozniczy szpital kliniczny im heliodora swiecickiego uniwersytetu medycznego im karola marcinkowskiego w poznaniu,LOCATED_IN,R|PL41
+B|ES|agencia de contratacion sanitaria de la comunidad de madrid,LOCATED_IN,R|ES30
+B|PL|mazowiecki szpital specjalistyczny sp z o o,LOCATED_IN,R|PL92
+B|CZ|fakultni nemocnice hradec kralove,LOCATED_IN,R|CZ05
+B|PL|zespo opieki zdrowotnej w suchej beskidzkiej,LOCATED_IN,R|PL21
+B|PL|megrez sp z o o,LOCATED_IN,R|PL22
+B|PL|wojewodzki szpital specjalistyczny im stefana kardyna a wyszynskiego samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL81
+B|PL|instytut centrum zdrowia matki polki,LOCATED_IN,R|PL71
+B|PL|uniwersytecki szpital kliniczny im jana mikulicza radeckiego we wroc awiu,LOCATED_IN,R|PL51
+B|DK|aarhus kommune,LOCATED_IN,R|DK04
+R|HU33,LOCATED_IN,R|HU
+B|HU|szegedi tudomanyegyetem,LOCATED_IN,R|HU33
+B|ES|consorci sanitari integral,LOCATED_IN,R|ES51
+R|PL52,LOCATED_IN,R|PL
+B|PL|uniwersytecki szpital kliniczny w opolu,LOCATED_IN,R|PL52
+B|PL|szpital uniwersytecki nr 1 im dr a jurasza w bydgoszczy,LOCATED_IN,R|PL61
+B|PL|samodzielny publiczny szpital kliniczny im prof a grucy cmkp,LOCATED_IN,R|PL91
+R|MT00,LOCATED_IN,R|MT
+B|MT|department of contracts,LOCATED_IN,R|MT00
+B|PL|wojewodzki szpital zespolony im ludwika perzyny w kaliszu,LOCATED_IN,R|PL41
+B|PL|copernicus podmiot leczniczy spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL63
+R|BE23,LOCATED_IN,R|BE
+B|BE|universitair ziekenhuis gent,LOCATED_IN,R|BE23
+B|FR|ageps aphp,LOCATED_IN,R|FR10
+R|RO12,LOCATED_IN,R|RO
+B|RO|spitalul clinic judetean de urgenta targu mures,LOCATED_IN,R|RO12
+B|PL|szpital specjalistyczny w koscierzynie sp z o o,LOCATED_IN,R|PL63
+R|NL22,LOCATED_IN,R|NL
+B|NL|radboud universitair medisch centrum radboudumc,LOCATED_IN,R|NL22
+B|PL|narodowy instytut onkologii im marii sk odowskiej curie panstwowy instytut badawczy oddzia w krakowie,LOCATED_IN,R|PL21
+R|BE24,LOCATED_IN,R|BE
+B|BE|uz leuven,LOCATED_IN,R|BE24
+B|PL|pabianickie centrum medyczne sp z o o,LOCATED_IN,R|PL71
+B|PL|wojewodzki szpital specjalistyczny im najswietszej maryi panny,LOCATED_IN,R|PL22
+R|ES24,LOCATED_IN,R|ES
+B|ES|gerencia de maz mutua de accidentes de trabajo y enfermedades profesionales de la seguridad social no 11,LOCATED_IN,R|ES24
+B|EE|sihtasutus tartu ulikooli kliinikum,LOCATED_IN,R|EE00
+B|PL|szpital bielanski im ks jerzego popie uszki samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej centralny szpital kliniczny uniwersytetu medycznego w odzi,LOCATED_IN,R|PL71
+R|RO42,LOCATED_IN,R|RO
+B|RO|spitalul clinic municipal de urgenta timisoara,LOCATED_IN,R|RO42
+R|ES43,LOCATED_IN,R|ES
+B|ES|direccion general de planificacion economica,LOCATED_IN,R|ES43
+B|AT|osterreichische gesundheitskasse ogk,LOCATED_IN,R|AT13
+B|PL|wojewodzki szpital zespolony w kielcach,LOCATED_IN,R|PL72
+R|ITG1,LOCATED_IN,R|IT
+B|IT|azienda sanitaria provinciale di catania,LOCATED_IN,R|ITG1
+B|ES|gerencia sector sanitario de zaragoza 2,LOCATED_IN,R|ES24
+R|PT11,LOCATED_IN,R|PT
+B|PT|unidade local de saude de sao joao epe,LOCATED_IN,R|PT11
+R|FRE2,LOCATED_IN,R|FR
+B|FR|chu amiens picardie,LOCATED_IN,R|FRE2
+B|PL|zespo zak adow opieki zdrowotnej w cieszynie,LOCATED_IN,R|PL22
+R|LT02,LOCATED_IN,R|LT
+B|LT|lietuvos sveikatos mokslu universiteto ligonine kauno klinikos pv,LOCATED_IN,R|LT02
+B|PL|wojewodzki szpital wielospecjalistyczny im dr jana jonstona w lesznie,LOCATED_IN,R|PL41
+R|ES63,LOCATED_IN,R|ES
+B|ES|gerencia de atencion sanitaria del instituto nacional de gestion sanitaria en ceuta,LOCATED_IN,R|ES63
+B|PL|panstwowy instytut medyczny ministerstwa spraw wewnetrznych i administracji,LOCATED_IN,R|PL91
+R|ITH5,LOCATED_IN,R|IT
+B|IT|azienda usl di bologna,LOCATED_IN,R|ITH5
+B|SI|splosna bolnisnica izola ospedale generale isola,LOCATED_IN,R|SI04
+B|RO|spitalul clinic judetean de urgenta sfantul apostol andrei,LOCATED_IN,R|RO22
+B|PL|narodowy instytut geriatrii reumatologii i rehabilitacji im prof dr hab med eleonory reicher,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej szpital uniwersytecki nr 2 im dr jana biziela w bydgoszczy,LOCATED_IN,R|PL61
+B|RO|spitalul clinic de urgenta sf ioan,LOCATED_IN,R|RO32
+B|PL|uniwersyteckie centrum kliniczne im prof k gibinskiego slaskiego uniwersytetu medycznego w katowicach,LOCATED_IN,R|PL22
+B|PL|mazowiecki szpital specjalistyczny im dr jozefa psarskiego w ostro ece,LOCATED_IN,R|PL92
+B|PL|uniwersytet rzeszowski,LOCATED_IN,R|PL82
+R|IE05,LOCATED_IN,R|IE
+B|IE|education procurement service eps,LOCATED_IN,R|IE05
+R|ESZZ,LOCATED_IN,R|ES
+B|ES|subdireccion general sanitaria de asepeyo mutua colaboradora con la seguridad social num 151,LOCATED_IN,R|ESZZ
+R|SK01,LOCATED_IN,R|SK
+B|SK|narodny onkologicky ustav v bratislave,LOCATED_IN,R|SK01
+B|PL|narodowy instytut kardiologii stefana kardyna a wyszynskiego panstwowy instytut badawczy,LOCATED_IN,R|PL91
+R|SI03,LOCATED_IN,R|SI
+B|SI|univerzitetni klinicni center maribor,LOCATED_IN,R|SI03
+B|PL|wojewodzki szpital specjalistyczny im janusza korczaka w s upsku sp z o o,LOCATED_IN,R|PL63
+R|ITF4,LOCATED_IN,R|IT
+B|IT|a o u policlinico bari,LOCATED_IN,R|ITF4
+B|PL|zespo opieki zdrowotnej,LOCATED_IN,R|PL21
+B|CZ|krajska nemocnice liberec a s,LOCATED_IN,R|CZ05
+B|PL|5 wojskowy szpital kliniczny z poliklinika sp zoz w krakowie,LOCATED_IN,R|PL21
+B|ES|direccion general de la mutual midat cyclops mutua colaboradora con la seguridad social no 1,LOCATED_IN,R|ES51
+B|PL|wojskowy instytut medyczny panstwowy instytut badawczy,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zespo opieki zdrowotnej,LOCATED_IN,R|PL81
+B|PL|szpitale pomorskie sp z o o,LOCATED_IN,R|PL63
+B|PL|centrum onkologii im franciszka ukaszczyka w bydgoszczy,LOCATED_IN,R|PL61
+R|HR05,LOCATED_IN,R|HR
+B|HR|klinicki bolnicki centar sestre milosrdnice,LOCATED_IN,R|HR05
+R|ITI1,LOCATED_IN,R|IT
+B|IT|estar ente di supporto tecnico amministrativo regionale,LOCATED_IN,R|ITI1
+B|PL|wojewodzki szpital specjalistyczny im j gromkowskiego,LOCATED_IN,R|PL51
+B|PL|narodowy instytut onkologii im marii sk odowskiej curie panstwowy instytut badawczy oddzia w gliwicach,LOCATED_IN,R|PL22
+B|PL|pkp polskie linie kolejowe s a,LOCATED_IN,R|PL63
+B|PL|samodzielny szpital wojewodzki im miko aja kopernika w piotrkowie trybunalskim,LOCATED_IN,R|PL71
+B|SE|region gotland,LOCATED_IN,R|SE21
+B|AT|wiener gesundheitsverbund universitatsklinikum akh wien,LOCATED_IN,R|AT13
+B|ES|gerencia del area sanitaria iv del servicio de salud del principado de asturias,LOCATED_IN,R|ES12
+B|RO|spital clinic judetean de urgenta bihor,LOCATED_IN,R|RO11
+R|DK02,LOCATED_IN,R|DK
+B|DK|region sj lland,LOCATED_IN,R|DK02
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej wojewodzka stacja pogotowia ratunkowego w bia ymstoku,LOCATED_IN,R|PL84
+R|DEG0,LOCATED_IN,R|DE
+B|DE|universitatsklinikum jena,LOCATED_IN,R|DEG0
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w odzi,LOCATED_IN,R|PL71
+B|PL|wojewodzkie pogotowie ratunkowe w katowicach,LOCATED_IN,R|PL22
+B|RO|judetul cluj consiliul judetean,LOCATED_IN,R|RO11
+B|PL|uniwersytecki szpital kliniczny nr 4 w lublinie,LOCATED_IN,R|PL81
+B|FI|pirkanmaan hyvinvointialue,LOCATED_IN,R|FI19
+R|RO21,LOCATED_IN,R|RO
+B|RO|universitatea de medicina si farmacie grigore t popa din iasi,LOCATED_IN,R|RO21
+B|PL|miedzyleski szpital specjalistyczny w warszawie,LOCATED_IN,R|PL91
+B|SI|univerzitetni klinicni center ljubljana,LOCATED_IN,R|SI04
+B|PL|wojewodzki szpital specjalistyczny im sw rafa a w czerwonej gorze,LOCATED_IN,R|PL72
+B|PL|ortopedyczno rehabilitacyjny szpital kliniczny im wiktora degi uniwersytetu medycznego im karola marcinkowskiego w poznaniu,LOCATED_IN,R|PL41
+B|HR|klinicki bolnicki centar zagreb,LOCATED_IN,R|HR05
+B|SE|region gavleborg,LOCATED_IN,R|SE31
+B|SE|region kronoberg,LOCATED_IN,R|SE21
+B|FR|union des groupements d achats publics,LOCATED_IN,R|FR10
+R|ITC1,LOCATED_IN,R|IT
+B|IT|azienda ospedaliera s croce e carle,LOCATED_IN,R|ITC1
+R|LT01,LOCATED_IN,R|LT
+B|LT|vsi vilniaus universiteto ligonine santaros klinikos pv,LOCATED_IN,R|LT01
+B|SE|varuforsorjningen,LOCATED_IN,R|SE12
+B|LT|vsi respublikine vilniaus universitetine ligonine pv,LOCATED_IN,R|LT01
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej powiatowy szpital specjalistyczny w stalowej woli,LOCATED_IN,R|PL82
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w hajnowce,LOCATED_IN,R|PL84
+R|ES61,LOCATED_IN,R|ES
+B|ES|servicio andaluz de salud hospital universitario de malaga,LOCATED_IN,R|ES61
+B|PL|kujawsko pomorskie centrum pulmonologii w bydgoszczy,LOCATED_IN,R|PL61
+B|PL|uniwersyteckie centrum kliniczne warszawskiego uniwersytetu medycznego,LOCATED_IN,R|PL91
+B|PL|uniwersytecki szpital kliniczny,LOCATED_IN,R|PL71
+B|RO|administratia spitalelor si serviciilor medicale bucuresti,LOCATED_IN,R|RO32
+B|SE|region vastmanland,LOCATED_IN,R|SE12
+R|FRJ1,LOCATED_IN,R|FR
+B|FR|centre hospitalier universitaire de nimes,LOCATED_IN,R|FRJ1
+R|ITF3,LOCATED_IN,R|IT
+B|IT|a s l napoli 3 sud,LOCATED_IN,R|ITF3
+B|RO|spitalul clinic de recuperare iasi,LOCATED_IN,R|RO21
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w brzesku,LOCATED_IN,R|PL21
+B|EE|sihtasutus pohja eesti regionaalhaigla,LOCATED_IN,R|EE00
+B|RO|spitalul universitar de urgenta elias,LOCATED_IN,R|RO32
+B|PL|samodzielny publiczny specjalistyczny szpital zachodni im sw jana paw a ii w grodzisku mazowieckim,LOCATED_IN,R|PL91
+B|LT|lietuvos sveikatos mokslu universitetas pv,LOCATED_IN,R|LT02
+B|RO|universitatea de medicina si farmacie carol davila,LOCATED_IN,R|RO32
+B|PL|szpital praski p w przemienienia panskiego spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL91
+R|PT30,LOCATED_IN,R|PT
+B|PT|servico de saude da regiao autonoma da madeira eperam,LOCATED_IN,R|PT30
+R|ES13,LOCATED_IN,R|ES
+B|ES|servicio cantabro de salud,LOCATED_IN,R|ES13
+B|PL|1 wojskowy szpital kliniczny z poliklinika spzoz w lublinie,LOCATED_IN,R|PL81
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w bia ymstoku im mariana zyndrama koscia kowskiego,LOCATED_IN,R|PL84
+B|PL|dolnoslaski szpital specjalistyczny im t marciniaka centrum medycyny ratunkowej,LOCATED_IN,R|PL51
+B|HU|gottsegen gyorgy orszagos kardiovaszkularis intezet,LOCATED_IN,R|HU11
+R|BE22,LOCATED_IN,R|BE
+B|BE|vzw jessa ziekenhuis,LOCATED_IN,R|BE22
+B|FI|satakunnan hyvinvointialue,LOCATED_IN,R|FI19
+B|RO|institutul clinic fundeni,LOCATED_IN,R|RO32
+R|ES52,LOCATED_IN,R|ES
+B|ES|departamento de salud la fe direccion economica gerencia,LOCATED_IN,R|ES52
+B|PL|uniwersytecki szpital kliniczny im fryderyka chopina w rzeszowie,LOCATED_IN,R|PL82
+B|DE|vivantes netzwerk fur gesundheit gmbh,LOCATED_IN,R|DE30
+B|LT|vsi klaipedos universiteto ligonine perkancioji organizacija,LOCATED_IN,R|LT02
+B|ES|hospital universitario infanta leonor,LOCATED_IN,R|ES30
+R|BE10,LOCATED_IN,R|BE
+B|BE|cliniques universitaires saint luc,LOCATED_IN,R|BE10
+B|PL|specjalistyczny szpital wojewodzki w ciechanowie,LOCATED_IN,R|PL92
+R|DEA3,LOCATED_IN,R|DE
+B|DE|ek unico gmbh,LOCATED_IN,R|DEA3
+R|PTZZ,LOCATED_IN,R|PT
+B|PT|servicos partilhados do ministerio da saude epe,LOCATED_IN,R|PTZZ
+R|DE40,LOCATED_IN,R|DE
+B|DE|bundesamt fur ausrustung informationstechnik und nutzung der bundeswehr,LOCATED_IN,R|DE40
+B|SE|karolinska institutet,LOCATED_IN,R|SE11
+B|SK|fakultna nemocnica s poliklinikou f d roosevelta banska bystrica,LOCATED_IN,R|SK03
+R|ITG2,LOCATED_IN,R|IT
+B|IT|azienda ospedaliero universitaria di sassari,LOCATED_IN,R|ITG2
+B|PL|wojewodzki szpital specjalistyczny im marii sk odowskiej curie w zgierzu,LOCATED_IN,R|PL71
+R|RO41,LOCATED_IN,R|RO
+B|RO|universitatea de medicina si farmacie din craiova,LOCATED_IN,R|RO41
+B|PL|szpital kliniczny im dr e warminskiego politechniki bydgoskiej spzoz w bydgoszczy,LOCATED_IN,R|PL61
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej wojewodzki szpital specjalistyczny nr 2,LOCATED_IN,R|PL22
+B|SI|splosna bolnisnica dr franca derganca nova gorica,LOCATED_IN,R|SI04
+B|RO|judetul galati,LOCATED_IN,R|RO22
+R|ES21,LOCATED_IN,R|ES
+B|ES|osakidetza servicio vasco de salud organizacion central,LOCATED_IN,R|ES21
+B|CZ|fakultni nemocnice v motole,LOCATED_IN,R|CZ01
+B|PT|unidade local de saude de tras os montes e alto douro epe,LOCATED_IN,R|PT11
+B|PL|miejskie centrum medyczne im dr karola jonschera w odzi,LOCATED_IN,R|PL71
+B|RO|spitalul de urgenta al mai prof dr dimitrie gerota bucuresti,LOCATED_IN,R|RO32
+B|ES|consorcio hospital general universitario de valencia,LOCATED_IN,R|ES52
+B|IT|azienda usl della romagna,LOCATED_IN,R|ITH5
+R|FRF1,LOCATED_IN,R|FR
+B|FR|hus etablissement support du ght 10,LOCATED_IN,R|FRF1
+B|IT|azienda ospedaliera g brotzu,LOCATED_IN,R|ITG2
+B|PL|szpital wojewodzki im dr ludwika rydygiera w suwa kach,LOCATED_IN,R|PL84
+B|PL|warszawski szpital po udniowy spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL91
+B|PL|wojewodzki specjalistyczny szpital im m pirogowa w odzi,LOCATED_IN,R|PL71
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji we wroc awiu,LOCATED_IN,R|PL51
+B|RO|institutul de urgenta pentru boli cardiovasculare prof dr c c iliescu,LOCATED_IN,R|RO32
+R|FRB0,LOCATED_IN,R|FR
+B|FR|centre hospitalier reg unvt de tours,LOCATED_IN,R|FRB0
+B|PL|uniwersytet medyczny im karola marcinkowskiego w poznaniu,LOCATED_IN,R|PL41
+R|DE71,LOCATED_IN,R|DE
+B|DE|deutsche gesellschaft fur internationale zusammenarbeit giz gmbh,LOCATED_IN,R|DE71
+B|IT|asl bat,LOCATED_IN,R|ITF4
+B|DE|vertragseinrichtungen der prospitalia gmbh ulm,LOCATED_IN,R|DEA2
+B|PL|podmiot leczniczy zespo opieki zdrowotnej w k odzku,LOCATED_IN,R|PL51
+B|AT|medizinische universitat wien,LOCATED_IN,R|AT13
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w choszcznie,LOCATED_IN,R|PL42
+R|PT1B,LOCATED_IN,R|PT
+B|PT|unidade local de saude do arco ribeirinho epe,LOCATED_IN,R|PT1B
+B|SE|polismyndigheten,LOCATED_IN,R|SE12
+B|BE|universitair ziekenhuis antwerpen,LOCATED_IN,R|BE21
+B|PL|szpital im ojca rafa a z proszowic samodzielny publiczny zespo opieki zdrowotnej w proszowicach,LOCATED_IN,R|PL21
+B|RO|spitalul universitar de urgenta militar central dr carol davila,LOCATED_IN,R|RO32
+R|FRI3,LOCATED_IN,R|FR
+B|FR|chu de poitiers,LOCATED_IN,R|FRI3
+B|BE|universitair ziekenhuis brussel,LOCATED_IN,R|BE10
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej,LOCATED_IN,R|PL92
+R|LV00,LOCATED_IN,R|LV
+B|LV|valsts sabiedriba ar ierobezotu atbildibu traumatologijas un ortopedijas slimnica,LOCATED_IN,R|LV00
+R|AT31,LOCATED_IN,R|AT
+B|AT|oberosterreichische gesundheitsholding gmbh,LOCATED_IN,R|AT31
+B|IT|a o san giovanni addolorata,LOCATED_IN,R|ITI4
+B|PL|wojewodzki szpital specjalistyczny w olsztynie,LOCATED_IN,R|PL62
+B|CZ|fakultni nemocnice kralovske vinohrady,LOCATED_IN,R|CZ01
+B|CZ|centrum kardiovaskularni a transplantacni chirurgie brno,LOCATED_IN,R|CZ06
+B|PL|mazowiecki szpital wojewodzki im sw jana paw a ii w siedlcach sp z o o,LOCATED_IN,R|PL92
+B|PL|szpital wojewodzki im sw ukasza w tarnowie,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w apach,LOCATED_IN,R|PL84
+B|LT|vsi vilniaus pirkimu agentura,LOCATED_IN,R|LT01
+B|PL|wojewodzki szpital zespolony w elblagu,LOCATED_IN,R|PL62
+B|CZ|karlovarska krajska nemocnice a s,LOCATED_IN,R|CZ04
+B|PL|szpital wojewodzki w bielsku bia ej,LOCATED_IN,R|PL22
+B|FR|hopitaux civils de colmar 68,LOCATED_IN,R|FRF1
+R|HR02,LOCATED_IN,R|HR
+B|HR|klinicki bolnicki centar osijek,LOCATED_IN,R|HR02
+B|HR|klinicka bolnica merkur,LOCATED_IN,R|HR05
+B|PL|specjalistyczny szpital miejski im m kopernika w toruniu,LOCATED_IN,R|PL61
+B|PL|uniwersytet warminsko mazurski w olsztynie,LOCATED_IN,R|PL62
+B|LV|valsts sabiedriba ar ierobezotu atbildibu nacionalais rehabilitacijas centrs vaivari,LOCATED_IN,R|LV00
+B|IE|national paediatric hospital development board,LOCATED_IN,R|IE06
+B|PL|szpital wojewodzki im prymasa kardyna a stefana wyszynskiego w sieradzu,LOCATED_IN,R|PL71
+R|DE25,LOCATED_IN,R|DE
+B|DE|klinikum nurnberg,LOCATED_IN,R|DE25
+B|PL|wojewodzki szpital im sw ojca pio w przemyslu,LOCATED_IN,R|PL82
+B|PL|7 szpital marynarki wojennej z przychodnia samodzielny publiczny zak ad opieki zdrowotnej im kontradm prof wies awa asinskiego,LOCATED_IN,R|PL63
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w ukowie,LOCATED_IN,R|PL81
+B|ES|direccion del instituto nacional de gestion sanitaria ingesa,LOCATED_IN,R|ES30
+R|BE34,LOCATED_IN,R|BE
+B|BE|vivalia,LOCATED_IN,R|BE34
+R|MK00,LOCATED_IN,R|MK
+B|MK|phi university clinic for thoracic and vascular surgery skopje,LOCATED_IN,R|MK00
+R|ES62,LOCATED_IN,R|ES
+B|ES|servicio murciano de salud junta de compras,LOCATED_IN,R|ES62
+B|RO|spital clinic judetean de urgenta pius brinzeu timisoara,LOCATED_IN,R|RO42
+B|PL|beskidzkie centrum onkologii szpital miejski im jana paw a ii w bielsku bia ej,LOCATED_IN,R|PL22
+B|PL|uniwersytecki szpital kliniczny nr 1 im prof tadeusza soko owskiego pum w szczecinie,LOCATED_IN,R|PL42
+B|PL|szpital specjalistyczny im jedrzeja sniadeckiego,LOCATED_IN,R|PL21
+B|CZ|moravskoslezska nemocnice opava prispevkova organizace,LOCATED_IN,R|CZ08
+R|ITC4,LOCATED_IN,R|IT
+B|IT|asst ovest milanese,LOCATED_IN,R|ITC4
+B|DE|universitatsklinikum koln aor,LOCATED_IN,R|DEA2
+B|HR|klinicki bolnicki centar rijeka,LOCATED_IN,R|HR03
+B|PL|wojewodzki szpital specjalistyczny nr 4 w bytomiu,LOCATED_IN,R|PL22
+B|IT|a o u luigi vanvitelli,LOCATED_IN,R|ITF3
+B|SI|ortopedska bolnisnica valdoltra ospedale ortopedico valdoltra,LOCATED_IN,R|SI04
+B|CZ|masarykuv onkologicky ustav,LOCATED_IN,R|CZ06
+B|IT|policlinico umberto i,LOCATED_IN,R|ITI4
+B|ES|direccion general de gestion economica contratacion e infraestructuras de la conselleria de sanidad,LOCATED_IN,R|ES52
+B|PL|samodzielny publiczny szpital wojewodzki im papieza jana paw a ii w zamosciu,LOCATED_IN,R|PL81
+R|PT15,LOCATED_IN,R|PT
+B|PT|unidade local de saude do algarve epe,LOCATED_IN,R|PT15
+B|DE|universitatsklinikum bonn aor,LOCATED_IN,R|DEA2
+B|PL|105 kresowy szpital wojskowy z przychodnia samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL43
+B|PL|centrum medyczne zelazna sp z o o,LOCATED_IN,R|PL91
+B|PL|zag ebiowskie centrum onkologii szpital specjalistyczny im sz starkiewicza w dabrowie gorniczej,LOCATED_IN,R|PL22
+B|ES|servei catala de la salut catsalut,LOCATED_IN,R|ES51
+B|PL|szpital pomnik chrztu polski,LOCATED_IN,R|PL41
+B|PL|slaski uniwersytet medyczny w katowicach,LOCATED_IN,R|PL22
+B|PL|kliniczny szpital wojewodzki im sw jadwigi krolowej w rzeszowie,LOCATED_IN,R|PL82
+B|IT|a o u policlinico federico ii,LOCATED_IN,R|ITF3
+B|PL|radomski szpital specjalistyczny im dr tytusa cha ubinskiego,LOCATED_IN,R|PL92
+B|MK|public health institute university urology clinic skopje,LOCATED_IN,R|MK00
+B|ES|director gerente de mutua intercomarcal matepss no 39,LOCATED_IN,R|ES51
+B|DE|universitatsklinikum munster,LOCATED_IN,R|DEA3
+B|PL|uniwersytecki dzieciecy szpital kliniczny im l zamenhofa w bia ymstoku,LOCATED_IN,R|PL84
+B|PL|szpital specjalistyczny im j k ukowicza w chojnicach,LOCATED_IN,R|PL63
+B|ES|osakidetza servicio vasco de salud osi bilbao basurto,LOCATED_IN,R|ES21
+R|BE25,LOCATED_IN,R|BE
+B|BE|az groeninge vzw,LOCATED_IN,R|BE25
+R|NL33,LOCATED_IN,R|NL
+B|NL|erasmus mc,LOCATED_IN,R|NL33
+R|NL31,LOCATED_IN,R|NL
+B|NL|universitair medisch centrum utrecht,LOCATED_IN,R|NL31
+B|PL|wojewodzki szpital podkarpacki im jana paw a ii w krosnie,LOCATED_IN,R|PL82
+B|MD|centrul pentru achizitii publice centralizate in sanatate,LOCATED_IN,R|MD
+B|IT|irccs fondazione pascale,LOCATED_IN,R|ITF3
+B|BE|hospilim vzw,LOCATED_IN,R|BE22
+R|ITF6,LOCATED_IN,R|IT
+B|IT|azienda ospedaliera di cosenza,LOCATED_IN,R|ITF6
+B|RO|spitalul municipal medias,LOCATED_IN,R|RO12
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w myslenicach,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w bochni szpital powiatowy im b marty wieckiej,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w swidnicy,LOCATED_IN,R|PL51
+B|PL|zachodniopomorskie centrum onkologii,LOCATED_IN,R|PL42
+B|CZ|fakultni thomayerova nemocnice,LOCATED_IN,R|CZ01
+B|PL|sosnowiecki szpital miejski sp z o o w restrukturyzacji,LOCATED_IN,R|PL22
+R|DE21,LOCATED_IN,R|DE
+B|DE|munchen klinik ggmbh,LOCATED_IN,R|DE21
+B|MK|phi university clinic for cardiology and cardiovascular surgery national center for cardiovascular diseases,LOCATED_IN,R|MK00
+B|FR|etablissement francais du sang,LOCATED_IN,R|FR10
+B|RO|spitalul clinic judetean de urgenta bistrita,LOCATED_IN,R|RO11
+B|ES|hospital universitario ramon y cajal,LOCATED_IN,R|ES30
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej mswia w rzeszowie,LOCATED_IN,R|PL82
+B|PL|wielkopolskie centrum pulmonologii i torakochirurgii im eugenii i janusza zeylandow,LOCATED_IN,R|PL41
+B|PL|niepubliczny zak ad opieki zdrowotnej uzyckie centrum medyczne w lubaniu spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL51
+B|HR|kb dubrava,LOCATED_IN,R|HR05
+B|SK|narodny ustav srdcovych a cievnych chorob a s,LOCATED_IN,R|SK01
+B|PL|wojewodzki szpital specjalistyczny nr 5 im sw barbary w sosnowcu,LOCATED_IN,R|PL22
+B|PT|unidade local de saude de braga epe,LOCATED_IN,R|PT11
+B|PL|mazowieckie centrum rehabilitacji stocer sp z o o,LOCATED_IN,R|PL91
+B|ES|inspeccion general de sanidad de la defensa,LOCATED_IN,R|ES30
+B|LT|vsi kauno miesto poliklinika pv,LOCATED_IN,R|LT02
+B|DK|fredericia kommune,LOCATED_IN,R|DK03
+B|CZ|ministerstvo obrany,LOCATED_IN,R|CZ07
+B|IE|beaumont hospital 403,LOCATED_IN,R|IE06
+B|BE|enabel,LOCATED_IN,R|BE10
+B|DK|danish ministry of defence acquisition and logistics organisation,LOCATED_IN,R|DK03
+B|RO|spitalul clinic judetean mures,LOCATED_IN,R|RO12
+B|PL|samodzielny publiczny wielospecjalistyczny zak ad opieki zdrowotnej w stargardzie,LOCATED_IN,R|PL42
+B|PL|sp zoz szpital wielospecjalistyczny w jaworznie,LOCATED_IN,R|PL22
+B|ES|gerencia sector sanitario de zaragoza 3,LOCATED_IN,R|ES24
+R|AT33,LOCATED_IN,R|AT
+B|AT|tirol kliniken gmbh,LOCATED_IN,R|AT33
+B|ES|direccion gerencia de union de mutuas mutua colaboradora con la seguridad social no 267,LOCATED_IN,R|ES52
+R|HU12,LOCATED_IN,R|HU
+B|HU|kistarcsai flor ferenc korhaz,LOCATED_IN,R|HU12
+B|BE|c h r de la citadelle,LOCATED_IN,R|BE33
+B|PL|uniwersytet jana kochanowskiego w kielcach,LOCATED_IN,R|PL72
+B|FR|chu grenoble alpes,LOCATED_IN,R|FRK2
+B|LT|jonavos rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|IT|a o cardarelli,LOCATED_IN,R|ITF3
+B|PL|powiatowy zak ad opieki zdrowotnej,LOCATED_IN,R|PL72
+B|PL|szpital specjalistyczny im edmunda biernackiego mielcu,LOCATED_IN,R|PL82
+R|SK04,LOCATED_IN,R|SK
+B|SK|vychodoslovensky ustav srdcovych a cievnych chorob a s,LOCATED_IN,R|SK04
+B|PL|szpital matki bozej nieustajacej pomocy w wo ominie,LOCATED_IN,R|PL91
+B|ES|direccion general de ibermutua mutua colaboradora con la seguridad social no 274,LOCATED_IN,R|ES11
+R|RO31,LOCATED_IN,R|RO
+B|RO|spitalul judetean de urgenta targoviste,LOCATED_IN,R|RO31
+B|IT|azienda zero,LOCATED_IN,R|ITH3
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w ostrowi mazowieckiej,LOCATED_IN,R|PL92
+R|CZ02,LOCATED_IN,R|CZ
+B|CZ|oblastni nemocnice kolin a s nemocnice stredoceskeho kraje,LOCATED_IN,R|CZ02
+B|SI|splosna bolnisnica murska sobota,LOCATED_IN,R|SI03
+B|DE|universitatsklinikum aachen aor,LOCATED_IN,R|DEA2
+B|NO|universitetet i oslo,LOCATED_IN,R|NO08
+B|PL|centrum zdrowia dziecka i rodziny im jana paw a ii w sosnowcu sp z o o,LOCATED_IN,R|PL22
+B|CZ|nemocnice znojmo prispevkova organizace,LOCATED_IN,R|CZ06
+B|CZ|univerzita palackeho v olomouci,LOCATED_IN,R|CZ07
+B|PL|szpital powiatowy w chrzanowie,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny szpital kliniczny im prof w or owskiego centrum medycznego kszta cenia podyplomowego,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w gdansku,LOCATED_IN,R|PL63
+B|SK|fakultna nemocnica s poliklinikou zilina,LOCATED_IN,R|SK03
+R|HU31,LOCATED_IN,R|HU
+B|HU|borsod abauj zemplen varmegyei kozponti korhaz es egyetemi oktatokorhaz,LOCATED_IN,R|HU31
+B|CZ|vsetinska nemocnice a s,LOCATED_IN,R|CZ07
+B|PL|krakowski szpital specjalistyczny im sw jana paw a ii,LOCATED_IN,R|PL21
+B|BE|ziekenhuis oost limburg,LOCATED_IN,R|BE22
+B|RO|spitalul clinic de urgenta sf pantelimon,LOCATED_IN,R|RO32
+B|PL|zespo zak adow opieki zdrowotnej,LOCATED_IN,R|PL21
+B|RO|institutul oncologic prof dr i chiricuta cluj napoca,LOCATED_IN,R|RO11
+B|PL|szpital specjalistyczny im stefana zeromskiego spzoz w krakowie,LOCATED_IN,R|PL21
+B|ES|centro de gestion integrada y proyectos corporativos,LOCATED_IN,R|ES24
+B|MK|public institution in the field of healthcare for the needs of the public health institutions university clinics institute and emergency ward skopje,LOCATED_IN,R|MK00
+B|HR|klinicka bolnica sveti duh,LOCATED_IN,R|HR05
+B|SI|univerza v ljubljani medicinska fakulteta,LOCATED_IN,R|SI04
+B|PL|specjalistyczne centrum medyczne im sw jana paw a ii spo ka akcyjna,LOCATED_IN,R|PL51
+B|PL|p ocki zak ad opieki zdrowotnej sp z o o,LOCATED_IN,R|PL92
+B|EE|aktsiaselts laane tallinna keskhaigla,LOCATED_IN,R|EE00
+B|IT|asl ba,LOCATED_IN,R|ITF4
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w szczecinie,LOCATED_IN,R|PL42
+B|PL|szpital wojewodzki im miko aja kopernika w koszalinie,LOCATED_IN,R|PL42
+B|RO|judetul sibiu,LOCATED_IN,R|RO12
+B|CZ|nemocnice jihlava prispevkova organizace,LOCATED_IN,R|CZ06
+B|RO|spitalul judetean de urgenta drobeta turnu severin,LOCATED_IN,R|RO41
+B|PL|uniwersytecki szpital ortopedyczno rehabilitacyjny w zakopanem,LOCATED_IN,R|PL21
+B|PL|katowickie centrum onkologii,LOCATED_IN,R|PL22
+B|RO|judetul iasi,LOCATED_IN,R|RO21
+B|DE|klinikum furth,LOCATED_IN,R|DE25
+B|ES|gerencia de egarsat,LOCATED_IN,R|ES51
+B|ES|servicio madrileno de salud hospital universitario 12 de octubre,LOCATED_IN,R|ES30
+B|PL|sp zoz miejski szpital zespolony,LOCATED_IN,R|PL22
+B|PL|regionalny szpital w ko obrzegu,LOCATED_IN,R|PL42
+B|ES|direccion gerencia de mutualia mutua colaboradora con la seguridad social no 02,LOCATED_IN,R|ES21
+B|FI|keski suomen hyvinvointialue,LOCATED_IN,R|FI19
+B|RO|judetul brasov,LOCATED_IN,R|RO12
+B|PL|kociewskie centrum zdrowia sp z o o,LOCATED_IN,R|PL63
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w pruszkowie,LOCATED_IN,R|PL91
+B|RO|universitatea de medicina farmacie stiinte si tehnologie george emil palade din targu mures,LOCATED_IN,R|RO12
+B|PL|sp zoz mswia w lublinie,LOCATED_IN,R|PL81
+R|ES70,LOCATED_IN,R|ES
+B|ES|consejeria de sanidad del gobierno de canarias,LOCATED_IN,R|ES70
+B|RO|spitalul judetean de urgenta alba iulia,LOCATED_IN,R|RO12
+R|BE32,LOCATED_IN,R|BE
+B|BE|humani sc,LOCATED_IN,R|BE32
+R|FRF3,LOCATED_IN,R|FR
+B|FR|57 chr metz thionville,LOCATED_IN,R|FRF3
+B|RO|spitalul clinic judetean de urgenta sibiu,LOCATED_IN,R|RO12
+B|PL|wojewodzki osrodek medycyny pracy centrum profilaktyczno lecznicze w lublinie,LOCATED_IN,R|PL81
+B|PL|wojskowy osrodek farmacji i techniki medycznej celestynow,LOCATED_IN,R|PL91
+B|RO|spital clinic judetean de urgenta arad,LOCATED_IN,R|RO42
+R|PT16,LOCATED_IN,R|PT
+B|PT|unidade local de saude da regiao de leiria epe,LOCATED_IN,R|PT16
+B|LT|kelmes rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|szpital miejski w gliwicach sp z o o,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w poznaniu im prof ludwika bierkowskiego,LOCATED_IN,R|PL41
+B|RO|spitalul clinic judetean de urgenta craiova,LOCATED_IN,R|RO41
+B|CZ|nemocnice ceske budejovice a s,LOCATED_IN,R|CZ03
+B|PL|szpital kliniczny im ks anny mazowieckiej,LOCATED_IN,R|PL91
+B|RO|spitalul judetean de urgenta zalau,LOCATED_IN,R|RO11
+B|PL|szpital wielospecjalistyczny im dr ludwika b azka w inowroc awiu,LOCATED_IN,R|PL61
+B|ES|direccion gerente del hospital universitario nuestra senora de candelaria,LOCATED_IN,R|ES70
+B|IT|a s l napoli 2 nord,LOCATED_IN,R|ITF3
+B|ES|servicio andaluz de salud hospital universitario de jaen,LOCATED_IN,R|ES61
+B|PL|akademia tarnowska,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej zespo zak adow,LOCATED_IN,R|PL92
+B|IT|azienda ospedaliero universitaria renato dulbecco,LOCATED_IN,R|ITF6
+B|PL|samodzielny publiczny wojewodzki szpital chirurgii urazowej im dr janusza daaba w piekarach slaskich,LOCATED_IN,R|PL22
+B|MK|phi clinical hospital shtip,LOCATED_IN,R|MK00
+B|PL|sp zoz mswia w krakowie,LOCATED_IN,R|PL21
+B|RO|spitalul clinic colentina,LOCATED_IN,R|RO32
+R|FRC1,LOCATED_IN,R|FR
+B|FR|chu de dijon bourgogne,LOCATED_IN,R|FRC1
+B|FR|resah,LOCATED_IN,R|FR10
+B|PL|zag ebiowski szpital kliniczny,LOCATED_IN,R|PL22
+B|PL|szpital miejski w zabrzu sp z o o,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w pu awach,LOCATED_IN,R|PL81
+B|IT|asl roma 2,LOCATED_IN,R|ITI4
+B|PL|wojewodzki szpital okulistyczny w krakowie,LOCATED_IN,R|PL21
+R|NL12,LOCATED_IN,R|NL
+B|NL|ministerie van defensie,LOCATED_IN,R|NL12
+B|RO|spitalul judetean de urgenta pitesti,LOCATED_IN,R|RO31
+B|RO|spitalul clinic de urgenta pentru copii sf ioan galati,LOCATED_IN,R|RO22
+B|PL|tomaszowskie centrum zdrowia sp zo o ul jana paw a ii 35 97 200 tomaszow mazowiecki,LOCATED_IN,R|PL71
+B|PL|wojskowe centrum krwiodawstwa i krwiolecznictwa sp zoz,LOCATED_IN,R|PL21
+R|ITH1,LOCATED_IN,R|IT
+B|IT|sudtiroler sanitatsbetrieb abteilung einkaufe,LOCATED_IN,R|ITH1
+B|PL|zespo opieki zdrowotnej w debicy,LOCATED_IN,R|PL82
+B|PL|szpital miejski specjalistyczny im gabriela narutowicza w krakowie,LOCATED_IN,R|PL21
+B|FI|fimlab laboratoriot oy,LOCATED_IN,R|FI19
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w warszawie,LOCATED_IN,R|PL91
+B|PL|szpital wojewodzki im jana paw a ii w be chatowie,LOCATED_IN,R|PL71
+B|IT|a s l napoli 1 centro,LOCATED_IN,R|ITF3
+B|PL|wielospecjalistyczny szpital samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL43
+R|NO07,LOCATED_IN,R|NO
+B|NO|uit norges arktiske universitet,LOCATED_IN,R|NO07
+B|PL|szpital miejski w rudzie slaskiej sp z o o,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w myszkowie,LOCATED_IN,R|PL22
+B|MK|phi university clinic for hematology skopje,LOCATED_IN,R|MK00
+B|ES|gerencia asistencial de atencion primaria,LOCATED_IN,R|ES30
+R|ES23,LOCATED_IN,R|ES
+B|ES|servicio riojano de salud,LOCATED_IN,R|ES23
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej zespo szpitali miejskich,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w sanoku,LOCATED_IN,R|PL82
+B|FR|centre hospitalier annecy genevois,LOCATED_IN,R|FRK2
+B|ES|servicio andaluz de salud hospital universitario virgen de las nieves,LOCATED_IN,R|ES61
+R|AT21,LOCATED_IN,R|AT
+B|AT|landeskrankenanstalten betriebsgesellschaft kabeg,LOCATED_IN,R|AT21
+B|PL|instytut pomnik centrum zdrowia dziecka,LOCATED_IN,R|PL91
+B|IE|st james s hospital,LOCATED_IN,R|IE06
+B|RO|spitalul clinic de urgenta bagdasar arseni,LOCATED_IN,R|RO32
+B|RO|institutul inimii de urgenta pentru boli cardiovasculare niculae stancioiu cluj napoca,LOCATED_IN,R|RO11
+B|ES|direccion del centro de transfusion de la comunitat valenciana,LOCATED_IN,R|ES52
+B|HR|klinika za infektivne bolesti dr fran mihaljevic,LOCATED_IN,R|HR05
+B|PT|unidade local de saude do baixo mondego epe,LOCATED_IN,R|PT16
+B|RO|spitalul clinic coltea,LOCATED_IN,R|RO32
+B|PL|bia ostockie centrum onkologii im m sk odowskiej curie w bia ymstoku,LOCATED_IN,R|PL84
+B|PL|miejski szpital zespolony w olsztynie,LOCATED_IN,R|PL62
+B|PL|gornoslaskie centrum zdrowia dziecka im sw jana paw a ii samodzielny publiczny szpital kliniczny nr 6 slaskiego uniwersytetu medycznego w katowicach,LOCATED_IN,R|PL22
+B|IT|irccs istituto tumori giovanni paolo ii,LOCATED_IN,R|ITF4
+B|PL|szpital specjalistyczny w zabrzu sp z o o,LOCATED_IN,R|PL22
+B|ES|gerencia del hospital intermutual de levante,LOCATED_IN,R|ES52
+B|IT|a s l salerno,LOCATED_IN,R|ITF3
+B|NO|sykehusbygg hf,LOCATED_IN,R|NO08
+B|LV|latvijas universitate,LOCATED_IN,R|LV00
+B|ES|hospital clinico san carlos,LOCATED_IN,R|ES30
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w staszowie,LOCATED_IN,R|PL72
+B|PT|unidade local de saude de lisboa ocidental epe,LOCATED_IN,R|PT17
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w krasnymstawie,LOCATED_IN,R|PL81
+B|RO|spitalul clinic judetean de urgenta sf spiridon iasi,LOCATED_IN,R|RO21
+B|SK|vychodoslovensky onkologicky ustav a s,LOCATED_IN,R|SK04
+B|ES|departamento de salud de valencia clinico direccion economica gerencia,LOCATED_IN,R|ES52
+B|RO|institutul regional de gastroenterologie hepatologie prof dr octavian fodor cluj,LOCATED_IN,R|RO11
+B|HR|grad zagreb,LOCATED_IN,R|HR05
+B|PL|gizycka ochrona zdrowia sp z o o,LOCATED_IN,R|PL62
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w bia ymstoku,LOCATED_IN,R|PL84
+B|RO|um 0929 bucuresti,LOCATED_IN,R|RO32
+B|NO|oslo kommune v helseetaten,LOCATED_IN,R|NO08
+B|ES|ente publico hospital universitario de fuenlabrada,LOCATED_IN,R|ES30
+B|FI|kanta hameen hyvinvointialue,LOCATED_IN,R|FI1C
+B|PL|szpital powiatu bytowskiego sp z o o,LOCATED_IN,R|PL63
+B|HU|somogy varmegyei kaposi mor oktato korhaz,LOCATED_IN,R|HU23
+B|ES|osakidetza servicio vasco de salud osi barrualde galdakao impulsora,LOCATED_IN,R|ES21
+B|NO|arbeids og velferdsetaten,LOCATED_IN,R|NO08
+B|MK|public health institution university digestive clinic surgery,LOCATED_IN,R|MK00
+B|PL|centralny szpital kliniczny uniwersytetu medycznego w odzi,LOCATED_IN,R|PL71
+R|ITI2,LOCATED_IN,R|IT
+B|IT|puntozero s c a r l,LOCATED_IN,R|ITI2
+B|PT|instituto portugues de oncologia de coimbra francisco gentil epe,LOCATED_IN,R|PT16
+B|PL|wojewodzki szpital dzieciecy im j brudzinskiego w bydgoszczy,LOCATED_IN,R|PL61
+R|DEF0,LOCATED_IN,R|DE
+B|DE|stadtisches krankenhaus kiel gmbh,LOCATED_IN,R|DEF0
+B|ES|fundacio de gestio sanitaria de l hospital de la santa creu i sant pau,LOCATED_IN,R|ES51
+B|IT|azienda sanitaria provinciale di reggio calabria,LOCATED_IN,R|ITF6
+B|IE|st vincent s university hospital,LOCATED_IN,R|IE06
+B|SK|univerzitna nemocnica bratislava,LOCATED_IN,R|SK01
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w minsku mazowieckim,LOCATED_IN,R|PL91
+B|ES|direccion general de recursos economicos del servicio canario de la salud,LOCATED_IN,R|ES70
+B|PL|milickie centrum medyczne spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL51
+R|LVZZ,LOCATED_IN,R|LV
+B|LV|rigas tehniska universitate,LOCATED_IN,R|LVZZ
+B|RO|spitalul clinic sfanta maria,LOCATED_IN,R|RO32
+R|CH01,LOCATED_IN,R|CH
+B|CH|centrale d achats et d ingenierie biomedicale vaud geneve caib,LOCATED_IN,R|CH01
+R|ITC2,LOCATED_IN,R|IT
+B|IT|in va s p a,LOCATED_IN,R|ITC2
+B|IT|a o u citta della salute e della scienza di torino,LOCATED_IN,R|ITC1
+B|PL|pleszewskie centrum medyczne w pleszewie sp z o o,LOCATED_IN,R|PL41
+R|FRE1,LOCATED_IN,R|FR
+B|FR|centre hospitalier de valenciennes,LOCATED_IN,R|FRE1
+B|PL|szpital specjalistyczny w prabutach spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL63
+B|RO|spitalul de urgenta petrosani,LOCATED_IN,R|RO42
+B|CZ|urazova nemocnice v brne,LOCATED_IN,R|CZ06
+B|RO|spitalul judetean de urgenta dr constantin opris baia mare,LOCATED_IN,R|RO11
+B|SK|univerzita komenskeho v bratislave,LOCATED_IN,R|SK03
+B|PL|wojewodzki inspektorat weterynarii w gdansku,LOCATED_IN,R|PL63
+B|ES|direccion gerencia de la mutua de andalucia y ceuta,LOCATED_IN,R|ES63
+B|PL|powiatowe centrum zdrowia sp z o o,LOCATED_IN,R|PL63
+B|PL|zespo zak adow opieki zdrowotnej w ostrowie wlkp,LOCATED_IN,R|PL41
+B|RO|spitalul municipal sighetu marmatiei,LOCATED_IN,R|RO11
+B|PL|szpital miejski sw jana paw a ii w elblagu,LOCATED_IN,R|PL62
+B|DK|syddansk universitet,LOCATED_IN,R|DK03
+B|RO|spitalul municipal odorheiu secuiesc,LOCATED_IN,R|RO12
+B|ES|hospital universitario fundacion alcorcon,LOCATED_IN,R|ES30
+B|SK|narodny ustav tuberkulozy plucnych chorob a hrudnikovej chirurgie vysne hagy,LOCATED_IN,R|SK04
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w hrubieszowie,LOCATED_IN,R|PL81
+B|IT|asl frosinone,LOCATED_IN,R|ITI4
+B|PL|wojewodzki szpital zespolony,LOCATED_IN,R|PL92
+B|PL|szpital powiatowy im jana mikulicza w biskupcu,LOCATED_IN,R|PL62
+B|RO|institutul national de neurologie si boli neurovasculare,LOCATED_IN,R|RO32
+B|BE|azorg vzw,LOCATED_IN,R|BE23
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w kaliszu,LOCATED_IN,R|PL41
+B|EE|sihtasutus tallinna lastehaigla,LOCATED_IN,R|EE00
+B|RO|spitalul clinic judetean de urgenta brasov,LOCATED_IN,R|RO12
+B|PL|szpital specjalistyczny im j dietla w krakowie,LOCATED_IN,R|PL21
+B|PL|szpital wojewodzki w opolu sp z o o,LOCATED_IN,R|PL52
+B|MK|university clinic of nephrology skopje,LOCATED_IN,R|MK00
+B|RO|universitatea din bucuresti,LOCATED_IN,R|RO32
+B|SI|splosna bolnisnica slovenj gradec,LOCATED_IN,R|SI03
+B|RO|spitalul clinic de urgenta pentru copii grigore alexandrescu,LOCATED_IN,R|RO32
+B|IT|asl latina,LOCATED_IN,R|ITI4
+R|DED5,LOCATED_IN,R|DE
+B|DE|universitatsklinikum leipzig anstalt des offentlichen rechts,LOCATED_IN,R|DED5
+B|MK|phi specialized hospital for orthpedics and traumatology st erazmo ohrid,LOCATED_IN,R|MK00
+B|EE|riigi tugiteenuste keskus,LOCATED_IN,R|EE00
+B|PL|zespo opieki zdrowotnej w oswiecimiu,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w bielsku podlaskim,LOCATED_IN,R|PL84
+B|RO|institutul national de endocrinologie c i parhon,LOCATED_IN,R|RO32
+B|ES|servicio andaluz de salud hospital universitario virgen del rocio,LOCATED_IN,R|ES61
+B|PT|unidade local de saude de santa maria epe,LOCATED_IN,R|PT17
+B|IT|azienda regionale per l innovazione e gli acquisti s p a,LOCATED_IN,R|ITC4
+B|PL|szpital specjalistyczny im a falkiewicza we wroc awiu,LOCATED_IN,R|PL51
+B|PL|instytut hematologii i transfuzjologii,LOCATED_IN,R|PL91
+B|FI|servica oy,LOCATED_IN,R|FI1D
+B|ES|direccion gerencia del departamento de salud de la ribera de la conselleria de sanidad de la generalitat valenciana,LOCATED_IN,R|ES52
+B|PL|mazowieckie centrum leczenia chorob p uc i gruzlicy,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny wojewodzki szpital specjalistyczny w che mie,LOCATED_IN,R|PL81
+B|ES|servicio andaluz de salud area hospitalaria virgen del rocio,LOCATED_IN,R|ES61
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w wieluniu,LOCATED_IN,R|PL71
+B|RO|spitalul judetean de urgenta piatra neamt,LOCATED_IN,R|RO21
+B|RO|consiliul judetean gorj,LOCATED_IN,R|RO41
+B|ES|servicio andaluz de salud servicios centrales,LOCATED_IN,R|ES61
+B|MK|university institute of radiology skopje,LOCATED_IN,R|MK00
+B|IE|office of the revenue commissioners 366,LOCATED_IN,R|IE06
+B|ES|sergas servicio gallego de salud direccion general de recursos economicos subdireccion general de inversiones,LOCATED_IN,R|ES11
+R|DE13,LOCATED_IN,R|DE
+B|DE|ortenau klinikum,LOCATED_IN,R|DE13
+B|IT|asst della valle olona,LOCATED_IN,R|ITC4
+B|MK|public health institution specialized hospital for prevention treatment and rehabilitation of cardiovascular diseases ohrid,LOCATED_IN,R|MK00
+R|NL36,LOCATED_IN,R|NL
+B|NL|leids universitair medisch centrum lumc,LOCATED_IN,R|NL36
+B|LV|sia jelgavas pilsetas slimnica,LOCATED_IN,R|LV00
+B|DE|klinikum garmisch partenkirchen gmbh,LOCATED_IN,R|DE21
+B|RO|institutul national de gerontologie si geriatrie ana aslan,LOCATED_IN,R|RO32
+R|NL32,LOCATED_IN,R|NL
+B|NL|stichting amsterdam umc,LOCATED_IN,R|NL32
+B|PL|polska grupa gornicza s a,LOCATED_IN,R|PL22
+B|PL|uniwersytet gdanski,LOCATED_IN,R|PL63
+R|AT22,LOCATED_IN,R|AT
+B|AT|steiermarkische krankenanstaltengesellschaft m b h,LOCATED_IN,R|AT22
+B|IT|a o u ospedali riuniti foggia,LOCATED_IN,R|ITF4
+B|PL|samodzielny publiczny zespo opieki zdrowotnej nr 1 w rzeszowie,LOCATED_IN,R|PL82
+B|LT|viesoji istaiga cpo lt,LOCATED_IN,R|LT02
+B|DE|universitatsklinikum essen aor,LOCATED_IN,R|DEA1
+B|ES|hospital universitario de bellvitge,LOCATED_IN,R|ES51
+B|PT|unidade local de saude de gaia espinho epe,LOCATED_IN,R|PT11
+B|FR|uniha gcs,LOCATED_IN,R|FRK2
+R|SK02,LOCATED_IN,R|SK
+B|SK|nemocnica s poliklinikou prievidza so sidlom v bojniciach,LOCATED_IN,R|SK02
+B|SE|lunds universitet,LOCATED_IN,R|SE22
+B|PL|szpital w szczecinku sp z o o,LOCATED_IN,R|PL42
+B|CZ|ustav hematologie a krevni transfuze praha,LOCATED_IN,R|CZ01
+B|ES|osakidetza servicio vasco de salud organizacion sanitaria integrada goierri alto urola,LOCATED_IN,R|ES21
+B|RO|spitalul clinic de urgenta pentru copii maria sklodowska curie,LOCATED_IN,R|RO32
+B|SI|zavod republike slovenije za transfuzijsko medicino,LOCATED_IN,R|SI04
+B|IT|asl le,LOCATED_IN,R|ITF4
+B|PL|zespo opieki zdrowotnej w skarzysku kamiennej szpital powiatowy im marii sk odowskiej curie,LOCATED_IN,R|PL72
+B|RO|spitalul clinic prof dr th burghele,LOCATED_IN,R|RO32
+B|LT|siauliu apskaitos centras,LOCATED_IN,R|LT02
+B|PL|szpital specjalistyczny ducha swietego w sandomierzu,LOCATED_IN,R|PL72
+B|PL|szpital miejski im franciszka raszei,LOCATED_IN,R|PL41
+B|PL|zespo opieki zdrowotnej w o awie,LOCATED_IN,R|PL51
+B|BE|az delta vzw,LOCATED_IN,R|BE25
+B|RO|spitalul judetean de urgenta sf pantelimon focsani,LOCATED_IN,R|RO22
+B|PL|118 szpital wojskowy z przychodnia samodzielny publiczny zak ad opieki zdrowotnej w e ku,LOCATED_IN,R|PL62
+B|ES|consorci mar parc de salut de barcelona,LOCATED_IN,R|ES51
+R|IE04,LOCATED_IN,R|IE
+B|IE|atlantic technological university,LOCATED_IN,R|IE04
+B|ES|consorci sanitari de l anoia,LOCATED_IN,R|ES51
+R|FRY3,LOCATED_IN,R|FR
+B|FR|centre hospitalier de cayenne andree rosemon,LOCATED_IN,R|FRY3
+B|PL|szpital miejski w siemianowicach slaskich sp z o o,LOCATED_IN,R|PL22
+R|ITH4,LOCATED_IN,R|IT
+B|IT|azienda regionale di coordinamento per la salute,LOCATED_IN,R|ITH4
+R|FRI1,LOCATED_IN,R|FR
+B|FR|chu bordeaux,LOCATED_IN,R|FRI1
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w ecznej,LOCATED_IN,R|PL81
+B|ES|hospital universitario de getafe,LOCATED_IN,R|ES30
+B|PL|wojewodzki specjalistyczny szpital dzieciecy im prof dr stanis awa popowskiego w olsztynie,LOCATED_IN,R|PL62
+B|ES|osakidetza servicio vasco de salud organizacion sanitaria integrada alto deba impulsora,LOCATED_IN,R|ES21
+B|ES|direccion general de mutua montanesa,LOCATED_IN,R|ES13
+B|ES|area sanitaria de santiago de compostela y barbanza servicio gallego de salud,LOCATED_IN,R|ES11
+B|PL|instytut hodowli i aklimatyzacji roslin panstwowy instytut badawczy,LOCATED_IN,R|PL91
+B|RO|spitalul judetean de urgenta miercurea ciuc,LOCATED_IN,R|RO12
+B|SE|region sormland,LOCATED_IN,R|SE12
+B|FR|hopitaux de provence,LOCATED_IN,R|FRL0
+B|RO|spitalul clinic de urgenta pentru copii sf maria iasi,LOCATED_IN,R|RO21
+R|EL30,LOCATED_IN,R|EL
+B|EL|2,LOCATED_IN,R|EL30
+B|RO|institutul regional de oncologie iasi,LOCATED_IN,R|RO21
+B|ES|servicio madrileno de salud hospital universitario la paz,LOCATED_IN,R|ES30
+B|LV|sabiedriba ar ierobezotu atbildibu vidzemes slimnica,LOCATED_IN,R|LV00
+B|RO|spitalul judetean de urgenta bacau,LOCATED_IN,R|RO21
+B|RO|institutul de fonoaudiologie si chirurgie functionala o r l prof dr d hociota,LOCATED_IN,R|RO32
+B|RO|ministerul apararii unitatea militara 02464 bucuresti,LOCATED_IN,R|RO32
+B|PT|unidade local de saude de entre douro e vouga epe,LOCATED_IN,R|PT11
+B|LT|kedainiu rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w lubartowie,LOCATED_IN,R|PL81
+B|LT|viesoji istaiga vilkaviskio ligonine,LOCATED_IN,R|LT02
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w soko ce,LOCATED_IN,R|PL84
+B|PT|unidade local de saude de matosinhos epe,LOCATED_IN,R|PT11
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w koszalinie,LOCATED_IN,R|PL42
+B|ES|hospital general universitario gregorio maranon,LOCATED_IN,R|ES30
+B|RO|universitatea stefan cel mare suceava,LOCATED_IN,R|RO21
+B|DE|bg klinikum unfallkrankenhaus berlin ggmbh,LOCATED_IN,R|DE30
+B|ES|hospital universitario infanta sofia,LOCATED_IN,R|ES30
+B|RO|universitatea de medicina si farmacie victor babes din timisoara,LOCATED_IN,R|RO42
+B|PL|samodzielny szpital miejski im pck w bia ymstoku,LOCATED_IN,R|PL84
+B|RO|universitatea de stiinte agricole si medicina veterinara cluj napoca,LOCATED_IN,R|RO11
+R|HU22,LOCATED_IN,R|HU
+B|HU|zala varmegyei szent rafael korhaz,LOCATED_IN,R|HU22
+B|MK|phi university clinic for surgical diseases st naum ohridski skopje,LOCATED_IN,R|MK00
+B|ES|osakidetza servicio vasco de salud hospital universitario donostia,LOCATED_IN,R|ES21
+B|NO|rogaland fylkeskommune,LOCATED_IN,R|NO0A
+B|FR|chno des 15 20,LOCATED_IN,R|FR10
+B|LV|neatliekamas mediciniskas palidzibas dienests,LOCATED_IN,R|LV00
+B|ES|servicio murciano de salud gerencia,LOCATED_IN,R|ES62
+B|BE|chwapi,LOCATED_IN,R|BE32
+B|PL|szpital specjalistyczny w jasle,LOCATED_IN,R|PL82
+B|IT|asl br,LOCATED_IN,R|ITF4
+B|ES|jefatura de asuntos economicos del mando de apoyo logistico,LOCATED_IN,R|ES30
+B|PL|samodzielny publiczny kliniczny szpital okulistyczny,LOCATED_IN,R|PL91
+B|DE|universitatsklinikum frankfurt,LOCATED_IN,R|DE71
+B|PL|zespo opieki zdrowotnej w dabrowie tarnowskiej,LOCATED_IN,R|PL21
+B|PL|instytut psychiatrii i neurologii,LOCATED_IN,R|PL91
+B|CZ|nemocnice kyjov prispevkova organizace,LOCATED_IN,R|CZ06
+B|SE|folktandvarden stockholms lan ab,LOCATED_IN,R|SE11
+B|SK|ministerstvo vnutra slovenskej republiky,LOCATED_IN,R|SK03
+B|HU|magyar honvedseg egeszsegugyi kozpont,LOCATED_IN,R|HU11
+B|ES|servicio andaluz de salud hospital universitario regional de malaga,LOCATED_IN,R|ES61
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w katowicach,LOCATED_IN,R|PL22
+B|SI|ministrstvo za obrambo,LOCATED_IN,R|SI04
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w siedlcach,LOCATED_IN,R|PL92
+R|FRG0,LOCATED_IN,R|FR
+B|FR|centre hospitalier universitaire de nantes,LOCATED_IN,R|FRG0
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w kozienicach,LOCATED_IN,R|PL92
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w katowicach im sierzanta grzegorza za ogi,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w radzyniu podlaskim,LOCATED_IN,R|PL81
+B|LT|klaipedos miesto savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|inspekcja weterynaryjna wojewodzki inspektorat weterynarii w bydgoszczy,LOCATED_IN,R|PL61
+B|RO|spitalul clinic judetean de urgenta sfantul ioan cel nou suceava,LOCATED_IN,R|RO21
+B|ES|servicio andaluz de salud hospital universitario juan ramon jimenez,LOCATED_IN,R|ES61
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w monkach,LOCATED_IN,R|PL84
+B|PL|szpital dzieciecy im prof dr med jana bogdanowicza samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL91
+B|PL|szpital ogolny w kolnie,LOCATED_IN,R|PL84
+B|PL|uniwersytecki szpital kliniczny w olsztynie,LOCATED_IN,R|PL62
+B|IT|u o c provveditorato,LOCATED_IN,R|ITG1
+B|HU|kozbeszerzesi es ellatasi foigazgatosag,LOCATED_IN,R|HU11
+B|ES|direccion del servicio canario de salud,LOCATED_IN,R|ES70
+B|PL|wojskowy instytut medycyny lotniczej,LOCATED_IN,R|PL91
+B|SK|narodny ustav detskych chorob,LOCATED_IN,R|SK01
+B|RO|ministerul apararii unitatea militara nr 02558 timisoara,LOCATED_IN,R|RO42
+B|PL|samodzielny publiczny specjalistyczny zak ad opieki zdrowotnej zdroje w szczecinie,LOCATED_IN,R|PL42
+B|FR|centre hospitalier de l agglomeration de nevers,LOCATED_IN,R|FRC1
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w siemiatyczach,LOCATED_IN,R|PL84
+B|PL|warminsko mazurskie centrum chorob p uc w olsztynie,LOCATED_IN,R|PL62
+B|PL|uniwersyteckie centrum zdrowia kobiety i noworodka warszawskiego uniwersytetu medycznego sp z o o,LOCATED_IN,R|PL91
+B|IT|asl rieti,LOCATED_IN,R|ITI4
+B|AT|wiener gesundheitsverbund vorstandsressort einkauf ged ekf,LOCATED_IN,R|AT13
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w koscianie,LOCATED_IN,R|PL41
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w sierpcu,LOCATED_IN,R|PL92
+B|PL|wojewodzki szpital specjalistyczny im sw jadwigi w opolu,LOCATED_IN,R|PL52
+B|LT|viesoji istaiga joniskio ligonine,LOCATED_IN,R|LT02
+B|ES|servicio andaluz de salud complejo hospitalario torrecardenas,LOCATED_IN,R|ES61
+B|DK|vejle kommune,LOCATED_IN,R|DK03
+B|RO|spitalul clinic de boli infectioase si pneumoftiziologie dr victor babes timisoara,LOCATED_IN,R|RO42
+B|IT|fondazione istituto g giglio di cefalu,LOCATED_IN,R|ITG1
+B|FI|hus kiinteistot oy,LOCATED_IN,R|FI1B
+B|IT|asl 1 avezzano sulmona l aquila,LOCATED_IN,R|ITF1
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa im prof dr hab tadeusza dorobisza we wroc awiu,LOCATED_IN,R|PL51
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w wyszkowie,LOCATED_IN,R|PL92
+B|FR|centre hospitalier universitaire de nice hopital de cimiez etablissement support du ght06,LOCATED_IN,R|FRL0
+B|NO|haugesund kommune,LOCATED_IN,R|NO0A
+B|ES|area de gobierno de vicealcaldia portavoz seguridad y emergencias del ayuntamiento de madrid,LOCATED_IN,R|ES30
+B|ES|servicio andaluz de salud hospital universitario puerta del mar,LOCATED_IN,R|ES61
+B|LV|sabiedriba ar ierobezotu atbildibu jurmalas slimnica,LOCATED_IN,R|LV00
+R|DE80,LOCATED_IN,R|DE
+B|DE|universitatsmedizin greifswald kor,LOCATED_IN,R|DE80
+B|CZ|nemocnice na frantisku,LOCATED_IN,R|CZ01
+B|CZ|uherskohradistska nemocnice a s,LOCATED_IN,R|CZ07
+B|PL|uniwersytet przyrodniczy w lublinie,LOCATED_IN,R|PL81
+B|BE|az sint jan brugge av,LOCATED_IN,R|BE25
+B|PL|kliniczny szpital wojewodzki nr 2 im sw jadwigi krolowej w rzeszowie,LOCATED_IN,R|PL82
+B|HR|opca bolnica sibensko kninske zupanije,LOCATED_IN,R|HR03
+B|DK|frederiksberg kommune,LOCATED_IN,R|DK01
+B|RO|spitalul judetean de urgenta dr constantin andreoiu ploiesti,LOCATED_IN,R|RO31
+B|IT|asl viterbo,LOCATED_IN,R|ITI4
+B|RO|institutul national de cercetare dezvoltare medico militara cantacuzino,LOCATED_IN,R|RO32
+B|PL|wojewodzka stacja pogotowia ratunkowego i transportu sanitarnego meditrans samodzielny publiczny zak ad opieki zdrowotnej w warszawie,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w augustowie,LOCATED_IN,R|PL84
+B|ES|banc de sang i teixits,LOCATED_IN,R|ES51
+R|FRH0,LOCATED_IN,R|FR
+B|FR|centre hospitalier regional et universitaire de brest,LOCATED_IN,R|FRH0
+B|IT|grande ospedale metropolitano bianchi melacrino morelli di reggio calabria,LOCATED_IN,R|ITF6
+B|RO|institutul national pentru sanatatea mamei si copilului alessandrescu rusescu bucuresti,LOCATED_IN,R|RO32
+B|PL|szpital ogolny w wysokiem mazowieckiem,LOCATED_IN,R|PL84
+B|FI|etela savon hyvinvointialue,LOCATED_IN,R|FI1D
+B|PL|samodzielny publiczny wielospecjalistyczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w bydgoszczy,LOCATED_IN,R|PL61
+B|ES|osakidetza servicio vasco de salud hospital universitario cruces impulsora,LOCATED_IN,R|ES21
+B|FI|paijat hameen hyvinvointialue,LOCATED_IN,R|FI1C
+R|ES42,LOCATED_IN,R|ES
+B|ES|direccion general de solimat,LOCATED_IN,R|ES42
+B|PL|szpital pediatryczny w bielsku bia ej,LOCATED_IN,R|PL22
+B|ES|consorci de salut i d atencio social de catalunya,LOCATED_IN,R|ES51
+B|RO|spitalul judetean satu mare,LOCATED_IN,R|RO11
+B|HR|opca bolnica dr an elko visic bjelovar,LOCATED_IN,R|HR02
+B|PL|dolnoslaskie centrum medyczne dolmed s a,LOCATED_IN,R|PL51
+B|IT|i n m i lazzaro spallanzani,LOCATED_IN,R|ITI4
+R|FRY4,LOCATED_IN,R|FR
+B|FR|chu de la reunion,LOCATED_IN,R|FRY4
+B|RO|spitalul clinic de urgenta chirurgie plastica reparatorie si arsuri bucuresti,LOCATED_IN,R|RO32
+B|ES|direccion gerencia de mutua balear mutua de accidentes de trabajo y enfermedades profesionales de la seguridad social no 183,LOCATED_IN,R|ES53
+B|FR|ght savoie belley ch metropole savoie,LOCATED_IN,R|FRK2
+B|MK|jzu gradska opsta bolnica 8 mi septemvri skopje,LOCATED_IN,R|MK00
+B|HU|gyor moson sopron varmegyei petz aladar egyetemi oktato korhaz,LOCATED_IN,R|HU22
+B|PL|sp zoz szpital specjalistyczny nr 1 w bytomiu,LOCATED_IN,R|PL22
+B|SI|splosna bolnisnica celje,LOCATED_IN,R|SI03
+B|LT|viesoji istaiga plunges ligonine,LOCATED_IN,R|LT02
+B|PT|unidade local de saude de santo antonio epe,LOCATED_IN,R|PT11
+B|RO|spitalul clinic panait sirbu,LOCATED_IN,R|RO32
+B|LV|sabiedriba ar ierobezotu atbildibu jekabpils regionala slimnica,LOCATED_IN,R|LV00
+B|LT|kretingos rajono savivaldybes administracija,LOCATED_IN,R|LT02
+R|DE91,LOCATED_IN,R|DE
+B|DE|universitatsmedizin gottingen umg stiftung offentlichen rechts,LOCATED_IN,R|DE91
+B|RO|spitalul clinic municipal cluj napoca,LOCATED_IN,R|RO11
+B|IE|dublin city council,LOCATED_IN,R|IE06
+B|RO|spitalul clinic dr i cantacuzino,LOCATED_IN,R|RO32
+B|ES|direccion gerencia del complejo hospitalario universitario de canarias,LOCATED_IN,R|ES70
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w gostyniu,LOCATED_IN,R|PL41
+R|ES41,LOCATED_IN,R|ES
+B|ES|fundacion de hemoterapia y hemodonacion de castilla y leon,LOCATED_IN,R|ES41
+B|HU|orszagos onkologiai intezet,LOCATED_IN,R|HU11
+B|RO|universitatea de medicina si farmacie iuliu hatieganu cluj napoca,LOCATED_IN,R|RO11
+B|CZ|klatovska nemocnice a s,LOCATED_IN,R|CZ03
+B|MK|general hospital veles,LOCATED_IN,R|MK00
+B|BE|az jan portaels vzw,LOCATED_IN,R|BE24
+B|SE|uppsala kommun,LOCATED_IN,R|SE12
+B|MK|ministry of internal affairs,LOCATED_IN,R|MK00
+B|RO|spitalul clinic de urgenta pentru copii brasov,LOCATED_IN,R|RO12
+B|ES|gerencia umivale activa mutua colaboradora con la seguridad social numero 3,LOCATED_IN,R|ES51
+B|PL|wojewodzki szpital zespolony im stanis awa rybickiego w skierniewicach,LOCATED_IN,R|PL71
+B|RO|municipiul oradea,LOCATED_IN,R|RO11
+B|ES|direccion economica del consorcio hospitalario provincial de castellon,LOCATED_IN,R|ES52
+B|PL|wojewodzki inspektorat weterynarii w odzi,LOCATED_IN,R|PL71
+B|LV|partikas drosibas dzivnieku veselibas un vides zinatniskais instituts bior,LOCATED_IN,R|LV00
+B|HR|opca bolnica zadar,LOCATED_IN,R|HR03
+R|DEE0,LOCATED_IN,R|DE
+B|DE|universitatsklinikum magdeburg a o r,LOCATED_IN,R|DEE0
+B|SK|univerzitna nemocnica martin,LOCATED_IN,R|SK03
+B|IT|a o u policlinico gaspare rodolico san marco u o c settore acquisti e logistica,LOCATED_IN,R|ITG1
+B|BE|az sint lucas vzw,LOCATED_IN,R|BE25
+B|MK|ministry of health of the republic of north macedonia,LOCATED_IN,R|MK00
+B|ES|institut catala de la salut,LOCATED_IN,R|ES51
+B|PL|uniwersytet w siedlcach,LOCATED_IN,R|PL92
+B|LT|viesoji istaiga druskininku ligonine,LOCATED_IN,R|LT02
+B|RO|spitalul clinic c f cluj,LOCATED_IN,R|RO11
+B|PL|powiatowy zespo szpitali,LOCATED_IN,R|PL51
+B|LT|viesoji istaiga raseiniu ligonine,LOCATED_IN,R|LT02
+B|PT|unidade local de saude do tamega e sousa epe,LOCATED_IN,R|PT11
+B|PL|zespo opieki zdrowotnej w swietoch owicach sp z o o,LOCATED_IN,R|PL22
+B|EE|sihtasutus ida viru keskhaigla,LOCATED_IN,R|EE00
+B|PL|poddebickie centrum zdrowia spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL71
+B|RO|spitalul judetean dr fogolyan kristof sfantu gheorghe,LOCATED_IN,R|RO12
+B|LT|silales rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|uniwersytet miko aja kopernika w toruniu collegium medicum im ludwika rydygiera w bydgoszczy,LOCATED_IN,R|PL61
+B|PL|szpital w puszczykowie im prof s t dabrowskiego spo ka akcyjna,LOCATED_IN,R|PL41
+B|SK|fakultna nemocnica nitra,LOCATED_IN,R|SK02
+B|PT|unidade local de saude do alto minho epe,LOCATED_IN,R|PT11
+B|PL|szpital sw anny w miechowie,LOCATED_IN,R|PL21
+B|BE|asbl chu helora,LOCATED_IN,R|BE32
+R|EL63,LOCATED_IN,R|EL
+B|EL|6,LOCATED_IN,R|EL63
+B|PL|lotnicze pogotowie ratunkowe,LOCATED_IN,R|PL91
+B|LT|plunges rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|DE|universitatsklinikum halle saale aor,LOCATED_IN,R|DEE0
+B|LT|viesoji istaiga jurbarko ligonine,LOCATED_IN,R|LT02
+B|PL|instytut gruzlicy i chorob p uc,LOCATED_IN,R|PL91
+B|FR|centre hospitalier bretagne atlantique,LOCATED_IN,R|FRH0
+B|SE|halmstads kommun,LOCATED_IN,R|SE23
+B|ES|osakidetza servicio vasco de salud osi barakaldo sestao impulsora,LOCATED_IN,R|ES21
+B|DK|f llesindk b fyn,LOCATED_IN,R|DK03
+B|PT|unidade local de saude da arrabida epe,LOCATED_IN,R|PTZZ
+B|PL|wielospecjalistyczny szpital powiatowy s a,LOCATED_IN,R|PL22
+B|PL|centrum opieki medycznej,LOCATED_IN,R|PL82
+B|LT|vsi kauno kolegija pv,LOCATED_IN,R|LT02
+B|DE|diakoneo kdor bau und immobilienmanagement,LOCATED_IN,R|DE25
+B|SI|splosna bolnisnica novo mesto,LOCATED_IN,R|SI03
+B|PL|wojewodzka stacja ratownictwa medycznego w odzi,LOCATED_IN,R|PL71
+B|SI|zdravstveni dom ljubljana,LOCATED_IN,R|SI04
+B|RO|spitalul clinic de urgenta pentru copii louis turcanu,LOCATED_IN,R|RO42
+B|ES|gerencia de asistencia sanitaria de palencia,LOCATED_IN,R|ES41
+B|PL|brzeskie centrum medyczne,LOCATED_IN,R|PL52
+R|anyw,LOCATED_IN,R|BE
+B|BE|ziekenhuis aan de stroom vzw zas,LOCATED_IN,R|anyw
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w gryficach,LOCATED_IN,R|PL42
+B|PL|zespo opieki zdrowotnej we w oszczowie szpital powiatowy im jana paw a ii,LOCATED_IN,R|PL72
+B|PL|miejskie centrum polesie w odzi,LOCATED_IN,R|PL71
+B|RO|judetul hunedoara,LOCATED_IN,R|RO42
+R|ITI3,LOCATED_IN,R|IT
+B|IT|azienda sanitaria territoriale di fermo,LOCATED_IN,R|ITI3
+B|PL|stacja ratownictwa medycznego w che mie samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL81
+B|CZ|vojenska nemocnice brno,LOCATED_IN,R|CZ06
+B|CZ|oblastni nemocnice mlada boleslav a s nemocnice stredoceskeho kraje,LOCATED_IN,R|CZ02
+B|CZ|jihoceske nemocnice a s,LOCATED_IN,R|CZ03
+B|IT|asl 4 teramo,LOCATED_IN,R|ITF1
+B|IT|i f o,LOCATED_IN,R|ITI4
+B|PL|warszawskie centrum opieki medycznej kopernik sp z o o,LOCATED_IN,R|PL91
+R|NO06,LOCATED_IN,R|NO
+B|NO|v rnesregionen innkj p,LOCATED_IN,R|NO06
+B|CH|chuv centrale d achats et d ingenierie biomedicale caib,LOCATED_IN,R|CH01
+B|IT|asst grande ospedale metropolitano niguarda,LOCATED_IN,R|ITC4
+B|RO|universitatea dunarea de jos,LOCATED_IN,R|RO22
+B|BE|mercurhosp asbl,LOCATED_IN,R|BE35
+B|FR|chu de montpellier,LOCATED_IN,R|FRJ1
+R|DE73,LOCATED_IN,R|DE
+B|DE|klinikum bad hersfeld gmbh,LOCATED_IN,R|DE73
+B|IT|azienda ospedaliera universitaria integrata di verona,LOCATED_IN,R|ITH3
+B|LV|rigas stradina universitate,LOCATED_IN,R|LV00
+B|ES|junta de contratacion del ministerio de agricultura pesca y alimentacion,LOCATED_IN,R|ES30
+B|ES|hospital universitario puerta de hierro majadahonda,LOCATED_IN,R|ES30
+B|FR|centre hospitalier d auxerre etablissement support du ght unyon,LOCATED_IN,R|FRC1
+R|anyw,LOCATED_IN,R|PL
+B|PL|miejskie centrum medyczne im dr k jonschera w odzi,LOCATED_IN,R|anyw
+B|ES|ics gerencia de compres,LOCATED_IN,R|ES
+B|SE|malmo universitet,LOCATED_IN,R|SE22
+B|IT|asst lecco,LOCATED_IN,R|ITC4
+B|ES|subdireccion general de medios de asepeyo mutua colaboradora con la seguridad social num 151,LOCATED_IN,R|ESZZ
+B|LV|sia ziemelkurzemes regionala slimnica,LOCATED_IN,R|LV00
+B|IT|a o dei colli,LOCATED_IN,R|ITF3
+B|LT|siauliu rajono savivaldybes administracija,LOCATED_IN,R|LT02
+R|PT19,LOCATED_IN,R|PT
+B|PT|unidade local de saude da regiao de aveiro epe,LOCATED_IN,R|PT19
+B|RO|spitalul judetean de urgenta slatina,LOCATED_IN,R|RO41
+B|IT|asp di trapani u o c provveditorato,LOCATED_IN,R|ITG1
+B|PL|wojewodzki specjalistyczny szpital im dr w bieganskiego w odzi,LOCATED_IN,R|PL71
+B|DK|k benhavns kommune sundheds og omsorgsforvaltningen,LOCATED_IN,R|DK01
+B|PL|szpital uniwersytecki im karola marcinkowskiego w zielonej gorze,LOCATED_IN,R|PL43
+B|PL|centrum leczenia oparzen im dr stanis awa sakiela w siemianowicach slaskich,LOCATED_IN,R|PL22
+B|DK|staten og kommunernes indk bsservice a s,LOCATED_IN,R|DK01
+B|HR|ministarstvo unutarnjih poslova,LOCATED_IN,R|HR05
+B|RO|ministerul apararii u m 02460,LOCATED_IN,R|RO12
+R|LU00,LOCATED_IN,R|LU
+B|LU|federation des hopitaux luxembourgeois fhl,LOCATED_IN,R|LU00
+B|ES|salut sant joan de reus baix camp,LOCATED_IN,R|ES51
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w krakowie,LOCATED_IN,R|PL21
+B|SK|detska fakultna nemocnica s poliklinikou banska bystrica,LOCATED_IN,R|SK03
+B|PL|repty gornoslaskie centrum rehabilitacji im gen jerzego zietka,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w nisku,LOCATED_IN,R|PL82
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w odzi,LOCATED_IN,R|PL71
+B|CZ|oblastni nemocnice nachod a s,LOCATED_IN,R|CZ05
+B|IT|gom grande ospedale metropolitano bianchi melacrino morelli,LOCATED_IN,R|ITF6
+B|RO|spitalul clinic de recuperare cluj napoca,LOCATED_IN,R|RO11
+B|FI|puolustusvoimien logistiikkalaitos,LOCATED_IN,R|FI19
+B|AT|allgemeine unfallversicherungsanstalt auva,LOCATED_IN,R|AT22
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej warszawa wola srodmiescie,LOCATED_IN,R|PL91
+B|FR|groupe hospitalier bretagne sud,LOCATED_IN,R|FRH0
+B|RO|spitalul clinic obstetrica ginecologie cuza voda,LOCATED_IN,R|RO21
+B|LV|sabiedriba ar ierobezotu atbildibu daugavpils regionala slimnica,LOCATED_IN,R|LV00
+B|BE|vzw az sint lucas volkskliniek,LOCATED_IN,R|BE23
+B|ES|secretaria general del servicio de salud de castilla la mancha,LOCATED_IN,R|ES42
+B|IT|a o san pio di benevento,LOCATED_IN,R|ITF3
+B|FR|ghr mulhouse sud alsace,LOCATED_IN,R|FRF1
+B|ES|area sanitaria da coruna e cee servicio gallego de salud,LOCATED_IN,R|ES11
+B|ES|departamento de salud de xativa ontinyent direccion economica gerencia,LOCATED_IN,R|ES52
+B|MK|public health general hospital strumica,LOCATED_IN,R|MK00
+B|DK|ballerup kommune,LOCATED_IN,R|DK01
+B|RO|spitalul judetean de urgenta deva,LOCATED_IN,R|RO42
+B|IT|azienda ospedaliera novara,LOCATED_IN,R|ITC1
+B|SK|urad pre dohlad nad zdravotnou starostlivostou,LOCATED_IN,R|SK01
+B|LV|sia rigas 2 slimnica,LOCATED_IN,R|LV00
+B|PT|unidade local de saude de barcelos esposende epe,LOCATED_IN,R|PT11
+B|IT|asst dei sette laghi,LOCATED_IN,R|ITC4
+R|DE60,LOCATED_IN,R|DE
+B|DE|bvc behorde fur justiz und verbraucherschutz,LOCATED_IN,R|DE60
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej opolskie centrum onkologii im prof tadeusza koszarowskiego w opolu,LOCATED_IN,R|PL52
+B|SE|akutsjukhusnamnden s t eriks ogonsjukhus,LOCATED_IN,R|SE11
+R|FRD2,LOCATED_IN,R|FR
+B|FR|chu rouen normandie,LOCATED_IN,R|FRD2
+R|HR06,LOCATED_IN,R|HR
+B|HR|opca bolnica varazdin,LOCATED_IN,R|HR06
+B|SE|region stockholm fastighets och servicenamnden serviceforvaltningen,LOCATED_IN,R|SE11
+B|DE|agaplesion frankfurter diakonie kliniken ggmbh,LOCATED_IN,R|DE71
+B|NO|bergen kommune innkj p konsern,LOCATED_IN,R|NO0A
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej rejonowe pogotowie ratunkowe w sosnowcu,LOCATED_IN,R|PL22
+B|LV|valsts sabiedriba ar ierobezotu atbildibu bernu kliniska universitates slimnica,LOCATED_IN,R|LV00
+B|PL|ma opolski szpital ortopedyczno rehabilitacyjny im prof bogus awa franczuka,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w lubaczowie,LOCATED_IN,R|PL82
+B|RO|institutul oncologic prof dr alexandru trestioreanu,LOCATED_IN,R|RO32
+B|ES|organismo autonomo madrid salud,LOCATED_IN,R|ES30
+B|RO|ministerul apararii unitatea militara 02497 pitesti,LOCATED_IN,R|RO31
+B|PL|zespo szpitali powiatu gliwickiego sp z o o,LOCATED_IN,R|PL22
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w zielonej gorze,LOCATED_IN,R|PL43
+B|ES|consorcio corporacio sanitaria parc tauli de sabadell,LOCATED_IN,R|ES51
+B|PL|uniwersytet medyczny w lublinie,LOCATED_IN,R|PL81
+B|NL|gemeente den haag,LOCATED_IN,R|NL33
+B|IT|irccs s de bellis,LOCATED_IN,R|ITF4
+B|PL|pomorski uniwersytet medyczny w szczecinie,LOCATED_IN,R|PL42
+B|PL|szpital specjalistyczny ducha swietego,LOCATED_IN,R|PL72
+B|PL|piekarskie centrum medyczne sp z o o,LOCATED_IN,R|PL22
+B|RO|spitalul judetean de urgenta buzau,LOCATED_IN,R|RO22
+B|LT|rokiskio rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|FI|vantaan ja keravan hyvinvointialue,LOCATED_IN,R|FI1B
+B|LT|lazdiju rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|wojewodzki specjalistyczny szpital dzieciecy im sw ludwika w krakowie,LOCATED_IN,R|PL21
+B|LT|klaipedos rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|LT|vsi jonavos ligonine pv,LOCATED_IN,R|LT02
+B|RO|spitalul municipal sfintii doctori cosma si damian radauti,LOCATED_IN,R|RO21
+B|ES|sistema d emergencies mediques,LOCATED_IN,R|ES51
+B|FI|helsingin kaupungin sosiaali terveys ja pelastustoimiala,LOCATED_IN,R|FI1B
+B|RO|spitalul judetean de urgenta sfanta chiriachi vaslui,LOCATED_IN,R|RO21
+B|IT|aslto5,LOCATED_IN,R|ITC1
+R|DED2,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus dresden an der technischen universitat dresden aor,LOCATED_IN,R|DED2
+B|PL|podhalanski szpital specjalistyczny im jana paw a ii w nowym targu,LOCATED_IN,R|PL21
+B|RO|institutul de boli infectioase prof dr matei bals,LOCATED_IN,R|RO32
+B|LT|viesoji istaiga silutes ligonine,LOCATED_IN,R|LT02
+B|RO|institutul de urgenta pentru boli cardiovasculare si transplant targu mures,LOCATED_IN,R|RO12
+B|BE|clinique saint jean,LOCATED_IN,R|BE10
+R|FRC2,LOCATED_IN,R|FR
+B|FR|hopital nord franche comte,LOCATED_IN,R|FRC2
+B|BE|algemeen ziekenhuis sint maria vzw,LOCATED_IN,R|BE24
+R|DE72,LOCATED_IN,R|DE
+B|DE|krankenhausgesellschaft st vincenz mbh st vincenz krankenhaus limburg,LOCATED_IN,R|DE72
+B|LT|gynybos resursu agentura prie kam,LOCATED_IN,R|LT02
+B|RO|oficiul national pentru achizitii centralizate,LOCATED_IN,R|RO32
+B|RO|institutul de pneumoftiziologie marius nasta,LOCATED_IN,R|RO32
+B|SE|akutsjukhusnamnden sodersjukhuset,LOCATED_IN,R|SE11
+B|RO|spitalul clinic de boli infectioase cluj,LOCATED_IN,R|RO11
+B|SK|nemocnica poprad a s,LOCATED_IN,R|SK04
+R|NL42,LOCATED_IN,R|NL
+B|NL|academisch ziekenhuis maastricht,LOCATED_IN,R|NL42
+B|NO|bergen kommune,LOCATED_IN,R|NO0A
+B|LV|sia rigas austrumu kliniska universitates slimnica,LOCATED_IN,R|LV00
+B|FR|chu de bordeaux,LOCATED_IN,R|FRI1
+B|PL|zespo zak adow opieki zdrowotnej w ostrowie wielkopolskim,LOCATED_IN,R|PL41
+B|RO|spitalul municipal de urgenta elena beldiman barlad,LOCATED_IN,R|RO21
+B|DE|universitatsklinikum hamburg eppendorf,LOCATED_IN,R|DE60
+B|IT|a o santobono pausilipon,LOCATED_IN,R|ITF3
+B|DK|amgros i s,LOCATED_IN,R|DK01
+B|FI|etela karjalan hyvinvointialue,LOCATED_IN,R|FI1C
+R|CH03,LOCATED_IN,R|CH
+B|CH|universitatsspital basel,LOCATED_IN,R|CH03
+B|PL|namys owskie centrum zdrowia spo ka z o o,LOCATED_IN,R|PL52
+B|DK|esbjerg kommune,LOCATED_IN,R|DK03
+B|RO|judetul tulcea,LOCATED_IN,R|RO22
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w kedzierzynie kozlu,LOCATED_IN,R|PL52
+B|SE|akutsjukhusnamnden i region stockholm sodersjukhuset,LOCATED_IN,R|SE11
+B|PL|109 szpital wojskowy z przychodnia sp zoz,LOCATED_IN,R|PL42
+B|PL|komenda wojewodzka policji w bydgoszczy,LOCATED_IN,R|PL61
+B|PL|centrum pulmonologii i torakochirurgii w bystrej,LOCATED_IN,R|PL22
+B|PL|krapkowickie centrum zdrowia sp z o o,LOCATED_IN,R|PL52
+B|HR|opca bolnica karlovac,LOCATED_IN,R|HR02
+B|BE|noorderhart vzw,LOCATED_IN,R|BE22
+B|FR|hospices civils de lyon etablissement support du ght val rhone centre,LOCATED_IN,R|FRK2
+B|PL|niepubliczny zak ad opieki zdrowotnej szpital powiatowy w dzierzoniowie sp z o o,LOCATED_IN,R|PL51
+B|PL|sp zoz centralny szpital kliniczny uniwersytetu medycznego w odzi,LOCATED_IN,R|PL71
+B|IT|asl roma 6,LOCATED_IN,R|ITI4
+R|DE12,LOCATED_IN,R|DE
+B|DE|universitatsklinikum heidelberg,LOCATED_IN,R|DE12
+B|RO|institutul de boli cardiovasculare timisoara,LOCATED_IN,R|RO42
+B|RO|spitalul de pediatrie pitesti,LOCATED_IN,R|RO31
+B|PL|32 wojskowy oddzia gospodarczy w zamosciu,LOCATED_IN,R|PL81
+B|PL|wojewodzka stacja pogotowia ratunkowego w rzeszowie,LOCATED_IN,R|PL82
+B|NO|lillestr m kommune,LOCATED_IN,R|NO08
+B|PT|servico de saude da regiao autonoma da madeira epe ram,LOCATED_IN,R|PT30
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w dzia dowie,LOCATED_IN,R|PL62
+B|CZ|centralni zdravotnicka zadavatelska s r o,LOCATED_IN,R|CZ05
+B|IT|asst di lecco,LOCATED_IN,R|ITC4
+B|ES|servicio andaluz de salud hospital universitario reina sofia,LOCATED_IN,R|ES61
+B|PT|unidade local de saude do estuario do tejo epe,LOCATED_IN,R|PT17
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w poznaniu,LOCATED_IN,R|PL41
+B|LV|valsts sabiedriba ar ierobezotu atbildibu paula stradina kliniska universitates slimnica,LOCATED_IN,R|LV00
+B|HR|zupanijska bolnica cakovec,LOCATED_IN,R|HR06
+B|FR|centre hospitalier angouleme,LOCATED_IN,R|FRI3
+B|MK|phi clinical hospital tetovo,LOCATED_IN,R|MK00
+B|NO|stavanger kommune,LOCATED_IN,R|NO0A
+B|PL|szpital powiatowy w pyrzycach,LOCATED_IN,R|PL42
+B|FR|groupement hospitalier de territoire d eure et loir,LOCATED_IN,R|FRB0
+B|RO|inspectoratul general pentru situatii de urgenta,LOCATED_IN,R|RO32
+B|PT|unidade local de saude de almada seixal epe,LOCATED_IN,R|PT17
+B|RO|spitalul municipal sf ierarh dr luca onesti,LOCATED_IN,R|RO21
+B|MK|phi specialized hospital for geriatric and palliative medicine 13 november skopje,LOCATED_IN,R|MK00
+B|RO|spitalul municipal blaj,LOCATED_IN,R|RO12
+B|SK|zilinsky samospravny kraj,LOCATED_IN,R|SK03
+B|PL|pro medica sp z o o,LOCATED_IN,R|PL62
+B|PL|szpital powiatowy im jana paw a ii w bartoszycach,LOCATED_IN,R|PL62
+B|PL|instytut biologii doswiadczalnej im m nenckiego pan,LOCATED_IN,R|PL91
+B|PL|szpital specjalistyczny im henryka klimontowicza w gorlicach,LOCATED_IN,R|PL21
+R|DEB3,LOCATED_IN,R|DE
+B|DE|klinikum der stadt ludwigshafen am rhein ggmbh,LOCATED_IN,R|DEB3
+B|ES|departamento de salud alicante direccion economica gerencia,LOCATED_IN,R|ES52
+B|PL|wojewodzka stacja pogotowia ratunkowego w bydgoszczy,LOCATED_IN,R|PL61
+B|FI|pohjois savon hyvinvointialue,LOCATED_IN,R|FI1D
+R|ITC3,LOCATED_IN,R|IT
+B|IT|irccs aom azienda ospedaliera metropolitana,LOCATED_IN,R|ITC3
+B|IT|azienda ospedaliera ss antonio e biagio e c arrigo,LOCATED_IN,R|ITC1
+B|PT|unidade local de saude do alto ave epe,LOCATED_IN,R|PT11
+B|RO|institutul de boli cardiovasculare prof dr i m georgescu,LOCATED_IN,R|RO21
+B|PL|szpital specjalistyczny im swietej rodziny,LOCATED_IN,R|PL91
+B|DE|kliniken der stadt koln ggmbh,LOCATED_IN,R|DEA2
+B|PL|szpital ogolny im dr witolda ginela w grajewie,LOCATED_IN,R|PL84
+B|SE|telge inkop ab,LOCATED_IN,R|SE11
+B|PL|centrum medyczne w ancucie sp z o o,LOCATED_IN,R|PL82
+R|PT1D,LOCATED_IN,R|PT
+B|PT|unidade local de saude do medio tejo epe,LOCATED_IN,R|PT1D
+B|PL|politechnika wroc awska,LOCATED_IN,R|PL51
+B|RO|spitalul municipal targu secuiesc,LOCATED_IN,R|RO12
+B|RO|spitalul clinic de pediatrie sibiu,LOCATED_IN,R|RO12
+B|PL|powiatowy szpital im w adys awa bieganskiego w i awie,LOCATED_IN,R|PL62
+B|ES|gerencia asistencial de atencion primaria sermas,LOCATED_IN,R|ES30
+B|LV|latvijas biozinatnu un tehnologiju universitate,LOCATED_IN,R|LV00
+B|MK|jzu gob 8 mi septemvri skopje,LOCATED_IN,R|MK00
+B|ES|gerencia de atencion especializada de salamanca,LOCATED_IN,R|ES41
+B|DK|k benhavns universitet,LOCATED_IN,R|DK01
+B|PT|unidade local de saude do oeste epe,LOCATED_IN,R|PT16
+B|RO|spitalul municipal campulung muscel,LOCATED_IN,R|RO31
+B|IT|intercent er agenzia regionale di sviluppo dei mercati telematici,LOCATED_IN,R|ITH5
+B|PL|wojewodzki szpital zespolony w p ocku,LOCATED_IN,R|PL92
+B|PL|szpital im sw jadwigi slaskiej w trzebnicy,LOCATED_IN,R|PL51
+B|RO|spitalul clinic de urgenta prof dr nicolae oblu iasi,LOCATED_IN,R|RO21
+B|PL|szpital specjalistyczny im stanis awa staszica w pile,LOCATED_IN,R|PL41
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w szamotu ach,LOCATED_IN,R|PL41
+B|CZ|ostravska univerzita,LOCATED_IN,R|CZ08
+B|FR|gcs achats du centre,LOCATED_IN,R|FRB0
+R|EL51,LOCATED_IN,R|EL
+B|EL|4,LOCATED_IN,R|EL51
+B|ES|conselleria del medio rural,LOCATED_IN,R|ES11
+B|ES|junta de contratacion de la secretaria de estado de justicia,LOCATED_IN,R|ES11
+B|SI|urad republike slovenije za nadzor kakovost in investicije v zdravstvu,LOCATED_IN,R|SI04
+B|PL|zespo zak adow opieki zdrowotnej im jerzego pioro w dobrym miescie,LOCATED_IN,R|PL62
+B|HU|orszagos verellato szolgalat,LOCATED_IN,R|HU11
+B|MK|gynecology and obstetrics clinic skopje,LOCATED_IN,R|MK00
+B|IT|asst di cremona,LOCATED_IN,R|ITC4
+B|DK|f llesindk b midt,LOCATED_IN,R|DK04
+B|BE|vzw jan yperman ziekenhuis,LOCATED_IN,R|BE25
+B|ES|seccion de asuntos economicos del parque y centro de abastecimiento de material de intendencia,LOCATED_IN,R|ES30
+B|ES|gerencia regional de salud de castilla y leon,LOCATED_IN,R|ES41
+B|CZ|oblastni nemocnice trutnov a s,LOCATED_IN,R|CZ05
+B|PL|swietokrzyskie centrum psychiatrii w morawicy,LOCATED_IN,R|PL72
+B|FR|expertise france,LOCATED_IN,R|FR10
+B|NO|norsk helsenett sf,LOCATED_IN,R|NO08
+B|HR|specijalna bolnica za ortopediju,LOCATED_IN,R|HR03
+B|PL|wielospecjalistyczny szpital miejski im jozefa strusia z zak adem opiekunczo leczniczym spzoz,LOCATED_IN,R|PL41
+B|IT|a s l caserta,LOCATED_IN,R|ITF3
+B|PL|instytut immunologii i terapii doswiadczalnej im ludwika hirszfelda polskiej akademii nauk we wroc awiu,LOCATED_IN,R|PL51
+B|RO|spitalul judetean de urgenta calarasi dr pompei samarian,LOCATED_IN,R|RO31
+B|PL|okregowy szpital kolejowy w katowicach s p z o z,LOCATED_IN,R|PL22
+B|PL|szpital specjalistyczny chorob p uc odrodzenie im klary jelskiej w zakopanem,LOCATED_IN,R|PL21
+B|SI|univerza v ljubljani,LOCATED_IN,R|SI04
+B|PL|wojewodzki szpital zespolony im romana ostrzyckiego w koninie,LOCATED_IN,R|PL41
+B|HU|szabolcs szatmar bereg varmegyei oktatokorhaz,LOCATED_IN,R|HU32
+B|IT|asst lariana,LOCATED_IN,R|ITC4
+B|CZ|nemocnice nove mesto na morave prispevkova organizace,LOCATED_IN,R|CZ06
+R|AT12,LOCATED_IN,R|AT
+B|AT|no landesgesundheitsagentur,LOCATED_IN,R|AT12
+R|FI20,LOCATED_IN,R|FI
+B|FI|alands halso och sjukvard,LOCATED_IN,R|FI20
+B|PL|uniwersytet przyrodniczy w poznaniu,LOCATED_IN,R|PL41
+B|BE|chr verviers,LOCATED_IN,R|BE33
+B|SE|vaxjo kommun,LOCATED_IN,R|SE21
+B|FR|centre hospitalier universitaire de besancon,LOCATED_IN,R|FRC2
+B|BE|chirec,LOCATED_IN,R|BE10
+B|NO|troms kommune,LOCATED_IN,R|NO07
+B|BE|cliniques de l europe,LOCATED_IN,R|BE10
+B|LT|panevezio miesto savivaldybes administracija,LOCATED_IN,R|LT02
+B|SI|splosna bolnisnica brezice,LOCATED_IN,R|SI03
+B|DE|helios kliniken gmbh,LOCATED_IN,R|DE30
+B|BE|universite de liege,LOCATED_IN,R|BE33
+B|FR|chu saint etienne,LOCATED_IN,R|FRK2
+B|ES|departamento de salud de castellon direccion economica gerencia,LOCATED_IN,R|ES52
+B|PL|szpital sredzki serca jezusowego sp z o o,LOCATED_IN,R|PL41
+B|IT|azienda tutela della salute liguria,LOCATED_IN,R|ITC3
+B|PL|centrum zdrowia mazowsza zachodniego sp z o o,LOCATED_IN,R|PL92
+B|IT|fondazione irccs ca granda ospedale maggiore policlinico,LOCATED_IN,R|ITC4
+B|PL|uzdrowisko busko zdroj s a,LOCATED_IN,R|PL72
+B|SE|vasterviks kommun,LOCATED_IN,R|SE21
+B|IE|cork education and training board,LOCATED_IN,R|IE05
+B|PT|unidade local de saude de viseu dao lafoes epe,LOCATED_IN,R|PT16
+B|ES|osakidetza servicio vasco de salud hospital universitario araba,LOCATED_IN,R|ES21
+B|SI|univerzitetni rehabilitacijski institut republike slovenije soca,LOCATED_IN,R|SI04
+B|CZ|univerzita karlova 1 lekarska fakulta,LOCATED_IN,R|CZ01
+B|FI|istekki oy,LOCATED_IN,R|FI1D
+B|PL|gdanski uniwersytet medyczny,LOCATED_IN,R|PL63
+B|SK|stredoslovensky ustav srdcovych a cievnych chorob a s,LOCATED_IN,R|SK03
+B|RO|spitalul judetean de urgenta tulcea,LOCATED_IN,R|RO22
+B|IT|a o san giuseppe moscati,LOCATED_IN,R|ITF3
+B|RO|spitalul de obstetrica ginecologie buftea,LOCATED_IN,R|RO32
+B|PL|powiatowe centrum medyczne w grojcu spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL92
+B|PL|kutnowski szpital samorzadowy sp z o o,LOCATED_IN,R|PL71
+B|NO|statsbygg,LOCATED_IN,R|NO08
+B|LT|utenos rajono savivaldybes administracija,LOCATED_IN,R|LT02
+R|FRY5,LOCATED_IN,R|FR
+B|FR|centre hospitalier de mayotte,LOCATED_IN,R|FRY5
+B|DE|landesamt fur innere verwaltung m v abteilung beschaffung dienstleistungen,LOCATED_IN,R|DE80
+B|IT|asl roma 1,LOCATED_IN,R|ITI4
+B|BE|asbl groupe sante chc,LOCATED_IN,R|BE33
+B|IT|azienda ulss n 8 berica,LOCATED_IN,R|ITH3
+B|BE|centre hospitalier universitaire dinant godinne sainte elisabeth ucl namur,LOCATED_IN,R|BE35
+B|IT|asst brianza,LOCATED_IN,R|ITC4
+B|PL|wojewodzki inspektorat weterynarii z siedziba w siedlcach,LOCATED_IN,R|PL92
+B|PL|szpital powiatowy w zambrowie spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL84
+B|EE|sihtasutus parnu haigla,LOCATED_IN,R|EE00
+B|PL|szpital pucki sp z o o,LOCATED_IN,R|PL63
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w sejnach,LOCATED_IN,R|PL84
+B|DE|klinikum ingolstadt gmbh,LOCATED_IN,R|DE21
+B|IT|azienda ospedaliera s maria di terni,LOCATED_IN,R|ITI2
+B|IT|azienda sanitaria provinciale di siracusa,LOCATED_IN,R|ITG1
+R|PT18,LOCATED_IN,R|PT
+B|PT|unidade local de saude do alto alentejo epe,LOCATED_IN,R|PT18
+B|RO|judetul bacau,LOCATED_IN,R|RO21
+B|IT|azienda sanitaria provinciale di messina ufficio provveditorato,LOCATED_IN,R|ITG1
+R|IS00,LOCATED_IN,R|IS
+B|IS|nlsh ohf,LOCATED_IN,R|IS00
+B|DE|amt fur recht vergabe und versicherungen,LOCATED_IN,R|DEA2
+B|PT|unidade local de saude de coimbra epe,LOCATED_IN,R|PT16
+B|RO|directia sanitara veterinara si pentru siguranta alimentelor botosani,LOCATED_IN,R|RO21
+B|SE|skanes kommuner,LOCATED_IN,R|SE22
+B|HR|opca bolnica pula ospedale generale di pola,LOCATED_IN,R|HR03
+B|LT|marijampoles savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|szpital wojewodzki im sw ukasza sp zoz w tarnowie,LOCATED_IN,R|PL21
+B|MK|public health facilility general hospital with extended scope of practice,LOCATED_IN,R|MK00
+B|RO|universitatea tehnica gheorghe asachi din iasi,LOCATED_IN,R|RO21
+B|CZ|privamed a s,LOCATED_IN,R|CZ03
+B|FR|centre hospitalier du mans,LOCATED_IN,R|FRG0
+B|PL|szpitale zachodniopomorskie samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL42
+B|PL|wielospecjalistyczny zespo opieki zdrowotnej boles awiec zgorzelec,LOCATED_IN,R|PL51
+B|FR|chu de lille es du ght hpgl,LOCATED_IN,R|FRE1
+B|PL|zdunskowolski szpital powiatowy sp z o o,LOCATED_IN,R|PL71
+B|EL|1,LOCATED_IN,R|EL30
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w miedzyrzecu podlaskim,LOCATED_IN,R|PL81
+B|CZ|masarykova univerzita,LOCATED_IN,R|CZ06
+B|IT|soresa spa,LOCATED_IN,R|ITF3
+B|SE|fmv,LOCATED_IN,R|SE11
+B|PL|szpital im ryszarda rzepki w sulechowie sp z o o,LOCATED_IN,R|PL43
+B|PL|samodzielny publiczny zak adu opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w bia ymstoku im mariana zyndrama koscia kowskiego,LOCATED_IN,R|PL84
+B|MK|phi univ cl for traumatology orthopedic diseases anesthesia resuscitation and intensive treatment and emergency center,LOCATED_IN,R|MK00
+B|SI|splosna bolnisnica jesenice,LOCATED_IN,R|SI04
+B|IT|asl 2 lanciano vasto chieti,LOCATED_IN,R|ITF1
+B|RO|spitalul clinic de pneumoftiziologie iasi,LOCATED_IN,R|RO21
+B|ES|institut catala de la salut hospital universitari vall d hebron,LOCATED_IN,R|ES51
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej im marsza ka jozefa pi sudskiego w p onsku,LOCATED_IN,R|PL92
+B|FI|hansel oy,LOCATED_IN,R|FI
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej warszawa ursynow,LOCATED_IN,R|PL91
+B|ES|centro de transfusion de la comunidad de madrid,LOCATED_IN,R|ES30
+B|PL|32 baza lotnictwa taktycznego w asku,LOCATED_IN,R|PL71
+B|PL|areszt sledczy w szczecinie,LOCATED_IN,R|PL42
+B|CZ|nemocnice na homolce,LOCATED_IN,R|CZ01
+B|HR|klinika za ortopediju lovran,LOCATED_IN,R|HR03
+B|IT|asl roma 4,LOCATED_IN,R|ITI4
+B|ES|gerencia de atencion especializada de leon,LOCATED_IN,R|ES41
+B|HR|opca zupanijska bolnica pakrac i bolnica hrvatskih veterana,LOCATED_IN,R|HR02
+R|FRF2,LOCATED_IN,R|FR
+B|FR|centre hospitalier universitaire de reims en qualite d etablissement support du groupement hospitalier universitaire de champagne,LOCATED_IN,R|FRF2
+B|PL|wielospecjalistyczny szpital w ostrowcu swietokrzyskim,LOCATED_IN,R|PL72
+B|PL|szpitale tczewskie spo ka akcyjna,LOCATED_IN,R|PL63
+B|ES|hscr hospital universitario santa cristina,LOCATED_IN,R|ES30
+B|RO|spitalul de boli infectioase si tropicale dr victor babes,LOCATED_IN,R|RO32
+B|BE|ministere de la defense,LOCATED_IN,R|BE10
+B|AT|wiener gesundheitsverbund ppe beschaffung gmbh,LOCATED_IN,R|AT13
+B|PL|szpital powiatowy im tadeusza malinskiego w sremie sp z o o,LOCATED_IN,R|PL41
+B|IT|azienda sanitaria universitaria friuli centrale,LOCATED_IN,R|ITH4
+B|CZ|univerzita karlova,LOCATED_IN,R|CZ03
+B|BE|az rivierenland vzw,LOCATED_IN,R|BE21
+B|FR|assistance publique hopitaux de paris,LOCATED_IN,R|FR10
+B|PL|schronisko na paluchu im jana litynskiego,LOCATED_IN,R|PL91
+B|SK|narodna transfuzna sluzba sr,LOCATED_IN,R|SK01
+B|HU|vas varmegyei markusovszky egyetemi oktatokorhaz,LOCATED_IN,R|HU22
+B|DE|landeshauptstadt dresden gb arbeit soziales gesundheit und wohnen stadtisches klinikum dresden,LOCATED_IN,R|DED2
+B|MK|jzu opsta bolnica ohrid,LOCATED_IN,R|MK00
+B|PL|szpital powiatowy im dr tytusa cha ubinskiego w zakopanem,LOCATED_IN,R|PL21
+B|PL|samodzielny publiczny specjalistyczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL63
+B|CZ|vojenska nemocnice olomouc,LOCATED_IN,R|CZ07
+B|PL|szpital specjalistyczny im j k ukowicza,LOCATED_IN,R|PL63
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w kolbuszowej,LOCATED_IN,R|PL82
+B|PL|pleszewskie centrum medyczne,LOCATED_IN,R|PL41
+B|SE|falkenbergs kommun,LOCATED_IN,R|SE23
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w wegrowie,LOCATED_IN,R|PL92
+B|MK|public health institution for eye diseases skopje,LOCATED_IN,R|MK00
+B|LU|centre hospitalier de luxembourg,LOCATED_IN,R|LU00
+B|PT|universidade do minho,LOCATED_IN,R|PT11
+B|LV|sabiedriba ar ierobezotu atbildibu rezeknes slimnica,LOCATED_IN,R|LV00
+B|PL|rzadowa agencja rezerw strategicznych,LOCATED_IN,R|PL91
+B|PT|instituto portugues de oncologia do porto francisco gentil epe,LOCATED_IN,R|PT11
+B|FR|centre hospitalier de lens,LOCATED_IN,R|FRE1
+B|HR|dom zdravlja osjecko baranjske zupanije,LOCATED_IN,R|HR02
+B|RO|spital dr karl diel jimbolia,LOCATED_IN,R|RO42
+B|ES|direccion gerencia del complejo hospitalario universitario insular materno infantil,LOCATED_IN,R|ES70
+B|ES|gerencia asistencial atencion primaria sermas,LOCATED_IN,R|ES30
+B|RO|judetul caras severin,LOCATED_IN,R|RO42
+B|IT|grande ospedale metropolitano bianchi melacrino morelli,LOCATED_IN,R|ITF6
+B|ES|consorcio de recursos sociosanitarios y asistenciales de las illes balears,LOCATED_IN,R|ES53
+B|PL|pogotowie ratunkowe w jeleniej gorze,LOCATED_IN,R|PL51
+B|RO|judetul neamt,LOCATED_IN,R|RO21
+B|LT|viesoji istaiga panevezio rajono savivaldybes poliklinika,LOCATED_IN,R|LT02
+R|NL11,LOCATED_IN,R|NL
+B|NL|universitair medisch centrum groningen umcg,LOCATED_IN,R|NL11
+B|PL|szpital joannitas w pszczynie samorzadowa spo ka z o o w restrukturyzacji,LOCATED_IN,R|PL22
+B|ES|agencia publica andaluza de educacion,LOCATED_IN,R|ES61
+B|PL|krakowskie pogotowie ratunkowe,LOCATED_IN,R|PL21
+B|SI|zdravstveni dom dr adolfa drolca maribor,LOCATED_IN,R|SI03
+B|DE|medizinische universitat lausitz carl thiem kdor,LOCATED_IN,R|DE40
+B|PL|nowodworskie centrum medyczne w nowym dworze mazowieckim,LOCATED_IN,R|PL91
+B|PT|instituto portugues de oncologia de lisboa francisco gentil epe,LOCATED_IN,R|PT17
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w olsztynie,LOCATED_IN,R|PL62
+B|SE|folktandvarden skane ab,LOCATED_IN,R|SE22
+B|NO|forsvarsmateriell,LOCATED_IN,R|NO08
+B|BE|onze lieve vrouw van troost v z w,LOCATED_IN,R|BE23
+B|RO|spitalul orasenesc dr george trifon nasaud,LOCATED_IN,R|RO11
+B|PL|wojewodzki szpital obserwacyjno zakazny im tadeusza browicza,LOCATED_IN,R|PL61
+B|ES|departamento de salud de san juan alicante direccion economica gerencia,LOCATED_IN,R|ES52
+B|CZ|zdravotnicka zarizeni ministerstva spravedlnosti,LOCATED_IN,R|CZ01
+B|PL|specjalistyczny szpital nr 2 w bytomiu,LOCATED_IN,R|PL22
+B|ES|jefatura de la seccion economico administrativa 15 agrupacion del cuartel general del ejercito del aire,LOCATED_IN,R|ES30
+B|PL|szpital powiatowy im alfreda soko owskiego w z otowie,LOCATED_IN,R|PL41
+B|PL|g ogowski szpital powiatowy sp z o o,LOCATED_IN,R|PL51
+B|IT|azienda ulss 6 euganea,LOCATED_IN,R|ITH3
+B|PL|szpital murcki sp z o o,LOCATED_IN,R|PL22
+B|SE|kristianstads kommun,LOCATED_IN,R|SE22
+B|DE|lahn dill kliniken gmbh,LOCATED_IN,R|DE72
+B|LT|taurages rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|RO|spitalul judetan de urgenta mavromati botosani,LOCATED_IN,R|RO21
+B|IT|asst bergamo est,LOCATED_IN,R|ITC4
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w krasniku,LOCATED_IN,R|PL81
+B|NO|trondheim kommune,LOCATED_IN,R|NO06
+B|SE|norrkopings kommun,LOCATED_IN,R|SE12
+R|MKZZ,LOCATED_IN,R|MK
+B|MK|university clinic of radiotherapy and oncology,LOCATED_IN,R|MKZZ
+B|MK|phi general hospital kumanovo,LOCATED_IN,R|MK00
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w rzeszowie,LOCATED_IN,R|PL82
+B|PT|estado maior general das forcas armadas emgfa,LOCATED_IN,R|PT17
+B|DE|universitatsklinikum schleswig holstein aor,LOCATED_IN,R|DEF0
+B|PL|43 wog,LOCATED_IN,R|PL51
+B|FR|groupement hospitalier de territoire bearn et soule,LOCATED_IN,R|FRI1
+B|HR|specijalna bolnica krapinske toplice,LOCATED_IN,R|HR06
+B|RO|spitalul judetean de urgenta alexandria,LOCATED_IN,R|RO31
+B|PL|slaskie centrum reumatologii im gen jerzego zietka w ustroniu sp z o o,LOCATED_IN,R|PL22
+B|PL|szpital neuropsychiatryczny im prof mieczys awa kaczynskiego samodzielny publiczny zak ad opieki zdrowotnej w lublinie,LOCATED_IN,R|PL81
+B|PL|kliniczne centrum ginekologii po oznictwa i neonatologii w opolu,LOCATED_IN,R|PL52
+B|RO|spitalul municipal dr alexandru simionescu hunedoara,LOCATED_IN,R|RO42
+B|ES|hospital universitario de la princesa,LOCATED_IN,R|ES30
+B|CZ|oblastni nemocnice pribram a s,LOCATED_IN,R|CZ02
+B|PL|szpital powiatowy w wodzis awiu slaskim,LOCATED_IN,R|PL22
+B|RO|compania nationala de investitii sa,LOCATED_IN,R|RO12
+B|LT|zarasu rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|MT|sectoral procurement directorate,LOCATED_IN,R|MT00
+B|CZ|hamzova odborna lecebna pro deti a dospele,LOCATED_IN,R|CZ05
+B|SK|fakultna nemocnica s poliklinikou nove zamky,LOCATED_IN,R|SK02
+B|IT|org 0001,LOCATED_IN,R|ITC4
+B|PL|instytut medycyny wsi im witolda chodzki,LOCATED_IN,R|PL81
+B|CZ|univerzita karlova lekarska fakulta v hradci kralove,LOCATED_IN,R|CZ05
+R|DEB2,LOCATED_IN,R|DE
+B|DE|zentrale beschaffungsstelle des landes rheinland pfalz zbl im landesbetrieb mobilitat rheinland pfalz,LOCATED_IN,R|DEB2
+B|IE|children s health ireland chi,LOCATED_IN,R|IE06
+B|SE|karlskrona kommun,LOCATED_IN,R|SE22
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w zielonej gorze,LOCATED_IN,R|PL43
+B|PL|filia akademia wychowania fizycznego warszawa w bia ej podlaskiej,LOCATED_IN,R|PL81
+B|PL|szpital miejski w rabce zdroju sp z o o,LOCATED_IN,R|PL21
+B|IT|a o san giovanni di dio,LOCATED_IN,R|ITF3
+B|IT|asp ragusa,LOCATED_IN,R|ITG1
+R|FRK1,LOCATED_IN,R|FR
+B|FR|centre hospitalier emile roux,LOCATED_IN,R|FRK1
+B|FR|chu montpellier,LOCATED_IN,R|FRJ1
+B|ES|osakidetza servicio vasco de salud comarca uribe,LOCATED_IN,R|ES21
+R|FRM0,LOCATED_IN,R|FR
+B|FR|centre hospitalier d ajaccio notre dame de la misericorde,LOCATED_IN,R|FRM0
+B|PL|mazowieckie specjalistyczne centrum zdrowia,LOCATED_IN,R|PL91
+B|DE|zentraldienst der polizei des landes brandenburg,LOCATED_IN,R|DE40
+B|FR|ch de saint brieuc paimpol treguier etablissement support du ght d armor,LOCATED_IN,R|FRH0
+B|RO|spitalul municipal de urgenta roman,LOCATED_IN,R|RO21
+B|RO|spitalul municipal dr eugen nicoara reghin,LOCATED_IN,R|RO12
+R|anyw,LOCATED_IN,R|IT
+B|IT|asst papa giovanni xxiii,LOCATED_IN,R|anyw
+B|PL|pro medica w e ku sp z o o,LOCATED_IN,R|PL62
+B|IT|areacom agenzia regionale dell abruzzo per la committenza,LOCATED_IN,R|ITF1
+R|DEA4,LOCATED_IN,R|DE
+B|DE|herz und diabeteszentrum nrw,LOCATED_IN,R|DEA4
+B|MK|public health institution general hospital gevgelija,LOCATED_IN,R|MK00
+B|ES|organismo autonomo establecimientos residenciales para ancianos de asturias,LOCATED_IN,R|ES12
+B|IE|louth and meath education and training board 1384,LOCATED_IN,R|IE06
+B|ES|consorci sanitari alt penedes i garraf,LOCATED_IN,R|ES51
+B|PL|areszt sledczy w lublinie,LOCATED_IN,R|PL81
+B|RO|ministerul sanatatii,LOCATED_IN,R|RO32
+B|PL|szpital w puszczykowie im prof s t dabrowskiego s a,LOCATED_IN,R|PL41
+B|BE|healthcare public procurement hecapp,LOCATED_IN,R|BE10
+B|MK|phi university clinic of hematology skopje,LOCATED_IN,R|MK00
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w parczewie,LOCATED_IN,R|PL81
+R|FRY2,LOCATED_IN,R|FR
+B|FR|chu de martinique,LOCATED_IN,R|FRY2
+B|FR|chr metz thionville,LOCATED_IN,R|FRF3
+B|NO|alta kommune,LOCATED_IN,R|NO07
+B|PL|szpital specjalistyczny im jedrzeja sniadeckiego w nowym saczu,LOCATED_IN,R|PL21
+B|PL|wojewodzka stacja sanitarno epidemiologiczna w rzeszowie,LOCATED_IN,R|PL82
+B|IT|azienda ospedaliera di perugia,LOCATED_IN,R|ITI2
+B|LV|sabiedriba ar ierobezotu atbildibu liepajas regionala slimnica,LOCATED_IN,R|LV00
+B|SE|region stockholm,LOCATED_IN,R|SE11
+B|PL|szpital powiatowy w limanowej imienia mi osierdzia bozego,LOCATED_IN,R|PL21
+B|BE|grand hopital de charleroi,LOCATED_IN,R|BE32
+B|CZ|masarykova nemocnice rakovnik s r o,LOCATED_IN,R|CZ02
+B|LT|pasvalio rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|NO|vre romerike innkj pssamarbeid,LOCATED_IN,R|NO08
+B|CZ|oblastni nemocnice kladno a s nemocnice stredoceskeho kraje,LOCATED_IN,R|CZ02
+B|ES|direccion gerencia del complejo hospitalario universitario de toledo,LOCATED_IN,R|ES42
+R|DE26,LOCATED_IN,R|DE
+B|DE|klinikum main spessart,LOCATED_IN,R|DE26
+B|FR|35 chu rennes,LOCATED_IN,R|FRH0
+B|IT|azienda sanitaria locale citta di torino,LOCATED_IN,R|ITC1
+B|PL|zespo wojewodzkich przychodni specjalistycznych w katowicach,LOCATED_IN,R|PL22
+B|PL|6 szpital wojskowy z przychodnia samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL81
+B|PL|szko a g owna gospodarstwa wiejskiego,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej stacja pogotowia ratunkowego w gdansku,LOCATED_IN,R|PL63
+B|DE|klinikum st georg ggmbh,LOCATED_IN,R|DED5
+B|RO|judetul salaj,LOCATED_IN,R|RO11
+B|ES|osakidetza servicio vasco de salud hospital santa marina,LOCATED_IN,R|ES21
+R|DE94,LOCATED_IN,R|DE
+B|DE|klinikum oldenburg aor,LOCATED_IN,R|DE94
+B|NO|vefsn kommune,LOCATED_IN,R|NO07
+B|ES|consorci del laboratori intercomarcal de l alt penedes l anoia i garraf,LOCATED_IN,R|ES51
+R|AT34,LOCATED_IN,R|AT
+B|AT|vorarlberger krankenhaus betriebsges m b h,LOCATED_IN,R|AT34
+B|PL|wojewodzka stacja pogotowia ratunkowego w przemyslu samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL82
+B|CZ|jihomoravska zdravotni a s,LOCATED_IN,R|CZ06
+B|PL|sp zoz mswia w kielcach im sw jana paw a ii,LOCATED_IN,R|PL72
+B|RO|institutul clinic de urologie si transplant renal cluj,LOCATED_IN,R|RO11
+B|PL|sto eczne centrum opiekunczo lecznicze sp z o o,LOCATED_IN,R|PL91
+B|DE|klinikum fulda gag,LOCATED_IN,R|DE73
+B|ES|gerencia asistencial atencion primaria,LOCATED_IN,R|ES30
+B|ES|hospital central de la cruz roja,LOCATED_IN,R|ES30
+B|PL|szpital w ostrodzie s a,LOCATED_IN,R|PL62
+B|NO|drammen kommune,LOCATED_IN,R|NO08
+B|IT|asst di mantova,LOCATED_IN,R|ITC4
+B|MK|university clinic of cardiology,LOCATED_IN,R|MK00
+B|ES|institut catala d oncologia,LOCATED_IN,R|ES51
+B|ES|entidad publica del banco de sangre y tejidos de aragon,LOCATED_IN,R|ES24
+B|DE|aok rheinland hamburg die gesundheitskasse,LOCATED_IN,R|DEA1
+B|PL|zespo opieki zdrowotnej w owiczu,LOCATED_IN,R|PL71
+B|DE|fraunhofer gesellschaft einkauf b12,LOCATED_IN,R|DED5
+B|PL|wojewodzki zespo zak adow opieki zdrowotnej centrum leczenia chorob p uc i rehabilitacji w odzi,LOCATED_IN,R|PL71
+B|LT|vsi siauliu centro poliklinika pv,LOCATED_IN,R|LT02
+B|PL|szpital na wyspie sp z o o,LOCATED_IN,R|PL43
+B|PL|ministerstwo obrony narodowej,LOCATED_IN,R|PL91
+B|ES|departamento de salud de requena direccion economica gerencia,LOCATED_IN,R|ES52
+B|LT|kupiskio rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|IT|asl to3,LOCATED_IN,R|anyw
+B|PL|wojskowy osrodek farmacji i techniki medycznej,LOCATED_IN,R|PL91
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w kepnie,LOCATED_IN,R|PL41
+B|PL|szpital sw leona sp z o o,LOCATED_IN,R|PL72
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej wojewodzki szpital zakazny w warszawie,LOCATED_IN,R|PL91
+B|PL|szpital powiatowy we wrzesni sp z o o w restrukturyzacji,LOCATED_IN,R|PL41
+B|PL|wielospecjalistyczny szpital wojewodzki w gorzowie wlkp sp z o o,LOCATED_IN,R|PL43
+B|RO|spitalul clinic c f nr 2 bucuresti,LOCATED_IN,R|RO32
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej szpital psychiatryczny,LOCATED_IN,R|PL22
+B|MK|public health institution clinic for children diseases,LOCATED_IN,R|MK00
+B|PL|zespo opieki zdrowotnej w busku zdroju,LOCATED_IN,R|PL72
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w lezajsku,LOCATED_IN,R|PL82
+B|PL|szpital powiatowy w jarocinie sp z o o,LOCATED_IN,R|PL41
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej imienia doktora kazimierza ho ogi w nowym tomyslu,LOCATED_IN,R|PL41
+B|RO|spitalul clinic dr c i parhon,LOCATED_IN,R|RO21
+B|PL|uniwersytet szczecinski,LOCATED_IN,R|PL42
+B|DE|universitatsklinikum erlangen,LOCATED_IN,R|DE25
+R|AL02,LOCATED_IN,R|AL
+B|AL|central purchasing operator obp,LOCATED_IN,R|AL02
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w przeworsku,LOCATED_IN,R|PL82
+B|LT|vilniaus miesto savivaldybes administracija,LOCATED_IN,R|LT01
+B|MK|hospital drferid murad,LOCATED_IN,R|MK00
+B|RO|consiliul judetean dambovita,LOCATED_IN,R|RO31
+B|LT|vsi vilniaus rajono poliklinika pv,LOCATED_IN,R|LT01
+B|ES|consejo de administracion de la empresa de servicios municipales de alcorcon s a u,LOCATED_IN,R|ES30
+B|DE|kreisklinik roth,LOCATED_IN,R|DE25
+B|FR|centre hospitalier de beauvais,LOCATED_IN,R|FRE2
+B|SE|stockholms universitet,LOCATED_IN,R|SE11
+B|HU|magyar agrar es elettudomanyi egyetem,LOCATED_IN,R|HU12
+B|RO|judetul arges,LOCATED_IN,R|RO31
+B|PT|unidade local de saude da cova da beira epe,LOCATED_IN,R|PT16
+B|SI|splosna bolnisnica dr jozeta potrca ptuj,LOCATED_IN,R|SI03
+B|RO|consiliul judetean arad,LOCATED_IN,R|RO42
+B|RO|spitalul clinic de copii dr victor gomoiu,LOCATED_IN,R|RO32
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w miedzychodzie,LOCATED_IN,R|PL41
+B|RO|spital municipal motru,LOCATED_IN,R|RO41
+B|MK|jzu clinical hospital dr trifun panovski,LOCATED_IN,R|MK00
+B|PL|spzoz rypin,LOCATED_IN,R|PL61
+R|NO02,LOCATED_IN,R|NO
+B|NO|innlandet fylkeskommune,LOCATED_IN,R|NO02
+B|RO|spital general cf sibiu,LOCATED_IN,R|RO12
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w tomaszowie lubelskim,LOCATED_IN,R|PL81
+B|SE|adda inkopscentral ab,LOCATED_IN,R|SE11
+B|CZ|nemocnice rudolfa a stefanie benesov a s nemocnice stredoceskeho kraje,LOCATED_IN,R|CZ02
+B|LV|sia rigas dzemdibu nams,LOCATED_IN,R|LV00
+B|FR|unicancer achats,LOCATED_IN,R|FR10
+B|NL|politie,LOCATED_IN,R|NL22
+B|PL|sp zoz mswia w opolu,LOCATED_IN,R|PL52
+B|PL|mazowieckie centrum neuropsychiatrii sp z o o,LOCATED_IN,R|PL91
+R|anyw,LOCATED_IN,R|NO
+B|NO|anskaffelser i akershus buskerud og stfold ko,LOCATED_IN,R|anyw
+B|FR|centre hospitalier de niort,LOCATED_IN,R|FRI3
+B|PL|inlife instytut rozrodu zwierzat i badan zywnosci polskiej akademii nauk,LOCATED_IN,R|PL62
+B|LT|vilniaus universitetas pv,LOCATED_IN,R|LT01
+B|PL|regionalne centrum medyczne w bia ogardzie sp z o o,LOCATED_IN,R|PL42
+B|ES|direccion gerencia hospital universitario de gran canaria doctor negrin,LOCATED_IN,R|ES70
+B|MK|phi university clinic for otorhinolaryngology,LOCATED_IN,R|MK00
+B|BE|centre hospitalier bois de l abbaye,LOCATED_IN,R|BE33
+B|ES|gerencia del area de salud de merida,LOCATED_IN,R|ES43
+B|ES|banc de sang i teixits bst,LOCATED_IN,R|ES51
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej sadeckie pogotowie ratunkowe,LOCATED_IN,R|PL21
+B|IE|university college cork,LOCATED_IN,R|IE06
+B|PL|powiat bielski,LOCATED_IN,R|PL22
+B|ES|consorci sanitari de terrassa,LOCATED_IN,R|ES51
+B|ES|departamento de salud de elche direccion economica gerencia,LOCATED_IN,R|ES52
+B|PL|zak ad karny nr 1 w odzi,LOCATED_IN,R|PL71
+B|DE|klinikum osnabruck gmbh,LOCATED_IN,R|DE94
+B|PL|sp zoz szpital powiatowy im e biernackiego w opocznie,LOCATED_IN,R|PL71
+B|IT|azienda ospedaliera universitaria policlinico paolo giaccone,LOCATED_IN,R|ITG1
+B|PL|powiat jarocinski,LOCATED_IN,R|PL41
+B|FR|centre hospitalier de cornouaille,LOCATED_IN,R|FRH0
+B|NO|sandnes kommune,LOCATED_IN,R|NO0A
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w turku,LOCATED_IN,R|PL41
+B|LV|sia rigas 1 slimnica,LOCATED_IN,R|LV00
+R|FRD1,LOCATED_IN,R|FR
+B|FR|universite de caen normandie,LOCATED_IN,R|FRD1
+B|SK|biomedicinske centrum slovenskej akademie vied verejna vyskumna institucia,LOCATED_IN,R|SK01
+B|SE|statens jordbruksverk,LOCATED_IN,R|SE21
+B|RO|judetul valcea,LOCATED_IN,R|RO41
+B|RO|spital clinic de boli infectioase sf parascheva iasi,LOCATED_IN,R|RO21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w m awie,LOCATED_IN,R|PL92
+B|PL|szpital powiatowy im a wolanczyka sp z o o,LOCATED_IN,R|PL51
+B|ES|subdireccion general de analisis presupuestario y gestion financiera del instituto de mayores y servicios sociales,LOCATED_IN,R|ES30
+B|FR|chd vendee etablissement support du ght vendee,LOCATED_IN,R|FRG0
+B|AT|wiener gesundheitsverbund projektentwicklungs und baumanagement pbg,LOCATED_IN,R|AT13
+R|DE93,LOCATED_IN,R|DE
+B|DE|stadtisches klinikum luneburg ggmbh,LOCATED_IN,R|DE93
+B|CZ|slezska nemocnice v opave prispevkova organizace,LOCATED_IN,R|CZ08
+B|NO|ntnu,LOCATED_IN,R|NO06
+B|SE|lulea kommun,LOCATED_IN,R|SE33
+B|PL|szpital miejski w miastku sp z o o,LOCATED_IN,R|PL63
+B|RO|spitalul clinic de urgenta pentru copii cluj napoca,LOCATED_IN,R|RO11
+B|IT|azienda sanitaria locale asti asl at,LOCATED_IN,R|anyw
+B|DE|kliniken der stadt und des landkreises rosenheim gmbh,LOCATED_IN,R|DE21
+B|IT|a o sant andrea,LOCATED_IN,R|ITI4
+B|PL|komenda wojewodzka policji w krakowie,LOCATED_IN,R|PL21
+B|CZ|univerzita tomase bati ve zline,LOCATED_IN,R|CZ07
+B|PT|unidade local de saude da leziria epe,LOCATED_IN,R|PT18
+B|ES|gerencia de atencion especializada de burgos,LOCATED_IN,R|ES41
+B|PL|wielospecjalistyczny szpital samodzielny publiczny zak ad opieki zdrowotnej w nowej soli,LOCATED_IN,R|PL43
+B|MK|jzu psihijatriska bolnica demir hisar,LOCATED_IN,R|MK00
+B|PT|unidade local de saude de loures odivelas epe,LOCATED_IN,R|PT17
+B|ES|servicio gallego de salud,LOCATED_IN,R|ES11
+B|NO|harstad kommune,LOCATED_IN,R|NO07
+B|PL|lubuski szpital specjalistyczny pulmonologiczno kardiologiczny w torzymiu spo ka z o o,LOCATED_IN,R|PL43
+B|FR|hospices civils de lyon ght val rhone centre,LOCATED_IN,R|FRK2
+B|PL|szpital g ogowski sp z o o,LOCATED_IN,R|PL51
+B|SI|splosna bolnisnica trbovlje,LOCATED_IN,R|SI03
+B|PL|szpitalne centrum medyczne w goleniowie spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL42
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w nowej debie,LOCATED_IN,R|PL82
+B|PL|wojewodzki szpital zespolony w plocku,LOCATED_IN,R|PL92
+B|RO|institutul de psihiatrie socola iasi,LOCATED_IN,R|RO21
+B|DE|universitatsklinikum wurzburg,LOCATED_IN,R|DE26
+B|PL|samodzielny zespo publicznych zak adow lecznictwa otwartego warszawa mokotow,LOCATED_IN,R|PL91
+B|ES|gerencia sector sanitario de teruel,LOCATED_IN,R|ES24
+B|CZ|vysoka skola banska technicka univerzita ostrava,LOCATED_IN,R|CZ08
+R|ATZZ,LOCATED_IN,R|AT
+B|AT|auftraggeber sind die republik osterreich bund die bundesbeschaffung gmbh sowie alle weiteren auftraggeber gema der den ausschreibungsunterlagen beiliegenden kundenliste im vergabeverfahren alle vertreten durch die bundesbeschaffung gmbh,LOCATED_IN,R|ATZZ
+R|PT1C,LOCATED_IN,R|PT
+B|PT|unidade local de saude do alentejo central epe,LOCATED_IN,R|PT1C
+B|DE|universitatsklinikum freiburg,LOCATED_IN,R|DE13
+B|PL|24 wojskowy oddzia gospodarczy,LOCATED_IN,R|PL62
+B|FR|groupe hospitalier de la rochelle re aunis,LOCATED_IN,R|FRI3
+B|LT|svencioniu rajono savivaldybes administracija,LOCATED_IN,R|LT01
+B|RO|spitalul judetean de urgenta slobozia,LOCATED_IN,R|RO31
+B|RO|spitalul clinic nicolae malaxa,LOCATED_IN,R|RO32
+B|PL|pogotowie ratunkowe we wroc awiu,LOCATED_IN,R|PL51
+B|HR|dom zdravlja splitsko dalmatinske zupanije,LOCATED_IN,R|HR03
+B|PL|lubuskie centrum ortopedii im dr lecha wierusza w swiebodzinie sp z o o,LOCATED_IN,R|PL43
+R|EL61,LOCATED_IN,R|EL
+B|EL|5,LOCATED_IN,R|EL61
+B|IT|azienda ospedaliero universitaria di cagliari,LOCATED_IN,R|ITG2
+R|DEC0,LOCATED_IN,R|DE
+B|DE|universitatsklinikum des saarlandes,LOCATED_IN,R|DEC0
+B|FI|lapin hyvinvointialue,LOCATED_IN,R|FI1D
+B|IE|tallaght university hospital,LOCATED_IN,R|IE06
+B|IS|landspitali haskolasjukrahus,LOCATED_IN,R|IS00
+B|MK|pho centar for public health skopje,LOCATED_IN,R|MK00
+B|IT|azienda usl di reggio emilia,LOCATED_IN,R|ITH5
+B|PL|szpital powiatowy w rawiczu spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL41
+B|PL|zespo opieki zdrowotnej szpitala powiatowego w sochaczewie,LOCATED_IN,R|PL92
+B|BE|vzw maria middelares,LOCATED_IN,R|BE23
+B|SK|slovenske elektrarne a s,LOCATED_IN,R|SK02
+B|DE|bg klinikum hamburg ggmbh,LOCATED_IN,R|DE60
+B|PT|santa casa da misericordia de lisboa,LOCATED_IN,R|PTZZ
+B|SE|umea universitet,LOCATED_IN,R|SE33
+B|ES|osakidetza servicio vasco de salud organizacion sanitaria integrada bajo deba impulsora,LOCATED_IN,R|ES21
+B|PL|slaski urzad wojewodzki w katowicach,LOCATED_IN,R|PL22
+B|SK|fakultna nemocnica trnava,LOCATED_IN,R|SK02
+B|EE|sihtasutus viljandi haigla,LOCATED_IN,R|EE00
+B|RO|spitalul de recuperare borsa,LOCATED_IN,R|RO11
+B|IT|azienda policlinico tor vergata,LOCATED_IN,R|ITI4
+B|MK|general hospital struga,LOCATED_IN,R|MK00
+B|FR|centre hospitalier de laval 53,LOCATED_IN,R|FRG0
+B|PL|akademia mazowiecka w p ocku,LOCATED_IN,R|PL92
+B|ES|consorci corporacio sanitaria parc tauli de sabadell,LOCATED_IN,R|ES51
+B|PL|stacja pogotowia ratunkowego sp zoz w bia ej podlaskiej,LOCATED_IN,R|PL81
+B|RO|spitalul municipal dr aurel tulbure fagaras,LOCATED_IN,R|RO12
+B|DE|berliner feuerwehr,LOCATED_IN,R|DE30
+B|IT|uoc acquisti e logistica,LOCATED_IN,R|ITI3
+R|DE92,LOCATED_IN,R|DE
+B|DE|klinikum region hannover gmbh,LOCATED_IN,R|DE92
+B|HR|ministarstvo zdravstva,LOCATED_IN,R|HR05
+B|IE|iarnrod eireann irish rail,LOCATED_IN,R|IE06
+B|HR|opca bolnica dr ivo pedisic sisak,LOCATED_IN,R|HR02
+B|RO|spitalul municipal turda,LOCATED_IN,R|RO11
+B|FR|groupe hospitalier de la haute saone,LOCATED_IN,R|FRC2
+B|BE|imelda vzw,LOCATED_IN,R|BE21
+B|DE|klinikum bad salzungen gmbh,LOCATED_IN,R|DEG0
+B|ES|presidencia del instituto de atencion social y sociosanitaria del cabildo insular de gran canaria,LOCATED_IN,R|ES70
+B|BE|az monica,LOCATED_IN,R|BE21
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w kielcach,LOCATED_IN,R|PL72
+B|PT|unidade local de saude do baixo alentejo epe,LOCATED_IN,R|PT18
+B|EE|eesti maaulikool,LOCATED_IN,R|EE00
+B|SE|umea kommun,LOCATED_IN,R|SE33
+B|ES|osakidetza servicio vasco de salud osi araba impulsora,LOCATED_IN,R|ES21
+B|ES|gerencia del area de salud de badajoz,LOCATED_IN,R|ES43
+B|DK|h je taastrup kommune,LOCATED_IN,R|DK01
+B|IT|azienda ospedaliero universitaria ss antonio e biagio e c arrigo,LOCATED_IN,R|ITC1
+B|BE|katholieke universiteit te leuven,LOCATED_IN,R|BE24
+B|SE|forsvarsmakten,LOCATED_IN,R|SE11
+B|RO|institutul de virusologie stefan s nicolau,LOCATED_IN,R|RO32
+B|LV|sabiedriba ar ierobezotu atbildibu kuldigas slimnica,LOCATED_IN,R|LV00
+B|PL|samodzielny publiczny zakale opieki zdrowotnej w siemiatyczach,LOCATED_IN,R|PL84
+B|DK|hj rring kommune,LOCATED_IN,R|DK05
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w ustrzykach dolnych,LOCATED_IN,R|PL82
+R|anyw,LOCATED_IN,R|PT
+B|PT|unidade local de saude de amadora sintra epe,LOCATED_IN,R|anyw
+B|PT|unidade local de saude da guarda epe,LOCATED_IN,R|PT16
+B|PL|uniwersytet rolniczy im hugona ko ataja w krakowie,LOCATED_IN,R|PL21
+B|RO|spitalul municipal falticeni,LOCATED_IN,R|RO21
+B|MK|macedonian academy of sciences and arts,LOCATED_IN,R|MK00
+B|LT|visagino savivaldybes administracija,LOCATED_IN,R|LT02
+B|RO|compania nationala aeroporturi bucuresti sa,LOCATED_IN,R|RO32
+B|HU|orszagos korhazi foigazgatosag,LOCATED_IN,R|HU11
+B|PL|szpital rejonowy im dr j rostka w raciborzu,LOCATED_IN,R|PL22
+B|NL|universitair medisch centrum groningen umcg poliklinische apotheek umcg,LOCATED_IN,R|NL11
+B|ES|gerencia del area sanitaria v gijon del servicio de salud del principado de asturias,LOCATED_IN,R|ES12
+B|RO|ministerul apararii um 02534 iasi,LOCATED_IN,R|RO21
+B|SE|uppsala universitet,LOCATED_IN,R|SE12
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w nowym miescie nad pilica,LOCATED_IN,R|PL92
+R|BE31,LOCATED_IN,R|BE
+B|BE|clinique saint pierre,LOCATED_IN,R|BE31
+B|ES|hospital universitario severo ochoa,LOCATED_IN,R|ES30
+B|PL|uniwersytet jana d ugosza w czestochowie,LOCATED_IN,R|PL22
+B|RO|spital clinic municipal filantropia craiova,LOCATED_IN,R|RO41
+B|HR|opca bolnica dr josip bencevic slavonski brod,LOCATED_IN,R|HR02
+B|RO|judetul vaslui,LOCATED_IN,R|RO21
+B|SE|lunds kommun,LOCATED_IN,R|SE22
+B|PL|szpital powiatowy im jana paw a ii w trzciance,LOCATED_IN,R|PL41
+B|PL|gmina miasto czestochowa,LOCATED_IN,R|PL22
+R|ITH2,LOCATED_IN,R|IT
+B|IT|azienda sanitaria universitaria integrata del trentino,LOCATED_IN,R|ITH2
+B|IT|arcs azienda regionale coordinamento per la salute,LOCATED_IN,R|ITH4
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w krotoszynie,LOCATED_IN,R|PL41
+B|IT|azienda ospedaliera universitaria policlinico tor vergata,LOCATED_IN,R|ITI4
+B|PL|siec badawcza ukasiewicz port polski osrodek rozwoju technologii,LOCATED_IN,R|PL51
+B|PL|zespo opieki zdrowotnej w swietoch owicach sp z o o w restrukturyzacji,LOCATED_IN,R|PL22
+B|IT|asl ta,LOCATED_IN,R|ITF4
+R|AT11,LOCATED_IN,R|AT
+B|AT|burgenlandische krankenanstalten gesellschaft m b h,LOCATED_IN,R|AT11
+R|DE11,LOCATED_IN,R|DE
+B|DE|rems murr kliniken ggmbh,LOCATED_IN,R|DE11
+B|PT|unidade local de saude do litoral alentejano epe,LOCATED_IN,R|PT18
+B|HR|istarski domovi zdravlja case della salute dell istria,LOCATED_IN,R|HR03
+B|FR|centre hospitalier du centre bretagne,LOCATED_IN,R|FRH0
+R|CH02,LOCATED_IN,R|CH
+B|CH|hfr hopital fribourgeois freiburger spital,LOCATED_IN,R|CH02
+B|NL|universiteit maastricht,LOCATED_IN,R|NL42
+B|IE|mater misericordiae university hospital ltd,LOCATED_IN,R|IE06
+B|ES|hospital clinico san carlos de madrid,LOCATED_IN,R|ES30
+B|CZ|ustav zivocisne fyziologie a genetiky av cr v v i,LOCATED_IN,R|CZ02
+B|DE|westpfalz klinikum gmbh,LOCATED_IN,R|DEB3
+B|PL|novum med sp z o o,LOCATED_IN,R|PL61
+B|MK|university clinic for infectious and febrile conditions skopje,LOCATED_IN,R|MK00
+B|HU|hodmezovasarhelyi makoi egeszsegugyi ellato kozpont,LOCATED_IN,R|HU33
+B|CZ|karlovarsky kraj,LOCATED_IN,R|CZ04
+B|AT|ordensklinikum linz gmbh elisabethinen,LOCATED_IN,R|AT31
+B|IT|a o ordine mauriziano di torino,LOCATED_IN,R|ITC1
+B|PL|dolnoslaskie centrum rehabilitacji i ortopedii spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL51
+B|PL|politechnika warszawska,LOCATED_IN,R|PL91
+B|CZ|kromerizska nemocnice a s,LOCATED_IN,R|CZ07
+B|ES|agencia de gestion agraria y pesquera de andalucia,LOCATED_IN,R|ES61
+R|EL52,LOCATED_IN,R|EL
+B|EL|424 424,LOCATED_IN,R|EL52
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w bydgoszczy,LOCATED_IN,R|PL61
+B|RO|spitalul municipal dej,LOCATED_IN,R|RO11
+B|LT|varenos rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|ES|secretaria general de la agencia estatal consejo superior de investigaciones cientificas,LOCATED_IN,R|ES30
+R|BG42,LOCATED_IN,R|BG
+B|BG|v,LOCATED_IN,R|BG42
+B|EL|251,LOCATED_IN,R|EL30
+B|IT|centrale unica di commitenza cucsa fvg,LOCATED_IN,R|ITH4
+R|anyw,LOCATED_IN,R|LT
+B|LT|viesoji istaiga centrine projektu valdymo agentura,LOCATED_IN,R|anyw
+B|LV|madonas novada pasvaldibas sia madonas slimnica,LOCATED_IN,R|LV00
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa im dr konrada vietha w radomiu,LOCATED_IN,R|PL92
+B|ES|presidencia de la diputacion provincial de alicante,LOCATED_IN,R|ES52
+B|FR|centre hospitalier universitaire de clermont ferrand,LOCATED_IN,R|FRK1
+B|IT|fondazione irccs san gerardo dei tintori di monza,LOCATED_IN,R|ITC4
+B|PL|15 wojskowy oddzia gospodarczy,LOCATED_IN,R|PL42
+B|PL|miasto nowy sacz centrum pozyskiwania funduszy i przedsiebiorczosci,LOCATED_IN,R|PL21
+B|SE|karlstads kommun,LOCATED_IN,R|SE31
+B|IT|asst melegnano e della martesana,LOCATED_IN,R|anyw
+B|PT|instituto portugues do sangue e da transplantacao ip,LOCATED_IN,R|PT11
+B|IT|asl roma 3,LOCATED_IN,R|ITI4
+B|RO|institutul national de recuperare medicina fizica si balneoclimatologie,LOCATED_IN,R|RO32
+B|IT|arcs azienda regionale di coordinamento per la salute,LOCATED_IN,R|ITH4
+B|PL|szpital im ryszarda rzepki w sulechowie,LOCATED_IN,R|PL43
+B|IT|a o ordine mauriziano torino,LOCATED_IN,R|anyw
+B|CZ|ustav pro peci o matku a dite,LOCATED_IN,R|CZ01
+B|DE|klinikum westmunsterland gmbh,LOCATED_IN,R|DEA3
+B|PL|wojewodzki inspektorat weterynarii w szczecinie,LOCATED_IN,R|PL42
+R|HU21,LOCATED_IN,R|HU
+B|HU|fejer varmegyei szent gyorgy egyetemi oktato korhaz,LOCATED_IN,R|HU21
+B|IT|asst di lodi,LOCATED_IN,R|ITC4
+B|PL|komenda g owna policji,LOCATED_IN,R|PL91
+B|IT|a s p palermo u o c approvvigionamenti,LOCATED_IN,R|ITG1
+B|ES|consorci hospitalari de vic,LOCATED_IN,R|ES51
+B|LT|viesoji istaiga radviliskio ligonine,LOCATED_IN,R|LT02
+B|PT|instituto nacional de investigacao agraria e veterinaria ip,LOCATED_IN,R|PT17
+B|ES|servicio gallego de salud area sanitaria de lugo a marina y monforte de lemos,LOCATED_IN,R|ES11
+B|FR|centre hospitalier de valence,LOCATED_IN,R|FRK2
+B|BE|cpas de charleroi,LOCATED_IN,R|BE32
+B|BE|ziekenhuis aan de stroom zas vzw,LOCATED_IN,R|BE21
+B|LT|moletu rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|RO|spitalul orasenesc ineu,LOCATED_IN,R|RO42
+B|PL|poddebickie centrum zdrowia sp z o o,LOCATED_IN,R|PL71
+B|DK|svendborg kommune,LOCATED_IN,R|DK03
+B|LV|sabiedriba ar ierobezotu atbildibu aluksnes slimnica,LOCATED_IN,R|LV00
+B|RO|spitalul clinic judetean de urgenta braila,LOCATED_IN,R|RO22
+B|LU|luxembourg institute of health,LOCATED_IN,R|LU00
+B|ES|osakidetza servicio vasco de salud centro vasco de transfusion y tejidos humanos,LOCATED_IN,R|ES21
+B|ES|galaria empresa publica de servizos sanitarios s a,LOCATED_IN,R|ES11
+B|ES|rectorado de la universidad de salamanca,LOCATED_IN,R|ES41
+B|PL|opolskie centrum ratownictwa medycznego,LOCATED_IN,R|PL52
+B|MK|phi university clinic for state cardiac surgery skopje,LOCATED_IN,R|MK00
+B|PL|miasto s upsk,LOCATED_IN,R|PL63
+B|LT|vsi plunges ligonine,LOCATED_IN,R|LT02
+B|MK|phi institute of transfusion medicine of republic of macedonia skopj,LOCATED_IN,R|MK00
+B|PL|31 wojskowy oddzia gospodarczy,LOCATED_IN,R|PL71
+B|LT|kaisiadoriu bendruju funkciju tarnyba,LOCATED_IN,R|LT02
+B|FR|centre hospitalier universitaire caen normandie,LOCATED_IN,R|FRD1
+B|RO|ministerul apararii nationale spitalul clinic militar de urgenta dr constantin papilian cluj napoca u m 02454,LOCATED_IN,R|RO11
+B|RO|spital clinic judetean de urgenta oradea,LOCATED_IN,R|RO11
+B|IE|university college dublin ucd,LOCATED_IN,R|IE06
+B|RO|spitalul municipal salonta,LOCATED_IN,R|RO11
+B|CZ|vojenska lazenska a rekreacni zarizeni prispevkova organizace,LOCATED_IN,R|CZ02
+B|DE|polizei berlin,LOCATED_IN,R|DE30
+B|EE|riigi kaitseinvesteeringute keskus,LOCATED_IN,R|EE00
+B|PL|powiat brzeski starostwo powiatowe w brzesku,LOCATED_IN,R|PL21
+B|SK|fakultna nemocnica s poliklinikou j a reimana presov,LOCATED_IN,R|SK04
+B|ES|rectorado de la universidad miguel hernandez de elche,LOCATED_IN,R|ES52
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w obornikach,LOCATED_IN,R|PL41
+B|IE|the national maternity hospital 233,LOCATED_IN,R|IE06
+B|PL|szpital rejonowy w raciborzu im dr jozefa rostka,LOCATED_IN,R|PL22
+B|PL|inwestycje medyczne odzkiego sp z o o,LOCATED_IN,R|PL71
+B|ES|conselleria de sanidad,LOCATED_IN,R|ES11
+B|DE|generalzolldirektion zentrale beschaffungsstelle der bundesfinanzverwaltung,LOCATED_IN,R|DE71
+B|ES|area sanitaria de ourense verin y o barco de valdeorras,LOCATED_IN,R|ES11
+B|PL|powiat garwolinski starostwo powiatowe w garwolinie,LOCATED_IN,R|PL91
+B|LV|sia veselibas centrs bikernieki,LOCATED_IN,R|LV00
+B|PL|samodzielny zespo publicznych zak adow lecznictwa otwartego warszawa bemowo w ochy,LOCATED_IN,R|PL91
+B|FR|hospices civils de lyon,LOCATED_IN,R|FRK2
+B|RO|spitalul clinic de obstetrica ginecologie dr i a sbarcea brasov,LOCATED_IN,R|RO12
+B|PL|bielskie pogotowie ratunkowe,LOCATED_IN,R|PL22
+B|RO|orasul targu neamt,LOCATED_IN,R|RO21
+B|IT|azienda regionale di coordinamento per la salute arcs,LOCATED_IN,R|ITH4
+B|DK|ringk bing skjern kommune,LOCATED_IN,R|DK04
+R|DE27,LOCATED_IN,R|DE
+B|DE|klinikverbund allgau ggmbh,LOCATED_IN,R|DE27
+B|IT|azienda sanitaria provinciale di enna,LOCATED_IN,R|ITG1
+B|PL|gmina miasto ostrow wielkopolski,LOCATED_IN,R|PL41
+B|RO|sc sanador srl,LOCATED_IN,R|RO32
+B|ES|gerencia del area sanitaria vi del servicio de salud del principado de asturias,LOCATED_IN,R|ES12
+B|RO|administratia nationala apele romane,LOCATED_IN,R|RO32
+B|HR|imunoloski zavod,LOCATED_IN,R|HR05
+B|PL|wielospecjalistyczny szpital miejski im jozefa strusia w poznaniu,LOCATED_IN,R|PL41
+B|HR|istarska zupanija,LOCATED_IN,R|HR03
+B|FR|filieris,LOCATED_IN,R|FR10
+B|MK|phi health centre krusevo,LOCATED_IN,R|MK00
+B|DE|labor berlin charite vivantes gmbh,LOCATED_IN,R|DE30
+B|SK|zachranna sluzba kosice,LOCATED_IN,R|SK04
+B|ES|institut d assistencia sanitaria ias,LOCATED_IN,R|ES51
+B|ES|corporacio de salut del maresme i la selva,LOCATED_IN,R|ES51
+B|HU|dunaujvarosi szent pantaleon korhaz rendelointezet,LOCATED_IN,R|HU21
+B|LV|valsts aizsardzibas logistikas un iepirkumu centrs,LOCATED_IN,R|LV00
+B|BE|asbl sante et prevoyance clinique saint luc bouge,LOCATED_IN,R|BE35
+B|PL|narodowy fundusz zdrowia,LOCATED_IN,R|PL91
+B|ES|jefatura de asuntos economicos de la guardia civil,LOCATED_IN,R|ES30
+B|IE|limerick and clare education and training board,LOCATED_IN,R|IE05
+B|SK|univerzitna nemocnica l pasteura kosice,LOCATED_IN,R|SK04
+B|PL|miasto ruda slaska,LOCATED_IN,R|PL22
+B|PL|akademia gorniczo hutnicza im stanis awa staszica w krakowie,LOCATED_IN,R|PL21
+B|PT|universidade do porto,LOCATED_IN,R|PT11
+B|PL|politechnika poznanska,LOCATED_IN,R|PL41
+B|RO|judetul satu mare,LOCATED_IN,R|RO11
+B|FR|universite de bordeaux,LOCATED_IN,R|FRI1
+B|MK|health centre sveti nikole,LOCATED_IN,R|MK00
+B|DE|kliniken landkreis heidenheim ggmbh,LOCATED_IN,R|DE11
+B|ES|salut catalunya central,LOCATED_IN,R|ES51
+B|IT|ares sardegna,LOCATED_IN,R|ITG2
+B|PL|miejskie centrum opieki dla osob starszych przewlekle niepe nosprawnych oraz niesamodzielnych w krakowie,LOCATED_IN,R|PL21
+B|DE|teilnehmende gesundheitseinrichtungen der ekk plus gmbh und der agkamed gmbh,LOCATED_IN,R|DEA1
+B|BE|heilighartziekenhuis lier,LOCATED_IN,R|BE21
+B|DE|kommunalunternehmen klinikum altmuhlfranken,LOCATED_IN,R|DE25
+B|DE|kreis steinfurt,LOCATED_IN,R|DEA3
+B|IT|autonome provinz bozen abteilung hochbau und technischer dienst amt fur sanitatsbauten,LOCATED_IN,R|ITH1
+B|RO|u m 02482,LOCATED_IN,R|RO32
+R|EL43,LOCATED_IN,R|EL
+B|EL|7,LOCATED_IN,R|EL43
+B|PL|powiat bierunsko ledzinski,LOCATED_IN,R|PL22
+B|RO|directia generala de asistenta sociala si protectia copilului bacau,LOCATED_IN,R|RO21
+B|PL|regionalne centrum krwiodawstwa i kwiolecznictwa w raciborzu,LOCATED_IN,R|PL22
+B|IT|aria azienda regionale per l innovazione e gli acquisti s p a,LOCATED_IN,R|ITC4
+B|FR|ght haute corse,LOCATED_IN,R|FRM0
+B|FR|hospices civils de lyon etablissement support du ght val rhone centre direction des achats,LOCATED_IN,R|FRK2
+B|SK|ministerstvo investicii regionalneho rozvoja a informatizacie slovenskej republiky,LOCATED_IN,R|SK01
+B|PL|regionalne centrum krwiodawstwa i krwiolecznictwa w gdansku,LOCATED_IN,R|PL63
+B|CZ|mmn a s,LOCATED_IN,R|CZ05
+B|PL|szpital lipno sp z o o,LOCATED_IN,R|PL61
+B|CZ|nemocnice cesky krumlov a s,LOCATED_IN,R|CZ03
+B|FR|centre hospitalier universitaire de reims,LOCATED_IN,R|FRF2
+B|IT|asl no di novara,LOCATED_IN,R|ITC1
+B|CZ|moravskoslezsky kraj,LOCATED_IN,R|CZ08
+B|PL|116 szpital wojskowy z przychodnia samodzielny publiczny zak ad opieki zdrowotnej w opolu,LOCATED_IN,R|PL52
+B|FR|universite de lorraine,LOCATED_IN,R|FRF3
+B|HR|hrvatski zavod za transfuzijsku medicinu,LOCATED_IN,R|HR05
+B|BE|sck cen stichting van openbaar nut,LOCATED_IN,R|BE21
+B|EE|politsei ja piirivalveamet,LOCATED_IN,R|EE00
+B|IE|royal college of surgeons in ireland 362,LOCATED_IN,R|IE06
+B|HU|bacs kiskun varmegyei oktatokorhaz,LOCATED_IN,R|HU33
+B|HR|opca zupanijska bolnica pozega,LOCATED_IN,R|HR02
+B|GE|ministry of internally displaced persons from the occupied territories labour health and social affairs of georgia,LOCATED_IN,R|GE
+R|ES64,LOCATED_IN,R|ES
+B|ES|gerencia de atencion sanitaria de melilla instituto nacional de gestion sanitaria,LOCATED_IN,R|ES64
+B|DE|logistik zentrum niedersachsen landesbetrieb au enstelle hannover,LOCATED_IN,R|DE92
+R|BG41,LOCATED_IN,R|BG
+B|BG|xxv,LOCATED_IN,R|BG41
+B|RO|spitalul municipal dr pop mircea marghita,LOCATED_IN,R|RO11
+B|IT|u o c provveditorato ospedali riuniti villa sofia cervello,LOCATED_IN,R|ITG1
+B|PL|uniwersyteckim centrum zdrowia kobiety i noworodka warszawskiego uniwersytetu medycznego spo ka z o o,LOCATED_IN,R|PL91
+B|IT|fondazione irccs san gerardo dei tintori,LOCATED_IN,R|ITC4
+B|PL|pomorska medyczna szko a policealna w gdansku,LOCATED_IN,R|PL63
+R|DEA5,LOCATED_IN,R|DE
+B|DE|bau und liegenschaftsbetrieb nrw dortmund,LOCATED_IN,R|DEA5
+B|DE|berufsgenossenschaftliches universitatsklinikum bergmannsheil ggmbh,LOCATED_IN,R|DEA5
+B|RO|spitalul clinic de boli infectioase sf cuv parascheva galati,LOCATED_IN,R|RO22
+B|DE|bg kliniken ludwigshafen und tubingen ggmbh,LOCATED_IN,R|DEB3
+B|RO|spitalul clinic de recuperare medicina fizica si balneologie eforie nord,LOCATED_IN,R|RO22
+B|RO|spitalul clinic de pneumoftiziologie leon daniello,LOCATED_IN,R|RO11
+B|ES|departamento de salud de gandia direccion economica gerencia,LOCATED_IN,R|ES52
+B|DE|bg kliniken klinikverbund der gesetzlichen unfallversicherung ggmbh,LOCATED_IN,R|DE30
+B|IT|azienda socio sanitaria territoriale di lodi,LOCATED_IN,R|ITC4
+B|PL|wojewodzki szpital rehabilitacyjny dla dzieci w ameryce,LOCATED_IN,R|PL62
+B|CZ|nemocnice tabor a s,LOCATED_IN,R|CZ03
+B|IT|azienda sanitaria territoriale di ancona soggetto aggregatore in avvalimento per regione marche,LOCATED_IN,R|ITI3
+B|RO|judetul suceava,LOCATED_IN,R|RO21
+B|BE|klinik sankt josef vog,LOCATED_IN,R|BE33
+B|IT|asst degli spedali civili di brescia,LOCATED_IN,R|ITC4
+B|IT|azienda ulss n 1 dolomiti,LOCATED_IN,R|ITH3
+B|FR|institut curie,LOCATED_IN,R|FR10
+B|BE|zorgbedrijf antwerpen welzijnsvereniging,LOCATED_IN,R|BE21
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji w kielcach im sw jana paw a ii,LOCATED_IN,R|PL72
+B|PL|wojewodzka stacja pogotowia ratunkowego w szczecinie,LOCATED_IN,R|PL42
+B|PL|uniwersytet zielonogorski,LOCATED_IN,R|PL43
+B|ES|servizo galego de saude area sanitaria de vigo,LOCATED_IN,R|ES11
+B|PL|wojewodzka stacja sanitarno epidemiologiczna,LOCATED_IN,R|PL51
+B|RO|municipiul caracal,LOCATED_IN,R|RO41
+B|IT|gestione approvvigionamenti di beni servizi e logistica,LOCATED_IN,R|ITI3
+B|PL|szpital powiatowy w gryfinie spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL42
+B|IT|azienda ospedaliera universitaria di modena,LOCATED_IN,R|ITH5
+B|ES|departamento de salud valencia dr peset direccion economica gerencia,LOCATED_IN,R|ES52
+B|PL|szpital w kamieniu pomorskim sp z o o,LOCATED_IN,R|PL42
+B|BE|ulb hopital erasme,LOCATED_IN,R|BE10
+B|PL|ratownictwo medyczne w zywcu,LOCATED_IN,R|PL22
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w rawie mazowieckiej,LOCATED_IN,R|PL71
+B|PL|miasto bielsko bia a urzad miejski w bielsku bia ej,LOCATED_IN,R|PL22
+B|FR|conseil departemental du nord,LOCATED_IN,R|FRE1
+R|PT20,LOCATED_IN,R|PT
+B|PT|direcao regional da saude,LOCATED_IN,R|PT20
+B|PL|powiatowa stacja sanitarno epidemiologiczna w czestochowie,LOCATED_IN,R|PL22
+B|CZ|aquaklim s r o,LOCATED_IN,R|CZ08
+B|MK|university clinic of rheumatology,LOCATED_IN,R|MK00
+B|LV|latvijas nedzirdigo savieniba,LOCATED_IN,R|LV00
+B|BE|spf sante publique securite de la chaine alimentaire et environnement,LOCATED_IN,R|BE10
+B|DE|heidekreis klinikum ggmbh,LOCATED_IN,R|DE93
+B|FR|centre hospitalier robert pax sarreguemines,LOCATED_IN,R|FRF3
+B|RO|spital municipal gheorgheni,LOCATED_IN,R|RO12
+B|NO|universitetet i bergen,LOCATED_IN,R|NO0A
+B|IT|asst fatebenefratelli sacco,LOCATED_IN,R|ITC4
+B|ES|gerencia sector sanitario de alcaniz,LOCATED_IN,R|ES24
+B|PL|samodzielne publiczne pogotowie ratunkowe w krosnie,LOCATED_IN,R|PL82
+B|DE|hochtaunus kliniken ggmbh,LOCATED_IN,R|DE71
+B|PL|szpital uniwersytecki im karola marcinkowskiego w zielonej gorze sp z o o,LOCATED_IN,R|PL43
+B|ES|hospital intermutual de euskadi centro mancomunado de mutuas de accidentes de trabajo y enfermadades profesionales de la seguridad social,LOCATED_IN,R|ES21
+B|IT|irccs gaslini,LOCATED_IN,R|ITC3
+R|FRJ2,LOCATED_IN,R|FR
+B|FR|31 chu,LOCATED_IN,R|FRJ2
+B|BE|az klina,LOCATED_IN,R|BE21
+B|FI|hus group the joint authority for helsinki and uusimaa,LOCATED_IN,R|FI1B
+B|SE|mkb fastighets aktiebolag,LOCATED_IN,R|SE22
+B|NO|oslo university hospital,LOCATED_IN,R|NO08
+B|NL|modulaire gemeenschappelijke regeling sociaal domein limburg noord,LOCATED_IN,R|NL
+B|IT|ares azienda regionale della salute,LOCATED_IN,R|ITG2
+B|HU|budapesti uzsoki utcai korhaz,LOCATED_IN,R|HU11
+B|RO|institutul de diagnostic si sanatate animala,LOCATED_IN,R|RO32
+B|SK|univerzita pavla jozefa safarika v kosiciach,LOCATED_IN,R|SK04
+B|FR|centre hospitalier de beziers,LOCATED_IN,R|FRJ1
+B|SK|institut nuklearnej a molekularnej mediciny,LOCATED_IN,R|SK04
+B|PL|areszt sledczy w bytomiu,LOCATED_IN,R|PL22
+B|ES|gerencia del area sanitaria i jarrio del servicio de salud del principado de asturias,LOCATED_IN,R|ES12
+B|SI|nacionalni laboratorij za zdravje okolje in hrano,LOCATED_IN,R|SI03
+B|IT|uoc provveditorato,LOCATED_IN,R|ITF3
+B|PL|szko a g owna gospodarstwa wiejskiego w warszawie,LOCATED_IN,R|PL91
+B|BE|spf justice,LOCATED_IN,R|BE10
+B|PL|szpital specjalistyczny im edmunda biernackiego w mielcu,LOCATED_IN,R|PL82
+B|HR|opca bolnica dubrovnik,LOCATED_IN,R|HR03
+B|FR|conseil departemental du pas de calais,LOCATED_IN,R|FRE1
+B|PL|jednostka wojskowa nr 6021,LOCATED_IN,R|PL91
+B|FR|cpam de paris,LOCATED_IN,R|FR10
+B|DE|medizinische hochschule hannover,LOCATED_IN,R|DE92
+B|PT|servico de utilizacao comum dos hospitais,LOCATED_IN,R|PT17
+B|LT|ignalinos rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|SK|zachranna zdravotna sluzba bratislava,LOCATED_IN,R|SK01
+B|DE|jva castrop rauxel zentralstelle fur das beschaffungswesen im justizvollzug,LOCATED_IN,R|DEA3
+B|HR|klinika za djecje bolesti zagreb,LOCATED_IN,R|HR05
+B|PL|narodowe centrum badan jadrowych osrodek radioizotopow polatom,LOCATED_IN,R|PL91
+B|ES|direccion gerencia de atencion primaria de toledo,LOCATED_IN,R|ES42
+B|PL|instytut chemii bioorganicznej polskiej akademii nauk,LOCATED_IN,R|PL41
+B|PT|unidade local de saude de braga e p e,LOCATED_IN,R|PT11
+B|HU|del pesti centrumkorhaz orszagos hematologiai es infektologiai intezet,LOCATED_IN,R|HU11
+B|HU|jasz nagykun szolnok varmegyei hetenyi geza korhaz rendelointezet,LOCATED_IN,R|HU32
+B|IE|irish blood transfusion service,LOCATED_IN,R|IE06
+B|FR|centre hospitalier de macon,LOCATED_IN,R|FRC1
+B|ES|fundacio josep finestres,LOCATED_IN,R|ES51
+B|BE|centre hospitalier epicura a s b l,LOCATED_IN,R|BE32
+B|RO|institutul de biologie si patologie celulara nicolae simionescu,LOCATED_IN,R|RO32
+B|RO|judetul teleorman,LOCATED_IN,R|RO31
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w kole,LOCATED_IN,R|PL41
+B|PL|wojewodzki inspektorat transportu drogowego w radomiu,LOCATED_IN,R|PL92
+B|BE|vitaz vzw,LOCATED_IN,R|BE23
+B|PL|powiatowe centrum zdrowia samodzielny publiczny zespo przychodni specjalistycznych we w oc awku,LOCATED_IN,R|PL61
+B|ES|agencia madrilena de atencion social,LOCATED_IN,R|ES30
+B|PL|szpital powiatowy w ketrzynie,LOCATED_IN,R|PL62
+B|DE|muhlenkreiskliniken aor,LOCATED_IN,R|DEA4
+B|CZ|zdravotnicka zachranna sluzba hl m prahy,LOCATED_IN,R|CZ01
+B|SK|lubovnianska nemocnica n o,LOCATED_IN,R|SK04
+R|DE14,LOCATED_IN,R|DE
+B|DE|universitatsklinikum tubingen,LOCATED_IN,R|DE14
+B|FR|chu d angers,LOCATED_IN,R|FRG0
+B|SE|ornskoldsviks kommun,LOCATED_IN,R|SE32
+B|ES|consorci sanitari de l alt penedes i garraf,LOCATED_IN,R|ES51
+B|IT|suar regione liguria,LOCATED_IN,R|ITC3
+B|PL|gmina miasto szczecin zarzad drog i transportu miejskiego w szczecinie,LOCATED_IN,R|PL42
+B|PL|zespo opieki zdrowotnej w strzyzowie,LOCATED_IN,R|PL82
+B|LT|valstybes sienos apsaugos tarnyba prie lietuvos respublikos vidaus reikalu ministerijos,LOCATED_IN,R|LT01
+B|ES|gerencia de atencion especializada hospital clinico univ de valladolid,LOCATED_IN,R|ES41
+B|LT|vsi alytaus poliklinika pv,LOCATED_IN,R|LT02
+B|PL|wojewodzka stacja pogotowia ratunkowego sp zoz w zielonej gorze,LOCATED_IN,R|PL43
+B|HR|psihijatrijska bolnica ugljan,LOCATED_IN,R|HR03
+B|HR|opca bolnica virovitica,LOCATED_IN,R|HR02
+B|LV|valsts asinsdonoru centrs,LOCATED_IN,R|LV00
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej szpital nr 2 im dr tadeusza boczonia w mys owicach,LOCATED_IN,R|PL22
+B|SE|kungsbacka kommun,LOCATED_IN,R|SE23
+R|DED4,LOCATED_IN,R|DE
+B|DE|klinikum chemnitz ggmbh c o klinikum chemnitz logistik u wirtschaftsgesellschaft mbh,LOCATED_IN,R|DED4
+B|PL|podhalanski szpital specjalistyczny w nowym targu,LOCATED_IN,R|PL21
+B|ES|hospital comarcal d amposta s a m,LOCATED_IN,R|ES51
+B|RO|spitalul judetean de urgenta valcea,LOCATED_IN,R|RO41
+R|anyw,LOCATED_IN,R|FI
+B|FI|lansi uudenmaan hyvinvointialue,LOCATED_IN,R|anyw
+B|LV|sia rigas veselibas centrs,LOCATED_IN,R|LV00
+B|RO|spitalul clinic filantropia,LOCATED_IN,R|RO32
+B|RO|sanatoriul balnear si de recuperare techirghiol,LOCATED_IN,R|RO22
+B|RO|universitatea de vest din timisoara,LOCATED_IN,R|RO42
+B|ES|alcaldia del ayuntamiento de ponferrada,LOCATED_IN,R|ES41
+B|PL|szpital powiatowy im pra ata j glowatzkiego,LOCATED_IN,R|PL52
+B|PL|komenda powiatowa panstwowej strazy pozarnej w krasniku,LOCATED_IN,R|PL81
+B|IE|central remedial clinic,LOCATED_IN,R|IE06
+B|MK|agency for medicines and medical devices malmed,LOCATED_IN,R|MK00
+B|SE|folkhalsomyndigheten,LOCATED_IN,R|SE11
+B|NL|gemeente rotterdam,LOCATED_IN,R|NL33
+R|NO09,LOCATED_IN,R|NO
+B|NO|kristiansand kommune,LOCATED_IN,R|NO09
+B|PL|107 szpital wojskowy z przychodnia samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL42
+B|IT|innovapuglia s p a,LOCATED_IN,R|ITF4
+B|ES|junta de gobierno de la fundacion de oftalmologia medica de la comunitat valenciana,LOCATED_IN,R|ES52
+B|CZ|ministerstvo vnitra,LOCATED_IN,R|CZ01
+B|NL|gemeente amsterdam,LOCATED_IN,R|NL32
+B|FR|region centre val de loire,LOCATED_IN,R|FRB0
+B|PL|szpital miejski im jana gardu y w swinoujsciu sp z o o,LOCATED_IN,R|PL42
+B|SE|serviceforvaltningen,LOCATED_IN,R|SE11
+B|SK|slovenska technicka univerzita v bratislave,LOCATED_IN,R|SK01
+B|RO|directia generala de asistenta sociala si protectia copilului vaslui,LOCATED_IN,R|RO21
+B|IT|asst spedali civili di brescia,LOCATED_IN,R|ITC4
+B|DE|landkreis mecklenburgische seenplatte,LOCATED_IN,R|DE80
+B|PL|milickie centrum medyczne spo ka z ograniczona odpowiedzialnoscia w restrukturyzacji,LOCATED_IN,R|PL51
+B|SE|goteborgs universitet,LOCATED_IN,R|SE23
+B|PL|powiat sochaczewski reprezentowany przez zarzad powiatu,LOCATED_IN,R|PL92
+B|ES|conselleria de servicios sociales familia e infancia,LOCATED_IN,R|ES52
+B|CZ|nemocnice pelhrimov prispevkova organizace,LOCATED_IN,R|CZ06
+B|CZ|nemocnice milosrdnych bratri prispevkova organizace,LOCATED_IN,R|CZ06
+B|LV|nacionalais veselibas dienests,LOCATED_IN,R|LV00
+B|LV|valsts izglitibas attistibas agentura,LOCATED_IN,R|LV00
+B|DE|kreisklinikum siegen gmbh,LOCATED_IN,R|DEA5
+B|RO|judetul mehedinti,LOCATED_IN,R|RO41
+B|BE|cpas de la louviere,LOCATED_IN,R|BE32
+B|PL|akademia zamojska,LOCATED_IN,R|PL81
+B|SI|zdravstveni dom lenart,LOCATED_IN,R|SI03
+B|RO|serviciul de ambulanta judetean prahova,LOCATED_IN,R|RO31
+B|DE|stadt leipzig,LOCATED_IN,R|DED5
+B|LV|jelgavas valstspilsetas pasvaldiba,LOCATED_IN,R|LV00
+B|PL|zachodnie centrum medyczne sp z o o w krosnie odrzanskim,LOCATED_IN,R|PL43
+B|RO|ministerul apararii u m 02412 bucuresti,LOCATED_IN,R|RO32
+B|FR|universite de rennes,LOCATED_IN,R|FRH0
+B|PL|powiat otwocki,LOCATED_IN,R|PL91
+R|BG32,LOCATED_IN,R|BG
+B|BG|1,LOCATED_IN,R|BG32
+B|MD|ip centrul republican experimental protezare ortopedie si reabilitare,LOCATED_IN,R|MD
+B|NO|abakus as,LOCATED_IN,R|NO02
+B|PL|g owny inspektorat jakosci handlowej artyku ow rolno spozywczych,LOCATED_IN,R|PL91
+B|IT|a o ordine mauriziano,LOCATED_IN,R|ITC1
+B|RO|spitalul orasenesc dr gheorghe constantinescu bumbesti jiu,LOCATED_IN,R|RO41
+B|CZ|nemocnice trebic prispevkova organizace,LOCATED_IN,R|CZ06
+B|HU|eszak budai szent janos centrumkorhaz,LOCATED_IN,R|HU11
+B|PL|gminny zak ad opieki zdrowotnej,LOCATED_IN,R|PL21
+B|PL|medyczne centrum innowacji wroc aw spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL51
+B|PL|powiat przasnyski,LOCATED_IN,R|PL92
+B|ES|ics hospital universitari vall hebron,LOCATED_IN,R|ES51
+B|ES|departamento de salud de vinaroz direccion economica gerencia,LOCATED_IN,R|ES52
+B|LV|daugavpils universitate,LOCATED_IN,R|LV00
+B|IT|asl fg,LOCATED_IN,R|ITF4
+B|ES|delegacion provincial de la consejeria de bienestar social en toledo,LOCATED_IN,R|ES42
+B|PL|instytut medycyny doswiadczalnej i klinicznej im miros awa mossakowskiego pan,LOCATED_IN,R|PL91
+B|NO|bod kommune,LOCATED_IN,R|NO07
+B|BE|aptaskil asbl,LOCATED_IN,R|BE32
+B|LV|sabiedriba ar ierobezotu atbildibu ogres rajona slimnica,LOCATED_IN,R|LV00
+B|ES|servizo galego de saude area sanitaria de ferrol,LOCATED_IN,R|ES11
+B|IT|a o sant anna e san sebastiano,LOCATED_IN,R|ITF3
+B|IT|regione toscana,LOCATED_IN,R|ITI1
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej szpital im dr j dietla w krynicy zdroju,LOCATED_IN,R|PL21
+B|SE|sveriges lantbruksuniversitet,LOCATED_IN,R|SE12
+B|IT|azienda socio sanitaria territoriale della valtellina e dell alto lario,LOCATED_IN,R|ITC4
+B|ES|osakidetza servicio vasco de salud unidad territorial emergencias impulsora,LOCATED_IN,R|ES21
+B|DE|rkh regionale kliniken holding und services gmbh,LOCATED_IN,R|DE11
+R|DE24,LOCATED_IN,R|DE
+B|DE|sana klinikum hof gmbh,LOCATED_IN,R|DE24
+B|IT|a r n a s garibaldi catania ufficio provveditorato,LOCATED_IN,R|ITG1
+B|DE|rettungsdienst des landkreises elbe elster,LOCATED_IN,R|DE40
+B|RO|banca nationala a romaniei,LOCATED_IN,R|RO32
+B|LV|sabiedriba ar ierobezotu atbildibu zemgales veselibas centrs,LOCATED_IN,R|LV00
+B|PL|szko a aspirantow panstwowej strazy pozarnej,LOCATED_IN,R|PL21
+B|PT|unidade local de saude de castelo branco epe,LOCATED_IN,R|PT16
+B|PL|specjalistyczny zespo gruzlicy i chorob p uc,LOCATED_IN,R|PL42
+B|PL|milickie centrum medyczne sp z o o w restrukturyzacji,LOCATED_IN,R|PL51
+B|ES|gerencia de servicios sanitarios del area de salud de lanzarote,LOCATED_IN,R|ES70
+B|RO|spitalul municipal dr gheorghe marinescu tarnaveni,LOCATED_IN,R|RO12
+B|PL|wojewodzka stacja sanitarno epidemiologiczna w olsztynie,LOCATED_IN,R|PL62
+B|PL|wojewodzka stacja sanitarno epidemiologiczna w opolu,LOCATED_IN,R|PL52
+B|BE|chu brugmann,LOCATED_IN,R|BE10
+B|DE|erzgebirgsklinikum ggmbh,LOCATED_IN,R|DED4
+B|LV|sabiedriba ar ierobezotu atbildibu cesu klinika,LOCATED_IN,R|LV00
+B|PL|in life instytut rozrodu zwierzat i badan zywnosci polskiej akademii nauk,LOCATED_IN,R|PL62
+B|ES|hospital universitario principe de asturias,LOCATED_IN,R|ES30
+B|MK|jzu univerzitetska klinika za gastroenterohepatologiju,LOCATED_IN,R|MK00
+B|RO|institutul national de hematologie transfuzionala prof dr c t nicolau,LOCATED_IN,R|RO32
+B|RO|centrul medical de diagnostic si tratament ambulatoriu ploiesti,LOCATED_IN,R|RO31
+B|ES|servicio de emergencias sanitarias de la comunitat valenciana direccion economica gerencia,LOCATED_IN,R|ES52
+B|DE|zentralklinik ostfriesische meere ggmbh,LOCATED_IN,R|DE94
+B|DE|rkh kliniken ludwigsburg bietigheim ggmbh,LOCATED_IN,R|DE11
+B|EL|401,LOCATED_IN,R|EL30
+B|NO|fredrikstad kommune,LOCATED_IN,R|NO08
+B|BE|az turnhout vzw,LOCATED_IN,R|BE21
+B|PT|unidade local de saude de entre o douro e vouga epe,LOCATED_IN,R|PT11
+B|HU|orszagos koranyi pulmonologiai intezet,LOCATED_IN,R|HU11
+B|DE|kmg klinikum thuringen brandenburg gmbh,LOCATED_IN,R|DEG0
+B|CZ|mestska nemocnice caslav,LOCATED_IN,R|CZ02
+B|ES|rectorado de la universidad de zaragoza,LOCATED_IN,R|ES24
+B|HU|soproni erzsebet oktato korhaz es rehabilitacios intezet,LOCATED_IN,R|HU22
+B|ES|director a de gestion de la fundacion de investigacion biomedica de salamanca,LOCATED_IN,R|ES41
+B|LU|hopitaux robert schuman s a,LOCATED_IN,R|LU00
+B|EE|as eesti varude keskus,LOCATED_IN,R|EE00
+B|IT|fondazione istituto g giglio cefalu,LOCATED_IN,R|ITG1
+B|RO|institutul national de cercetare dezvoltare in domeniul patologiei si stiintelor biomedicale victor babes,LOCATED_IN,R|RO32
+B|ES|ayuntamiento de herreruela,LOCATED_IN,R|ES43
+B|CZ|univerzita karlova prirodovedecka fakulta,LOCATED_IN,R|CZ01
+B|DE|rettungsdienst kooperation in schleswig holstein ggmbh,LOCATED_IN,R|DEF0
+B|IT|fondazione irccs istituto nazionale dei tumori,LOCATED_IN,R|ITC4
+B|DE|klinikum oberberg gmbh,LOCATED_IN,R|DEA2
+B|PL|okregowy inspektorat s uzby wieziennej w katowicach,LOCATED_IN,R|PL22
+B|RO|orasul victoria,LOCATED_IN,R|RO12
+B|RO|inspectoratul de jandarmi judetean maramures,LOCATED_IN,R|RO11
+B|IT|consip s p a,LOCATED_IN,R|ITI4
+B|DE|stadt frankfurt am main branddirektion,LOCATED_IN,R|DE71
+B|PL|podkarpacka stacja pogotowia ratunkowego w mielcu,LOCATED_IN,R|PL82
+B|PL|zespo opieki zdrowotnej w wagrowcu,LOCATED_IN,R|PL41
+B|DE|kreiskliniken gunzburg krumbach,LOCATED_IN,R|DE27
+B|SK|banskobystricky samospravny kraj,LOCATED_IN,R|SK03
+B|RO|centrul medical de evaluare terapie educatie medicala specifica si recup pentru copii si tineri cristian serban buzias,LOCATED_IN,R|RO42
+B|PL|wojewodztwo podlaskie,LOCATED_IN,R|PL84
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w swidniku,LOCATED_IN,R|PL81
+B|DE|universitatsmedizin rostock,LOCATED_IN,R|DE80
+B|RO|primaria municipiului fagaras,LOCATED_IN,R|RO12
+B|DE|ministerium fur schule und bildung nrw,LOCATED_IN,R|DEA1
+B|PL|powiatowe centrum medyczne sp z o o szpital powiatowy w wieruszowie,LOCATED_IN,R|PL71
+B|FR|groupement hospitalier de territoire de l indre,LOCATED_IN,R|FRB0
+B|PL|sp zoz szpital psychiatryczny,LOCATED_IN,R|PL22
+B|RO|serviciul de ambulanta al judetului cluj,LOCATED_IN,R|RO11
+B|DE|delme klinikum delmenhorst gmbh,LOCATED_IN,R|DE94
+B|NO|oslo kommune v sykehjemsetaten,LOCATED_IN,R|NO08
+B|DE|universitatsklinikum ulm bereich iv 2 vergabemanagement und projekteinkauf vergabestelle,LOCATED_IN,R|DE14
+B|FR|institut polytechnique unilasalle,LOCATED_IN,R|FRD2
+B|SI|univerzitetna klinika za pljucne bolezni in alergijo golnik,LOCATED_IN,R|SI04
+R|DE23,LOCATED_IN,R|DE
+B|DE|klinikum st marien amberg,LOCATED_IN,R|DE23
+B|FR|ccas de montpellier,LOCATED_IN,R|FRJ1
+B|PL|34 wojskowy oddzia gospodarczy,LOCATED_IN,R|PL82
+B|CZ|moravskoslezska nemocnice karvina raj prispevkova organizace,LOCATED_IN,R|CZ08
+B|DE|klinikum gutersloh gemeinnutzige gmbh,LOCATED_IN,R|DEA4
+B|LU|centre hospitalier du nord,LOCATED_IN,R|LU00
+B|DE|klinikum lippe gmbh,LOCATED_IN,R|DEA4
+B|DE|stadtisches klinikum karlsruhe ggmbh,LOCATED_IN,R|DE12
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej ministerstwa spraw wewnetrznych i administracji,LOCATED_IN,R|PL42
+B|HU|orszagos mentoszolgalat,LOCATED_IN,R|HU11
+B|ES|gerencia del instituto insular de atencion social y sociosanitaria iass,LOCATED_IN,R|ES70
+B|PL|szpital w kamieniu pomorskim spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL42
+B|PL|uniwersytet papieski jana paw a ii w krakowie,LOCATED_IN,R|PL21
+B|LV|socialas integracijas valsts agentura,LOCATED_IN,R|LV00
+B|PL|25 wojskowy oddzia gospodarczy w bia ymstoku,LOCATED_IN,R|PL84
+B|PL|wojskowe centrum krwiodawstwa i krwiolecznictwa samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL91
+R|ALZZ,LOCATED_IN,R|PL
+B|PL|krajowa izba odwo awcza,LOCATED_IN,R|ALZZ
+B|RO|spitalul municipal sighisoara,LOCATED_IN,R|RO12
+B|PL|kujawsko pomorskie inwestycje medyczne sp z o o,LOCATED_IN,R|PL61
+B|DK|herning kommune,LOCATED_IN,R|DK04
+B|PL|uniwersytet wroc awski,LOCATED_IN,R|PL51
+B|PL|brzeskie centrum medyczne samodzielny publiczny zak ad opieki,LOCATED_IN,R|PL52
+B|NO|oslo universitetssykehus hf,LOCATED_IN,R|NO08
+B|ES|gerencia de asistencia sanitaria de segovia,LOCATED_IN,R|ES41
+B|IE|trinity college dublin the university of dublin 336,LOCATED_IN,R|IE06
+B|LT|greitosios medicinos pagalbos tarnyba pv,LOCATED_IN,R|LT02
+B|LV|sabiedriba ar ierobezotu atbildibu jelgavas klinika,LOCATED_IN,R|LV00
+B|FR|centre hospitalier universitaire amiens picardie,LOCATED_IN,R|FRE2
+B|IT|azienda ospedaliero universitaria delle marche so affidamento contratti pubblici,LOCATED_IN,R|ITI3
+B|DE|deutsche rentenversicherung nordbayern,LOCATED_IN,R|DE24
+B|PL|samodzielny publiczny zespo opieki zdrowotnej w bogatyni,LOCATED_IN,R|PL51
+B|CZ|dop hc s r o,LOCATED_IN,R|CZ04
+B|SI|urad republike slovenije za investicije v zdravstvu,LOCATED_IN,R|SI04
+B|PL|okregowy inspektorat s uzby wieziennej w poznaniu,LOCATED_IN,R|PL41
+B|BE|sint franciskusziekenhuis,LOCATED_IN,R|BE22
+B|PL|lubelski osrodek doradztwa rolniczego w konskowoli,LOCATED_IN,R|PL81
+B|ES|consorci parc de recerca biomedica de barcelona prbb,LOCATED_IN,R|ES51
+B|PL|gmina wislica,LOCATED_IN,R|PL72
+B|IE|dublin city university,LOCATED_IN,R|IE06
+B|PL|instytut biotechnologii przemys u rolno spozywczego im prof wac awa dabrowskiego panstwowy instytut badawczy,LOCATED_IN,R|PL91
+B|SK|univerzitna nemocnica nemocnica svateho michala a s,LOCATED_IN,R|SK01
+B|DE|friedrich ebert krankenhaus neumunster gmbh,LOCATED_IN,R|DEF0
+B|MK|sveucilisna klinika za neurologiju skoplje,LOCATED_IN,R|MK00
+B|CZ|univerzita jana evangelisty purkyne v usti nad labem,LOCATED_IN,R|CZ04
+B|AT|medizinische universitat innsbruck,LOCATED_IN,R|AT33
+B|PL|powiat bytowski,LOCATED_IN,R|PL63
+B|HR|specijalna bolnica duga resa,LOCATED_IN,R|HR02
+B|RO|spitalul de psihiatrie campulung moldovenesc,LOCATED_IN,R|RO21
+B|IT|azienda ulss n 2 marca trevigiana,LOCATED_IN,R|ITH3
+B|RO|spitalul municipal aiud,LOCATED_IN,R|RO12
+B|HR|institut ru er boskovic,LOCATED_IN,R|HR05
+B|RO|spitalul municipal dimitrie castroian husi,LOCATED_IN,R|RO21
+B|MK|phi health centre goce delcev delcevo,LOCATED_IN,R|MK00
+B|PT|unidade local de saude da povoa de varzim vila do conde epe,LOCATED_IN,R|PT11
+B|RO|spitalul de pneumoftiziologie sibiu,LOCATED_IN,R|RO12
+B|RO|primaria orasului bolintin vale,LOCATED_IN,R|RO31
+B|BE|az diest,LOCATED_IN,R|BE24
+B|ES|instituto foral de asistencia social de bizkaia instituto foral de asistencia social de bizkaia,LOCATED_IN,R|ES21
+R|ITF5,LOCATED_IN,R|IT
+B|IT|direzione generale stazione unica appaltante della regione basilicata ufficio centrale di committenza e soggetto aggregatore,LOCATED_IN,R|ITF5
+B|RO|spitalul municipal caritas rosiorii de vede,LOCATED_IN,R|RO31
+R|anyw,LOCATED_IN,R|DE
+B|DE|stadt hamm bauverwaltungsamt zentrales beschaffungsmanagement,LOCATED_IN,R|anyw
+B|BE|accueil et solidarite asbl,LOCATED_IN,R|BE35
+B|PL|instytut genetyki cz owieka polskiej akademii nauk,LOCATED_IN,R|PL41
+B|ES|hgu gregorio maranon,LOCATED_IN,R|ES30
+R|anyw,LOCATED_IN,R|MD
+B|MD|imsp centrul republican de diagnosticare medicala,LOCATED_IN,R|anyw
+B|NO|sykehuset innlandet hf,LOCATED_IN,R|NO02
+B|ES|departament de salut,LOCATED_IN,R|ES51
+B|LT|klaipedos universiteto ligonine,LOCATED_IN,R|LT02
+B|RO|spital municipal sibiu,LOCATED_IN,R|RO12
+B|PL|powiat lubinski,LOCATED_IN,R|PL51
+B|CZ|ceska zemedelska univerzita v praze,LOCATED_IN,R|CZ01
+B|HU|nyiregyhaza spartacus football club szolgaltato korlatolt felelossegu tarsasag,LOCATED_IN,R|HU32
+B|LV|rezeknes valstspilsetas pasvaldiba,LOCATED_IN,R|LV00
+B|AT|krages burgenlandische krankenanstalten gesmbh,LOCATED_IN,R|AT11
+B|DE|universitatsklinikum augsburg,LOCATED_IN,R|DE27
+B|LT|anyksciu rajono savivaldybes administracija,LOCATED_IN,R|LT02
+B|PL|mazowiecki szpital wojewodzki drewnica spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL91
+B|PL|centralna komisja egzaminacyjna,LOCATED_IN,R|PL
+B|CZ|zapadoceska univerzita v plzni,LOCATED_IN,R|CZ03
+B|MK|public health institution health center dr ivan georgiev pehchevo,LOCATED_IN,R|MK00
+B|MK|university clinic of ent skopje,LOCATED_IN,R|MK00
+B|DE|thuringer landesamt fur verbraucherschutz tlv,LOCATED_IN,R|DEG0
+B|PL|komenda wojewodzka panstwowej strazy pozarnej w lublinie,LOCATED_IN,R|PL81
+B|CZ|rehabilitacni ustav kladruby,LOCATED_IN,R|CZ02
+B|PL|powiat lipnowski ul sierakowskiego 10 b 87 600 lipno,LOCATED_IN,R|PL61
+B|RO|municipiul pascani,LOCATED_IN,R|RO21
+B|ES|consejeria de presidencia justicia y administracion local,LOCATED_IN,R|ES30
+B|BE|centre hospitalier regional de verviers,LOCATED_IN,R|BE33
+B|PL|uniwersytet medyczny w odzi,LOCATED_IN,R|PL71
+B|IT|asl cn1,LOCATED_IN,R|ITC1
+B|EE|tervise arengu instituut,LOCATED_IN,R|EE00
+B|RO|spitalul de recuperare sf gheorghe botosani,LOCATED_IN,R|RO21
+B|IT|azienda usl umbria 2,LOCATED_IN,R|ITI2
+B|IE|national orthopaedic hospital cappagh,LOCATED_IN,R|IE06
+B|SI|univerza v mariboru fakulteta za zdravstvene vede,LOCATED_IN,R|SI03
+B|PL|wojewodzka stacja pogotowia ratunkowego samodzielny publiczny zak ad opieki zdrowotnej w omzy,LOCATED_IN,R|PL84
+B|NL|stichting bevolkingsonderzoek nederland,LOCATED_IN,R|NL
+B|NL|maastricht umc,LOCATED_IN,R|NL42
+B|SI|dom upokojencev ptuj,LOCATED_IN,R|SI03
+B|MK|phi university institute for positron emission tomography,LOCATED_IN,R|MK00
+B|RO|spitalul de psihiatrie gataia,LOCATED_IN,R|RO42
+B|DE|bg klinikum bergmannstrost halle ggmbh,LOCATED_IN,R|DEE0
+B|IE|the office of government procurement,LOCATED_IN,R|IE06
+B|PL|szpital powiatowy we wrzesni sp z o o,LOCATED_IN,R|PL41
+B|AT|krankenhaus der barmherzigen bruder eisenstadt gmbh,LOCATED_IN,R|AT11
+B|HR|medicinski fakultet u splitu,LOCATED_IN,R|HR03
+B|FR|ch pierre oudot,LOCATED_IN,R|FRK2
+B|PL|powiat p ocki,LOCATED_IN,R|PL92
+B|FI|keski uudenmaan hyvinvointialue,LOCATED_IN,R|FI
+B|FR|ch gpe hosp de la rochelle re aunis,LOCATED_IN,R|FRI3
+B|RO|municipiul medgidia,LOCATED_IN,R|RO22
+B|DE|kreiskliniken herford bunde aor,LOCATED_IN,R|DEA4
+B|CZ|lazne darkov a s,LOCATED_IN,R|CZ08
+B|DE|kliniken des landkreises lorrach gmbh,LOCATED_IN,R|DE13
+B|PL|przyjazny szpital w po czynie zdroju sp z o o,LOCATED_IN,R|PL42
+R|ALZZ,LOCATED_IN,R|IT
+B|IT|stabilimento chimico farmaceutico militare,LOCATED_IN,R|ALZZ
+B|NO|indre stfold kommune,LOCATED_IN,R|NO08
+B|PL|samodzielny publiczny zespo opieki paliatywnej im jana paw a ii w suwa kach,LOCATED_IN,R|PL84
+B|RO|centrul regional de transfuzie sanguina,LOCATED_IN,R|RO22
+B|ES|gerencia de la fundacion marques de valdecilla,LOCATED_IN,R|ES13
+B|IT|u o c settore provveditorato azienda ospedaliera universitaria policlinico gaetano martino di messina,LOCATED_IN,R|ITG1
+B|DE|klinikum der landeshauptstadt stuttgart gkaor,LOCATED_IN,R|DE11
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej stacja pogotowia ratunkowego w czestochowie,LOCATED_IN,R|PL22
+B|HU|del budai egeszsegugyi szolgalat,LOCATED_IN,R|HU11
+B|BE|heilig hartziekenhuis mol,LOCATED_IN,R|BE21
+B|DE|caritas krankenhaus bad mergentheim ggmbh,LOCATED_IN,R|DE11
+B|RO|spitalul municipal codlea,LOCATED_IN,R|RO12
+B|NO|norwegian defence materiel agency,LOCATED_IN,R|NO08
+B|FR|centre hospitalier regional universitaire de nancy,LOCATED_IN,R|FRF3
+B|PL|stacja pogotowia ratunkowego,LOCATED_IN,R|PL63
+B|RO|serviciul de ambulanta bucuresti ilfov,LOCATED_IN,R|RO32
+B|HU|digitalis kormanyzati ugynokseg zartkoruen mukodo reszvenytarsasag,LOCATED_IN,R|HU11
+B|CZ|mesto hostinne,LOCATED_IN,R|CZ05
+B|FR|chu dijon bourgogne,LOCATED_IN,R|FRC1
+B|PL|skarb panstwa jednostka wojskowa nr 2305,LOCATED_IN,R|PL91
+B|FR|sdis du pas de calais,LOCATED_IN,R|FRE1
+B|FR|60 ghpso,LOCATED_IN,R|FRE2
+B|RO|directia generala de asistenta sociala si protectia copilului cluj,LOCATED_IN,R|RO11
+B|PL|samodzielny publiczny zespo zak adow opieki zdrowotnej w zwoleniu,LOCATED_IN,R|PL92
+B|RO|spitalul de ortopedie si traumatologie azuga,LOCATED_IN,R|RO31
+B|PL|ostrzeszowskie centrum zdrowia sp z o o,LOCATED_IN,R|PL41
+B|IT|a s l avellino,LOCATED_IN,R|ITF3
+B|PL|cieszynskie pogotowie ratunkowe,LOCATED_IN,R|PL22
+B|ES|consejeria de hacienda justicia y asuntos europeos del principado de asturias,LOCATED_IN,R|ES12
+B|SI|javni zavod zdravstveni dom ptuj,LOCATED_IN,R|SI03
+B|DE|unimedizin der johannes gutenberg universitat mainz,LOCATED_IN,R|DEB3
+B|SI|zdravstveni dom slovenske konjice,LOCATED_IN,R|SI03
+B|PL|warminsko mazurski oddzia strazy granicznej im gen bryg stefana pas awskiego,LOCATED_IN,R|PL62
+B|NO|kinn kommune,LOCATED_IN,R|NO0A
+R|NL41,LOCATED_IN,R|NL
+B|NL|gemeente tilburg,LOCATED_IN,R|NL41
+B|IT|azienda ospedaliera universitaria di parma,LOCATED_IN,R|ITH5
+B|DE|oberschwabenklinik ggmbh ravensburg,LOCATED_IN,R|DE14
+B|IT|asl roma 5,LOCATED_IN,R|ITI4
+B|HR|grad velika gorica,LOCATED_IN,R|HR06
+B|PL|szpital powiatowy im prof romana drewsa w chodziezy,LOCATED_IN,R|PL41
+B|PL|szpital powiatowy w radomsku,LOCATED_IN,R|PL71
+B|PL|muzeum szlachty mazowieckiej w ciechanowie,LOCATED_IN,R|PL92
+B|MK|european union represented by the european commission on behalf of and for the account of north macedonia,LOCATED_IN,R|MKZZ
+B|RO|ministerul apararii nationale unitatea militara 02534 iasi,LOCATED_IN,R|RO21
+B|PL|powiatowe centrum pomocy rodzinie w ropczycach,LOCATED_IN,R|PL82
+B|DE|klinikum frankfurt oder gmbh,LOCATED_IN,R|DE40
+B|IT|azienda ospedaliera universitaria policlinico di palermo,LOCATED_IN,R|ITG1
+B|RO|pandora tech,LOCATED_IN,R|RO21
+B|MK|mother teresa public health institution for gynecology and obstetrics skopje,LOCATED_IN,R|MK00
+R|DE22,LOCATED_IN,R|DE
+B|DE|la regio kliniken gku ador des landkreises und der stadt landshut standort klinik landshut achdorf,LOCATED_IN,R|DE22
+B|MK|public health institution health center kratovo,LOCATED_IN,R|MK00
+B|LV|atvasinata publiska persona latvijas valsts koksnes kimijas instituts,LOCATED_IN,R|LV00
+B|PL|szpital powiatowy w zambrowie sp z o o,LOCATED_IN,R|PL84
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej centralny szpital kliniczny w odzi,LOCATED_IN,R|anyw
+B|RO|spitalul municipal toplita,LOCATED_IN,R|RO12
+B|RO|serviciul de ambulanta judetean vrancea,LOCATED_IN,R|RO22
+B|RO|spitalul municipal campina,LOCATED_IN,R|RO31
+B|HU|szechenyi istvan egyetem,LOCATED_IN,R|HU22
+B|PL|uniwersyteckie centrum medycyny morskiej i tropikalnej w gdyni,LOCATED_IN,R|PL63
+B|RO|judetul vrancea consiliul judetean,LOCATED_IN,R|RO22
+B|RO|orasul pucioasa,LOCATED_IN,R|RO31
+B|DE|stadtwerke verkehrsgesellschaft frankfurt am main mbh vgf,LOCATED_IN,R|DE71
+B|SE|upplands vasby kommun,LOCATED_IN,R|SE11
+B|PL|krajowy osrodek mieszkalno rehabilitacyjny dla osob chorych na stwardnienie rozsiane sm w dabku,LOCATED_IN,R|PL92
+B|RO|primaria orasului videle,LOCATED_IN,R|RO31
+B|HR|thalassotherapia opatija,LOCATED_IN,R|HR03
+B|FI|vankiterveydenhuollon yksikko,LOCATED_IN,R|FI1C
+B|CZ|psychiatricka nemocnice v kromerizi,LOCATED_IN,R|CZ07
+B|SI|zdravstveni dom krsko,LOCATED_IN,R|SI03
+B|CZ|nemocnice na plesi s r o,LOCATED_IN,R|CZ02
+B|DE|glg werner for mann klinikum eberswalde gmbh,LOCATED_IN,R|DE40
+B|IT|azienda ulss n 6 euganea,LOCATED_IN,R|ITH3
+B|RO|spitalul judetean de urgenta resita,LOCATED_IN,R|RO42
+B|RO|serviciul de ambulanta judetean bacau,LOCATED_IN,R|RO21
+B|PL|wojewodzkie pogotowie ratunkowe sp zoz w lublinie,LOCATED_IN,R|PL81
+B|PL|zamojski szpital niepubliczny sp z o o,LOCATED_IN,R|PL81
+B|CZ|ustav molekularni genetiky av cr v v i,LOCATED_IN,R|CZ01
+B|DE|bundesstadt bonn referat vergabedienste,LOCATED_IN,R|DEA2
+B|PL|szpitalne centrum medyczne w goleniowie sp z o o,LOCATED_IN,R|PL42
+B|BE|chr de la haute senne,LOCATED_IN,R|BE32
+B|HR|opca bolnica nova gradiska,LOCATED_IN,R|HR02
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej meditrans ostro eka stacja pogotowia ratunkowego i transportu sanitarnego w ostro ece,LOCATED_IN,R|PL92
+B|DE|klinikum dortmund ggmbh,LOCATED_IN,R|DEA5
+B|SI|zdravstveni dom brezice,LOCATED_IN,R|SI03
+B|SI|zavod republike slovenije za blagovne rezerve,LOCATED_IN,R|SI04
+B|PL|szpital powiatowy w s awnie,LOCATED_IN,R|PL42
+B|PL|polskie laboratorium antydopingowe,LOCATED_IN,R|PL91
+B|RO|municipiul mangalia,LOCATED_IN,R|RO22
+B|PL|zespo opieki zdrowotnej w ropczycach,LOCATED_IN,R|PL82
+B|ES|consejeria delegada de gestion y planeamiento territorial y medioambiental s a,LOCATED_IN,R|ES70
+B|PL|zespo opieki zdrowotnej w brodnicy samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL61
+B|SK|narodny ustav reumatickych chorob,LOCATED_IN,R|SK02
+B|PL|samodzielny publiczny zak ad opieki zdrowotnej w s upcy,LOCATED_IN,R|PL41
+B|RO|serviciul de informatii externe,LOCATED_IN,R|RO32
+B|RO|u a t judetul constanta consiliul judetean constanta,LOCATED_IN,R|RO22
+B|RO|administratia rezervatiei biosferei delta dunarii,LOCATED_IN,R|RO22
+B|RO|spitalul general c f pascani,LOCATED_IN,R|RO21
+B|SI|zdravstveni dom murska sobota,LOCATED_IN,R|SI03
+B|PL|samodzielny publiczny zespo opieki zdrowotnej we w odawie,LOCATED_IN,R|PL81
+B|RO|spitalul de psihiatrie si ingrijiri paliative capalnas,LOCATED_IN,R|RO42
+B|DE|medius kliniken,LOCATED_IN,R|DE11
+B|PL|wojewodzkie pogotowie ratunkowe samodzielny publiczny zak ad opieki zdrowotnej w lublinie,LOCATED_IN,R|PL81
+B|PL|samodzielny publiczny wojewodzki szpital chirurgii urazowej im dr janusza daaba w piekarach slaskich 2,LOCATED_IN,R|PL22
+B|HR|grad duga resa,LOCATED_IN,R|HR02
+B|RO|comuna vidra,LOCATED_IN,R|RO22
+B|SE|statens veterinarmedicinska anstalt,LOCATED_IN,R|SE12
+B|HU|nagykanizsai kanizsai dorottya korhaz,LOCATED_IN,R|HU22
+B|IT|azienda sanitaria locale al,LOCATED_IN,R|ITC1
+B|FI|pohjois karjalan hankintatoimi,LOCATED_IN,R|FI1D
+B|FI|kymenlaakson hyvinvointialue,LOCATED_IN,R|FI1C
+B|LV|latvijas neredzigo biedriba,LOCATED_IN,R|LV00
+B|RO|ministerul apararii u m 02175 constanta,LOCATED_IN,R|RO22
+B|FR|ageps,LOCATED_IN,R|FR10
+B|HU|nograd varmegyei szent lazar korhaz,LOCATED_IN,R|HU31
+B|ES|diputacion foral de bizkaia departamento de administracion publica y relaciones institucionales,LOCATED_IN,R|ES21
+B|ES|diputacion foral de gipuzkoa departamento de cuidados y de politicas sociales,LOCATED_IN,R|ES21
+B|CZ|odborny lecebny ustav paseka prispevkova organizace,LOCATED_IN,R|CZ07
+B|PL|miejska stacja pogotowia ratunkowego w gdyni samodzielny publiczny zak ad opieki zdrowotnej,LOCATED_IN,R|PL63
+B|IT|azienda regionale della salute ares,LOCATED_IN,R|ITG2
+B|HR|specijalna bolnica varazdinske toplice,LOCATED_IN,R|HR06
+B|PL|wojewodzki zzoz centrum leczenia chorob p uc i rehabilitacji w odzi,LOCATED_IN,R|PL71
+B|PL|uniwersyteckie centrum medycyny morskiej i tropikalnej,LOCATED_IN,R|PL63
+B|PL|areszt sledczy w opolu,LOCATED_IN,R|PL52
+B|PL|wodociagi miasta krakowa s a,LOCATED_IN,R|PL21
+B|HR|neuropsihijatrijska bolnica dr ivan barbot popovaca,LOCATED_IN,R|HR02
+B|RO|spitalul judetean de urgenta giurgiu,LOCATED_IN,R|RO31
+B|DE|schwarzwald baar klinikum villingen schwenningen gmbh,LOCATED_IN,R|DE13
+B|EE|tallinna tervishoiu korgkool,LOCATED_IN,R|EE00
+B|PL|szpital specjalistyczny pro familia tomasz ozinski spo ka komandytowa,LOCATED_IN,R|PL82
+B|RO|serviciul de ambulanta judetean alba,LOCATED_IN,R|RO12
+B|FR|chu de clermont ferrand,LOCATED_IN,R|FRK1
+B|CZ|biotechnologicky ustav av cr v v i,LOCATED_IN,R|CZ02
+B|RO|institutul national de diabet nutritie si boli metabolice n c paulescu,LOCATED_IN,R|RO32
+B|RO|serviciul judetean de ambulanta botosani,LOCATED_IN,R|RO21
+B|CZ|cejiza s r o,LOCATED_IN,R|CZ06
+B|SI|nacionalni institut za javno zdravje,LOCATED_IN,R|SI04
+B|RO|spitalul orasenesc bals,LOCATED_IN,R|RO41
+B|SI|bolnisnica za zenske bolezni in porodnistvo postojna,LOCATED_IN,R|SI04
+B|LT|technines pagalbos priemoniu centras,LOCATED_IN,R|LT02
+R|SIZZ,LOCATED_IN,R|SI
+B|SI|javni zavod kraske lekarne ilirska bistrica,LOCATED_IN,R|SIZZ
+B|SI|dom danice vogrinec maribor,LOCATED_IN,R|SI03
+B|SI|zdravstveni dom ptuj,LOCATED_IN,R|SI03
+B|SI|bolnisnica topolsica,LOCATED_IN,R|SI03
+B|PL|zespo opieki zdrowotnej w che mnie,LOCATED_IN,R|PL61
+B|SI|zdravstveni dom ajdovscina,LOCATED_IN,R|SI04
+B|PL|milickie centrum medyczne sp z o o,LOCATED_IN,R|PL51
+B|PL|uniwersyteckie centrum stomatologii i medycyny specjalistycznej sp z o o,LOCATED_IN,R|PL41
+B|SI|zdravstveni dom idrija,LOCATED_IN,R|SI04
+B|SI|zdravstveni dom zobozdravstveno varstvo nova gorica,LOCATED_IN,R|SI04
+B|SI|zdravstveni dom crnomelj,LOCATED_IN,R|SI03
+B|SI|center za usposabljanje delo in varstvo dolfke bostjancic draga,LOCATED_IN,R|SI04
+B|RO|serviciul de ambulanta judetean constanta,LOCATED_IN,R|RO22
+B|PL|instytut farmakologii im jerzego maja polskiej akademii nauk,LOCATED_IN,R|PL21
+B|RO|serviciul de ambulanta judetean brasov,LOCATED_IN,R|RO12
+B|SI|dom starejsih obcanov novo mesto,LOCATED_IN,R|SI03
+B|RO|spitalul judetean resita,LOCATED_IN,R|RO42
+B|RO|spitalul de recuperare cardiovasculara dr benedek geza covasna,LOCATED_IN,R|RO12
+B|SI|zdruzenje zdravstvenih zavodov slovenije,LOCATED_IN,R|SI04
+B|SK|centrum experimentalnej mediciny slovenskej akademie vied verejna vyskumna institucia,LOCATED_IN,R|SK01
+B|RO|comitetul olimpic si sportiv roman,LOCATED_IN,R|RO32
+B|LT|nacionalinis maisto ir veterinarijos rizikos vertinimo institutas pv,LOCATED_IN,R|LT01
+B|DE|staatliches bauamt munchen 2,LOCATED_IN,R|DE21
+B|RO|institutul national de diabet nutritie si boli metabolice prof dr n c paulescu,LOCATED_IN,R|RO32
+B|FR|dapsa,LOCATED_IN,R|FRB0
+B|ES|gerencia de servicio sanitarios de fuerteventura,LOCATED_IN,R|ES70
+B|IT|azienda sanitaria provinciale enna,LOCATED_IN,R|ITG1
+B|DE|land hessen vertreten durch das hessische competence center beschaffungen,LOCATED_IN,R|DE72
+B|AT|krankenfursorgeanstalt der bediensteten der stadt wien sanatorium hera,LOCATED_IN,R|AT
+B|CZ|letiste praha a s,LOCATED_IN,R|CZ
+B|DE|krankenhaus schrobenhausen gmbh,LOCATED_IN,R|DE
+B|DE|lmu klinikum klinikum der universitat munchen,LOCATED_IN,R|DE
+B|DE|rhein kreis neuss die landratin amt zs 5 1 wirtschaftsforderung,LOCATED_IN,R|DE
+B|DE|uniklinikum gie en und marburg gmbh,LOCATED_IN,R|DE
+B|DE|universitat zu koln abteilung 64 einkauf,LOCATED_IN,R|DE
+B|ES|agencia de servicios sociales y dependencia de andalucia,LOCATED_IN,R|ES
+B|ES|agrupacio europea de cooperacio territorial hospital de la cerdanya aect hc,LOCATED_IN,R|ES
+B|ES|alcaldia del ajuntament de rocafort,LOCATED_IN,R|ES
+B|ES|direccion general de patrimonio y contratacion,LOCATED_IN,R|ES
+B|ES|ferrocarril metropolita de barcelona s a,LOCATED_IN,R|ES
+B|ES|gerencia del centro nacional de dosimetria del instituto nacional de gestion sanitaria,LOCATED_IN,R|ES
+B|ES|gobierno vasco igualdad justicia y politicas sociales,LOCATED_IN,R|ES
+B|ES|institut catala de la salud,LOCATED_IN,R|ES
+B|ES|institut catala oncologia,LOCATED_IN,R|ES
+B|ES|instituto nacional de estadistica ine,LOCATED_IN,R|ES
+B|ES|junta de gobierno del ayuntamiento de alcorcon,LOCATED_IN,R|ES
+B|ES|presidencia de la autoridad portuaria de baleares,LOCATED_IN,R|ES
+B|ES|presidencia de la autoridad portuaria de la bahia de cadiz,LOCATED_IN,R|ES
+B|FR|aphp ageps,LOCATED_IN,R|FR
+B|FR|centre hospitalier albertville moutiers,LOCATED_IN,R|FR
+B|FR|centre hospitalier de boulogne sur mer service economique,LOCATED_IN,R|FR
+B|FR|centre hospitalier de mont de marsan,LOCATED_IN,R|FR
+B|FR|centre hospitalier intercommunal de mont de marsan,LOCATED_IN,R|FR
+B|FR|centre hospitalier sud francilien etablissement support du ght ile de france sud,LOCATED_IN,R|FR
+B|FR|centre hospitalier victor dupouy,LOCATED_IN,R|FR
+B|FR|ch de la cote basque,LOCATED_IN,R|FR
+B|FR|ch macon,LOCATED_IN,R|FR
+B|FR|chicas,LOCATED_IN,R|FR
+B|FR|chu de limoges en tant qu etablissement support du ght du limousin,LOCATED_IN,R|FR
+B|FR|communaute d agglo d epinal,LOCATED_IN,R|FR
+B|FR|commune de luce 28,LOCATED_IN,R|FR
+B|FR|commune du relecq kerhuon,LOCATED_IN,R|FR
+B|FR|dapsa direction des approvisionnements en produits de sante des armees,LOCATED_IN,R|FR
+B|FR|efs gest,LOCATED_IN,R|FR
+B|FR|efs paca corse,LOCATED_IN,R|FR
+B|FR|etablissement francais du sang nouvelle aquitaine,LOCATED_IN,R|FR
+B|FR|etablissement francais du sang nvaq,LOCATED_IN,R|FR
+B|FR|groupement de commandes du ght des alpes du sud coordonnateur centre hospitalier intercommunal des alpes du sud chicas etablissement support du ght,LOCATED_IN,R|FR
+B|FR|groupement de commandes du ght des alpes du sud coordonnateur du groupement centre hospitalier intercommunal des alpes du sud chicas site de gap etablissement support du ght des alpes du sud represente par la directrice d etablissement,LOCATED_IN,R|FR
+B|FR|inrae val de loire,LOCATED_IN,R|FR
+B|FR|maconnais beaujolais agglomeration,LOCATED_IN,R|FR
+B|FR|mairie de besancon,LOCATED_IN,R|FR
+B|FR|ministere de l interieur et des outre mer,LOCATED_IN,R|FR
+B|FR|sdis du var,LOCATED_IN,R|FR
+B|FR|service departemental d incendie et de secours du val d oise,LOCATED_IN,R|FR
+B|FR|ugecam aquitaine,LOCATED_IN,R|FR
+B|FR|ville de calais,LOCATED_IN,R|FR
+B|HR|poliklinika neuron,LOCATED_IN,R|HR
+B|IE|national gallery of ireland,LOCATED_IN,R|IE
+B|IT|a s p palermo u o c progettazione e manutenzione,LOCATED_IN,R|IT
+B|IT|aria s p a,LOCATED_IN,R|IT
+B|IT|asl napoli 1 centro,LOCATED_IN,R|IT
+B|IT|azienda ospedaliera papardo ufficio tecnico,LOCATED_IN,R|IT
+B|IT|azienda ospedaliero unversitaria consorziale policlinico di bari,LOCATED_IN,R|IT
+B|IT|azienda sanitaria provinciale agrigento,LOCATED_IN,R|IT
+B|IT|comune di prova,LOCATED_IN,R|IT
+B|IT|inrca istituto di ricovero e cura a carattere scientifico u o c acquisizione beni servizi e logistica,LOCATED_IN,R|IT
+B|IT|s a c societa a aeroporto catania s p a,LOCATED_IN,R|IT
+B|IT|save s p a,LOCATED_IN,R|IT
+B|IT|stato maggiore della difesa ugcra,LOCATED_IN,R|IT
+B|IT|ucra am,LOCATED_IN,R|IT
+B|IT|universita degli studi magna graecia di catanzaro,LOCATED_IN,R|IT
+B|MK|university st cyril and methodis faculty of medicine,LOCATED_IN,R|MK
+B|MK|university st cyril and methodis faculty of medicine skopje,LOCATED_IN,R|MK
+B|NO|dovre lesja lom sel skjak og vaga kommune,LOCATED_IN,R|NO
+B|PL|1 regionalna baza logistyczna,LOCATED_IN,R|PL
+B|PL|105 kresowy szpital wojskowy z przychodnia samodzielny publiczny zak ad opieki zdrowotnej w zarach,LOCATED_IN,R|PL
+B|PL|gornoslaskie towarzystwo lotnicze s a,LOCATED_IN,R|PL
+B|PL|megrez spo ka z ograniczona odpowiedzialnoscia,LOCATED_IN,R|PL
+B|PL|miedzynarodowy port lotniczy im jana paw a ii krakow balice sp z o o,LOCATED_IN,R|PL
+B|PL|phu technomex sp z o o,LOCATED_IN,R|PL
+B|PL|szpital matko bozej nieustajacej pomocy w wo ominie,LOCATED_IN,R|PL
+B|RO|centrul national clinic de recuperare neuropsihomotorie robanescu padure,LOCATED_IN,R|RO
+B|RO|unitatea militara 0461 bucuresti,LOCATED_IN,R|RO
+B|AT|innsbrucker soziale dienste gmbh,LOCATED_IN,R|AT
+B|AT|magistrat der stadt wien magistratsabteilung 01,LOCATED_IN,R|AT
+B|AT|magistrat der stadt wien magistratsabteilung 1,LOCATED_IN,R|AT
+B|AT|svd buromanagement gmbh,LOCATED_IN,R|AT
+B|BE|spf interieur,LOCATED_IN,R|BE
+B|CH|chuv direction des systemes d information,LOCATED_IN,R|CH
+B|CH|spital mannedorf,LOCATED_IN,R|CH
+B|CH|stiftung gesundheit mittelbunden spital thusis,LOCATED_IN,R|CH
+B|CH|stiftung kliniken valens informatik,LOCATED_IN,R|CH
+B|CH|swissmedic beschaffungsmanagement,LOCATED_IN,R|CH
+B|CZ|centrum lecby pohyboveho aparatu s r o,LOCATED_IN,R|CZ
+B|CZ|detska psychiatricka nemocnice oparany,LOCATED_IN,R|CZ
+B|CZ|domov pro seniory loucka prispevkova organizace,LOCATED_IN,R|CZ
+B|CZ|group mediterra a s,LOCATED_IN,R|CZ
+B|CZ|klinika dr pirka s r o,LOCATED_IN,R|CZ
+B|CZ|mediterra s r o,LOCATED_IN,R|CZ
+B|CZ|mesto ricany,LOCATED_IN,R|CZ
+B|CZ|mestska nemocnice v odrach prispevkova organizace,LOCATED_IN,R|CZ
+B|CZ|nemocnice tanvald s r o,LOCATED_IN,R|CZ
+B|CZ|nemocnice vrsovice a s,LOCATED_IN,R|CZ
+B|CZ|psychiatricka lecebna petrohrad prispevkova organizace,LOCATED_IN,R|CZ
+B|CZ|psychiatricka nemocnice marianny oranzske,LOCATED_IN,R|CZ
+B|CZ|ustav chirurgie ruky a plasticke chirurgie prispevkova organizace,LOCATED_IN,R|CZ
+B|CZ|vamed mediterra a s,LOCATED_IN,R|CZ
+B|CZ|zdravotnicky holding kralovehradeckeho kraje a s,LOCATED_IN,R|CZ
+B|DE|albertinen krankenhaus albertinen haus gemein nutzige gmbh,LOCATED_IN,R|DE
+B|DE|ameos klinika lubeck gmbh,LOCATED_IN,R|DE
+B|DE|barmherzige bruder trier ggmbh,LOCATED_IN,R|DE
+B|DE|bavarian health cloud gmbh,LOCATED_IN,R|DE
+B|DE|bezirkskliniken mittelfranken aor,LOCATED_IN,R|DE
+B|DE|cts reha gmbh,LOCATED_IN,R|DE
+B|DE|diakoneo kdor,LOCATED_IN,R|DE
+B|DE|diakoneo klinikum schwabisch hall ggmbh,LOCATED_IN,R|DE
+B|DE|diakonie klinikum kirchen ggmbh,LOCATED_IN,R|DE
+B|DE|diakonische stiftung wittekindshof,LOCATED_IN,R|DE
+B|DE|dkd verwaltungs und service gmbh,LOCATED_IN,R|DE
+B|DE|geomed kreisklinik gmbh,LOCATED_IN,R|DE
+B|DE|glg gesellschaft fur leben und gesundheit mbh,LOCATED_IN,R|DE
+B|DE|heiligenfeld gmbh,LOCATED_IN,R|DE
+B|DE|heinrich sengelmann kliniken ggmbh,LOCATED_IN,R|DE
+B|DE|hermann josef krankenhaus erkelenz,LOCATED_IN,R|DE
+B|DE|isar kliniken munchen gmbh,LOCATED_IN,R|DE
+B|DE|kinderklinik garmisch partenkirchen ggmbh,LOCATED_IN,R|DE
+B|DE|klinikum hanau,LOCATED_IN,R|DE
+B|DE|klinikum kassel gmbh,LOCATED_IN,R|DE
+B|DE|klinikum wilhelmshaven,LOCATED_IN,R|DE
+B|DE|ktw klinik am tharandter wald gmbh,LOCATED_IN,R|DE
+B|DE|land niedersachsen vertreten durch it niedersachsen fg 24 zentrale vergabestelle it,LOCATED_IN,R|DE
+B|DE|landesbetrieb bau und liegenschaftsmanagement sachsen anhalt blsa,LOCATED_IN,R|DE
+B|DE|landkreis celle,LOCATED_IN,R|DE
+B|DE|landkreis ostallgau fur den eigenbetrieb senioren und pflegeheime des landkreises ostallgau,LOCATED_IN,R|DE
+B|DE|lausitz klink forst gmbh,LOCATED_IN,R|DE
+B|DE|m i klinikbetriebe enzensberg dienstleistungsgesellschaft mbh rechenzentrum,LOCATED_IN,R|DE
+B|DE|neckar odenwald kliniken,LOCATED_IN,R|DE
+B|DE|niedersachsisches staatsbad pyrmont betriebsgesellschaft mbh,LOCATED_IN,R|DE
+B|DE|plei ental klinik gmbh,LOCATED_IN,R|DE
+B|DE|rhein kreis neuss der landrat,LOCATED_IN,R|DE
+B|DE|rheinisch bergischer kreis,LOCATED_IN,R|DE
+B|DE|sachsisches krankenhaus fur psychiatrie und neurologie arnsdorf,LOCATED_IN,R|DE
+B|DE|schon klinik neustadt,LOCATED_IN,R|DE
+B|DE|schuchtermann klinik,LOCATED_IN,R|DE
+B|DE|st josefs hospital cloppenburg gemeinnutzige gmbh,LOCATED_IN,R|DE
+B|DE|st vinzenz ggmbh,LOCATED_IN,R|DE
+B|DE|stadt dortmund feuerwehr,LOCATED_IN,R|DE
+B|DE|stiftungsklinik wei enhorn,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus an der technischen universitat dresden anstalt des offentlichen rechts des freistaates sachsen,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus an der tu dresden,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus an der tu dresden anstalt des offentlichen rechts des freistaats sachsen,LOCATED_IN,R|DE
+B|DE|universitatsklinikum des saarlandes und medizinische fakultat der universitat des saarlandes,LOCATED_IN,R|DE
+B|DE|vitos gemeinnutzige gmbh,LOCATED_IN,R|DE
+B|DK|k benhavns kommune konomiforvaltningen,LOCATED_IN,R|DK
+B|DK|k benhavns kommune socialforvaltningen,LOCATED_IN,R|DK
+B|ES|consejeria de digitalizacion,LOCATED_IN,R|ES
+B|ES|consejeria de economia hacienda fondos europeos y transformacion digital de la region de murcia,LOCATED_IN,R|ES
+B|ES|consejeria de economia hacienda portavocia fondos europeos y transformacion digital de la region de murcia,LOCATED_IN,R|ES
+B|ES|departamento de sanidad,LOCATED_IN,R|ES
+B|ES|direccion de gestion de la fundacion instituto de investigacion marques de valdecilla,LOCATED_IN,R|ES
+B|FI|2m it oy,LOCATED_IN,R|FI
+B|FI|esko systems oy,LOCATED_IN,R|FI
+B|FI|niuvanniemen sairaala,LOCATED_IN,R|FI
+B|FR|association de gestion solidaire,LOCATED_IN,R|FR
+B|FR|dsr c onco hdf,LOCATED_IN,R|FR
+B|IE|health and safety authority,LOCATED_IN,R|IE
+B|IE|national standards authority of ireland nsai,LOCATED_IN,R|IE
+B|IT|a s p istituti milanesi martinitt e stelline e pio albergo trivulzio,LOCATED_IN,R|IT
+B|LU|agence esante g i e,LOCATED_IN,R|LU
+B|LU|gie agence esante,LOCATED_IN,R|LU
+B|NL|amc facultatieve prestatie eerste lijnszorg b v,LOCATED_IN,R|NL
+B|NL|nederlandse zorgautoriteit,LOCATED_IN,R|NL
+B|NO|departementenes sikkerhets og serviceorganisasjon,LOCATED_IN,R|NO
+B|NO|digitale gardermoen is,LOCATED_IN,R|NO
+B|NO|gj vik kommune,LOCATED_IN,R|NO
+B|NO|her y municipality,LOCATED_IN,R|NO
+B|NO|ikt fjellregionen iks,LOCATED_IN,R|NO
+B|NO|ikt nordfjord,LOCATED_IN,R|NO
+B|NO|kvam herad,LOCATED_IN,R|NO
+B|NO|n r ysund kommune,LOCATED_IN,R|NO
+B|NO|novari iks vigo,LOCATED_IN,R|NO
+B|NO|oslo kommune v oslo origo,LOCATED_IN,R|NO
+B|NO|s ndre land kommune,LOCATED_IN,R|NO
+B|NO|the norwegian association of local and regional authorities ks,LOCATED_IN,R|NO
+B|NO|the norwegian police shared services,LOCATED_IN,R|NO
+B|NO|vard kommune,LOCATED_IN,R|NO
+B|NO|vevelstad kommune,LOCATED_IN,R|NO
+B|NO|voss kommune,LOCATED_IN,R|NO
+B|NO|ygarden municipality,LOCATED_IN,R|NO
+B|PL|szpital powiatowy gajda med sp z o o,LOCATED_IN,R|PL
+B|PL|zespo opieki zdrowotnej w brodnicy,LOCATED_IN,R|PL
+B|PT|direcao geral da administracao escolar,LOCATED_IN,R|PT
+B|SE|ab solom,LOCATED_IN,R|SE
+B|SE|hallsbergs kommun,LOCATED_IN,R|SE
+B|SE|lysekils kommun,LOCATED_IN,R|SE
+B|SE|stenungsunds kommun,LOCATED_IN,R|SE
+B|SE|taby kommun,LOCATED_IN,R|SE
+B|SK|narodne centrum zdravotnickych informacii,LOCATED_IN,R|SK
+B|AT|allgm offentliches krankenhaus st vinzenz betriebs gmbh,LOCATED_IN,R|AT
+B|AT|diakonie de la tour gemeinnutzige betriebsgesellschaft m b h,LOCATED_IN,R|AT
+B|AT|krankenhaus der elisabethinen gmbh,LOCATED_IN,R|AT
+B|AT|land niederosterreich p a amt der no landesregierung abteilung gesundheitsstrategie,LOCATED_IN,R|AT
+B|AT|sowo so wohnt burgenland gmbh,LOCATED_IN,R|AT
+B|AT|sozialbau gemeinnutzige wohnungsaktiengesellschaft,LOCATED_IN,R|AT
+B|AT|sozialhilfeverband vocklabruck p a bezirkshauptmannschaft vocklabruck,LOCATED_IN,R|AT
+B|AT|sozialversicherungsanstalt der selbstandigen,LOCATED_IN,R|AT
+B|AT|wiener gesundheitsverbund projektentwicklungs und baumanagment gmbh pbg,LOCATED_IN,R|AT
+B|BE|a s b l cite de l espoir,LOCATED_IN,R|BE
+B|BE|accueil et solidarite acsol asbl,LOCATED_IN,R|BE
+B|BE|de stobbe,LOCATED_IN,R|BE
+B|BE|entraide fraternelle asbl,LOCATED_IN,R|BE
+B|BE|hersteloord rvt mater dei vzw,LOCATED_IN,R|BE
+B|BE|integro vzw,LOCATED_IN,R|BE
+B|BE|intercommunale gabrielle passelecq,LOCATED_IN,R|BE
+B|BE|kmsi vzw,LOCATED_IN,R|BE
+B|BE|le chateau vert asbl,LOCATED_IN,R|BE
+B|BE|leiehome vzw,LOCATED_IN,R|BE
+B|BE|pniel vzw,LOCATED_IN,R|BE
+B|BE|saint luc patrimoine fup,LOCATED_IN,R|BE
+B|BE|vzw bejaardenzorg maria middelares,LOCATED_IN,R|BE
+B|BE|woonzorgcentrum sint camillus,LOCATED_IN,R|BE
+B|CH|bhp baumanagement ag,LOCATED_IN,R|CH
+B|CH|bhp baumanagement ag emmenweidstrasse 58a 6020 emmenbrucke lu,LOCATED_IN,R|CH
+B|CH|bildungsstatte sommeri,LOCATED_IN,R|CH
+B|CH|buro fur bauokonomie ag,LOCATED_IN,R|CH
+B|CH|confirm ag,LOCATED_IN,R|CH
+B|CH|emch berger immoconsult ag,LOCATED_IN,R|CH
+B|CH|fondation clemence regtec s a,LOCATED_IN,R|CH
+B|CH|fondation du clos du chateau a corcelles pres concise pragma partenaires sa,LOCATED_IN,R|CH
+B|CH|fondation du clos du chateau a corcelles pres concise stoa architectes pragma partenaires,LOCATED_IN,R|CH
+B|CH|fondation eben hezer,LOCATED_IN,R|CH
+B|CH|fondation les chateaux,LOCATED_IN,R|CH
+B|CH|fondation leschateaux,LOCATED_IN,R|CH
+B|CH|foyer pierre olivier pragma partenaires sa,LOCATED_IN,R|CH
+B|CH|gesundheitsnetz kusnacht ag,LOCATED_IN,R|CH
+B|CH|gonzalo neri weck architekten gmbh,LOCATED_IN,R|CH
+B|CH|hopital du valais spital wallis,LOCATED_IN,R|CH
+B|CH|institution de lavigny,LOCATED_IN,R|CH
+B|CH|irbis consulting sa,LOCATED_IN,R|CH
+B|CH|itten brechbuhl ag,LOCATED_IN,R|CH
+B|CH|luks immobilien ag,LOCATED_IN,R|CH
+B|CH|luzerner kantonsspital,LOCATED_IN,R|CH
+B|CH|luzerner kantonsspital abt bau,LOCATED_IN,R|CH
+B|CH|luzerner kantonsspital neubau wolhusen,LOCATED_IN,R|CH
+B|CH|nissen wentzlaff studio ag,LOCATED_IN,R|CH
+B|CH|rbl baumanager ag,LOCATED_IN,R|CH
+B|CH|reseau sante social de la broye fribourgeoise rssbf,LOCATED_IN,R|CH
+B|CH|spital bulach ag immopro,LOCATED_IN,R|CH
+B|CH|stiftung ahbasel,LOCATED_IN,R|CH
+B|CH|stiftung alterssiedlung kuttigen seniorenzentrum wasserflue,LOCATED_IN,R|CH
+B|CH|stiftung kliniken valens,LOCATED_IN,R|CH
+B|CH|stiftung rosenpark gersau jung meyerhans ag,LOCATED_IN,R|CH
+B|CZ|nemocnice agel valasske mezirici a s,LOCATED_IN,R|CZ
+B|CZ|psychiatricka nemocnice jihlava,LOCATED_IN,R|CZ
+B|CZ|sarus a s,LOCATED_IN,R|CZ
+B|CZ|statutarni mesto brno,LOCATED_IN,R|CZ
+B|DE|aberlandklinik viechtach ku,LOCATED_IN,R|DE
+B|DE|agaplesion klinikum hagen gemeinnutzige gmbh,LOCATED_IN,R|DE
+B|DE|auftraggebergemeinschaft der kliniken des bezirks oberbayern kbo heckscher klinikum ggmbh kbo lech mangfall kliniken ggmbh,LOCATED_IN,R|DE
+B|DE|awo niedersachsen ggmbh,LOCATED_IN,R|DE
+B|DE|bauherr,LOCATED_IN,R|DE
+B|DE|bbt gesundheitsdienste region trier ggmbh als rechtstragerin des krankenhauses der barmherzigen bruder trier,LOCATED_IN,R|DE
+B|DE|benedictus krankenhaus tutzing gmbh co kg,LOCATED_IN,R|DE
+B|DE|bezirkskliniken schwaben ku service center bau,LOCATED_IN,R|DE
+B|DE|christliches krankenhaus quakenbruck gemeinnutzige gmbh,LOCATED_IN,R|DE
+B|DE|cusanus traegergesellschaft trier mbh,LOCATED_IN,R|DE
+B|DE|deutsches krebsforschungszentrum dkfz standort dresden,LOCATED_IN,R|DE
+B|DE|diakonissen speyer,LOCATED_IN,R|DE
+B|DE|diakonissen speyer stiftungskrankenhaus speyer,LOCATED_IN,R|DE
+B|DE|diakonissen stiftungskrankenhaus speyer,LOCATED_IN,R|DE
+B|DE|eigenbetrieb klinikum esslingen geschaftsbereich 5,LOCATED_IN,R|DE
+B|DE|evangelische diakonissenanstalt speyer mannheim bad durkheim,LOCATED_IN,R|DE
+B|DE|evangelisches diakonissenhaus berlin teltow lehnin,LOCATED_IN,R|DE
+B|DE|evangelisches krankenhaus mettmann gmbh,LOCATED_IN,R|DE
+B|DE|gemeinnutzige gesellschaft der franziskanerinnen zu olpe mbh,LOCATED_IN,R|DE
+B|DE|helios kliniken schwerin gmbh,LOCATED_IN,R|DE
+B|DE|helios klinikum meiningen gmbh,LOCATED_IN,R|DE
+B|DE|hessing stiftung,LOCATED_IN,R|DE
+B|DE|immobilien projekt management dusseldorf gmbh,LOCATED_IN,R|DE
+B|DE|johannes kliniken emsland ggmbh,LOCATED_IN,R|DE
+B|DE|katholische kliniken im markischen kreis gem gmbh,LOCATED_IN,R|DE
+B|DE|kliniken des landkreises neustadt an der aisch bad windsheim,LOCATED_IN,R|DE
+B|DE|kliniken landkreis diepholz ggmbh vergabestelle,LOCATED_IN,R|DE
+B|DE|kliniken landkreis diepholz grundstuck gmbh co kg,LOCATED_IN,R|DE
+B|DE|klinikum ebersberg munchen ost ggmbh,LOCATED_IN,R|DE
+B|DE|krankenhaus derbarmherzigen bruder trier,LOCATED_IN,R|DE
+B|DE|krankenhaus johanneum wildeshausen,LOCATED_IN,R|DE
+B|DE|krankenhaus reinbek st adolf stift gmbh,LOCATED_IN,R|DE
+B|DE|krankenhaus stiftung der niederbronner schwestern sankt vincentius krankenhaus,LOCATED_IN,R|DE
+B|DE|krankenhaus stiftung der niederbronner schwestern sankt vincentius krankenhaus speyer,LOCATED_IN,R|DE
+B|DE|krankenhaus wittmund ggmbh,LOCATED_IN,R|DE
+B|DE|krankenhausstiftung der niederbronner schwestern sankt vincentius krankenhaus speyer,LOCATED_IN,R|DE
+B|DE|krankenhausstiftung der niederbronner schwestern sankt vincentius speyer,LOCATED_IN,R|DE
+B|DE|krankenhausverbund linz remagen ggmbh,LOCATED_IN,R|DE
+B|DE|krankenhauszweckverband bayreuth,LOCATED_IN,R|DE
+B|DE|landeskrankenhaus aor,LOCATED_IN,R|DE
+B|DE|landeskrankenhaus aor fur rheinhessen fachklinik alzey,LOCATED_IN,R|DE
+B|DE|leta bau gmbh,LOCATED_IN,R|DE
+B|DE|marienhaus kliniken gmbh,LOCATED_IN,R|DE
+B|DE|martin luther krankenhausbetrieb gmbh,LOCATED_IN,R|DE
+B|DE|mediclin gmbh cokg,LOCATED_IN,R|DE
+B|DE|muhlenkreiskliniken aor klinikneubau im lubbecker land kll,LOCATED_IN,R|DE
+B|DE|niels stensen kliniken marienhospital osnabruck,LOCATED_IN,R|DE
+B|DE|offentliches unternehmen haupttatigkeiten des offentlichen auftraggebers gesundheit,LOCATED_IN,R|DE
+B|DE|ordenskliniken munchen passau ggmbh standort kinderklinik dritter orden passau,LOCATED_IN,R|DE
+B|DE|rehazentren baden wurttemberg ggmbh,LOCATED_IN,R|DE
+B|DE|rehazentren der deutschen rentenversicherung baden wurttemberg ggmbh,LOCATED_IN,R|DE
+B|DE|rkh enzkreis kliniken ggmbh,LOCATED_IN,R|DE
+B|DE|rudolf pichlmayr stiftung,LOCATED_IN,R|DE
+B|DE|sankt elisabeth krankenhaus eutin gmbh,LOCATED_IN,R|DE
+B|DE|schon klinik rendsburg,LOCATED_IN,R|DE
+B|DE|sozialversicherung fur landwirtschaft forsten und gartenbau svlfg,LOCATED_IN,R|DE
+B|DE|st dominikus krankenhaus und jugendhilfe ggmbh,LOCATED_IN,R|DE
+B|DE|st elisabeth krankenhaus ggmbh,LOCATED_IN,R|DE
+B|DE|st elisabeth kranknehaus ggmbh,LOCATED_IN,R|DE
+B|DE|st elisabethen krankenhaus frankfurt gmbh co kg,LOCATED_IN,R|DE
+B|DE|st martini krankenhaus in duderstadt gmbh,LOCATED_IN,R|DE
+B|DE|st vincenz krankenhaus diez,LOCATED_IN,R|DE
+B|DE|stadtentwicklungsgesellschaft solingen gmbh co kg,LOCATED_IN,R|DE
+B|DE|stadtentwicklungsgesellschaftsolingen gmbh co kg,LOCATED_IN,R|DE
+B|DE|stadtisches krankenhaus kiel ggmbh,LOCATED_IN,R|DE
+B|DE|stiftung israelitisches krankenhaus,LOCATED_IN,R|DE
+B|DE|stiftung israelitisches krankenhaus hamburg,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus aor an der tu dresden,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus dresden an der technischen universitat dresden,LOCATED_IN,R|DE
+B|DE|universitatsklinikum carl gustav carus dresden an der technischen universitat dresden anstalt des offentlichen rechts des freistaates sachsen,LOCATED_IN,R|DE
+B|DE|vinzenzkrankenhaus hannover gmbh,LOCATED_IN,R|DE
+B|DE|vitos ggmbh fur vitos gie en marburg ggmbh,LOCATED_IN,R|DE
+B|DE|vivantes netzwerk fur gesundheit gmbh vertreten durch vivantes service gmbh,LOCATED_IN,R|DE
+B|DE|vulpius klinik gmbh,LOCATED_IN,R|DE
+B|DE|wohnungsbau gmbh des landkreises traunstein,LOCATED_IN,R|DE
+B|DE|zentrum fur integrative psychiatrie zip ggmbh campus kiel,LOCATED_IN,R|DE
+B|DE|zfp calw klinikum nordschwarzwald abt bau technik,LOCATED_IN,R|DE
+B|DK|a b albo,LOCATED_IN,R|DK
+B|DK|boligselskabet baldersbo,LOCATED_IN,R|DK
+B|DK|boligselskabet baldersbo afdeling 29 og 30,LOCATED_IN,R|DK
+B|DK|boligselskabet sj lland,LOCATED_IN,R|DK
+B|DK|boligselskabet stevns,LOCATED_IN,R|DK
+B|DK|civica,LOCATED_IN,R|DK
+B|DK|fsb,LOCATED_IN,R|DK
+B|DK|region hovedstaden center for ejendomme,LOCATED_IN,R|DK
+B|DK|region midtjylland byggeri ejendomme,LOCATED_IN,R|DK
+B|DK|the capital region of denmark,LOCATED_IN,R|DK
+B|EE|saue vallavalitsus,LOCATED_IN,R|EE
+B|ES|agencia de contratacion sanitaria,LOCATED_IN,R|ES
+B|ES|servicio navarro salud osasunbidea,LOCATED_IN,R|ES
+B|FI|helsingin kaupunki kaupunkiympariston toimiala,LOCATED_IN,R|FI
+B|FI|jyvaskylan vuokra asunnot oy,LOCATED_IN,R|FI
+B|FR|alpes isere habitat,LOCATED_IN,R|FR
+B|FR|alpysia,LOCATED_IN,R|FR
+B|FR|association hospitaliere de moze,LOCATED_IN,R|FR
+B|FR|axentia,LOCATED_IN,R|FR
+B|FR|ccas le mene,LOCATED_IN,R|FR
+B|FR|centre arthur lavy,LOCATED_IN,R|FR
+B|FR|centre henri becquerel,LOCATED_IN,R|FR
+B|FR|centre hospitalier arras,LOCATED_IN,R|FR
+B|FR|centre hospitalier d auch,LOCATED_IN,R|FR
+B|FR|centre hospitalier de lannemezan,LOCATED_IN,R|FR
+B|FR|centre hospitalier de rodez,LOCATED_IN,R|FR
+B|FR|centre hospitalier de rodez etablissement support du ght du rouergue,LOCATED_IN,R|FR
+B|FR|centre hospitalier edouard toulouse,LOCATED_IN,R|FR
+B|FR|centre hospitalier intercommunal de poissy st germain en laye,LOCATED_IN,R|FR
+B|FR|centre hospitalier specialise de la savoie,LOCATED_IN,R|FR
+B|FR|chru de brest,LOCATED_IN,R|FR
+B|FR|chu amiens picardie etablissement support du ght somme littoral sud marche public passe pour le compte du centre hospitalier intercommunal de montdidier roye,LOCATED_IN,R|FR
+B|FR|chu de limoges,LOCATED_IN,R|FR
+B|FR|chu de nantes agissant au nom et pour le compte du gie iroise groupement d interet economique imagerie par resonance substitutive evolutive dans la passation du present marche,LOCATED_IN,R|FR
+B|FR|chu de nantes represente par la soderec mandataire agissant au nom et pour le compte du maitre d ouvrage,LOCATED_IN,R|FR
+B|FR|commune le mene,LOCATED_IN,R|FR
+B|FR|crous d aix marseille,LOCATED_IN,R|FR
+B|FR|crous nice toulon,LOCATED_IN,R|FR
+B|FR|ehpad charles borgeot,LOCATED_IN,R|FR
+B|FR|ehpad constance mazier,LOCATED_IN,R|FR
+B|FR|ehpad du grand mont,LOCATED_IN,R|FR
+B|FR|ehpad du haut leon,LOCATED_IN,R|FR
+B|FR|ehpad gilles martin,LOCATED_IN,R|FR
+B|FR|ehpad intercommunal,LOCATED_IN,R|FR
+B|FR|ehpad l oree des bois asc 02,LOCATED_IN,R|FR
+B|FR|ehpad les baraquins,LOCATED_IN,R|FR
+B|FR|ehpad les gres flammes,LOCATED_IN,R|FR
+B|FR|ehpad les residences de bellevue,LOCATED_IN,R|FR
+B|FR|ehpad montmorency,LOCATED_IN,R|FR
+B|FR|ehpad residence jean mahaut,LOCATED_IN,R|FR
+B|FR|ehpad residence les ogiers,LOCATED_IN,R|FR
+B|FR|ehpad residence les oyats,LOCATED_IN,R|FR
+B|FR|ehpad vivre ensemble,LOCATED_IN,R|FR
+B|FR|epac les deux sequoias,LOCATED_IN,R|FR
+B|FR|epda de la correze,LOCATED_IN,R|FR
+B|FR|epsoms 80,LOCATED_IN,R|FR
+B|FR|etablissement public de sante mentale metz jury,LOCATED_IN,R|FR
+B|FR|fondation bocke,LOCATED_IN,R|FR
+B|FR|fondation roux,LOCATED_IN,R|FR
+B|FR|gcs batiment irc,LOCATED_IN,R|FR
+B|FR|gcs blanchisserie inter hospitaliere de saint germain en laye,LOCATED_IN,R|FR
+B|FR|gcs centre de medecine nucleaire arcachon,LOCATED_IN,R|FR
+B|FR|gcsms de thaon les vosges,LOCATED_IN,R|FR
+B|FR|ghsif etablissement support du ghtsud77,LOCATED_IN,R|FR
+B|FR|ghso groupe hospitalier selestat obernai 67,LOCATED_IN,R|FR
+B|FR|giba 49,LOCATED_IN,R|FR
+B|FR|gip silgom,LOCATED_IN,R|FR
+B|FR|groupement d interet public gip logistique et restauration hospitaliere represente par le chu de nantes agissant en son nom et pour son compte,LOCATED_IN,R|FR
+B|FR|groupement hospitalier de territoire 21 52,LOCATED_IN,R|FR
+B|FR|hopital lozere,LOCATED_IN,R|FR
+B|FR|hopital marin de hendaye,LOCATED_IN,R|FR
+B|FR|hopital marin de hendaye 038 assistance publique hopitaux de paris,LOCATED_IN,R|FR
+B|FR|interregionale polygone,LOCATED_IN,R|FR
+B|FR|logelia charente,LOCATED_IN,R|FR
+B|FR|logirys,LOCATED_IN,R|FR
+B|FR|maisons et cita s 59,LOCATED_IN,R|FR
+B|FR|maisons et cites 59,LOCATED_IN,R|FR
+B|FR|marche de travaux pour la restructuration de l ehpad les epis d or a beauce la romaine,LOCATED_IN,R|FR
+B|FR|morbihan habitat 56,LOCATED_IN,R|FR
+B|FR|office public de l habitat de la somme,LOCATED_IN,R|FR
+B|FR|regie immobiliere de la ville de paris,LOCATED_IN,R|FR
+B|FR|residence louise de roquelaure,LOCATED_IN,R|FR
+B|FR|sa erilia societe a mission,LOCATED_IN,R|FR
+B|FR|sa hlm bsb les foyers,LOCATED_IN,R|FR
+B|FR|sem arac occitanie,LOCATED_IN,R|FR
+B|FR|seminor,LOCATED_IN,R|FR
+B|FR|snl prologues 75,LOCATED_IN,R|FR
+B|FR|societe d amenagement de montpellier mediterranee metropole,LOCATED_IN,R|FR
+B|FR|toulouse metropole habitat,LOCATED_IN,R|FR
+B|FR|toulouse mtropole habitat,LOCATED_IN,R|FR
+B|FR|ugecam ile de france,LOCATED_IN,R|FR
+B|FR|ugecam occitanie,LOCATED_IN,R|FR
+B|HR|daruvarske toplice specijalna bolnica,LOCATED_IN,R|HR
+B|HR|grad senj,LOCATED_IN,R|HR
+B|HR|groblje dubac d o o,LOCATED_IN,R|HR
+B|HR|zavod za javno zdravstvo varazdinske zupanije,LOCATED_IN,R|HR
+B|IE|brothers of charity services ireland,LOCATED_IN,R|IE
+B|IE|cabhru housing association,LOCATED_IN,R|IE
+B|IE|cahirciveen social services,LOCATED_IN,R|IE
+B|IE|cluid housing association,LOCATED_IN,R|IE
+B|IE|corlann,LOCATED_IN,R|IE
+B|IE|depaul housing association,LOCATED_IN,R|IE
+B|IE|donegal family resource centre,LOCATED_IN,R|IE
+B|IE|enable ireland disability services ltd,LOCATED_IN,R|IE
+B|IE|focus housing association clg,LOCATED_IN,R|IE
+B|IE|habinteg housing association clg ireland,LOCATED_IN,R|IE
+B|IE|kerry parents and friends association,LOCATED_IN,R|IE
+B|IE|kildare county council 385,LOCATED_IN,R|IE
+B|IE|louth county council 381,LOCATED_IN,R|IE
+B|IE|marymount university hospital and hospice ltd,LOCATED_IN,R|IE
+B|IE|respond,LOCATED_IN,R|IE
+B|IE|respond ireland,LOCATED_IN,R|IE
+B|IE|sonas domestic violence charity,LOCATED_IN,R|IE
+B|IE|sophia housing association,LOCATED_IN,R|IE
+B|IE|st catherine s association clg,LOCATED_IN,R|IE
+B|IE|the alzheimer society of ireland,LOCATED_IN,R|IE
+B|IE|the coombe hospital,LOCATED_IN,R|IE
+B|IE|the land development agency,LOCATED_IN,R|IE
+B|IE|the multiple sclerosis society of ireland,LOCATED_IN,R|IE
+B|IE|the rotunda hospital,LOCATED_IN,R|IE
+B|IE|tusla child and family agency,LOCATED_IN,R|IE
+B|IS|framkv mdasyslan rikiseignir,LOCATED_IN,R|IS
+B|IT|asl salerno,LOCATED_IN,R|IT
+B|IT|asp di trapani u o c gestione tecnica,LOCATED_IN,R|IT
+B|IT|azienda ulss n 9 scaligera,LOCATED_IN,R|IT
+B|IT|azienda unita sanitaria locale toscana centro soc appalti e supporto amministrativo,LOCATED_IN,R|IT
+B|IT|azienda usl di imola,LOCATED_IN,R|IT
+B|IT|commissario straordinario per l espletamento degli interventi necessari per la realizzazione del parco della salute della ricerca e dell innovazione di torino,LOCATED_IN,R|IT
+B|IT|comune di curti,LOCATED_IN,R|IT
+B|IT|fondazione toscana gabriele monasterio per la ricerca medica e di sanita pubblica uo manutenzione immobili e nuove opere,LOCATED_IN,R|IT
+B|IT|provincia di macerata,LOCATED_IN,R|IT
+B|IT|u o c settore tecnico azienda ospedaliera universitaria policlinico gaetano martino di messina,LOCATED_IN,R|IT
+B|LI|liechtensteinisches landesspital,LOCATED_IN,R|LI
+B|MT|housing authority,LOCATED_IN,R|MT
+B|NO|bop5 as,LOCATED_IN,R|NO
+B|NO|dhp bygg bk2 as,LOCATED_IN,R|NO
+B|NO|norconsult,LOCATED_IN,R|NO
+B|NO|oslo kommune v boligbygg oslo kf,LOCATED_IN,R|NO
+B|PL|centrum psychiatrii w katowicach im dr krzysztofa czumy,LOCATED_IN,R|PL
+B|PL|dolnoslaskie centrum zdrowia psychicznego sp z o o,LOCATED_IN,R|PL
+B|PL|osrodek leczniczo rehabilitacyjny pa ac kamieniec spo ka z o o,LOCATED_IN,R|PL
+B|PL|regionalny osrodek psychiatrii sadowej,LOCATED_IN,R|PL
+B|PL|specjalistyczny szpital im ks biskupa jozefa nathana w branicach,LOCATED_IN,R|PL
+B|PL|szpital dla nerwowo i psychicznie chorych im stanis awa kryzana,LOCATED_IN,R|PL
+B|PL|wojewodzki osrodek medycyny pracy cpl,LOCATED_IN,R|PL
+B|PT|age porto re sa,LOCATED_IN,R|PT
+B|PT|regiao autonoma da madeira secretaria regional de equipamentos e infraestruturas direcao regional de equipamento social e conservacao,LOCATED_IN,R|PT
+B|PT|secretaria regional de equipamentos e infraestruturas,LOCATED_IN,R|PT
+B|RO|spital general c f simeria,LOCATED_IN,R|RO
+B|RO|spitalul de recuperare neuromotorie dr corneliu barsan dezna,LOCATED_IN,R|RO
+B|SE|ab angelholmslokaler,LOCATED_IN,R|SE
+B|SE|ab eidar trollhattans bostadsbolag,LOCATED_IN,R|SE
+B|SE|ab vasbyhem,LOCATED_IN,R|SE
+B|SE|aktiebolaget vanersborgsbostader,LOCATED_IN,R|SE
+B|SE|eksjo kommunfastigheter ab,LOCATED_IN,R|SE
+B|SE|helsingborgshem ab,LOCATED_IN,R|SE
+B|SE|katrineholms fastighetsaktiebolag,LOCATED_IN,R|SE
+B|SE|leksandsbostader ab,LOCATED_IN,R|SE
+B|SE|locum ab,LOCATED_IN,R|SE
+B|SE|orebrobostader aktiebolag,LOCATED_IN,R|SE
+B|SE|ovikshem ab,LOCATED_IN,R|SE
+B|SE|ramunderstaden aktiebolag,LOCATED_IN,R|SE
+B|SE|sunne fastighets av,LOCATED_IN,R|SE
+B|SE|svedala exploaterings aktiebolag svedab,LOCATED_IN,R|SE
+B|SE|tranas svanen 10 ab,LOCATED_IN,R|SE
+B|SE|uppsalahem aktiebolag,LOCATED_IN,R|SE
+B|SK|psychiatricka nemocnica profesora matulaya kremnica,LOCATED_IN,R|SK
+B|SK|psychiatricka nemocnica velke zaluzie,LOCATED_IN,R|SK
+B|SK|vysokospecializovany odborny ustav geriatricky sv lukasa v kosiciach n o,LOCATED_IN,R|SK
+B|TR|republic of turkiye ministry of health general directorate of health investment,LOCATED_IN,R|TR

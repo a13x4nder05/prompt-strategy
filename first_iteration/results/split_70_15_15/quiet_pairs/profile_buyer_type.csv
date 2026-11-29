@@ -1,0 +1,9 @@
+buyer_type,rows,pairs,base_rate,mean_score,avg_precision,auc,lift_ap
+other,18530.0,9837.0,0.091,0.108,0.316,0.797,3.463
+hospital,11743.0,6255.0,0.115,0.141,0.375,0.804,3.272
+university hospital,5856.0,3130.0,0.113,0.142,0.397,0.819,3.521
+central purchasing,4211.0,2216.0,0.05,0.09,0.326,0.87,6.498
+municipality,3200.0,1678.0,0.08,0.095,0.285,0.761,3.573
+regional health authority,2886.0,1538.0,0.12,0.134,0.504,0.869,4.205
+university or research,1354.0,710.0,0.09,0.112,0.324,0.827,3.601
+defence or ministry,1178.0,634.0,0.104,0.115,0.301,0.79,2.878

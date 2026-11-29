@@ -1,6 +1,6 @@
 # Quiet pairs: can data about the institutions find the calls nobody expects?
 
-*28 Nov 2026. Steps 10–13 in `code/`, results in `results/quiet_pairs/`. Guesses are marked **(guess)**.*
+*28 Nov 2026. Steps 10–13 (now stages in `pipeline/panel.py` and `pipeline/call_model.py`), results in `results/quiet_pairs/`. Guesses are marked **(guess)**.*
 
 A **quiet pair** is a buyer × CPV group with no medtech call in the last 12 months. These are the calls a supplier would not see coming, so they are where early warning is worth most. This note asks who the quiet buyers are, where the model misses them, and whether data about the institutions behind them helps.
 
@@ -25,7 +25,7 @@ A **quiet pair** is a buyer × CPV group with no medtech call in the last 12 mon
   - Inside the model they add +0.002 to +0.004 average precision in 2025 and about nothing in 2022. Mostly they mark active buyers, which the model already knows.
 - **The rare direct signals are the strongest per row, but too rare to move the totals.** Quiet pairs where the buyer has a maintenance contract ending within 12 months publish a call 36% of the time. Where the buyer had an EU-funded building, maintenance or IT notice, it is 42%. Each applies to only 0.2% of rows.
 - **The bigger gains need data outside TED.** Procurement plans, installed-equipment registers and funding lists are the institution data that says something new about a silent buyer. They need the buyer matched to an outside register: a naive name match to Eurostat's EU hospital list reaches only 3% of buyers, and 12% with a looser match. The next iteration needs **matching by official identifier** (eForms `buyer-identifier`, from 2024) rather than by name.
-- **One fix for the main model:** UK buyers left TED after Brexit, so their pairs are trivially "no call" (base rate 0.1%). Dropping them makes the scores honest; this study already does.
+- **UK buyers are now out of the whole pipeline.** They left TED after Brexit, so their pairs were trivially "no call" (base rate 0.1%). Step 7 drops them; the main scores moved by less than 0.005 and this study's numbers did not change.
 
 ## Who the quiet pairs are (2025 test, 12-month window)
 
