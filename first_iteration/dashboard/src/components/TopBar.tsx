@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Buildings, ChartScatter, Graph, Keyboard, MagnifyingGlass, Moon, Sun, Exam, Factory, Target, X } from "@phosphor-icons/react";
+import { Buildings, ChartScatter, Graph, Keyboard, MagnifyingGlass, MapTrifold, Exam, Factory, Target, X } from "@phosphor-icons/react";
 import { useStore, type View } from "../store";
 import { LensBadge } from "./ui";
 
 const TABS: { v: View; label: string; icon: typeof Target }[] = [
   { v: "explore", label: "Opportunities", icon: ChartScatter },
+  { v: "map", label: "Map", icon: MapTrifold },
   { v: "graph", label: "Graph", icon: Graph },
   { v: "company", label: "Company view", icon: Factory },
-  { v: "method", label: "How good is it", icon: Exam },
+  { v: "method", label: "Method & accuracy", icon: Exam },
 ];
 
 export default function TopBar() {
-  const { view, setView, theme, setTheme, ds } = useStore();
+  const { view, setView, ds } = useStore();
   const [help, setHelp] = useState(false);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function TopBar() {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.metaKey || e.ctrlKey) return;
       if (e.key === "?") setHelp((h) => !h);
-      if (["1", "2", "3", "4"].includes(e.key)) setView(TABS[+e.key - 1].v);
+      if (["1", "2", "3", "4", "5"].includes(e.key)) setView(TABS[+e.key - 1].v);
     };
     addEventListener("keydown", on);
     return () => removeEventListener("keydown", on);
@@ -34,7 +35,7 @@ export default function TopBar() {
         <div>
           <h1>Tender Foresight 2027</h1>
           <small>
-            Medtech, Europe · {ds.meta.counts.tenders.toLocaleString("en")} predicted calls · cutoff {ds.meta.cutoff}
+            Which medtech tenders will be published in 2027, and where you can win · data to {ds.meta.cutoff}
           </small>
         </div>
       </div>
@@ -50,13 +51,6 @@ export default function TopBar() {
       <div className="topbar-right">
         <button className="icon-btn" aria-label="Keyboard shortcuts" aria-pressed={help} onClick={() => setHelp((h) => !h)}>
           <Keyboard size={18} />
-        </button>
-        <button
-          className="icon-btn"
-          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        >
-          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
       </div>
       {help && <HelpDialog onClose={() => setHelp(false)} />}
@@ -74,7 +68,7 @@ function HelpDialog({ onClose }: { onClose: () => void }) {
   }, [onClose]);
   const rows: [string, string][] = [
     ["/", "Search buyers, tenders and companies"],
-    ["1 – 4", "Switch view"],
+    ["1 – 5", "Switch view"],
     ["j / k  or  ↓ / ↑", "Next / previous tender in the table"],
     ["Enter", "Open the focused row"],
     ["s", "Add the open tender to the shortlist"],

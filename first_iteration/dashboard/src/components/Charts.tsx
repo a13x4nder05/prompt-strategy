@@ -132,7 +132,7 @@ export function ScatterMap({ all }: { all: Tender[] }) {
   return (
     <section className="panel" aria-labelledby="scatter-h">
       <div className="panel-head">
-        <h2 id="scatter-h">Opportunity map</h2>
+        <h2 id="scatter-h">Likely and open: where to aim</h2>
         <div className="right">
           <button className="link-btn" onClick={() => patch({ brush: { x0: 0.7, x1: 1, y0: 0.6, y1: 1 } })} title="Select calls that are likely (≥70%) with an open field (≥60%)">
             Sweet spot
@@ -202,10 +202,10 @@ export function ScatterMap({ all }: { all: Tender[] }) {
             </text>
           ))}
           <text x={m.l + iw} y={h - 1} textAnchor="end">
-            Chance of a call in 12 months →
+            Chance the call is published →
           </text>
           <text transform={`translate(10,${m.t + ih / 2}) rotate(-90)`} textAnchor="middle">
-            Field openness →
+            Chance a newcomer can win →
           </text>
           <text x={X(0.985)} y={Y(0.97) + 6} textAnchor="end" style={{ fill: "var(--accent)", fontWeight: 600 }}>
             Sweet spot
@@ -259,7 +259,7 @@ export function Timeline({ all }: { all: Tender[] }) {
   return (
     <section className="panel" aria-labelledby="tl-h">
       <div className="panel-head">
-        <h2 id="tl-h">When calls are expected</h2>
+        <h2 id="tl-h">When calls are expected (2027)</h2>
         <div className="right">
           {sel && (
             <button className="link-btn" onClick={() => patch({ months: null })}>
@@ -364,7 +364,7 @@ export function CountryBars({ all }: { all: Tender[] }) {
   return (
     <section className="panel" aria-labelledby="cb-h">
       <div className="panel-head">
-        <h2 id="cb-h">Top countries</h2>
+        <h2 id="cb-h">Calls by country</h2>
         <div className="right">
           {filters.countries.length > 0 && (
             <button className="link-btn" onClick={() => patch({ countries: [] })}>
@@ -397,7 +397,7 @@ export function CountryBars({ all }: { all: Tender[] }) {
               onPointerLeave={tip.hide}
               style={{ display: "grid", gridTemplateColumns: "26px 1fr 40px", alignItems: "center", gap: 6, border: 0, padding: "1px 4px", borderRadius: 5, background: on ? "var(--primary-soft)" : "transparent", minHeight: 18 }}
             >
-              <span className="mono" style={{ fontSize: 11.5, textAlign: "left", fontWeight: on ? 600 : 400 }}>
+              <span className="mono" style={{ fontSize: 13, textAlign: "left", fontWeight: on ? 600 : 400 }}>
                 {c}
               </span>
               <span style={{ display: "flex", height: 10, borderRadius: 3, overflow: "hidden", width: `${(r.n / max) * 100}%` }}>
@@ -405,7 +405,7 @@ export function CountryBars({ all }: { all: Tender[] }) {
                   <span key={l} style={{ width: `${(r[l] / r.n) * 100}%`, background: LENS_META[l].color, opacity: l === "watch" ? 0.55 : 0.9 }} />
                 ))}
               </span>
-              <span className="num" style={{ fontSize: 11.5, textAlign: "right", color: "var(--muted)" }}>
+              <span className="num" style={{ fontSize: 13, textAlign: "right", color: "var(--muted)" }}>
                 {r.n.toLocaleString("en")}
               </span>
             </button>

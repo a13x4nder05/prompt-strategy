@@ -3,25 +3,25 @@ import type { Lens, Tender } from "./data";
 export const LENS_META: Record<Lens, { label: string; short: string; blurb: string; color: string }> = {
   open_renewal: {
     label: "Open renewal",
-    short: "Frequent buyer, weak incumbent",
+    short: "Buys often; the current supplier is likely to lose it",
     blurb: "A buyer that calls often in this group, and whose incumbent is unlikely to keep the contract.",
     color: "var(--lens-open)",
   },
   new_field: {
     label: "New category",
-    short: "Known buyer, new field",
+    short: "Known buyer, first time in this product group",
     blurb: "A known medtech buyer expected to call in a CPV group it has never bought in.",
     color: "var(--lens-field)",
   },
   new_buyer: {
     label: "New buyer",
-    short: "New to medtech",
+    short: "New to medtech tenders, or about to enter",
     blurb: "A buyer that is new to medtech tenders, or not yet in medtech but showing pre-medtech signals.",
     color: "var(--lens-buyer)",
   },
   watch: {
     label: "Watch list",
-    short: "Probable, no clear opening",
+    short: "Likely call, but no clear opening",
     blurb: "Probable calls where the incumbent looks strong, the chance is below the deal threshold, or it is the incumbent's own renewal.",
     color: "var(--lens-watch)",
   },

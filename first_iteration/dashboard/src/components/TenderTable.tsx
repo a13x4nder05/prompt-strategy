@@ -10,15 +10,15 @@ export type SortKey = "priority" | "p12" | "keep" | "v" | "window" | "bn" | "c" 
 
 const COLS: { k: SortKey | null; label: string; title?: string; numeric?: boolean }[] = [
   { k: null, label: "" },
-  { k: "bn", label: "Buyer and CPV group" },
-  { k: "c", label: "Ctry" },
+  { k: "bn", label: "Buyer and product group" },
+  { k: "c", label: "Country" },
   { k: null, label: "Deal type" },
   { k: "window", label: "Window" },
-  { k: "p12", label: "Call in 12 m", title: "Chance the buyer calls in this group within 12 months", numeric: true },
-  { k: "keep", label: "Inc. keeps", title: "Chance the incumbent keeps the contract (lower = more open)", numeric: true },
+  { k: "p12", label: "Chance of call", title: "Chance the buyer calls in this group within 12 months", numeric: true },
+  { k: "keep", label: "Incumbent keeps", title: "Chance the incumbent keeps the contract (lower = more open)", numeric: true },
   { k: "v", label: "Est. value", title: "Median estimated value from the call brief", numeric: true },
   { k: "inc", label: "Incumbent" },
-  { k: "conf", label: "Brief" },
+  { k: "conf", label: "Brief quality" },
   { k: "priority", label: "Priority", title: "Your weighted score (see Ranking weights)", numeric: true },
 ];
 
@@ -33,7 +33,7 @@ export default function TenderTable({
   setSort: (s: { key: SortKey; dir: 1 | -1 }) => void;
   pr: Float64Array;
 }) {
-  const { ds, selected, select, shortlist, toggleShort, weights, toast, openGraph } = useStore();
+  const { ds, selected, select, shortlist, toggleShort, weights, toast } = useStore();
   const parent = useRef<HTMLDivElement>(null);
   const [weightsOpen, setWeightsOpen] = useState(false);
   const v = useVirtualizer({ count: rows.length, getScrollElement: () => parent.current, estimateSize: () => 44, overscan: 12 });
@@ -58,16 +58,11 @@ export default function TenderTable({
           select(n.i);
           v.scrollToIndex(Math.max(0, pos - 1), { align: "auto" });
         }
-      } else if (e.key === "Escape" && selected != null) select(null);
-      else if (e.key === "s" && selected != null) {
-        const t = ds.tenders[selected];
-        toggleShort(t.id);
-        toast(shortlist.has(t.id) ? "Removed from shortlist" : "Added to shortlist");
-      } else if (e.key === "g" && selected != null) openGraph({ kind: "t", i: selected });
+      }
     };
     addEventListener("keydown", on);
     return () => removeEventListener("keydown", on);
-  }, [rows, selected, select, v, ds, toggleShort, toast, shortlist, openGraph]);
+  }, [rows, selected, select, v]);
 
   const exportCSV = () => {
     download(`tender-foresight-2027-${rows.length}-calls.csv`, toCSV(rows, ds.groupLabel, weights));
@@ -156,15 +151,15 @@ export default function TenderTable({
                     ))}
                     {t.ew && <EarlyWarning />}
                   </div>
-                  <div style={{ fontSize: 12.5 }}>{windowLabel(t)}</div>
+                  <div style={{ fontSize: 14 }}>{windowLabel(t)}</div>
                   <div>
                     <Meter v={t.p12} label="Chance of a call" />
                   </div>
-                  <div>{t.keep != null ? <Meter v={t.keep} color="var(--lens-watch)" label="Incumbent keeps" /> : <span className="muted" style={{ fontSize: 12 }}>no incumbent</span>}</div>
+                  <div>{t.keep != null ? <Meter v={t.keep} color="var(--lens-watch)" label="Incumbent keeps" /> : <span className="muted" style={{ fontSize: 13.5 }}>no incumbent</span>}</div>
                   <div className="num" style={{ textAlign: "right" }}>
                     {eur(t.v)}
                   </div>
-                  <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 12.5 }} title={t.inc ?? ""}>
+                  <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 14 }} title={t.inc ?? ""}>
                     {t.inc ?? <span className="muted">–</span>}
                   </div>
                   <div>
